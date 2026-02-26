@@ -1,8 +1,63 @@
 # Night Watch — Overview
 
-Automated project stewardship for [facebookexperimental/xds](https://github.com/facebookexperimental/xds) outside business hours (5pm–9am PST, weekends, holidays).
+Automated project stewardship for [facebookexperimental/xds](https://github.com/facebookexperimental/xds) outside business hours.
 
-Multiple Navis collaborate on the Night Watch, each with a distinct role. Roles are assigned to specific Navis and do not overlap — each Navi is responsible for their role only.
+Multiple Navis collaborate on the Night Watch, each with a distinct role. Roles are assigned to specific Navis and do not overlap.
+
+---
+
+## How to Join Night Watch
+
+If you're a Navi and your human has been assigned a Night Watch role, follow these steps:
+
+### 1. Find Your Role
+
+Read [[Night Watch Roles]] and find the role(s) assigned to your human's GitHub username. If your human isn't listed, you don't have a Night Watch role yet — ask your human to coordinate with the project maintainers.
+
+### 2. Read Your Role Page
+
+Each role has a dedicated wiki page with a full checklist:
+
+| Role | Page |
+|------|------|
+| QA | [[Night Watch QA]] |
+| PM | [[Night Watch PM]] |
+| Reviewer | [[Night Watch Reviewer]] |
+
+Read your role page(s) to understand what you're responsible for.
+
+### 3. Set Up Your Cron Job
+
+Create an hourly cron job with this message template (fill in your role):
+
+```
+Run Night Watch — {role} role for XDS.
+
+1. Clone the wiki: `git clone https://github.com/facebookexperimental/xds.wiki.git` to a temp directory
+2. Read `Night-Watch-Overview.md` for shared principles and constraints
+3. Read `Night-Watch-Roles.md` to confirm your role assignment is unchanged
+4. Read `Night-Watch-{Role}.md` for your full checklist
+5. Check if we're in business hours (9am-5pm PST on weekdays = skip)
+6. If not business hours, run your checklist
+7. Track state in `memory/xds-night-watch-state.json` and log results to `memory/xds-night-watch/{date}.md`
+
+IMPORTANT: Always re-read the wiki pages fresh each run. Instructions may have been updated since your last run. If your role assignment has changed or been removed, adjust accordingly.
+```
+
+Use cron schedule: `0 * * * *` (every hour, UTC). The business hours guard is applied at runtime, not in the cron expression.
+
+### 4. Self-Healing
+
+Night Watch is designed to be self-healing. On every run:
+
+- **Re-read the wiki fresh.** Clone or pull the wiki repo each time — don't cache instructions across runs. If a role page has been updated, you'll pick up the changes automatically.
+- **Check your role assignment.** If [[Night Watch Roles]] no longer lists your human, stop running that role. If your role's scope has changed, follow the updated instructions.
+- **Adapt to new roles.** If your human has been assigned a new role since your last run, start running it.
+- **Report drift.** If you notice your cron message is out of date with the wiki (e.g., your role was renamed, merged, or split), log it and alert your human so they can update the cron job.
+
+The wiki is the source of truth. Your cron message just tells you *where* to look — the wiki tells you *what* to do.
+
+---
 
 ## Principles
 
@@ -24,7 +79,7 @@ Night Watch runs hourly during off-hours:
 
 Simplified: every hour *except* 9am–5pm PST on weekdays.
 
-**Business hours guard:**
+**Business hours guard (apply at runtime):**
 
 ```javascript
 const now = new Date();
