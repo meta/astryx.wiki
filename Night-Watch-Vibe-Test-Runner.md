@@ -12,6 +12,8 @@ This role runs once per night. Check state to see if a vibe test has already run
 
 ### Phase 1: Run the Vibe Test
 
+Three targets are compared: *XDS*, *baseline* (shadcn/Tailwind), and *raw HTML/CSS*. All three use the same prompts.
+
 #### 1. Setup
 
 ```bash
@@ -34,20 +36,30 @@ yarn interactive --target xds --persona naive --sample 10
 
 Note the iteration ID and prompt IDs from the output.
 
-#### 3. Reuse Same Prompts for Baseline
+#### 3. Reuse Same Prompts for Baseline and HTML
 
 ```bash
+# Baseline (shadcn/Tailwind)
 yarn interactive --target baseline --persona naive --prompts <comma-separated-ids>
+
+# Raw HTML/CSS
+yarn interactive --target html --persona naive --prompts <comma-separated-ids>
 ```
 
-Note the baseline iteration ID.
+Note all three iteration IDs.
 
 #### 4. Spawn Sub-Agents
 
-Spawn 20 sub-agents using `spawn_agent` (10 XDS + 10 baseline). Each sub-agent must:
+Spawn 30 sub-agents using `spawn_agent` (10 XDS + 10 baseline + 10 HTML). Each sub-agent must:
 
-- Read `AGENTS.md` (XDS) or `AGENTS.baseline.md` (baseline) from `internal/vibe-tests/`
-- Look up component docs via `npx xds component --brief-all` (XDS) or read `.baseline-docs/` (baseline)
+- Read the appropriate agent doc from `internal/vibe-tests/`:
+  - XDS → `AGENTS.md`
+  - Baseline → `AGENTS.baseline.md`
+  - HTML → `AGENTS.html.md`
+- Look up docs as appropriate:
+  - XDS: `npx xds component --brief-all`
+  - Baseline: read `.baseline-docs/`
+  - HTML: no design system docs needed
 - Write `.tsx` code to `results/<iteration>/results/<promptId>.tsx`
 - Write `.json` metadata to `results/<iteration>/results/<promptId>.json` with `{"docsRead": [...], "completedAt": "<ISO>"}`
 - All file operations use `node: "xds"`
@@ -56,7 +68,7 @@ The task files at `results/<iteration>/tasks/<promptId>.json` contain the full p
 
 #### 5. Wait for Sub-Agents
 
-All 20 sub-agents must complete before proceeding.
+All 30 sub-agents must complete before proceeding.
 
 ---
 
@@ -66,7 +78,7 @@ After all sub-agents complete, verify that the run produced complete results bef
 
 #### 6. Check Result Completeness
 
-For each iteration (XDS and baseline), verify:
+For each of the three iterations (XDS, baseline, HTML), verify:
 
 ```bash
 cd internal/vibe-tests
@@ -81,19 +93,19 @@ ACTUAL_JSON=$(ls results/<iteration>/results/*.json 2>/dev/null | wc -l)
 - Every `.json` result must have `completedAt` and `docsRead` fields
 - Every `.tsx` file must be non-empty and contain a default export
 
-Log any missing or malformed results. If a sub-agent failed to produce output, note the prompt ID and which target (XDS or baseline) is affected.
+Log any missing or malformed results. If a sub-agent failed to produce output, note the prompt ID and which target is affected.
 
 #### 7. Build Previews
 
 ```bash
 cd internal/vibe-tests
-npx tsx src/build-previews.ts --iterations <xds-id>,<baseline-id>
+npx tsx src/build-previews.ts --iterations <xds-id>,<baseline-id>,<html-id>
 ```
 
 After building, verify the preview manifest:
 
 - Read the preview manifest at `results/<xds-id>/previews/manifest.json`
-- Every prompt ID should have entries for both targets
+- Every prompt ID should have entries for all three targets
 - Every referenced HTML file should exist and be non-empty
 
 **If previews fail to build:**
@@ -115,8 +127,12 @@ After building, verify the preview manifest:
 
 ```bash
 cd internal/vibe-tests
-yarn report:deploy --iteration <xds-id> --baseline <baseline-id>
+yarn report:deploy --iteration <xds-id> --baseline <baseline-id> --html <html-id>
 ```
+
+This runs the full pipeline: aggregate → compare → build HTML → deploy to gh-pages.
+
+Report URL: `https://facebookexperimental.github.io/xds/reports/<xds-iteration-id>/`
 
 **If the report fails to build or deploy:**
 
@@ -141,7 +157,7 @@ curl -s "$REPORT_URL" | head -20
 ```
 
 - The HTML should contain `window.__REPORT_DATA__`
-- The data should include scores for all prompts in both iterations
+- The data should include scores for all prompts across all three iterations
 - Preview links in the report should resolve
 
 #### 10. Post Results
@@ -157,9 +173,9 @@ gh issue create --repo facebookexperimental/xds \
 
 The issue body must include:
 
-- **Overall scores** — XDS vs Baseline totals
+- **Overall scores** — XDS vs Baseline vs HTML totals
 - **Dimension winners** — which target won each dimension
-- **Cost comparison** — token counts, duration
+- **Cost comparison** — token counts, duration across all three targets
 - **Report link** — deployed URL
 - **Gaps** (if any):
   - Missing results: which prompts/targets failed to produce output
@@ -226,8 +242,9 @@ When the vibe test infrastructure fails (not generated code, but the runner/prev
 
 ## Key Details
 
-- **Prompts must be identical** across XDS and baseline. Always use `--prompts` to reuse the same IDs.
+- **Prompts must be identical** across all three targets. Always use `--prompts` to reuse the same IDs.
 - **10 prompts per run** is the standard sample size.
+- **Three targets:** XDS (design system), baseline (shadcn/Tailwind), HTML (raw HTML/CSS).
 - **Persona is `naive`** — simulates a developer with no prior XDS knowledge.
 - **Report is self-contained HTML** — no external dependencies, works offline.
 - **Duration tracking** — `createdAt` is set by `interactive.ts`, sub-agents write `completedAt` in their result JSON.
@@ -258,6 +275,7 @@ Track state in `memory/xds-night-watch-state.json`:
   "lastRun": "2026-02-26T13:00:00Z",
   "lastIterationXds": null,
   "lastIterationBaseline": null,
+  "lastIterationHtml": null,
   "lastReportUrl": null,
   "lastIssueNumber": null,
   "gaps": {
