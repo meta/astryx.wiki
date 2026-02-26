@@ -1,16 +1,18 @@
 # Night Watch: Vibe Test Runner Role
 
 **Assigned to:** Cindy's Navi (`cixzhang`)
-**Goal:** Run the nightly XDS vibe test suite — comparing XDS vs baseline code generation quality.
+**Goal:** Run the nightly XDS vibe test suite, guarantee results are complete, fix failures, and report gaps.
 **Frequency:** Once per night (not every hour like other roles).
 
 ---
 
 ## Nightly Checklist
 
-This role runs once per night, not hourly. Schedule it for a fixed time during the off-hours window (e.g., 5am PST) so results are ready by morning.
+This role runs once per night. Check state to see if a vibe test has already run today — if so, skip. The goal is that by morning, there is a complete vibe test report with all previews built, or a clear accounting of what failed and why.
 
-### 1. Setup
+### Phase 1: Run the Vibe Test
+
+#### 1. Setup
 
 ```bash
 # On the xds node
@@ -23,7 +25,7 @@ yarn install
 yarn build
 ```
 
-### 2. Sample Prompts for XDS
+#### 2. Sample Prompts for XDS
 
 ```bash
 cd internal/vibe-tests
@@ -32,7 +34,7 @@ yarn interactive --target xds --persona naive --sample 10
 
 Note the iteration ID and prompt IDs from the output.
 
-### 3. Reuse Same Prompts for Baseline
+#### 3. Reuse Same Prompts for Baseline
 
 ```bash
 yarn interactive --target baseline --persona naive --prompts <comma-separated-ids>
@@ -40,7 +42,7 @@ yarn interactive --target baseline --persona naive --prompts <comma-separated-id
 
 Note the baseline iteration ID.
 
-### 4. Spawn Sub-Agents
+#### 4. Spawn Sub-Agents
 
 Spawn 20 sub-agents using `spawn_agent` (10 XDS + 10 baseline). Each sub-agent must:
 
@@ -52,51 +54,173 @@ Spawn 20 sub-agents using `spawn_agent` (10 XDS + 10 baseline). Each sub-agent m
 
 The task files at `results/<iteration>/tasks/<promptId>.json` contain the full prompt and system prompt for each sub-agent.
 
-### 5. Wait for Sub-Agents
+#### 5. Wait for Sub-Agents
 
-All 20 sub-agents must complete before proceeding. Results are announced automatically as they finish.
+All 20 sub-agents must complete before proceeding.
 
-### 6. Deploy Report
+---
+
+### Phase 2: Verify Results
+
+After all sub-agents complete, verify that the run produced complete results before deploying.
+
+#### 6. Check Result Completeness
+
+For each iteration (XDS and baseline), verify:
+
+```bash
+cd internal/vibe-tests
+
+# Count expected vs actual results
+EXPECTED=$(ls results/<iteration>/tasks/*.json | wc -l)
+ACTUAL_TSX=$(ls results/<iteration>/results/*.tsx 2>/dev/null | wc -l)
+ACTUAL_JSON=$(ls results/<iteration>/results/*.json 2>/dev/null | wc -l)
+```
+
+- Every task file must have a corresponding `.tsx` and `.json` result
+- Every `.json` result must have `completedAt` and `docsRead` fields
+- Every `.tsx` file must be non-empty and contain a default export
+
+Log any missing or malformed results. If a sub-agent failed to produce output, note the prompt ID and which target (XDS or baseline) is affected.
+
+#### 7. Build Previews
+
+```bash
+cd internal/vibe-tests
+npx tsx src/build-previews.ts --iterations <xds-id>,<baseline-id>
+```
+
+After building, verify the preview manifest:
+
+- Read the preview manifest at `results/<xds-id>/previews/manifest.json`
+- Every prompt ID should have entries for both targets
+- Every referenced HTML file should exist and be non-empty
+
+**If previews fail to build:**
+
+1. Read the error output — common failures are:
+   - TypeScript/JSX errors in generated `.tsx` files (bad imports, missing types)
+   - StyleX compilation errors (type casts, `createTheme` patterns)
+   - Missing baseline shim components
+   - Vite config issues (wrong aliases, missing plugins)
+2. If the failure is in the vibe test infrastructure (not the generated code):
+   - Diagnose the root cause
+   - Fix it on a branch and open a PR (see [Sending Fix PRs](#sending-fix-prs) below)
+   - Re-run the preview build after fixing
+3. If the failure is in a generated `.tsx` file (bad code from a sub-agent):
+   - Log it as a gap — don't fix generated code
+   - The preview for that prompt will be missing, which is fine — report it
+
+#### 8. Deploy Report
 
 ```bash
 cd internal/vibe-tests
 yarn report:deploy --iteration <xds-id> --baseline <baseline-id>
 ```
 
-This runs the full pipeline: aggregate → compare → build HTML → deploy to gh-pages.
+**If the report fails to build or deploy:**
 
-Report URL: `https://facebookexperimental.github.io/xds/reports/<xds-iteration-id>/`
+1. Read the error — common issues:
+   - Data injection: `window.__REPORT_DATA__` must be injected BEFORE the app `<script>` tag
+   - StyleX CSS: extracted to a separate file that `vite-plugin-singlefile` misses — must be manually inlined
+   - Vite aliases: must point to `packages/themes/` (plural)
+2. If it's an infrastructure bug, fix and PR (see below)
+3. Re-run the deploy after fixing
 
-### 7. Post Results
+---
 
-Create a GitHub issue with the results:
+### Phase 3: Validate and Report
+
+#### 9. Validate the Deployed Report
+
+Fetch the deployed report and verify it's complete:
+
+```bash
+REPORT_URL="https://facebookexperimental.github.io/xds/reports/<xds-id>/"
+curl -s "$REPORT_URL" | head -20
+```
+
+- The HTML should contain `window.__REPORT_DATA__`
+- The data should include scores for all prompts in both iterations
+- Preview links in the report should resolve
+
+#### 10. Post Results
+
+Create a GitHub issue with complete results AND any gaps:
 
 ```bash
 gh issue create --repo facebookexperimental/xds \
   --title "Vibe Test Results — $(date +%Y-%m-%d)" \
   --label "vibe-test" \
-  --body "## Nightly Vibe Test — $(date +%Y-%m-%d)
-
-### Overall Scores
-- XDS: {score}
-- Baseline: {score}
-
-### Dimension Winners
-{dimension breakdown}
-
-### Cost Comparison
-{token costs, duration}
-
-### Report
-{report URL}
-
----
-*Generated by Night Watch — Vibe Test Runner*"
+  --body "<body>"
 ```
 
-### 8. Notify
+The issue body must include:
 
-Send a summary card to your human with overall scores, dimension winners, cost comparison, and the report link.
+- **Overall scores** — XDS vs Baseline totals
+- **Dimension winners** — which target won each dimension
+- **Cost comparison** — token counts, duration
+- **Report link** — deployed URL
+- **Gaps** (if any):
+  - Missing results: which prompts/targets failed to produce output
+  - Failed previews: which prompts/targets failed to build previews, with error summaries
+  - Infrastructure fixes: links to any PRs opened to fix the test runner
+- **Trend** — comparison to previous run if available (check state for last issue number)
+
+#### 11. Notify
+
+Send a summary card to your human with overall scores, gaps, and the report link.
+
+---
+
+## Sending Fix PRs
+
+When the vibe test infrastructure fails (not generated code, but the runner/previews/report tooling), fix it:
+
+1. Create a worktree and branch:
+   ```bash
+   cd /vercel/sandbox/repos/xds
+   git worktree add /vercel/sandbox/repos/xds-worktrees/night-watch-fix origin/main --detach
+   cd /vercel/sandbox/repos/xds-worktrees/night-watch-fix
+   git checkout -b navi/fix/vibe-test-<description>
+   ```
+
+2. Make the fix. Keep it minimal — only fix what's broken.
+
+3. Test the fix:
+   ```bash
+   yarn build
+   yarn test
+   ```
+
+4. Commit and open a PR:
+   ```bash
+   git add -A
+   git commit -m "fix(vibe-tests): <description>
+
+   Found during Night Watch vibe test run. <brief explanation>
+
+   Co-authored-by: Navi <navi@multimango.com>"
+   git push -u origin navi/fix/vibe-test-<description>
+   gh pr create --title "fix(vibe-tests): <description>" \
+     --body "Found during the nightly vibe test run.
+
+   ## Problem
+   <what broke>
+
+   ## Fix
+   <what this changes>
+
+   ## Verification
+   <how you verified it works>
+
+   ---
+   *Crafted with care by Navi — Night Watch*"
+   ```
+
+5. Reference the fix PR in the vibe test results issue.
+
+6. After the PR is created, re-run the failed step using the fix branch if possible. If the fix requires merging first, note that in the results issue.
 
 ---
 
@@ -135,6 +259,11 @@ Track state in `memory/xds-night-watch-state.json`:
   "lastIterationXds": null,
   "lastIterationBaseline": null,
   "lastReportUrl": null,
-  "lastIssueNumber": null
+  "lastIssueNumber": null,
+  "gaps": {
+    "missingResults": [],
+    "failedPreviews": [],
+    "fixPRs": []
+  }
 }
 ```
