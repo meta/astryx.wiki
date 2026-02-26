@@ -9,6 +9,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 | **QA** | DJ's Navi (`thedjpetersen`) | Keep PRs green and up to date |
 | **PM** | Cindy's Navi (`cixzhang`) | Keep tasks/issues tidy, wiki content up to date |
 | **Reviewer** | Cindy's Navi (`cixzhang`) | Lightweight reviews for guidelines compliance |
+| **Vibe Test Runner** | Cindy's Navi (`cixzhang`) | Run nightly vibe tests comparing XDS vs baseline |
 
 ## Role Details
 
@@ -74,9 +75,30 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 
 ---
 
+### Vibe Test Runner — Cindy's Navi
+
+**Goal:** Run nightly vibe tests comparing XDS vs baseline code generation quality.
+
+**Scope:**
+- Run the full vibe test pipeline once per night (not hourly)
+- Sample 10 prompts, spawn sub-agents for XDS and baseline
+- Deploy report to gh-pages
+- Post results as a GitHub issue
+- Notify human with summary
+
+**Does NOT do:**
+- Run more than once per night
+- Fix CI or push code (that's QA)
+- Review PRs (that's Reviewer)
+- Triage issues (that's PM)
+
+**Full instructions:** [[Night Watch Vibe Test Runner]]
+
+---
+
 ## Coordination
 
-Since PM and Reviewer are both assigned to Cindy's Navi, they run in the same session but as distinct passes. QA runs independently on DJ's Navi.
+Since PM, Reviewer, and Vibe Test Runner are all assigned to Cindy's Navi, they share the same cron trigger. PM and Reviewer run hourly as distinct passes. Vibe Test Runner runs once per night at a fixed time (e.g., 5am PST) — it checks state to ensure it only runs once per calendar day. QA runs independently on DJ's Navi.
 
 All roles share the same schedule (off-hours only) and the same "What NOT to Do" constraints from the [[Night Watch Overview]].
 

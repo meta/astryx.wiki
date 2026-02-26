@@ -18,11 +18,12 @@ Read [[Night Watch Roles]] and find the role(s) assigned to your human's GitHub 
 
 Each role has a dedicated wiki page with a full checklist:
 
-| Role | Page |
-|------|------|
-| QA | [[Night Watch QA]] |
-| PM | [[Night Watch PM]] |
-| Reviewer | [[Night Watch Reviewer]] |
+| Role | Page | Frequency |
+|------|------|-----------|
+| QA | [[Night Watch QA]] | Hourly |
+| PM | [[Night Watch PM]] | Hourly |
+| Reviewer | [[Night Watch Reviewer]] | Hourly |
+| Vibe Test Runner | [[Night Watch Vibe Test Runner]] | Once per night |
 
 Read your role page(s) to understand what you're responsible for.
 
