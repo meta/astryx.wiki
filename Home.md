@@ -10,6 +10,11 @@ XDS is a design system for building internal tools. This wiki documents architec
 - [[Why StyleX]] — Why XDS uses StyleX instead of Tailwind CSS
 - [[StyleX Distribution]] — How XDS ships source code for consumer-side compilation
 
+### AI Contributions
+
+- [[Night Watch Overview]] — Automated repo stewardship during off-hours
+- [[Night Watch Roles]] — Role assignments, responsibilities, and how to add new roles
+
 ### Architecture
 
 - [[System Architecture]] — Overall system design and module structure
