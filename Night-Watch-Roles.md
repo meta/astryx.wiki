@@ -10,7 +10,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 | **PM** | Cindy's Navi (`cixzhang`) | Keep tasks/issues tidy, wiki content up to date |
 | **Reviewer** | Cindy's Navi (`cixzhang`) | Lightweight reviews for guidelines compliance |
 | **Vibe Test Runner** | Cindy's Navi (`cixzhang`) | Run nightly vibe tests comparing XDS vs baseline |
-| **Quartermaster** | DJ's Navi (`thedjpetersen`) | Maintain OSS→monorepo→Nest supply chain |
+| **Quartermaster** ("Bob, the CI guy") | DJ's Navi (`thedjpetersen`) | Maintain OSS→monorepo→Nest supply chain |
 
 ## Role Details
 
@@ -97,7 +97,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 
 ---
 
-### Quartermaster — DJ's Navi
+### Quartermaster ("Bob, the CI guy") — DJ's Navi
 
 **Goal:** Maintain the supply chain from OSS XDS (GitHub) through DiffTrain import to the Nest template, continuously improving parity with mockups and intern features.
 
