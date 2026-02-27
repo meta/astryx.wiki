@@ -15,6 +15,7 @@ XDS is a design system for building internal tools. This wiki documents architec
 - [[Night Watch Overview]] — Automated repo stewardship during off-hours
 - [[Night Watch Roles]] — Role assignments, responsibilities, and how to add new roles
 - [[Night Watch Quartermaster]] — OSS→monorepo→Nest supply chain management
+- [[Night Watch Bob]] — Template advancement toward design parity
 
 ### Architecture
 

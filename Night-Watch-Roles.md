@@ -10,7 +10,8 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 | **PM** | Cindy's Navi (`cixzhang`) | Keep tasks/issues tidy, wiki content up to date |
 | **Reviewer** | Cindy's Navi (`cixzhang`) | Lightweight reviews for guidelines compliance |
 | **Vibe Test Runner** | Cindy's Navi (`cixzhang`) | Run nightly vibe tests comparing XDS vs baseline |
-| **Quartermaster** ("Bob, the template guy") | DJ's Navi (`thedjpetersen`) | Maintain OSS→monorepo→Nest supply chain |
+| **Quartermaster** | DJ's Navi (`thedjpetersen`) | Maintain OSS→monorepo→Nest supply chain |
+| **Bob, the Template Guy** | DJ's Navi (`thedjpetersen`) | Advance the Nest template toward design parity |
 
 ## Role Details
 
@@ -97,7 +98,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 
 ---
 
-### Quartermaster ("Bob, the template guy") — DJ's Navi
+### Quartermaster — DJ's Navi
 
 **Goal:** Maintain the supply chain from OSS XDS (GitHub) through DiffTrain import to the Nest template, continuously improving parity with mockups and intern features.
 
@@ -120,9 +121,30 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 
 ---
 
+### Bob, the Template Guy — DJ's Navi
+
+**Goal:** Continuously advance the XDS Nest template toward parity with Ruby's mockups and the intern XDS app.
+
+**Scope:**
+- Add new XDS components to the Nest template as they land in @xds/core
+- Match template layout and features to Ruby Cheung's Figma mockups
+- Compare template against intern XDS app features
+- Improve template code quality, accessibility, and developer experience
+- Track component availability vs template usage
+
+**Does NOT do:**
+- Fix CI on PRs (that's QA)
+- Monitor DiffTrain imports or fix path resolution (that's Quartermaster)
+- Triage GitHub issues (that's PM)
+- Review PRs for guidelines (that's Reviewer)
+
+**Full instructions:** [[Night Watch Bob]]
+
+---
+
 ## Coordination
 
-Since PM, Reviewer, and Vibe Test Runner are all assigned to Cindy's Navi, they share the same cron trigger. PM and Reviewer run hourly as distinct passes. Vibe Test Runner runs once per night at a fixed time (e.g., 5am PST) — it checks state to ensure it only runs once per calendar day. QA and Quartermaster run independently on DJ's Navi — QA focuses on PR health while Quartermaster focuses on the import pipeline and Nest template integration.
+Since PM, Reviewer, and Vibe Test Runner are all assigned to Cindy's Navi, they share the same cron trigger. PM and Reviewer run hourly as distinct passes. Vibe Test Runner runs once per night at a fixed time (e.g., 5am PST) — it checks state to ensure it only runs once per calendar day. QA, Quartermaster, and Bob all run independently on DJ's Navi — QA focuses on PR health, Quartermaster on the import pipeline, and Bob on advancing the template toward design parity.
 
 All roles share the same schedule (off-hours only) and the same "What NOT to Do" constraints from the [[Night Watch Overview]].
 

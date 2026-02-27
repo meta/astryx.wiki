@@ -1,6 +1,5 @@
 # Night Watch: Quartermaster Role
 
-> *Also known as "Bob, the template guy"*
 
 **Assigned to:** DJ's Navi (`thedjpetersen`)
 **Goal:** Maintain the supply chain from OSS XDS (GitHub) through DiffTrain import to the Nest template, continuously improving parity with mockups and intern features.
