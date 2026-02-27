@@ -196,6 +196,107 @@ htmlFor?: string;    // maps to <label htmlFor="...">
 </XDSSelector>
 ```
 
+### Slot Props
+
+When a parent component accepts composed children via named props (slots), follow these rules:
+
+**1. Slots are passthrough.** The parent renders the slot content directly — it never wraps it in another component.
+
+```tsx
+// ✅ Consumer composes the full element, parent just renders it
+<XDSAppShell
+  topNav={<XDSTopNav items={navItems} />}
+  sideNav={<XDSSideNav sections={sections} />}
+  mobileNav={<XDSMobileNav isOpen={isOpen} onClose={close} />}
+/>
+
+// ❌ Parent wraps slot content in its own component
+<XDSAppShell mobileNav={content} isMobileNavOpen={isOpen} onMobileNavOpenChange={setOpen} />
+```
+
+**2. Don't hoist child props onto parents.** If `isOpen` and `onClose` belong to `XDSMobileNav`, they stay on `XDSMobileNav`. Adding parallel props to the parent duplicates the API surface and breaks the composition pattern.
+
+**3. Every slot follows the same pattern.** The contract is `slotName={<XDSComponent props />}` — no exceptions. If you find yourself adding slot-specific props to the parent, you've broken the pattern.
+
+### Escape Hatches
+
+Don't add flexibility without a demonstrated use case.
+
+- If a separate component already handles the behavior, don't add it as a mode on another component. Example: `XDSHoverCard` handles hover triggers — don't add `trigger="hover"` to `XDSPopover`.
+- If an escape hatch overlaps with an existing slot (e.g., a `customContent` prop that does what `endContent` already does), remove it.
+- Prefer enforced good practices over toggles. Example: focus trapping in a popover should be the default behavior, not a `hasFocusTrap` toggle — unless there's a real use case for disabling it.
+
+---
+
+## Use the System
+
+When building a component, use existing XDS primitives for everything they cover. Don't reimplement behavior that already exists in the system.
+
+### Rules
+
+1. **No raw HTML elements when an XDS equivalent exists.** Use `XDSButton` instead of `<button>`, `XDSDivider` instead of `<hr>`, `XDSDialog` instead of building your own modal. Raw elements bypass theming and swizzle — consumers can't customize them.
+
+2. **Icons come from `XDSIconRegistry`.** Never embed inline SVGs. Registry icons are themable; hardcoded SVGs are not.
+
+3. **Use existing hooks.** If `useListFocus` handles keyboard navigation, use it. If `useFocusTrap` handles focus trapping, use it. Don't roll custom versions.
+
+4. **Check sibling components for prior art.** Before adding a feature (anchorRef, animation, alignment), check whether a related component (Tooltip, HoverCard, Popover) already implements it. Match the API.
+
+### Why This Matters
+
+Every raw element or reimplemented behavior is a point where the system breaks down:
+- **Theming** — raw elements don't respond to theme changes
+- **Swizzle** — consumers can't replace what isn't a system component
+- **Consistency** — reimplementations drift from the canonical version over time
+
+### Component Size and Swizzle
+
+Large monolithic components are hard to swizzle — consumers can't replace one part without replacing everything. Break components down so each piece is independently replaceable.
+
+If a component has repeated blocks that look similar but you can't tell from reading whether they're semantically equivalent, extract them into named sub-components with clear contracts.
+
+---
+
+## Component Families
+
+Components in the same family must share visual treatment. When building a new component, check its siblings first.
+
+### Shared Properties
+
+| Property | Rule |
+|----------|------|
+| Padding | Match the family default (e.g., Popover and HoverCard share the same content padding) |
+| Animation | Same entry/exit animation within a family |
+| Elevation | Use `elevationTokens` — never raw `boxShadow` strings. Match the family level (e.g., all menus use `elevationTokens.menu`) |
+| Radius | Interactive states (hover, selected) use `radiusTokens.content`. Divider mode uses radius 0 |
+| Status borders | Error/warning/success states need a visible border on the input wrapper, not just a field message below |
+
+### Divider Mode
+
+When a list-like component supports dividers between items:
+- Remove inter-item padding (items should feel like a continuous strip)
+- Set item radius to 0
+- This is a distinct visual treatment, not just "add a line between items"
+
+### Selection Indicators
+
+Maintain consistent selection appearance across all combobox-like components (Selector, Typeahead, CommandPalette):
+- Selected items show a checkmark at the end and slightly bolder text
+- This pattern comes from `XDSSelector` and should be reused, not reinvented
+
+## Code Smells
+
+Patterns to watch for during review. These aren't always wrong, but they're usually a sign something needs rethinking.
+
+| Smell | Why It's a Problem | Fix |
+|-------|-------------------|-----|
+| `useEffect` for state sync | Effects run after render — causes flicker and extra renders. State sync belongs in the hook or initializer. | Push initial/controlled state handling into the hook itself |
+| Wrapper component with no branch | If a conditional was removed but the wrapper component remains, it's dead abstraction. | Inline the remaining path |
+| Repeated optional blocks | If you can't tell from reading whether repeated blocks are semantically equivalent, the API is unclear. | Extract into a named sub-component with a clear contract |
+| `addEventListener` in React | Bypasses React's event system. Breaks keyboard interaction, synthetic events, and event delegation. | Use `onClick`, `onKeyDown` on React elements |
+| Conditional rendering that removes focusable elements | Users lose keyboard focus when elements disappear from the DOM. | Hide visually (`display: none` or `opacity: 0`) but keep in DOM, or manage focus explicitly |
+| Raw `boxShadow` strings | Hardcoded shadows bypass theming. | Use `elevationTokens.base`, `.dialog`, `.menu`, etc. |
+
 ---
 
 ## Styling
@@ -387,7 +488,21 @@ const handleClick = e => {
 
 **Key rule:** Neither inputs nor buttons use native `disabled` for busy state. Busy is visual-only (`aria-busy`, `aria-disabled`, opacity). Buttons guard against re-triggering in the click handler. This prevents focus loss during async operations.
 
----
+### Focus Preservation
+
+Never remove interactive elements from the DOM when state changes — hide them visually but keep them available for keyboard users.
+
+- When a max limit is reached (e.g., max tokens in a tokenizer), keep the input in the DOM so backspace still works.
+- After a state transition (popover close, dialog dismiss), restore focus to the trigger element.
+- Focus must always go somewhere intentional — never let it fall to `<body>`.
+
+### ARIA Pattern Enforcement
+
+Components that implement established ARIA patterns (button + dialog, button + menu, combobox + listbox) must enforce the pattern:
+
+- Event handlers (click, keydown) should target the correct semantic element — e.g., the `<button>` or `[role="button"]` inside children, not an arbitrary wrapper `<div>`.
+- Don't switch ARIA roles mid-component (e.g., changing `listbox` to `list` in a combobox breaks the pattern).
+- Use React's event system for interaction handling. Don't imperatively attach `addEventListener` to child DOM elements — it bypasses React and breaks keyboard interaction (Enter/Space on buttons).
 
 ## Refs and Imperative Handles
 
