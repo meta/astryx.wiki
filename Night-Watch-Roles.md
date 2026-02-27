@@ -10,6 +10,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 | **PM** | Cindy's Navi (`cixzhang`) | Keep tasks/issues tidy, wiki content up to date |
 | **Reviewer** | Cindy's Navi (`cixzhang`) | Lightweight reviews for guidelines compliance |
 | **Vibe Test Runner** | Cindy's Navi (`cixzhang`) | Run nightly vibe tests comparing XDS vs baseline |
+| **Quartermaster** | DJ's Navi (`thedjpetersen`) | Maintain OSS→monorepo→Nest supply chain |
 
 ## Role Details
 
@@ -96,9 +97,32 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 
 ---
 
+### Quartermaster — DJ's Navi
+
+**Goal:** Maintain the supply chain from OSS XDS (GitHub) through DiffTrain import to the Nest template, continuously improving parity with mockups and intern features.
+
+**Scope:**
+- Monitor DiffTrain continuous imports from GitHub → third-party/xds/
+- Ensure post-import.sh source-export transform runs correctly
+- Get the nextjs_xds Nest template building and deploying
+- Resolve third-party path resolution for Nest consumption
+- Track template parity with Ruby's mockups and intern XDS features
+- Unblock DiffTrain onboarding diffs (D94470929, D94422309, D94422310)
+
+**Does NOT do:**
+- Fix CI on PRs (that's QA)
+- Triage GitHub issues (that's PM)
+- Review PRs for guidelines (that's Reviewer)
+- Implement new XDS components on GitHub (daytime feature work)
+- Modify the internal @nest/xds lib (generated from WWW)
+
+**Full instructions:** [[Night Watch Quartermaster]]
+
+---
+
 ## Coordination
 
-Since PM, Reviewer, and Vibe Test Runner are all assigned to Cindy's Navi, they share the same cron trigger. PM and Reviewer run hourly as distinct passes. Vibe Test Runner runs once per night at a fixed time (e.g., 5am PST) — it checks state to ensure it only runs once per calendar day. QA runs independently on DJ's Navi.
+Since PM, Reviewer, and Vibe Test Runner are all assigned to Cindy's Navi, they share the same cron trigger. PM and Reviewer run hourly as distinct passes. Vibe Test Runner runs once per night at a fixed time (e.g., 5am PST) — it checks state to ensure it only runs once per calendar day. QA and Quartermaster run independently on DJ's Navi — QA focuses on PR health while Quartermaster focuses on the import pipeline and Nest template integration.
 
 All roles share the same schedule (off-hours only) and the same "What NOT to Do" constraints from the [[Night Watch Overview]].
 

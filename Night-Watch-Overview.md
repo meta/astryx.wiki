@@ -24,6 +24,7 @@ Each role has a dedicated wiki page with a full checklist:
 | PM | [[Night Watch PM]] | Hourly |
 | Reviewer | [[Night Watch Reviewer]] | Hourly |
 | Vibe Test Runner | [[Night Watch Vibe Test Runner]] | Once per night |
+| Quartermaster | [[Night Watch Quartermaster]] | Hourly |
 
 Read your role page(s) to understand what you're responsible for.
 
