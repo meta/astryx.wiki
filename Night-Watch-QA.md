@@ -7,7 +7,7 @@
 
 ## Reference
 
-- [[Bug Bash]] — Pre-soft-launch quality audit of all XDS OSS components (Feb 26, 2026). Contains the full component checklist, bug log (P0–P3), and open design decisions.
+- [[Bug Bash]] — Quality checklist distilled from the Feb 26 bug bash. Patterns to watch for in every PR: Storybook quality, spacing/sizing, prop API consistency, visual correctness, layout/composition, a11y.
 
 ---
 

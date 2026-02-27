@@ -1,237 +1,217 @@
-# XDS Open Source Bug Bash
+# XDS Quality Checklist
 
-**Date:** Thursday, February 26, 2026 · 3:00 – 4:00 PM PT
-**Attendees:** Cindy Zhang, Ruby Cheung, Andrey Goder, DJ Petersen
-
----
-
-## Purpose
-
-Pre-soft-launch quality audit of all XDS OSS components. As Andrey noted: first impressions matter a lot. We want to catch obvious bugs, inconsistencies, and gaps before external eyes see the library.
+Distilled from the [Feb 26, 2026 Bug Bash](https://docs.google.com/document/d/1fUQSuVCmCKbWB079zf8Y3rCAEA8er2C8enx1AY4jG48/edit) across all XDS components. Use this as a living checklist when reviewing PRs, adding new components, or auditing existing ones.
 
 ---
 
-## Bug Bash Criteria
+## Storybook Quality
 
-For each component, check the following:
+These were the single largest category of bugs found. Storybook *is* the documentation for external consumers — broken stories = broken first impression.
 
-### 1. Visual Correctness
-- Does the component look as expected? (matches design spec)
-- Are all visual states correct? (hover, focus, active, disabled, error)
-- Does it look right in both light and dark themes?
-- Is spacing/padding consistent with design system tokens?
+### Controls Must Work
+- [ ] Every prop with a finite set of values has a working Storybook control (select/radio)
+- [ ] Changing a control value in Storybook actually updates the rendered component
+-  Boolean props (`isShown`, `isLoading`, etc.) toggle correctly in controls
+- [ ] Controlled value props reflect changes during editing
 
-### 2. Storybook Coverage
-- Does the component have storybook examples?
-- Do all props have reasonable examples/stories?
-- Are edge cases demonstrated? (empty state, long text, overflow)
-- Do interactive stories work correctly?
+**Anti-pattern:** Controls that render but don't affect the component. This appeared in Text (size), TabList (size), Dialog (width/isShown/purpose), DropdownMenu, and NumberInput.
 
-### 3. Prop API Consistency
-- Are prop names consistent with other XDS components?
-- Are prop types correct and well-typed?
-- Do default values make sense?
-- Are required vs optional props appropriate?
+### Descriptions Must Be Human-Written
+-  Storybook description is present (not blank)
+- [ ] Description is clearly written by a human, not AI-generated filler
+- [ ] Description explains what the component does and when to use it
 
-### 4. Accessibility
-- Does the component have proper ARIA attributes?
-- Is keyboard navigation working?
-- Does it work with screen readers?
-- Are focus states visible?
+**Anti-pattern:** Missing descriptions (Skeleton), AI-generated gibberish (Spinner), or junk text (ProgressBar).
 
-### 5. Responsive Behavior
-- Does the component handle different container widths?
-- Does text truncate/wrap appropriately?
-- Are touch targets adequate on mobile viewports?
+### Example Code Must Parse
+- [ ] Code examples at the top of the story render correctly
+- [ ] No display parsing issues in the code block
 
-### 6. Documentation
-- Is the component exported and discoverable via CLI?
-- Are prop descriptions clear and accurate?
-- Are there usage guidelines or notes where needed?
+**Anti-pattern:** Malformed code examples appeared in Text, Collapsible, TopNav, SideNav, and AppShell.
 
-### 7. Edge Cases
-- Empty/missing props — does it degrade gracefully?
-- Very long content — does it handle overflow?
-- Rapid interactions — no flickering or race conditions?
-- SSR compatibility — no hydration mismatches?
+### Stories Must Be Complete
+- [ ] All prop variants have at least one story
+- [ ] Interactive/stateful behavior is demonstrated (scrolling, dragging, toggling)
+- [ ] Edge cases are shown (empty state, overflow, long text)
+- [ ] Status variants (error, warning, success) have examples when applicable
+- [ ] Loading states are demonstrated if the component supports them
+
+**Anti-pattern:** Missing stories for `isLoading` (Switch), status variants (Field), scrolling content (Dialog), `isCurrent` not on last node (Breadcrumbs).
 
 ---
 
-## Component Checklist
+## Spacing & Sizing Consistency
 
-All engineering reviews completed. Design reviews in progress.
+Pixel-level precision matters for a design system. These bugs erode trust in the library's quality.
 
-| OS Component | WWW Component | Eng Review | Notes |
-|---|---|---|---|
-| AppShell | XDSPage | Cindy Zhang ✅ | Thoughts on the component name? |
-| Avatar | XDSProfilePicture / XDSProfilePictureWithStatus | Andrey Goder ✅ | Name change, merge components, icon in status dot |
-| Badge | XDSBadge | Ed Jamal ✅ | |
-| Banner | XDSBanner / XDSPageBanner | Ed Jamal ✅ | |
-| Button | XDSButton | Ed Jamal ✅ | Added 3rd size, text to medium+bold |
-| Calendar | — | Cindy Zhang ✅ | |
-| Dialog | XDSModal | Ed Jamal ✅ | Name change |
-| DropdownMenu | XDSAIDropdownMenu.beta | Ed Jamal ✅ | |
-| EmptyState | XDSEmptyState | Ed Jamal ✅ | |
-| Icon | XDSIcon | Ed Jamal ✅ | |
-| Link | XDSLink | Ed Jamal ✅ | |
-| List | XDSList | Ed Jamal ✅ | |
-| ProgressBar | XDSMeter | Andrey Goder ✅ | Name change |
-| Skeleton | XDSGlimmer | Andrey Goder ✅ | Name change |
-| Spinner | XDSSpinner | Andrey Goder ✅ | |
-| StatusDot | XDSStatusDot | Andrey Goder ✅ | |
-| Switch | XDSSwitch | Andrey Goder ✅ | |
-| Table | XDSTable | Andrey Goder ✅ | |
-| Token | XDSToken | Andrey Goder ✅ | |
-| AspectRatio | XDSMedia | Cindy Zhang ✅ | |
-| Card | XDSCard | Ed Jamal ✅ | Updated container padding to 16px |
-| Center | — | Ed Jamal ✅ | |
-| Divider | XDSHorizontalDivider / XDSVerticalDivider | Andrey Goder ✅ | Merged components |
-| Grid | XDSCardGrid.beta / XDSPageGridContent | Cindy Zhang ✅ | Merged components |
-| Layout | XDSPageLayout | Cindy Zhang ✅ | |
-| Section | XDSSection / XDSPageSection | Cindy Zhang ✅ | Merged components |
-| Stack (StackItem) | XDSPageSectionStack.alpha | Cindy Zhang ✅ | |
-| Vstack | XDSVStack | Cindy Zhang ✅ | |
-| Hstack | XDSHStack | Cindy Zhang ✅ | |
-| CheckboxInput | XDSCheckboxInput | Cindy Zhang ✅ | |
-| DateInput | XDSDatePicker / XDSDateRangePicker / XDSDateTimePicker / XDSDateTimeRangePicker | Cindy Zhang ✅ | Merged components |
-| Field | — | Cindy Zhang ✅ | |
-| NumberInput | XDSNumberInput | DJ Petersen ✅ | |
-| RadioList | XDSRadioList | DJ Petersen ✅ | |
-| Selector | XDSSelector | Cindy Zhang ✅ | |
-| Slider | XDSSlider / XDSDoubleSlider | Cindy Zhang ✅ | Merged components |
-| TextArea | XDSTextArea | Ed Jamal ✅ | |
-| TextInput | XDSTextInput | Ed Jamal ✅ | |
-| TimeInput | XDSTimeInput | Cindy Zhang ✅ | |
-| Breadcrumbs | XDSBreadcrumbs | Cindy Zhang ✅ | |
-| SideNav | XDSPageNav | Cindy Zhang ✅ | |
-| TabList | XDSTabItem / XDSTabGroup | Cindy Zhang ✅ | Underline only spans the text |
-| TopNav | XDSPageTopNav | Cindy Zhang ✅ | |
-| Collapsible | XDSCollapsibleSection.alpha | Cindy Zhang ✅ | |
-| Text | XDSText | Cindy Zhang ✅ | |
+### Token Adherence
+- [ ] Padding values match design spec exactly (not "close enough")
+- [ ] Heights match spec (e.g., Badge should be 20px, not 24.5px)
+- [ ] Border radius uses the correct token (8px vs 4px is noticeable)
+- [ ] Font weight and type match the design system scale
+
+**Anti-pattern:** Token padding was 12px instead of 8px, Badge height was 24.5px instead of 20px, List radius was 4px instead of 8px.
+
+### Size Scale Gaps
+- [ ] Size variants (sm/md/lg) have reasonable visual progression
+- [ ] No jarring jumps between adjacent sizes
+
+**Anti-pattern:** Avatar large was dramatically bigger than medium with nothing in between.
+
+### Interactive Area Sizing
+- [ ] Clickable/tappable areas are consistent with sibling elements
+- [ ] Navigation items have uniform padding from container edges
+- [ ] Gaps between repeated items (e.g., nav items) match spec
+
+**Anti-pattern:** SideNav title had 4px edge padding while nav items had 8px. LeftNav items missing 2px gap.
 
 ---
 
-## Bug Log
+## Prop API Consistency
 
-Severity scale:
-- **P0 - Broken:** Component doesn't render or crashes
-- **P1 - Major:** Significant visual or functional bug
-- **P2 - Minor:** Cosmetic issue or missing story
-- **P3 - Nit:** Naming inconsistency, minor doc improvement
+Inconsistent APIs across components make the library feel uncoordinated.
 
-### P0 — Broken
+### Naming Conventions
+- [ ] Similar props use the same name across components (`onChange` vs `onValueChange` — pick one)
+- [ ] Callback props follow a single convention (not `onChange` + `onChangeAction`)
+- [ ] Boolean props use consistent prefixes (`is-` for state, not mixed)
+- [ ] Compound props are consolidated where possible (not `labelIcon` + `labelTooltip` + `labelFoo`)
 
-| Component | Description | Found By |
+**Anti-pattern:** `onChange` vs `onValueChange` (Collapsible), `onChange` vs `onChangeAction` (TextInput), scattered `labelFoo` props (Switch).
+
+### Boolean Pair Collapse
+- [ ] Mutually exclusive booleans are expressed as a single enum (e.g., `requirement: 'optional' | 'required'` instead of `isRequired` + `isOptional`)
+
+### Form Element Consistency
+- [ ] All form elements using `Field` expose the same set of field-level props (`description`, `status`, `statusMessage`, etc.)
+- [ ] `isLabelHidden` hides all label-adjacent content (label + description), not just the label
+- [ ] Labels use consistent typography (weight, color) across all input types
+
+**Anti-pattern:** Some form elements missing `description` prop. `isLabelHidden` only hiding label, not description. Inconsistent label typography across inputs.
+
+---
+
+## xstyle / StyleX Overrides
+
+This is an unresolved design question that affects every component.
+
+### Current State
+- [ ] Components that expose `xstyle` do so intentionally (not accidentally left in)
+- If `xstyle` is supported, it's named consistently (consider `stylexOverrides` for LLM discoverability)
+- [ ] Common override patterns (margin, width, height) are evaluated for promotion to first-class props
+
+**Open question:** Should `xstyle` be exposed at all? If yes, which components? If common patterns emerge, convert them to props instead.
+
+---
+
+## Visual Correctness
+
+### Dark Mode
+- Component is visually correct in dark theme
+- [ ] Interactive states (hover, focus, active) have sufficient contrast in dark mode
+- [ ] Colors aren't too faint or washed out
+
+**Anti-pattern:** Switch color in dark mode was too faint.
+
+### Hover & Focus States
+- [ ] Hover state is visually distinct from default (especially on primary/filled variants)
+- [ ] Focus ring is visible on all interactive elements
+
+**Anti-pattern:** Button primary hover state was nearly invisible.
+
+### Directional Indicators
+- [ ] Arrows/chevrons point in the correct direction for expand/collapse state
+- Icons match the intended variant (outline vs filled per design guidance)
+
+**Anti-pattern:** Collapsible arrows pointed wrong direction. Avatar fallback used filled icon instead of outline.
+
+---
+
+## Layout & Composition
+
+### Container Awareness
+- [ ] Components render correctly on both `surface` and `wash` backgrounds
+- [ ] Borders/boundaries use consistent colors regardless of background
+- [ ] Examples demonstrate the component in realistic container contexts (inside cards, sections, etc.)
+
+**Anti-pattern:** Card boundaries tried to be "special" on wash backgrounds instead of always using divider color.
+
+### Overflow & Clipping
+- [ ] Scrolling content actually scrolls when it should
+-  Drag interactions don't persist state after releasing outside bounds
+- [ ] `minChildWidth` constrains minimum, not actual width
+- [ ] Sidenav/nav elements span full height of content area
+
+**Anti-pattern:** Dialog scrolling example didn't scroll. Slider drag state persisted after releasing outside bounds. Grid `minChildWidth` capped actual width.
+
+### Alignment
+- [ ] Text and icons are vertically centered with siblings
+- [ ] Multi-line content (label + description) aligns correctly with adjacent elements
+
+**Anti-pattern:** Breadcrumb leaf node not vertically centered. Checkbox content text-aligned instead of top-aligned when description present.
+
+---
+
+## Component Merging Decisions
+
+When porting from www to OSS, related components are often merged. Track these decisions:
+
+### Merge Checklist
+- [ ] Merged component covers all use cases of its predecessors
+- [ ] API surface doesn't bloat — merging should simplify, not complicate
+- [ ] Stories demonstrate all the scenarios that were previously separate components
+
+**Completed merges:** Avatar (2→1), Divider (2→1), Grid (2→1), Section (2→1), DateInput (4→1), Slider (2→1)
+
+**Open:** HStack/VStack → Stack (props identical since hAlign/vAlign), StackItem → merge into Stack story
+
+---
+
+## Naming
+
+Components get renamed during the www→OSS port. These names are permanent for external consumers.
+
+- [ ] Name is clear and standard (not internal jargon)
+- [ ] Name matches what the component *does*, not what it was called internally
+- [ ] Density/size variant names are neutral (sm/md/lg, not fancy names)
+
+**Renames made:** XDSModal→Dialog, XDSMeter→ProgressBar, XDSGlimmer→Skeleton
+
+**Open question:** AppShell naming.
+
+---
+
+## Accessibility
+
+- [ ] ARIA attributes are present and correct
+- [ ] Keyboard navigation works for all interactive elements
+- [ ] Focus states are visible
+- [ ] Interactive previews (e.g., hover range preview in Calendar) also work via keyboard/focus
+- [ ] Autocomplete is disabled on inputs where it doesn't make sense (DateInput)
+
+**Anti-pattern:** Calendar range preview only worked on hover, not keyboard focus.
+
+---
+
+## Severity Guide
+
+When filing issues from this checklist:
+
+| Severity | Criteria | Examples |
 |---|---|---|
-| Text | Storybook controls for size don't seem to be working | Cindy Zhang |
-| TabList | Size selector in storybook isn't working | Cindy Zhang |
-| SideNav | title should have same visual interactive area as nav items (8px from edge instead of 4px) | Cindy Zhang |
-| SideNav | Using inline `style={width: 16, …}` on icon when should be using `width={16}` etc. | Cindy Zhang |
-| Breadcrumbs | Leaf node appears offset and not vertically centered with rest of the nodes | Cindy Zhang |
-| TimeInput (Field) | `isLabelHidden` should also hide the description | Cindy Zhang |
-| Form elements | Any elements in Form category need consistent props, especially if using Field. Some missing `description` like XDSSlider | Cindy Zhang |
-| Field | Examples need to show visible inputs even as demo example inputs | Cindy Zhang |
-| Field | Needs examples of status variants | Cindy Zhang |
-| Spinner | Description in storybook is weird AI-generated stuff | Andrey Goder |
-| Skeleton | Missing storybook description | Andrey Goder |
-| Dialog | Scrolling content example does not scroll | Theodore Mcdonald |
-| Grid | `minChildWidth` also affects actual width of children instead of just min width | Cindy Zhang |
-| AppShell | `initialIsSideNavCollapsed` is missing controls | Cindy Zhang |
-| AppShell | Top nav is missing controls | Cindy Zhang |
-| AppShell | In AutoHeight example the sidenav is cut off | Cindy Zhang |
-
-### P1 — Major
-
-| Component | Description | Found By |
-|---|---|---|
-| ProgressBar | Does it need xstyle prop or should that be removed? | Andrey Goder |
-| Breadcrumbs | Needs an example where `isCurrent` is not the last node | Cindy Zhang |
-| Breadcrumb | Text not centered | Ruby Cheung |
-| Breadcrumb | Missing chevron variant | Ruby Cheung |
-| Badge | Height should be 20px. Currently off-centered 24.5px | Ernest Tien |
-| Token | LR padding should be 8px not 12px | Ernest Tien |
-| Card | Make boundaries always divider colored instead of trying to make it special on top of wash | Cindy Zhang |
-| Card | Update examples to show on top of wash and surface sections | Cindy Zhang |
-| DateInput | Disable auto complete? | Cindy Zhang |
-| Calendar | On hover range preview also needs to work with keyboard/focus on grid items | Cindy Zhang |
-
-### P2 — Minor
-
-| Component | Description | Found By |
-|---|---|---|
-| Text | Issues with example code display parsing at the top | Cindy Zhang |
-| Text | Form example should use actual inputs (or remove for now) | Cindy Zhang |
-| Collapsible | Issues with example code display parsing at the top | Cindy Zhang |
-| Collapsible | Arrows are in the wrong direction | Ruby Cheung |
-| Collapsible | Extra 4px top/bottom padding around text and button | Ruby Cheung |
-| TopNav | Code example at top of storybook has display parsing issue | Cindy Zhang |
-| SideNav | Issues with example code display parsing at the top | Cindy Zhang |
-| SideNav | Needs visual adjustment when icon not provided in header | Cindy Zhang |
-| Avatar | Unclear purpose of `fallbackSrc` | Andrey Goder |
-| Avatar | Large size much bigger than medium — nothing in between | Andrey Goder |
-| Badge | Font weight + type different, height more in OOS version | Ed Jamal |
-| Button | Hover state very difficult to see on primary | Theodore Mcdonald |
-| Dialog | Changing width/isShown/purpose in storybook doesn't change component | Ed Jamal |
-| Dialog | Custom position says top:100px right:20px but visually left:0px | Theodore Mcdonald |
-| Banner | 'Set Object' buttons cause React error #31 | Ed Jamal |
-| DropdownMenu | Item height higher than XDS version; storybook controls don't work | Ed Jamal |
-| Switch | No example for `isLoading` prop | Andrey Goder |
-| StatusDot | Description in storybook could be cleaned up | Andrey Goder |
-| Spinner | Should there be a way to render label with spinner? | Andrey Goder |
-| NumberInput | Controlled value doesn't appear to update while editing in storybook | DJ Petersen |
-| CheckboxInput | Needs dark treatment when loading | DJ Petersen |
-| TextArea | Can't set error/warning message when status is error/warning | Ed Jamal |
-| TextInput | `onChange` vs `onChangeAction` naming confusing | Ed Jamal |
-| Inputs | Labels should be medium, label and description should be secondary | Ruby Cheung |
-| Slider | Dragging outside bounds and returning makes drag state persist | Theodore Mcdonald |
-| Tab | Underline is different weights | Ruby Cheung |
-| Section | Multiple story improvements needed (inside/outside containers, surface vs wash backgrounds) | Cindy Zhang |
-| AspectRatio | Match example size variations from XDSMedia internally | Cindy Zhang |
-| AppShell | Example code at top is malformed | Cindy Zhang |
-| HStack/VStack | Props all the same (hAlign/vAlign) — maybe consolidate into just Stack | Cindy Zhang |
-
-### P3 — Nits
-
-| Component | Description | Found By |
-|---|---|---|
-| Collapsible | `onValueChange` vs `onChange` — review API standards | Cindy Zhang |
-| Divider | Storybook description could be cleaned up | — |
-| Divider | Does this want xstyle prop? | — |
-| Avatar | 'No button no name' uses filled icon; guidance was outline | Theodore Mcdonald |
-| Switch | Bunch of "labelFoo" props — should these be combined? | Andrey Goder |
-| Field | Should `isRequired` + `isOptional` merge into single enum? | Andrey Goder |
-| Table | Density version names too fancy — maybe sm/md/lg | Andrey Goder |
-| Table | Very basic, missing most XDSTable features from www | Andrey Goder |
-| Skeleton | Should `radius` be renamed `borderRadius`? | Andrey Goder |
-| Dialog | Border under header/above footer doesn't exist in www; extra padding | Theodore Mcdonald |
-| Dialog | Confirmation dialog 'delete' button is full width | Theodore Mcdonald |
-| List | Radius on lists is 4px instead of 8px | Ernest Tien |
-| List | Divider lists has extra bottom padding | Ernest Tien |
-| LeftNav | Need 2px gap between page nav items | Ernest Tien |
-| CheckboxInput | Should content be top-aligned when there's a description? | Cindy Zhang |
-| StackItem | Don't need separate story page — merge into Stack story | Cindy Zhang |
-| Layout | Component list in story includes Card/Section which aren't part of layout system | Cindy Zhang |
-
-### TBD — Needs Decision
-
-| Component | Description | Found By |
-|---|---|---|
-| All components | How to deal with xstyle? Maybe rename like `stylexOverrides`. Review all usages and convert common patterns (margin, width, height) to props | Cindy Zhang |
-| Selector | Need multi selector and search. Make search default if >10 items. Try to combine into one component | Cindy Zhang |
-| Time/Date inputs | Should we use Temporal (+ polyfill)? Decision: change all Date usages to Temporal with polyfill | Cindy Zhang |
-| Switch | Color in dark mode doesn't look right (too faint) | Andrey Goder |
-| StatusDot | Has xstyle prop — should we support that? | — |
-| StatusDot | Examples with label require setting label in two places — needs better UX | — |
-| ProgressBar | Weird junk in storybook description | Andrey Goder |
+| P0 - Broken | Component doesn't render, crashes, or a core feature is non-functional | Controls don't work, missing descriptions, scroll doesn't work |
+| P1 - Major | Significant visual or functional bug visible to most users | Wrong dimensions, missing variants, keyboard a11y gaps |
+| P2 - Minor | Cosmetic issue, missing story, or confusing API | Parsing issues in examples, unclear prop names, minor spacing |
+| P3 - Nit | Polish items | Naming preferences, description cleanup, story organization |
 
 ---
 
-## Notes
+## Priority Components
 
-- Focus on components most likely to be used first by early adopters.
-- Prioritize Button, TextInput, Dialog, Table, Avatar, Card, Banner as high-traffic components.
-- If a component is fundamentally broken, file a GitHub issue immediately.
+These are highest-traffic for early adopters — prioritize quality here:
+
+**Button, TextInput, Dialog, Table, Avatar, Card, Banner**
 
 ---
 
-_Source: [Google Doc](https://docs.google.com/document/d/1fUQSuVCmCKbWB079zf8Y3rCAEA8er2C8enx1AY4jG48/edit)_
+_Derived from the [Feb 26, 2026 Bug Bash](https://docs.google.com/document/d/1fUQSuVCmCKbWB079zf8Y3rCAEA8er2C8enx1AY4jG48/edit). Examples reference specific bugs found during that audit to illustrate each pattern._
