@@ -5,6 +5,12 @@
 
 ---
 
+## Reference
+
+- [[Bug Bash]] — Pre-soft-launch quality audit of all XDS OSS components (Feb 26, 2026). Contains the full component checklist, bug log (P0–P3), and open design decisions.
+
+---
+
 ## Hourly Checklist
 
 ### 1. Fix Red Builds on Navi PRs
