@@ -35,9 +35,36 @@ The sandbox is a Next.js app for testing components in realistic page layouts. I
 
 Sandbox pages are local experiments. They can be rough. The goal is learning, not shipping.
 
+### Themes (`packages/themes/`)
+
+Themes are the visual layer of the system. They define what tokens resolve to — colors, radii, spacing scales, shadows, font sizes — without changing component structure or behavior. This separation is intentional: it means designers can tune visuals freely without risking behavioral regressions.
+
+What you can do in themes:
+
+- **Adjust token values** — Make the neutral grey darker, tighten the spacing scale, change the border radius curve.
+- **Create new themes** — A denser theme for data-heavy tools, a warmer palette for consumer-facing surfaces, a high-contrast accessibility theme.
+- **Add new semantic tokens** — If the existing token set doesn't cover a visual need (e.g., there's no `--color-warning-background`), add it to the theme contract.
+
+#### Theme vs Core: Where does the change go?
+
+The rule: *themes control what things look like, core controls what things are.*
+
+Core components should have the least amount of visual opinion possible. Every visual value — colors, spacing, sizing, line heights, radii — should reference a token, and the theme decides what that token resolves to. This means most visual tuning happens in themes, not core.
+
+| Change | Where | Why |
+|---|---|---|
+| "This grey should be darker" | Theme — adjust the token value | The component already references the right token; the value just needs tuning |
+| "Badge line height feels too tall" | Theme — adjust the line height token | The component should reference a token like `--leading-normal`, not a raw value. If it does, tune the token. If it doesn't, that's a core fix to *add* token adherence |
+| "Buttons should have rounder corners" | Theme — adjust `--radius-md` | The component already says `borderRadius: --radius-md`; what that means is a theme decision |
+| "Badge should use a different grey than body text" | Core — change which token the component references | Token *selection* is a structural decision — it changes the theming contract |
+| "Add a `compact` variant to Card" | Core — new variant requires a new prop | Variants are structural. The theme defines what `compact` *looks like*, but core defines that it *exists* |
+| "This component needs a hover state" | Core — new behavior | Interaction states are behavior, not visual tuning |
+
+**Key principle:** If you find a raw value in a core component (a hardcoded pixel value, a hex color, a numeric line height), the fix is to replace it with a token reference — not to change it to a different raw value. Core components should be maximally token-dependent so that themes have full control over the visual output.
+
 ### What makes these zones "safe"
 
-They use components as-is. No changes to `packages/core/`, no new props, no new exports. If your exploration reveals that a component needs to change, that's when you switch to the spec protocol — file an issue describing what you hit.
+Storybook, sandbox, and themes use components as-is. No changes to `packages/core/`, no new props, no new exports. If your exploration reveals that a component needs a structural change, that's when you switch to the spec protocol — file an issue describing what you hit.
 
 ---
 
@@ -154,7 +181,7 @@ Multiple new components were built as PRs without prior issue discussion. All cl
 
 > "Fix badge height from 24.5px to 20px" (using raw `lineHeight` values)
 
-Closed. Every visual value should reference a design token so it's themeable. If the right token doesn't exist, that's a separate conversation. **Fix:** See the [[Component Authoring Guide]] for token usage patterns.
+Closed. Swapping one raw value for another doesn't fix the problem — it just changes the hardcoded number. The real fix is to make the component reference a token (e.g., `--leading-normal`) so the theme controls the visual output. If the badge height needs tuning after that, adjust the token in the theme. **Fix:** Core components should be maximally token-dependent. Replace raw values with token references; tune the values in the theme.
 
 ---
 
@@ -192,8 +219,11 @@ The goal is that every mistake only happens once. If your PR got closed for a re
 |---|---|---|
 | Show a component in a realistic layout | `apps/storybook/stories/` | No |
 | Build a page template prototype | `apps/sandbox/src/app/pages/` | No |
-| Add a new prop to an existing component | `packages/core/src/` | Yes — full spec protocol |
+| Adjust a token value (color, radius, spacing) | `packages/themes/` | No |
+| Create a new theme | `packages/themes/` | No |
+| Add a new semantic token | `packages/themes/` | No — but document the intent |
+| Change which token a component uses | `packages/core/src/` | Issue first — this changes the theming contract |
+| Add a new prop or variant | `packages/core/src/` | Yes — full spec protocol |
 | Add a new component | `packages/core/src/` | Yes — full spec protocol |
 | Fix a bug (wrong color, broken layout) | `packages/core/src/` | Issue first, lighter research |
-| Change a design token value | `packages/foundations/` | Yes — show usage impact |
 | Update component documentation | Component `README.md` | No |
