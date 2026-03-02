@@ -69,14 +69,15 @@ XDS OSS is converging with NDS and will be the single component library going fo
 |---|---|---|
 | **Internal XDS** | The original API, 7+ years of usage data. Which props are actually used at scale, which are dead weight. | `tbgs` in `www/html/intern/js/XDS/`, `zbgs` in `fbsource/nest/libs/xds/` |
 | **NDS** (`@nest/nds`) | The Radix-based alternative. Shows how the same concepts map to a different API surface. Where naming diverges, where LLMs get confused. | `zbgs` in `fbsource/nest/libs/nds/` |
-| **XDS OSS** (`@xds/core`) | The target API. What we've already decided, what's missing, what needs to change. | GitHub search / local repo |
+| **XDS OSS in Nest** (`@nest/xds-oss`) | The migration target inside Nest. Import counts here vs `@nest/xds` and `@nest/nds` track migration progress and validate that the OSS API covers real usage. | `zbgs` in `fbsource/nest/libs/xds-oss/`, check imports across `fbsource/nest/apps/` |
+| **XDS OSS** (`@xds/core`) | The canonical OSS API. What we've already decided, what's missing, what needs to change. | GitHub search / local repo |
 
 Before proposing a solution, research across these sources:
 
 - **Search existing usage.** How is this component used today? Which props are actually used, and how frequently? Get real numbers — they often surprise you.
 - **Check usage frequency.** A prop used by 3 callsites has different design constraints than one used by 3,000. Usage data is what separates "this seems useful" from "this is the right API."
 - **Look at composition patterns.** How do people work around the current limitation? Sometimes the workaround reveals the right API better than the original request.
-- **Map across systems.** Does NDS have an equivalent? Does internal XDS? How do the APIs differ and why? Where do LLMs get confused between them? (Example: NDS calls its primary CTA variant `default`, which causes LLMs to hallucinate a `primary` variant that doesn't exist — 137 invalid uses found. This kind of insight directly shapes the OSS API.)
+- **Map across systems.** Does NDS have an equivalent? Does internal XDS? How do the APIs differ and why? Where do LLMs get confused between them? As Nest apps migrate from `@nest/xds` and `@nest/nds` to `@nest/xds-oss`, checking import counts across these packages shows where the OSS API is covering real usage and where gaps remain. (Example: NDS calls its primary CTA variant `default`, which causes LLMs to hallucinate a `primary` variant that doesn't exist — 137 invalid uses found. This kind of insight directly shapes the OSS API.)
 - **Compare with external design systems.** How do Radix, Shadcn, Chakra, Ant Design handle this? What can we learn from their API choices?
 
 Your AI assistant can help with all of this — code search, usage analysis, cross-system comparison. Use those skills here, in the issue phase, not later in the PR phase.
