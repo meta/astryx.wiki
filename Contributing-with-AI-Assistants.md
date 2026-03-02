@@ -144,7 +144,7 @@ Once the API is agreed on in the issue, implementation is the easy part. Your AI
 
 ### Step 5: Vibe Test (when debating API options)
 
-When you're choosing between API approaches — different naming, prop vs composition, hook vs context — a [[Vibe Tests|vibe test]] can settle the debate with data instead of opinion.
+When you're choosing between API approaches — different naming, prop vs composition, hook vs context — a [[Vibe Tests]] run can settle the debate with data instead of opinion.
 
 Build both options, throw the same prompts at them, and see which one an LLM reaches for naturally. This is how `XDSAccordion` became `XDSCollapsibleGroup` (discoverability jumped from 3.5/5 to 4.7/5) and how we decided mobile nav state should live on the child, not the parent.
 
