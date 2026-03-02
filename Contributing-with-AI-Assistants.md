@@ -67,8 +67,8 @@ XDS OSS is converging with NDS and will be the single component library going fo
 
 | Codebase | What it tells you | How to search |
 |---|---|---|
-| **Internal XDS** | The original API, 7+ years of usage data. Which props are actually used at scale, which are dead weight. | `tbgs` / `fbgs` in `www/` and `fbsource/` |
-| **NDS** (`@nest/nds`) | The Radix-based alternative. Shows how the same concepts map to a different API surface. Where naming diverges, where LLMs get confused. | `zbgs` in `fbsource/nest/` |
+| **Internal XDS** | The original API, 7+ years of usage data. Which props are actually used at scale, which are dead weight. | `tbgs` in `www/html/intern/js/XDS/`, `zbgs` in `fbsource/nest/libs/xds/` |
+| **NDS** (`@nest/nds`) | The Radix-based alternative. Shows how the same concepts map to a different API surface. Where naming diverges, where LLMs get confused. | `zbgs` in `fbsource/nest/libs/nds/` |
 | **XDS OSS** (`@xds/core`) | The target API. What we've already decided, what's missing, what needs to change. | GitHub search / local repo |
 
 Before proposing a solution, research across these sources:
