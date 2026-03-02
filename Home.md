@@ -4,6 +4,12 @@ XDS is a design system for building internal tools. This wiki documents architec
 
 ## Quick Links
 
+### Contributing
+
+- [[Contributing with AI Assistants]] — How to contribute with Navi or other AI assistants. Start here if you're new.
+- [[Component Authoring Guide]] — How to build and contribute new components
+- [[Vibe Tests]] — Evaluating API decisions with structured LLM testing
+
 ### Decisions
 
 - [[API Conventions]] — Naming, props, composition, and styling conventions for all components
@@ -19,7 +25,6 @@ XDS is a design system for building internal tools. This wiki documents architec
 ### Architecture
 
 - [[System Architecture]] — Overall system design and module structure
-- [[Component Authoring Guide]] — How to build and contribute new components
 
 ### Research
 
