@@ -43,7 +43,8 @@ What you can do in themes:
 
 - **Adjust token values** — Make the neutral grey darker, tighten the spacing scale, change the border radius curve.
 - **Create new themes** — A denser theme for data-heavy tools, a warmer palette for consumer-facing surfaces, a high-contrast accessibility theme.
-- **Add new semantic tokens** — If the existing token set doesn't cover a visual need (e.g., there's no `--color-warning-background`), add it to the theme contract.
+
+> **Note:** Adding new semantic tokens (e.g., a new `--color-warning-background` that doesn't exist yet) requires a change to `packages/core/src/theme/tokens.stylex.ts` because StyleX `createTheme` can only override tokens defined by `defineVars`. This is a core change — file an issue for it.
 
 #### Theme vs Core: Where does the change go?
 
@@ -221,7 +222,7 @@ The goal is that every mistake only happens once. If your PR got closed for a re
 | Build a page template prototype | `apps/sandbox/src/app/pages/` | No |
 | Adjust a token value (color, radius, spacing) | `packages/themes/` | No |
 | Create a new theme | `packages/themes/` | No |
-| Add a new semantic token | `packages/themes/` | No — but document the intent |
+| Add a new semantic token | `packages/core/src/theme/tokens.stylex.ts` | Issue first — core change |
 | Change which token a component uses | `packages/core/src/` | Issue first — this changes the theming contract |
 | Add a new prop or variant | `packages/core/src/` | Yes — full spec protocol |
 | Add a new component | `packages/core/src/` | Yes — full spec protocol |
