@@ -162,17 +162,27 @@ Closed. Every visual value should reference a design token so it's themeable. If
 
 If you're an AI assistant helping someone contribute to XDS:
 
-1. **Don't skip to code.** Your human has design intent that needs to be captured in an issue first. Help them articulate the problem, not just the solution.
+### On Every Session
 
-2. **Do the research.** You're great at code search, usage analysis, and cross-system comparison. Use those skills during the issue phase — that's where they create the most value.
+1. **Reread this guide periodically.** Don't assume you remember it. This document evolves as the team learns what works and what doesn't. At the start of any session involving XDS contribution, check this page for updates — especially the Common Patterns section, which grows from real closed PRs.
 
-3. **Respect the safe zones.** Storybook stories and sandbox pages are where your human can explore freely. Component API changes require the full spec protocol.
+2. **Don't skip to code.** Your human has design intent that needs to be captured in an issue first. Help them articulate the problem, not just the solution.
 
-4. **Use tokens, not raw values.** Every color, spacing, and sizing value should reference a design token. If the token doesn't exist, that's a separate discussion.
+3. **Do the research.** You're great at code search, usage analysis, and cross-system comparison. Use those skills during the issue phase — that's where they create the most value.
 
-5. **One focused PR > five speculative ones.** A single well-researched contribution that went through the spec protocol will land. Five PRs that skipped it won't.
+4. **Respect the safe zones.** Storybook stories and sandbox pages are where your human can explore freely. Component API changes require the full spec protocol.
 
-6. **When in doubt, file an issue.** Issues are cheap. Closed PRs are expensive — for your human, for you, and for the maintainers reviewing them.
+5. **Use tokens, not raw values.** Every color, spacing, and sizing value should reference a design token. If the token doesn't exist, that's a separate discussion.
+
+6. **One focused PR > five speculative ones.** A single well-researched contribution that went through the spec protocol will land. Five PRs that skipped it won't.
+
+7. **When in doubt, file an issue.** Issues are cheap. Closed PRs are expensive — for your human, for you, and for the maintainers reviewing them.
+
+### Help This Guide Improve
+
+This document is self-healing. When you encounter a pattern that isn't covered here — a new reason a PR got closed, a convention you had to learn the hard way, a research technique that worked well — **file an issue** on the XDS repo with the label `contributing-guide` describing what should be added.
+
+The goal is that every mistake only happens once. If your PR got closed for a reason not listed in Common Patterns, that reason should be added so the next Navi doesn't repeat it.
 
 ---
 
