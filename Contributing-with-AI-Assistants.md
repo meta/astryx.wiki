@@ -67,7 +67,7 @@ XDS OSS is converging with NDS and will be the single component library going fo
 
 | Codebase | What it tells you | How to search |
 |---|---|---|
-| **Internal XDS** (XMDS) | The original API, 7+ years of usage data. Which props are actually used at scale, which are dead weight. | `tbgs` / `fbgs` in `www/` |
+| **Internal XDS** | The original API, 7+ years of usage data. Which props are actually used at scale, which are dead weight. | `tbgs` / `fbgs` in `www/` and `fbsource/` |
 | **NDS** (`@nest/nds`) | The Radix-based alternative. Shows how the same concepts map to a different API surface. Where naming diverges, where LLMs get confused. | `zbgs` in `fbsource/nest/` |
 | **XDS OSS** (`@xds/core`) | The target API. What we've already decided, what's missing, what needs to change. | GitHub search / local repo |
 
@@ -85,7 +85,7 @@ Your AI assistant can help with all of this — code search, usage analysis, cro
 
 When designing XDS OSS Button variants, research across all three systems revealed:
 
-- **Internal XDS (XMDS):** 10 `type` values, but `primary` + `secondary` = 97.6% of usage. `onMedia` variants had near-zero usage.
+- **Internal XDS:** 10 `type` values, but `primary` + `secondary` = 97.6% of usage. `onMedia` variants had near-zero usage.
 - **NDS:** 6 `variant` values. `outline` + `ghost` = 88%. The name `default` for primary CTA caused widespread LLM confusion.
 - **Decision:** XDS OSS simplified to 4 variants (`primary`, `secondary`, `tertiary`, `danger`) with a clear migration mapping from both systems.
 
