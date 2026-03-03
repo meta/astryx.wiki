@@ -504,23 +504,28 @@ Components that implement established ARIA patterns (button + dialog, button + m
 - Don't switch ARIA roles mid-component (e.g., changing `listbox` to `list` in a combobox breaks the pattern).
 - Use React's event system for interaction handling. Don't imperatively attach `addEventListener` to child DOM elements — it bypasses React and breaks keyboard interaction (Enter/Space on buttons).
 
-## Refs and Imperative Handles
+## Refs
 
-### `forwardRef` Convention
+### `ref` as a Prop (React 19)
 
-All components use `forwardRef` to expose the root DOM element:
+XDS uses React 19, where `ref` is a regular prop — no `forwardRef` wrapper needed. New components accept `ref` on their props interface and pass it to the root DOM element:
 
 ```tsx
-export const XDSButton = forwardRef<HTMLButtonElement, XDSButtonProps>(
-  (props, ref) => {
-    return <button ref={ref} {...props} />;
-  },
-);
+interface XDSButtonProps {
+  ref?: React.Ref<HTMLButtonElement>;
+  // ... other props
+}
+
+export function XDSButton({ ref, label, ...props }: XDSButtonProps) {
+  return <button ref={ref} {...props}>{label}</button>;
+}
 
 XDSButton.displayName = 'XDSButton';
 ```
 
 **Always set `displayName`** — required for React DevTools and error messages.
+
+> **Migration note:** Existing components (65 files) still use `forwardRef`. New components should use the `ref` prop pattern. Existing components will be migrated incrementally.
 
 ### Ref Types
 
@@ -530,16 +535,6 @@ XDSButton.displayName = 'XDSButton';
 | Text input     | `HTMLInputElement`  |
 | Container      | `HTMLDivElement`    |
 | Link button    | `HTMLAnchorElement` |
-
-### Generic Components
-
-Components with generics (e.g., `XDSSelector<T>`) cannot use `forwardRef` directly. Use a regular function component instead:
-
-```tsx
-export function XDSSelector<T extends XDSSelectorOption>(
-  props: XDSSelectorProps<T>,
-) { ... }
-```
 
 ---
 
