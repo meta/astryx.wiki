@@ -525,7 +525,7 @@ XDSButton.displayName = 'XDSButton';
 
 **Always set `displayName`** — required for React DevTools and error messages.
 
-> **Migration note:** Existing components (65 files) still use `forwardRef`. New components should use the `ref` prop pattern. Existing components will be migrated incrementally.
+> **Migration note:** Existing components (65 files) still use `forwardRef`. New components should use the `ref` prop pattern. Existing components will be migrated incrementally — see [#415](https://github.com/facebookexperimental/xds/issues/415).
 
 ### Ref Types
 
