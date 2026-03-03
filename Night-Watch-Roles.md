@@ -11,6 +11,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 | **Reviewer** | Cindy's Navi (`cixzhang`) | Lightweight reviews for guidelines compliance |
 | **Vibe Test Runner** | Cindy's Navi (`cixzhang`) | Run nightly vibe tests comparing XDS vs baseline |
 | **Quartermaster** | DJ's Navi (`thedjpetersen`) | Maintain OSS→monorepo→Nest supply chain |
+| **Doc Reviewer** | Cindy's Navi (`cixzhang`) | Keep component docs accurate and parser-compatible |
 
 ## Role Details
 
@@ -120,9 +121,31 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 
 ---
 
+### Doc Reviewer — Cindy's Navi
+
+**Goal:** Keep component docs accurate, complete, and compatible with both Storybook autodocs and the XDS CLI.
+
+**Scope:**
+- Validate JSDoc `@example` blocks for Storybook compatibility (no `tsx` tag, single example)
+- Validate README structure for CLI parser compatibility (title format, `## Props` headers, import sections)
+- Detect prop documentation drift (code vs README)
+- Check example quality and composition patterns
+- Send PRs to fix issues found
+
+**Does NOT do:**
+- Fix CI or push code (that's QA)
+- Review PR code quality (that's Reviewer)
+- Triage issues (that's PM)
+- Rewrite component implementations
+- Make subjective style changes
+
+**Full instructions:** [[Night Watch Doc Reviewer]]
+
+---
+
 ## Coordination
 
-Since PM, Reviewer, and Vibe Test Runner are all assigned to Cindy's Navi, they share the same cron trigger. PM and Reviewer run hourly as distinct passes. Vibe Test Runner runs once per night at a fixed time (e.g., 5am PST) — it checks state to ensure it only runs once per calendar day. QA and Quartermaster run independently on DJ's Navi — QA focuses on PR health, Quartermaster on the import pipeline and ensuring @xds/core is consumable in Nest.
+Since PM, Reviewer, Vibe Test Runner, and Doc Reviewer are all assigned to Cindy's Navi, they share the same cron trigger. PM and Reviewer run hourly as distinct passes. Vibe Test Runner and Doc Reviewer each run once per night — they check state to ensure they only run once per calendar day. QA and Quartermaster run independently on DJ's Navi — QA focuses on PR health, Quartermaster on the import pipeline and ensuring @xds/core is consumable in Nest.
 
 All roles share the same schedule (off-hours only) and the same "What NOT to Do" constraints from the [[Night Watch Overview]].
 
