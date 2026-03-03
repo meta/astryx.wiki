@@ -102,30 +102,7 @@ gh api repos/facebookexperimental/xds/pulls/{number}/reviews \
 - Be brief — one sentence per comment, no essays
 - Be kind — these are suggestions, not demands
 
-### 4. Close Stale PRs
-
-If a PR has had *no updates* (no pushes, no comments, no review activity) for more than 7 days, close it with a comment explaining why.
-
-```bash
-# Check last activity on a PR
-gh pr view {number} --repo facebookexperimental/xds --json updatedAt --jq .updatedAt
-```
-
-**Before closing, verify:**
-- The PR is NOT authored by a maintainer (`cixzhang`, `rubyycheung`)
-- The PR is NOT a draft (drafts are allowed to sit — skip them)
-- There has genuinely been no activity (comments, pushes, review responses) in 7+ days
-
-**Close with a comment:**
-
-```bash
-gh pr close {number} --repo facebookexperimental/xds \
-  --comment "Closing this PR — it's had no activity for over a week. Feel free to reopen if you'd like to continue working on it!"
-```
-
-**Track closed PRs in state** to avoid re-processing if someone reopens and it goes stale again.
-
-### 5. What NOT to Review
+### 4. What NOT to Review
 
 - ❌ Architecture or design decisions (leave those for humans)
 - ❌ Naming preferences (subjective)

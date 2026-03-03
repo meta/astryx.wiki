@@ -63,6 +63,11 @@ For each failing PR:
 For every open PR, check:
 
 - **Stale PRs** (no activity for 7+ days): Comment asking if the author needs help.
+- **Stale PRs** (no activity for 14+ days): Close with a comment. Drafts and maintainer PRs (`cixzhang`, `rubyycheung`) are exempt.
+  ```bash
+  gh pr close {number} --repo facebookexperimental/xds \
+    --comment "Closing this PR — it's had no activity for over two weeks. Feel free to reopen if you'd like to continue working on it!"
+  ```
 - **Green but unreviewed:** Flag for morning review.
 - **External contributor PRs:** Verify CLA is signed.
 - **Draft PRs older than 14 days:** Comment asking about status.
