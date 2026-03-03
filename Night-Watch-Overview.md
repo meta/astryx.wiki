@@ -104,7 +104,7 @@ Before commenting on an issue or PR, check state to avoid duplicate comments. Be
 
 - ❌ **Don't merge PRs.** Only maintainers merge.
 - ❌ **Don't close issues.** Flag them, don't close them.
-- ✅ **Close stale PRs.** PRs with no activity for 7+ days from non-maintainers get closed with a comment (QA role). A friendly nudge goes out at 5 days first. Drafts and maintainer PRs are exempt.
+- ✅ **Close stale PRs.** PRs (including drafts) with no activity for 7+ days from non-maintainers get closed with a comment (QA role). A friendly nudge goes out at 5 days first. Maintainer PRs are exempt.
 - ❌ **Don't implement features.** Night Watch is for health, not velocity.
 - ❌ **Don't push to `main`.** All changes go through PR branches.
 - ❌ **Don't push to other people's branches.** Comment with suggestions instead.
