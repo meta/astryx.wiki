@@ -26,6 +26,7 @@ XDS is a design system for building internal tools. This wiki documents architec
 ### Architecture
 
 - [[System Architecture]] — Overall system design and module structure
+- [[Publishing to Internal NPM Registry]] — How to publish and consume @xds packages from the internal Nest NPM registry
 
 ### Research
 
