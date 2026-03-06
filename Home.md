@@ -24,10 +24,14 @@ XDS is a design system for building internal tools. This wiki documents architec
 - [[Night Watch Quartermaster]] — OSS→monorepo→Nest supply chain management
 - [[Night Watch Doc Reviewer]] — Component doc accuracy and parser compatibility
 
+### Releasing
+
+- [[Release Process]] — End-to-end release workflow: changesets, codemods, version bumps, publishing
+- [[Publishing to Internal NPM Registry]] — Registry details, authentication, and troubleshooting
+
 ### Architecture
 
 - [[System Architecture]] — Overall system design and module structure
-- [[Publishing to Internal NPM Registry]] — How to publish and consume @xds packages from the internal Nest NPM registry
 
 ### Research
 

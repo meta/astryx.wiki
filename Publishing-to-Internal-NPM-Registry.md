@@ -1,10 +1,10 @@
 # Publishing to Internal NPM Registry
 
-> **Status: Active.** `@xds/core@0.0.1` and `@xds/cli@0.0.1` are published to the internal Nest NPM registry as of March 2026.
+> **Status: Active.** 4 packages published to the internal registry. See [[Release Process]] for the full end-to-end release workflow including changesets and codemods.
 
 ## Overview
 
-XDS packages are published to Meta's internal NPM registry at `npmuat.thefacebook.com` for consumption by Nest apps and other internal projects. This page documents the registry, how to publish, and how to consume packages.
+XDS packages are published to Meta's internal NPM registry at `npmuat.thefacebook.com` for consumption by Nest apps and other internal projects. This page covers registry details, authentication, and troubleshooting. For the full release workflow, see [[Release Process]].
 
 ---
 
@@ -24,44 +24,28 @@ The registry is a Verdaccio instance maintained by the Nest team (Brian Armstron
 
 ## Published Packages
 
-| Package | Version | Size | Contents |
-|---------|---------|------|----------|
-| `@xds/core` | 0.0.1 | 329 kB (301 files) | All components, theme tokens, hooks, utilities, CSS |
-| `@xds/cli` | 0.0.1 | 35 kB (26 files) | CLI commands: init, swizzle, theme, templates, agent-docs |
+| Package | Description |
+|---------|-------------|
+| `@xds/core` | All components, theme tokens, hooks, utilities, pre-compiled CSS |
+| `@xds/cli` | CLI: init, swizzle, upgrade, agent-docs, component, docs, template |
+| `@xds/theme-default` | Default theme (Heroicons) |
+| `@xds/theme-neutral` | Neutral theme (Lucide icons) |
 
-### Not Published (private: true)
-
-These packages are marked `"private": true` in their `package.json` and are excluded from publishing:
-
-- `@xds/theme-default` — Default theme (Heroicons)
-- `@xds/theme-neutral` — Neutral theme (Lucide icons)
-- `@xds/eslint-plugin` — ESLint plugin for token enforcement
-- `@xds/test-utils` — Shared testing utilities
-- `@xds/vibe-tests` — Vibeability test harness
-
-To publish any of these, set `"private": false` in their `package.json` and follow the publishing steps below.
+All packages are published at the same version for clear compatibility.
 
 ---
 
-## Publishing (for maintainers)
+## Authentication
 
-### Prerequisites
-
-1. An account on the registry (see [Authentication](#authentication) below)
-2. A built `dist/` directory (for `@xds/core`)
-3. The `.npmrc` configured with auth
-
-### Step 1: Authenticate
-
-#### Option A: From any machine (username/password)
+### Option A: From any machine (username/password)
 
 ```bash
 npm adduser --registry https://npmuat.thefacebook.com/
 ```
 
-This prompts for username, password, and email. On success, npm stores a JWT token in your `~/.npmrc`. The token is valid for approximately 7 days.
+Prompts for username, password, and email. Stores a JWT token in `~/.npmrc`. Token is valid for ~7 days.
 
-#### Option B: From a devvm/OD (mTLS via fwdproxy)
+### Option B: From a devvm/OD (mTLS via fwdproxy)
 
 ```bash
 YARN_FWDPROXY_MTLS=1 yarn publish \
@@ -69,51 +53,43 @@ YARN_FWDPROXY_MTLS=1 yarn publish \
   --registry=https://npmuat.thefacebook.com
 ```
 
-This uses your machine's mTLS certificate via the corp fwdproxy for authentication. No username/password needed.
+Uses your machine's mTLS certificate. No username/password needed.
 
-### Step 2: Configure .npmrc
+### .npmrc configuration
 
-Add to your project root `.npmrc` (or `~/.npmrc`):
+For publishing, add to `~/.npmrc`:
 
 ```ini
 @xds:registry=https://npmuat.thefacebook.com/
 //npmuat.thefacebook.com/:_authToken=YOUR_TOKEN_HERE
 ```
 
-- Line 1 scopes all `@xds/*` packages to the internal registry
-- Line 2 provides the auth token from `npm adduser`
-
 > ⚠️ **Important:** Add `.npmrc` to your `.gitignore` to avoid committing auth tokens.
 
-### Step 3: Build
+---
+
+## Publishing
+
+See [[Release Process]] for the full workflow. Quick version:
 
 ```bash
+# Build all packages
 yarn build
+
+# Publish via changesets (preferred)
+yarn release
+
+# Or publish manually
+cd packages/core && npm publish --registry https://npmuat.thefacebook.com/
+cd ../cli && npm publish --registry https://npmuat.thefacebook.com/
+cd ../themes/default && npm publish --registry https://npmuat.thefacebook.com/
+cd ../themes/neutral && npm publish --registry https://npmuat.thefacebook.com/
 ```
 
-This builds `@xds/core`, `@xds/theme-default`, and `@xds/theme-neutral`.
-
-### Step 4: Publish
+### Verify
 
 ```bash
-# Publish @xds/core
-cd packages/core
-npm publish --registry https://npmuat.thefacebook.com/
-
-# Publish @xds/cli
-cd ../cli
-npm publish --registry https://npmuat.thefacebook.com/
-```
-
-### Step 5: Verify
-
-```bash
-# Check the registry
-curl -s https://npmuat.thefacebook.com/@xds/core | python3 -m json.tool
-curl -s https://npmuat.thefacebook.com/@xds/cli | python3 -m json.tool
-
-# Or browse the web UI
-open https://npmuat.thefacebook.com/
+curl -s https://npmuat.thefacebook.com/@xds/core | python3 -c "import sys,json; d=json.load(sys.stdin); print(d['dist-tags'])"
 ```
 
 ---
@@ -128,96 +104,67 @@ Add to your project's `.npmrc`:
 @xds:registry=https://npmuat.thefacebook.com/
 ```
 
-No auth token needed for read access — the registry allows unauthenticated reads.
+No auth token needed for read access.
 
-### Step 2: Install
+### Step 2: For Nest apps
 
-```bash
-# npm
-npm install @xds/core
-
-# yarn
-yarn add @xds/core
-
-# pnpm
-pnpm add @xds/core
-```
-
-### Step 3: Use
-
-```tsx
-import { XDSButton } from '@xds/core/Button';
-import { XDSText } from '@xds/core/Text';
-```
-
----
-
-## Workspace Dependencies
-
-XDS uses yarn workspaces. Internal cross-references use `"*"` version specs:
+Nest apps also need:
 
 ```json
-{
-  "dependencies": {
-    "@xds/core": "*",
-    "@xds/theme-default": "*"
-  }
-}
+// nest.json
+{ "node_registry": "internal" }
 ```
 
-These resolve locally via yarn workspaces during development. They do **not** affect consumers — consumers install `@xds/core` directly from the registry.
-
----
-
-## Token Expiry & Renewal
-
-JWT tokens from Verdaccio expire after approximately 7 days. When your token expires:
-
-1. Publishing will fail with `ENEEDAUTH`
-2. Re-run `npm adduser --registry https://npmuat.thefacebook.com/` to get a fresh token
-3. Update the token in your `.npmrc`
-
----
-
-## Version Management
-
-XDS uses [Changesets](https://github.com/changesets/changesets) for version management:
+And to install with the fwdproxy flag:
 
 ```bash
-# Create a changeset
-yarn changeset
-
-# Apply version bumps
-yarn version-packages
-
-# Build and publish
-yarn release
+export YARN_FWDPROXY_MTLS=1
+rm yarn.lock
+yarn install
 ```
 
-The `yarn release` script runs `yarn build && changeset publish`, which publishes all non-private packages with pending version bumps.
+### Step 3: Install
 
-> **Note:** As of the initial publish, packages are at `0.0.1`. The changeset workflow will manage version bumps going forward.
+```bash
+yarn add @xds/core @xds/theme-default
+```
+
+### Step 4: Upgrade between versions
+
+```bash
+# Preview what API changes need migration
+npx xds upgrade
+
+# Apply codemods automatically
+npx xds upgrade --apply
+```
 
 ---
 
 ## Troubleshooting
 
 ### `ENEEDAUTH` on publish
-Your token expired or `.npmrc` is misconfigured. Re-run `npm adduser`.
-
-### `npm warn publish npm auto-corrected some errors`
-The `@xds/cli` package triggers a warning about the bin script name. This is cosmetic and doesn't affect functionality. Run `npm pkg fix` in the cli package to suppress it.
+Token expired. Re-run `npm adduser --registry https://npmuat.thefacebook.com/`.
 
 ### Registry unreachable from devvm
-The devvm may not be able to reach `npmuat.thefacebook.com` directly. Use the fwdproxy approach (Option B above) or publish from a laptop on the corp network.
+Use the fwdproxy approach (Option B) or publish from a laptop on the corp network.
 
-### Theme packages not found
-The theme packages (`@xds/theme-default`, `@xds/theme-neutral`) are currently `private: true` and not published. If consumers need them, update their `package.json` and publish.
+### `tunneling socket could not be established, statusCode=502`
+The fwdproxy is having issues. Try again, or use a different proxy region.
+
+### Nest app `yarn install` fails
+Make sure you have:
+1. `"node_registry": "internal"` in `nest.json`
+2. `export YARN_FWDPROXY_MTLS=1` set
+3. Deleted `yarn.lock` before installing
+
+### Token expiry
+JWT tokens last ~7 days. When expired, re-run `npm adduser`.
 
 ---
 
-## Related Pages
+## Related
 
+- [[Release Process]] — Full release workflow: changesets, codemods, version bumps, publishing
 - [[Distribution Strategy]] — Long-term packaging and distribution plans
 - [[StyleX Distribution]] — How XDS ships source code for consumer-side compilation
-- [[System Architecture]] — Overall system design and module structure
