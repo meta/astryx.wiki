@@ -26,6 +26,7 @@ Each role has a dedicated wiki page with a full checklist:
 | Vibe Test Runner | [[Night Watch Vibe Test Runner]] | Once per night |
 | Quartermaster | [[Night Watch Quartermaster]] | Hourly |
 | Doc Reviewer | [[Night Watch Doc Reviewer]] | Once per night |
+| Retrospective | [[Night Watch Retrospective]] | End of shift (QA runs it) |
 
 Read your role page(s) to understand what you're responsible for.
 
@@ -117,3 +118,4 @@ Before commenting on an issue or PR, check state to avoid duplicate comments. Be
 
 - [[Night Watch Roles]] — Who does what
 - [[Night Watch Adding Roles]] — How to onboard a new role
+- [[Night Watch Retrospective]] — Scoring engine for measuring comment value and auto-adapting behavior
