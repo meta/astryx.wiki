@@ -34,7 +34,7 @@ Files match export names (prefixed). This is the LLM-friendly default — no re-
 packages/core/src/Button/
 ├── XDSButton.tsx          → exports XDSButton
 ├── XDSButton.test.tsx
-├── README.md
+├── Button.doc.mjs     → typed docs (ComponentDoc)
 └── index.ts               → re-exports from XDSButton.tsx
 
 apps/storybook/stories/
@@ -52,7 +52,7 @@ Component source lives in `packages/core/src/`, stories live in `apps/storybook/
 | `packages/core/src/<Name>/XDS<Name>.tsx`      | Component implementation     |
 | `packages/core/src/<Name>/XDS<Name>.test.tsx` | Colocated unit tests         |
 | `packages/core/src/<Name>/index.ts`           | Public exports               |
-| `packages/core/src/<Name>/README.md`          | Component documentation      |
+| `packages/core/src/<Name>/<Name>.doc.mjs`     | Typed component documentation |
 | `packages/core/src/<Name>/types.ts`           | Shared types (if needed)     |
 | `packages/core/src/<Name>/utils.ts`           | Internal helpers (if needed) |
 | `packages/core/src/<Name>/hooks.ts`           | Internal hooks (if needed)   |
@@ -70,7 +70,7 @@ Every component file includes a structured header for traceability:
  * @position Core implementation; consumed by index.ts, tested by XDSButton.test.tsx
  *
  * SYNC: When modified, update these files to stay in sync:
- * - /packages/core/src/Button/README.md
+ * - /packages/core/src/Button/Button.doc.mjs
  * - /packages/core/src/Button/XDSButton.test.tsx
  * - /packages/core/src/Button/index.ts
  * - /apps/storybook/stories/Button.stories.tsx

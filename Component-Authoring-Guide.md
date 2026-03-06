@@ -12,7 +12,7 @@ Every component lives in its own directory under `/packages/core/src/`:
 /packages/core/src/Button/
 ├── XDSButton.tsx              # Main component implementation
 ├── index.ts                   # Exports
-├── README.md                  # Documentation
+├── Button.doc.mjs             # Typed documentation (JSDoc + ComponentDoc type)
 ├── XDSButton.stories.tsx      # Storybook stories
 └── XDSButton.test.tsx         # Tests
 ```
@@ -24,6 +24,112 @@ The naming convention is `XDS{ComponentName}` — both for the directory content
 | Button | `Button/` | `XDSButton.tsx` | `XDSButton` |
 | Text Input | `TextInput/` | `XDSTextInput.tsx` | `XDSTextInput` |
 | Stack | `Stack/` | `XDSStack.tsx` | `XDSStack` |
+
+---
+
+## Component Documentation (`{Name}.doc.mjs`)
+
+Every component directory has a `{Name}.doc.mjs` file that exports typed documentation. This replaces the old `README.md` approach — docs are now structured data that the CLI imports directly (no markdown parsing).
+
+### Structure
+
+```js
+/** @type {import('../docs-types').ComponentDoc} */
+export const docs = {
+  name: 'Button',
+  description: 'Primary interactive element for user actions.',
+  
+  features: [
+    "Variants: 'primary', 'secondary', 'ghost', 'destructive'",
+    'Sizes: sm (28px), md (32px), lg (36px)',
+    'Loading state: Shows spinner, disables interaction',
+  ],
+  
+  props: [
+    {
+      name: 'label',
+      type: 'string',
+      description: 'Accessible label; used as aria-label for icon-only buttons.',
+      required: true,
+    },
+    {
+      name: 'variant',
+      type: "'primary' | 'secondary' | 'ghost' | 'destructive'",
+      description: 'Visual style variant.',
+      default: "'secondary'",
+    },
+    // ... more props
+  ],
+  
+  examples: [
+    {
+      label: 'Basic',
+      code: '<XDSButton variant="primary">Save</XDSButton>',
+    },
+    {
+      label: 'With icon',
+      code: '<XDSButton icon={PlusIcon} variant="secondary">Add</XDSButton>',
+    },
+  ],
+  
+  theming: {
+    componentKey: 'button',
+    surfaces: [
+      { name: 'root', description: 'Outer wrapper element' },
+    ],
+  },
+  
+  accessibility: [
+    'Uses native <button> element for correct ARIA semantics.',
+    'Icon-only buttons use label prop as aria-label.',
+  ],
+  
+  keyboard: 'Enter/Space activates the button; Tab/Shift+Tab moves focus',
+  
+  notes: [
+    'Hover states use backgroundImage overlay pattern for consistent layering.',
+  ],
+};
+```
+
+### Type Checking
+
+The `ComponentDoc` type is defined in `packages/core/src/docs-types.ts`. Run type checking with:
+
+```bash
+yarn workspace @xds/core typecheck:docs
+```
+
+This uses `tsc --checkJs` to validate all `.doc.mjs` files against the `ComponentDoc` type. CI runs this automatically.
+
+### Single vs Multi-Component Directories
+
+- **Single component** (Button, Switch, Badge): Use `props` directly on the doc object
+- **Multi-component** (Table, Dialog, Layer): Use `components` array with separate entries for each exported component
+
+```js
+// Multi-component example (Table)
+export const docs = {
+  name: 'Table',
+  description: 'Data table with rich cell content via renderCell.',
+  examples: [/* top-level composition examples */],
+  components: [
+    {
+      name: 'XDSTable',
+      description: 'Main table component with data-driven rows.',
+      props: [/* XDSTable props */],
+      examples: [/* XDSTable-specific examples */],
+    },
+    {
+      name: 'XDSTableRow',
+      description: 'Individual row within XDSBaseTable.',
+      props: [/* XDSTableRow props */],
+      examples: [/* XDSTableRow-specific examples */],
+    },
+    // ... more components
+  ],
+};
+```
 
 ---
 

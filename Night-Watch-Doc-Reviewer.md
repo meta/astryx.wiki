@@ -1,7 +1,7 @@
 # Night Watch: Doc Reviewer Role
 
 **Assigned to:** Cindy's Navi (`cixzhang`)
-**Goal:** Keep component documentation accurate, complete, and compatible with both Storybook autodocs and the XDS CLI.
+**Goal:** Keep component documentation accurate, complete, and compatible with Storybook autodocs and the XDS CLI.
 **Frequency:** Once per night.
 
 ---
@@ -10,11 +10,21 @@
 
 XDS docs serve three audiences simultaneously:
 
-1. **Humans** reading READMEs and Storybook for API reference
+1. **Humans** browsing Storybook or reading `.doc.mjs` files for API reference
 2. **LLMs** consuming CLI output (`xds component --brief`, `--compact`) for code generation
 3. **Storybook autodocs** parsing JSDoc `@example` blocks for live previews
 
 Each has different parsing rules. A doc that works for humans can silently break for the CLI or Storybook. This role catches drift before it accumulates.
+
+---
+
+## Background: The Doc Format
+
+As of PR #454, component docs live in typed `.doc.mjs` files — not `README.md`. Each component directory has a `{Name}.doc.mjs` that exports a `docs` constant typed as `ComponentDoc` (defined in `packages/core/src/docs-types.ts`).
+
+The CLI imports these directly with `import()` — no markdown parsing. Type checking runs via `tsc --checkJs` using `tsconfig.docs.json`.
+
+**6 components still use `README.md`** (not yet migrated): FormLayout, MobileNav, MoreMenu, Pagination, Tokenizer, Typeahead. These will be converted in a follow-up. The CLI handles both formats during the transition.
 
 ---
 
@@ -32,7 +42,7 @@ Scan every `XDS*.tsx` file (excluding `*Context*`, `*test*`, `*story*`) for JSDo
 
 **Rules:**
 
-- **No `\`\`\`tsx` language tag.** Storybook's autodocs parser chokes on the `tsx` tag — use bare `\`\`\`` instead.
+- **No ` ```tsx ` language tag.** Storybook's autodocs parser chokes on the `tsx` tag — use bare ` ``` ` instead.
 - **Single concise example.** Each `@example` should have exactly one code block showing the most common usage. Multiple code blocks confuse Storybook and bloat LLM context.
 - **Every exported component needs an `@example`.** If a component's JSDoc has no `@example`, Storybook autodocs shows nothing.
 
@@ -47,53 +57,72 @@ grep -rn '```tsx' packages/core/src/*/XDS*.tsx
 # (check each XDS*.tsx for @example in its main JSDoc)
 ```
 
-#### 2. CLI Parser Compatibility — README Structure
+#### 2. `.doc.mjs` Type Validity
 
-The CLI (`xds component --brief`, `--compact`, `--props`) parses READMEs with specific regex patterns. Validate every `README.md` under `packages/core/src/`.
+Run the doc type checker to catch structural issues:
 
-**Rules:**
+```bash
+yarn workspace @xds/core typecheck:docs
+```
 
-- **Title format:** Must be `# ComponentName` — not `# /packages/core/src/ComponentName` (old path format). The CLI's `cleanReadme` rewrites `# /` titles, but `extractBrief` uses the first paragraph as the description, which breaks if the title is a path.
-- **Props section header:** Must be `## Props` or `### Props` — not `## Key Props`. The `extractBrief` function uses `/^#{2,3}\s+Props/` which won't match `Key Props`. (Note: `extractProps` uses `/^#{2,3}\s+.*Props/` which does match — this inconsistency means `--brief` misses props that `--props` finds.)
-- **Props table format:** Must use `| \`propName\` | \`type\` | \`default\` | description |` format. The CLI extracts props by splitting on `|` and stripping backticks.
-- **Multi-component READMEs:** When a README covers multiple components (e.g., Stack → XDSHStack, XDSVStack, XDSStackItem), each component needs a `### XDSComponentName` subsection with its own props table. The CLI uses `componentSectionRe` to find the right section.
-- **Import section:** Should have `## Import` with a code block showing the import path. The CLI auto-injects this for `--compact` mode via `ensureImportStatement`, but having it in the README is better for humans and for `--brief` mode.
-- **Usage section:** Should have `## Usage` with code examples. The CLI's `extractBrief` looks for the first `<XDS*` JSX line inside a `\`\`\`tsx` or `\`\`\`jsx` code block.
+This runs `tsc --checkJs` against all `.doc.mjs` files. Fix any type errors — they mean the doc structure is wrong and the CLI will misrender it.
 
-#### 3. Prop Documentation Drift
+Also check for:
 
-Compare props defined in TypeScript interfaces/types against props documented in README tables.
+- **Missing `.doc.mjs` files** — every component directory should have one (except the 6 legacy components still on `README.md`). Check `packages/core/src/*/` for directories that have `XDS*.tsx` but no `*.doc.mjs`.
+- **Empty or thin docs** — `props: []`, `examples: []`, or a one-word `description` are signs the doc was scaffolded but not filled in.
+- **Prop drift** — for each component, compare props in the `.doc.mjs` against props in the TypeScript interface. Flag undocumented user-facing props.
 
-For each `XDS*.tsx` file:
-1. Extract prop names from the `type XDSFooProps` or `export type XDSFooProps` definition
-2. Extract documented prop names from the corresponding README's props table
-3. Flag any props that exist in code but not in docs (undocumented)
-4. Skip internal props: `xstyle`, `data-testid`, `className`, `style`, `ref`
+```bash
+# Find component directories missing a .doc.mjs
+for dir in packages/core/src/*/; do
+  name=$(basename "$dir")
+  if ls "$dir"XDS*.tsx &>/dev/null && ! ls "$dir"*.doc.mjs &>/dev/null; then
+    echo "Missing .doc.mjs: $dir"
+  fi
+done
 
-**Priority:** Focus on user-facing props that affect behavior. Props inherited from HTML attributes (e.g., `onClick`, `onFocus`) don't need explicit documentation unless they have XDS-specific behavior.
+# Verify CLI can render each component
+node packages/cli/bin/xds.mjs component Button --brief
+node packages/cli/bin/xds.mjs component Button --props
+node packages/cli/bin/xds.mjs component --all
+```
+
+#### 3. Legacy README Compatibility (Transitional)
+
+For the 6 components still using `README.md` (FormLayout, MobileNav, MoreMenu, Pagination, Tokenizer, Typeahead), validate the old format still parses correctly:
+
+- **Title format:** Must be `# ComponentName` — not `# /packages/core/src/ComponentName`
+- **Props section header:** Must be `## Props` or `### Props` (not `## Key Props`)
+- **Import section:** Should have `## Import` with a code block
+- **Usage examples:** Should have `## Usage` with ` ```tsx ` code blocks
+
+These will be migrated to `.doc.mjs` in a follow-up — flag any that are broken but don't prioritize style improvements.
 
 #### 4. Example Quality
 
-For each README's `## Usage` section, check:
-- At least one code example exists
-- Examples use `\`\`\`tsx` (READMEs should use tsx — it's only the JSDoc `@example` blocks that can't)
+For each `.doc.mjs` `examples` array, check:
+- At least one example exists per component
 - Examples show realistic composition (not just `<XDSFoo />` with no props)
-- Import statements are present in at least the first example
+- Example `code` strings are valid JSX snippets
+- Multi-component docs have examples at both the top level (composition) and per component
 
 ---
 
 ### Phase 2: Fix
 
-Group findings and create PRs. Each PR should be focused on one category of fix to keep reviews manageable.
+Group findings and create PRs. Each PR should be focused on one category of fix.
 
 #### PR Categories
 
 | Category | Branch Name | Scope |
 |----------|------------|-------|
-| Storybook compat | `navi/docs/storybook-compat` | Fix `\`\`\`tsx` → `\`\`\``, consolidate multiple examples, add missing `@example` |
-| README structure | `navi/docs/readme-structure` | Fix titles, rename `Key Props` → `Props`, add missing `## Import` |
-| Prop drift | `navi/docs/prop-docs-{component}` | Add undocumented props to README tables |
-| Example quality | `navi/docs/examples-{component}` | Improve or add usage examples |
+| Storybook compat | `navi/docs/storybook-compat` | Fix ` ```tsx ` → ` ``` `, consolidate multiple examples, add missing `@example` |
+| Doc type errors | `navi/docs/typecheck-fix` | Fix `.doc.mjs` structural issues caught by `tsc --checkJs` |
+| Prop drift | `navi/docs/prop-docs-{component}` | Add undocumented props to `.doc.mjs` props arrays |
+| Example quality | `navi/docs/examples-{component}` | Improve or add usage examples in `.doc.mjs` |
+| Legacy README | `navi/docs/readme-{component}` | Fix legacy README structure for the 6 unmigrated components |
+| New .doc.mjs | `navi/docs/migrate-{component}` | Migrate a legacy README to `.doc.mjs` format |
 
 #### Creating Fix PRs
 
@@ -107,14 +136,17 @@ Group findings and create PRs. Each PR should be focused on one category of fix 
 
 2. Make fixes. For each fix:
    - Read the source file to understand the actual props/behavior
-   - Update the docblock or README accordingly
+   - Update the `.doc.mjs` (or JSDoc `@example` for Storybook fixes)
    - Keep changes minimal — fix what's wrong, don't rewrite what's fine
 
 3. Validate fixes:
    ```bash
-   # Verify CLI can parse the updated README
-   node packages/cli/src/index.mjs component {Name} --brief
-   node packages/cli/src/index.mjs component {Name} --props
+   # Verify type checking passes
+   yarn workspace @xds/core typecheck:docs
+
+   # Verify CLI renders correctly
+   node packages/cli/bin/xds.mjs component {Name} --brief
+   node packages/cli/bin/xds.mjs component {Name} --props
 
    # Build to ensure no breakage
    yarn build
@@ -135,6 +167,7 @@ Group findings and create PRs. Each PR should be focused on one category of fix 
    {summary of findings and fixes}
 
    ## Checklist
+   - [ ] \`yarn workspace @xds/core typecheck:docs\` passes
    - [ ] CLI \`--brief\` output verified
    - [ ] CLI \`--props\` output verified
    - [ ] No Storybook \`\`\`tsx\` in docblocks
@@ -148,9 +181,9 @@ Group findings and create PRs. Each PR should be focused on one category of fix 
 
 #### Fix Guidelines
 
-- **Docblock examples:** Write one concise example showing the most common usage pattern. If the component has variants, show the default variant. Don't try to demonstrate every prop.
-- **README prop tables:** Match the exact prop name and type from the TypeScript definition. Use `—` for props with no default. Mark required props clearly.
-- **Don't rewrite good docs.** If a README is well-structured and just missing one prop, add the prop. Don't reorganize the whole file.
+- **`.doc.mjs` props:** Match the exact prop name and type from the TypeScript definition. Use `required: true` for required props. Omit `default` for required props or props with no default.
+- **Examples:** Write concise, realistic code snippets. For the primary example, show the most common usage. Don't try to demonstrate every prop.
+- **Don't rewrite good docs.** If a `.doc.mjs` is well-structured and just missing one prop, add the prop. Don't reorganize the whole file.
 - **Don't add props that are intentionally undocumented.** Some internal props (like `xstyle`) are exported but not meant for public use. If unsure, skip it and note it in the PR description.
 
 ---
@@ -166,9 +199,10 @@ Write a summary to `memory/xds-night-watch/{date}.md` (append to existing if oth
 
 ### Findings
 - Storybook compat: {n} files with ```tsx, {n} with multiple examples, {n} missing @example
-- README structure: {n} old titles, {n} Key Props headers, {n} missing Import sections
+- Doc type errors: {n} .doc.mjs files failing tsc --checkJs
 - Prop drift: {n} components with undocumented props ({total} props total)
-- Example quality: {n} READMEs with no usage examples
+- Missing .doc.mjs: {n} component directories (excluding the 6 legacy README components)
+- Example quality: {n} components with thin or missing examples
 
 ### PRs Created
 - #{number}: {title}
@@ -211,8 +245,9 @@ Track state in `memory/xds-night-watch-state.json`:
   "prsCreated": [],
   "findings": {
     "storybookCompat": 0,
-    "readmeStructure": 0,
+    "docTypeErrors": 0,
     "propDrift": 0,
+    "missingDocMjs": 0,
     "exampleQuality": 0
   },
   "runsToday": 0

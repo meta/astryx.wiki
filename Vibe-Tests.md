@@ -20,7 +20,7 @@ Vibe tests are most valuable when:
 
 - **Debating API options.** Hook vs prop vs context? Build both, vibe test both, feel the difference. This is how `XDSAccordion` became `XDSCollapsibleGroup` — the rename alone jumped discoverability from 3.5/5 to 4.7/5 because "Accordion" triggered Radix-style hallucinations.
 
-- **Adding a new component.** Before shipping, verify that an LLM can use it correctly from the README alone. If it can't, the docs or the API need work before it lands.
+- **Adding a new component.** Before shipping, verify that an LLM can use it correctly from the CLI docs alone (`xds component <Name>`). If it can't, the docs or the API need work before it lands.
 
 - **Evaluating a prop addition.** Is a new prop the right solution, or is there a better abstraction? If an LLM reaches for the prop naturally and uses it correctly, it's well-designed. If it ignores it or misuses it, reconsider.
 

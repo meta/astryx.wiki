@@ -139,7 +139,7 @@ Once the API is agreed on in the issue, implementation is the easy part. Your AI
 - All `:hover` styles must use `@media (hover: hover)` guards.
 - Write colocated tests.
 - Add Storybook stories.
-- Update the component README.
+- Update the component `.doc.mjs` documentation file.
 - Open a PR referencing the issue.
 
 ### Step 5: Vibe Test (when debating API options)
@@ -227,4 +227,4 @@ The goal is that every mistake only happens once. If your PR got closed for a re
 | Add a new prop or variant | `packages/core/src/` | Yes — full spec protocol |
 | Add a new component | `packages/core/src/` | Yes — full spec protocol |
 | Fix a bug (wrong color, broken layout) | `packages/core/src/` | Issue first, lighter research |
-| Update component documentation | Component `README.md` | No |
+| Update component documentation | Component `{Name}.doc.mjs` | No |

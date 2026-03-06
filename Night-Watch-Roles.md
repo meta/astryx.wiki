@@ -127,8 +127,8 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 
 **Scope:**
 - Validate JSDoc `@example` blocks for Storybook compatibility (no `tsx` tag, single example)
-- Validate README structure for CLI parser compatibility (title format, `## Props` headers, import sections)
-- Detect prop documentation drift (code vs README)
+- Validate `.doc.mjs` type correctness via `tsc --checkJs` (and legacy README structure for unmigrated components)
+- Detect prop documentation drift (TypeScript interface vs `.doc.mjs` props)
 - Check example quality and composition patterns
 - Send PRs to fix issues found
 

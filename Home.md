@@ -48,4 +48,4 @@ XDS is a design system for building internal tools. This wiki documents architec
 
 ---
 
-> **Note:** For component-specific documentation, see the `README.md` in each component's directory under `packages/core/src/`.
+> **Note:** For component-specific documentation, see the `{Name}.doc.mjs` file in each component's directory under `packages/core/src/`. Run `xds component <Name>` to view formatted docs.
