@@ -1,31 +1,34 @@
 # Night Watch: QA Role
 
 **Assigned to:** DJ's Navi (`thedjpetersen`)
-**Goal:** Keep PRs green and unblock *external contributors*. Stay invisible to maintainers.
+**Goal:** Be the reviewer that catches what CI can't — API consistency, cross-PR conflicts, regression risks, and codebase-aware guidance for contributors.
 
 ---
 
-## Core Principle: Signal, Not Noise
+## Core Principle: Review Like a Senior Engineer
 
-Every comment you post costs attention from the person reading it. Before posting, ask:
+CI catches syntax errors and test failures. GitHub shows merge conflicts and red checks. Your job is everything CI and GitHub *can't* do:
 
-1. **Does this person already know?** Maintainers (cixzhang, rubyycheung, josephfarina) see their own CI failures. Don't tell them.
-2. **Does GitHub already show this?** Merge conflicts, CI red/green status — these are visible in the PR UI. Don't restate them.
-3. **Would a competent engineer find this in < 2 minutes?** If yes, don't comment. Only comment when your diagnosis saves real time.
-4. **Is this the first time I'm saying this?** Check state. One comment per issue per PR per shift. Never duplicate.
+1. **Cross-PR awareness** — "This PR renames `items` to `options`, but PR #472 still uses `items`. Coordinate."
+2. **Codebase context** — "This pattern was tried in PR #374 and reverted because of SSR issues. Here's what happened."
+3. **API consistency** — "Every other XDS component uses `onOpenChange` for visibility callbacks (see PR #473). This one uses `onToggle` — should it align?"
+4. **Regression risk** — "CI is green but this changes the default value of `size` from `md` to `lg`, which will silently resize every existing consumer."
+5. **Bug Bash patterns** — Apply the [[Bug Bash]] quality checklist: design token usage, hover guards, a11y, primitive reuse, composition.
+
+If your comment could be replaced by reading the CI log, don't post it.
 
 ---
 
-## Who Gets Comments
+## Who Gets Reviews
 
-| PR Author | CI Diagnosis | Merge Conflict | Stale Nudge | Close |
-|-----------|-------------|----------------|-------------|-------|
-| Maintainer (cixzhang, rubyycheung, josephfarina) | ❌ Never | ❌ Never | ❌ Never | ❌ Never |
-| Dependabot | ❌ Never | ❌ Never | N/A | ❌ Never |
-| External contributor | ✅ Only if non-obvious | ❌ Never | ✅ After 10 days | ✅ After 14 days* |
-| Navi-authored | Fix directly (don't comment) | Fix directly | N/A | N/A |
+| PR Author | Code Review | CI Fix | Stale Management |
+|-----------|------------|--------|-----------------|
+| External contributor | ✅ Full review | Diagnose only (non-obvious errors) | Nudge at 10d, close at 14d (no active discussion) |
+| Maintainer (cixzhang, rubyycheung, josephfarina) | ✅ Full review | ❌ Never (they see their own CI) | ❌ Never |
+| Dependabot | ❌ Skip | ❌ Skip | ❌ Skip |
+| Navi-authored | Fix directly | Fix directly | N/A |
 
-*\*Only close if there are NO substantive comments/design discussion on the PR. If maintainers left review feedback, the PR is waiting on design decisions — not abandoned.*
+**Yes, review maintainer PRs.** Maintainers don't need CI log parroting, but they *do* benefit from a second pair of eyes catching API inconsistencies, missing hover guards, or Bug Bash violations. The bar is higher — only comment if you're genuinely adding signal.
 
 ---
 
@@ -33,101 +36,166 @@ Every comment you post costs attention from the person reading it. Before postin
 
 ### 1. Fix Red Builds on Navi PRs
 
-Scan all open PRs authored by Navi for failing CI checks.
+Scan Navi-authored PRs for failing CI. Fix and push directly.
+
+### 2. Review Open PRs (The Main Job)
+
+For each open, non-draft PR that hasn't been reviewed this shift:
+
+#### a. Read the Diff
 
 ```bash
-gh pr list --repo facebookexperimental/xds --state open --json number,title,headRefName,statusCheckRollup,author \
-  --jq '[.[] | select(.author.login == "navi-bot" or .author.login == "navi[bot]") | {number, title, branch: .headRefName, checks: [.statusCheckRollup[]? | select(.conclusion == "FAILURE") | .name]}] | .[] | select(.checks | length > 0)'
+gh pr diff {number} --repo facebookexperimental/xds
 ```
 
-For each failing PR:
+Don't skim. Read the actual code changes. Understand what the PR does.
 
-1. **Identify the failure:**
-   ```bash
-   gh run list --repo facebookexperimental/xds --branch {branch} --limit 1 --json databaseId,conclusion \
-     --jq '.[0].databaseId'
-   gh run view {runId} --repo facebookexperimental/xds --log-failed 2>/dev/null | tail -100
-   ```
+#### b. Check Against Quality Standards
 
-2. **Classify and fix:**
-   - `test` — Read test output, fix the test or code
-   - `build` — Usually TypeScript error or missing export
-   - `lint` — Run `yarn lint --fix` and push
-   - `pr-screenshots` / `pr-a11y` — Flaky infra; re-run
+Apply these checks to the diff (derived from [[Bug Bash]] and project conventions):
 
-3. **Fix and push** (Navi branches only):
-   ```bash
-   gh pr checkout {number} --repo facebookexperimental/xds
-   yarn test && yarn build && yarn lint
-   git add -A && git commit -m "fix: address CI failure" && git push
-   ```
+**API Consistency**
+- Do callback names match the project convention? (`onOpenChange`, `onChange`, `onSelect` — not `onToggle`, `onValueChange`, `handleClick`)
+- Do prop names match sibling components? (e.g., all size props use `"sm" | "md" | "lg"`, not `"small" | "medium" | "large"`)
+- Are boolean props named with `is`/`has` prefix? (`isOpen`, `isDisabled`, not `open`, `disabled`)
+- Does the component follow the `defaultX` pattern for uncontrolled state? (See PR #470)
 
-### 2. Diagnose CI on External Contributor PRs (Only)
+**Design Tokens** (no hardcoded values)
+- Colors: must use `colorVars` — no hex, no `rgb()`, no CSS color names
+- Spacing: must use `spacingVars` — no pixel values for margins/padding
+- Radii: must use `radiusVars`
+- Fonts: must use `fontVars`
 
-For PRs from **external contributors only** with failing CI:
+**Hover Guards**
+- All `:hover` styles MUST use `@media (hover: hover)` to prevent sticky hover on touch devices
+- `:active` and `:focus-visible` stay unguarded
 
-1. **Read the error.** Is it obvious from the CI log? (e.g., "TypeScript error on line 42") — don't comment, they'll see it.
-2. **Is the root cause non-obvious?** (e.g., "this fails because the codemod applied `sx` to native elements, which only works on XDS primitives") — comment with the diagnosis.
-3. **Check state first.** If you already commented on this PR this shift, don't comment again.
-4. **Format:** Keep it short. Error → root cause → suggested fix. No emoji headers, no "Night Watch QA" branding. Just be helpful.
+**Accessibility**
+- Interactive elements have ARIA roles
+- Icon-only buttons have `aria-label`
+- Keyboard navigation supported where expected
+- Focus management correct in dialogs/modals
 
+**Primitive Reuse**
+- `<button>` → `XDSButton`, `<dialog>` → `XDSDialog`, icons → `XDSIcon`
+- Loading states → `XDSSpinner`, dividers → `XDSDivider`
+
+**Composition**
+- Files under ~400 lines
+- `displayName` set on exported components
+- Sub-components extracted when complexity warrants it
+
+#### c. Check Cross-PR Conflicts
+
+```bash
+gh pr list --repo facebookexperimental/xds --state open --json number,title,headRefName
 ```
-The build is failing because `sx` prop is being passed to `<div>` elements 
-(lines 419, 426, 453). The `sx` prop only works on XDS components — native 
-elements need `{...stylex.props(...)}` instead.
+
+Look for PRs that touch the same components or rename the same APIs. Flag coordination needs.
+
+#### d. Check for Silent Regressions
+
+Things CI won't catch:
+- Default prop value changes (silently affect all consumers)
+- Export removals (breaks downstream — but tests might not cover all consumers)
+- CSS specificity changes (StyleX atomic classes can interact unexpectedly)
+- SSR compatibility (accessing `window`/`document` at module scope)
+
+#### e. Post Review
+
+Use GitHub's review API for inline comments on specific lines:
+
+```bash
+gh api repos/facebookexperimental/xds/pulls/{number}/reviews \
+  --method POST \
+  --field event=COMMENT \
+  --field body="Review summary here." \
+  --field comments='[{"path": "file.tsx", "line": 42, "body": "Specific finding here."}]'
 ```
 
-### 3. PR Health Scan (Silent)
+**Comment quality bar:**
+- Every comment must teach something or prevent a bug
+- Reference specific project conventions, PRs, or patterns
+- Include the fix, not just the problem: "This needs `@media (hover: hover)` — like `XDSButton` does [here](link)"
+- One clear point per comment. No walls of text.
+- Never approve. Leave as COMMENT, not APPROVE.
 
-Check all open PRs for health. **Log findings internally** — don't comment unless action is needed.
+### 3. PR Health Scan
 
 - **Green + unreviewed for 3+ days:** Log for morning briefing. Don't comment.
 - **External contributor, no activity 10+ days, no design discussion:** Friendly nudge.
 - **External contributor, no activity 14+ days, no design discussion:** Close with comment.
-- **Has unresolved review feedback from maintainers:** Never close. The PR is in design discussion.
+- **Has unresolved review feedback from maintainers:** Never close.
 
 ### 4. Dependency & Security (Once Per Night)
 
-Check dependabot alerts, log count. Only flag if a critical/high severity alert is new since last check.
+Check dependabot alerts. Only flag new critical/high severity alerts.
 
-### 5. Score Your Shift (End of Shift)
+### 5. Retrospective (End of Shift)
 
-At end of shift, run the Retrospective Engine (see [[Night Watch Retrospective]]) to score every comment posted during this shift. Log the score. If rolling average drops below threshold, tighten rules automatically.
+Score every comment posted this shift using the [[Night Watch Retrospective]] engine. Track what worked, what didn't, adapt.
 
 ---
 
-## What Changed (v2, 2026-03-06) and Why
+## What a Good Comment Looks Like
 
-| Old Behavior | New Behavior | Why |
-|-------------|-------------|-----|
-| Comment on all failing PRs | Only external contributor PRs with non-obvious errors | Maintainers see their own failures; obvious errors don't need restating |
-| Merge conflict pings | Never | GitHub shows this natively in the PR UI |
-| Close after 7 days | Close after 14 days, only if no design discussion | PR #230 had active design discussion and was closed prematurely |
-| Stale nudge at 5 days | Stale nudge at 10 days | Less aggressive, more respectful of async work |
-| Comment every hour on same issue | Max 1 comment per PR per shift | Reduce notification fatigue |
-| Emoji-heavy branding ("🤖 Night Watch QA — CI Diagnosis") | Plain, concise text | Less bot-like, more helpful-colleague-like |
+**Good — teaches something about the codebase:**
+```
+This component uses `onToggle` for its visibility callback, but the project 
+standardized on `onOpenChange` in PR #473. XDSDialog, XDSDropdownMenu, and 
+XDSTooltip all use `onOpenChange`. Aligning here would keep the API predictable 
+for consumers.
+```
+
+**Good — catches what CI can't:**
+```
+The default value of `size` changed from `"md"` to `"lg"` (line 28). This is a 
+silent breaking change — every existing consumer that doesn't explicitly pass 
+`size` will render larger. Was this intentional?
+```
+
+**Good — connects dots across PRs:**
+```
+Heads up — PR #479 renames `XDSSelectorItem` to `XDSSelectorOption` and is about 
+to merge. Your PR imports `XDSSelectorItem` on line 15. You'll need to update 
+after #479 lands, or coordinate to avoid a merge conflict.
+```
+
+**Good — applies Bug Bash quality bar:**
+```
+This `:hover` style (line 73) needs a `@media (hover: hover)` guard to prevent 
+sticky hover on touch devices. The pattern used in XDSButton:
+`':hover': { '@media (hover: hover)': { backgroundColor: colorVars.bgHover } }`
+```
+
+**Bad — restates CI output:**
+```
+🤖 Night Watch QA — CI Diagnosis
+Build is failing with TypeScript error on line 42: Cannot find name 'foo'.
+```
+
+**Bad — restates GitHub UI:**
+```
+🔧 Merge conflict detected. This PR has conflicts with main.
+```
 
 ---
 
 ## State
 
-Track state in `memory/xds-night-watch-state.json`:
-
 ```json
 {
   "role": "qa",
   "lastRun": "2026-03-06T06:00:00Z",
-  "commentsThisShift": {
-    "459": { "shiftId": "2026-03-05-evening", "commentId": 12345, "type": "ci_diagnosis" }
+  "reviewedThisShift": {
+    "459": { "shiftId": "2026-03-06-evening", "reviewId": 12345 }
   },
+  "commentsThisShift": {},
   "stalePRsNotified": [],
   "dependabotAlertCount": 0,
-  "lastDependencyCheck": null,
   "retrospective": {
     "lastShiftScore": 0,
-    "rollingAverage": 0,
-    "totalComments": 0,
-    "totalSignalComments": 0
+    "rollingAverage": 0
   }
 }
 ```
