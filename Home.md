@@ -13,6 +13,7 @@ XDS is a design system for building internal tools. This wiki documents architec
 ### Decisions
 
 - [[API Conventions]] — Naming, props, composition, and styling conventions for all components
+- [[RSC Compatibility]] — Why all components declare `'use client'` and what changes when pre-compiled CSS lands
 - [[Why StyleX]] — Why XDS uses StyleX instead of Tailwind CSS
 - [[StyleX Distribution]] — How XDS ships source code for consumer-side compilation
 

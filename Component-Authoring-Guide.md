@@ -52,9 +52,31 @@ Every component file starts with a JSDoc block describing its role:
 
 ---
 
+## `'use client'` Directive
+
+**All component files that use React hooks must include `'use client'`.** See [[RSC Compatibility]] for the full decision.
+
+XDS components consume theme via `useContext`, making them client components. The directive goes after any file-level JSDoc, before imports:
+
+```tsx
+/**
+ * @file XDSMyComponent.tsx
+ */
+
+'use client';
+
+import {forwardRef, useContext} from 'react';
+```
+
+> **Rule of thumb:** If your file imports anything from `'react'` other than types and `forwardRef`, it needs `'use client'`.
+
+---
+
 ## Basic Component Template
 
 ```tsx
+'use client';
+
 import {forwardRef, type HTMLAttributes, type ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {colorTokens, spacingTokens, radiusTokens} from '../theme/tokens.stylex';
