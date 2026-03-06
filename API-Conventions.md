@@ -111,11 +111,37 @@ Scope is optional — use it when a component has multiple parts that could appl
 
 | Type           | Pattern           | Examples                                         |
 | -------------- | ----------------- | ------------------------------------------------ |
-| Sync handler   | `on{Verb}`        | `onClick`, `onChange`, `onBlur`, `onToggle`      |
+| Sync handler   | `on{Verb}`        | `onClick`, `onChange`, `onBlur`                  |
 | Scoped handler | `on{Verb}{Scope}` | `onSidebarCollapsedChange`, `onVisibilityChange` |
 | Async action   | `on{Verb}Action`  | `onClickAction`, `onChangeAction`                |
 
-**When to add scope:** If a component has multiple things that could toggle, change, or collapse, add scope to clarify which one. For example, `XDSAppShell` has `onSidebarCollapsedChange` because the shell could have multiple collapsible areas. But `XDSPopover` uses `onToggle` because there's only one thing toggling.
+**When to add scope:** If a component has multiple things that could toggle, change, or collapse, add scope to clarify which one. For example, `XDSAppShell` has `onSidebarCollapsedChange` because the shell could have multiple collapsible areas.
+
+#### Visibility Callbacks
+
+All components with open/close behavior use a single unified callback:
+
+```ts
+onOpenChange?: (isOpen: boolean) => void;
+```
+
+The boolean parameter tells you whether the component is opening (`true`) or closing (`false`). This applies to: `XDSDialog`, `XDSDialogHeader`, `XDSHoverCard`, `XDSTooltip`, `XDSPopover`, `XDSDropdownMenu`, `XDSMobileNav`.
+
+> **Note:** Internal hooks (`useXDSPopover`, `useXDSHoverCard`, `useXDSTooltip`) still use `onShow`/`onHide` internally. These are implementation details — the public component API is `onOpenChange`.
+
+#### Primary Change Callback
+
+Use `onChange` for the primary value-change callback on a component. Don't scope it unless the component has multiple independent values that can change.
+
+```ts
+// ✅ Primary callback — no scope needed
+onChange?: (value: string) => void;
+
+// ❌ Don't use onValueChange, onSelectionChange for the primary callback
+onValueChange?: (value: string) => void;
+```
+
+> **Decision (March 2026 API audit):** `XDSCollapsibleGroup` was renamed from `onValueChange` to `onChange` to follow this convention.
 
 ### Enums / String Unions
 
@@ -207,14 +233,14 @@ When a parent component accepts composed children via named props (slots), follo
 <XDSAppShell
   topNav={<XDSTopNav items={navItems} />}
   sideNav={<XDSSideNav sections={sections} />}
-  mobileNav={<XDSMobileNav isOpen={isOpen} onClose={close} />}
+  mobileNav={<XDSMobileNav isOpen={isOpen} onOpenChange={setIsOpen} />}
 />
 
 // ❌ Parent wraps slot content in its own component
 <XDSAppShell mobileNav={content} isMobileNavOpen={isOpen} onMobileNavOpenChange={setOpen} />
 ```
 
-**2. Don't hoist child props onto parents.** If `isOpen` and `onClose` belong to `XDSMobileNav`, they stay on `XDSMobileNav`. Adding parallel props to the parent duplicates the API surface and breaks the composition pattern.
+**2. Don't hoist child props onto parents.** If `isOpen` and `onOpenChange` belong to `XDSMobileNav`, they stay on `XDSMobileNav`. Adding parallel props to the parent duplicates the API surface and breaks the composition pattern.
 
 **3. Every slot follows the same pattern.** The contract is `slotName={<XDSComponent props />}` — no exceptions. If you find yourself adding slot-specific props to the parent, you've broken the pattern.
 
@@ -381,13 +407,16 @@ All input components are controlled — they require `value` and `onChange`/`onC
 
 ### Uncontrolled Defaults
 
-When supporting uncontrolled mode, prefix default values with `initial`. For booleans, maintain the `is`/`has` prefix convention:
+When supporting uncontrolled mode, prefix default values with `default`. For booleans, maintain the `is`/`has` prefix after `default`:
 
 ```ts
-initialValue?: string;      // not defaultValue
-initialIsOpen?: boolean;    // not defaultOpen (keeps `is` prefix)
-initialHasSelection?: boolean;
+defaultValue?: string;
+defaultIsOpen?: boolean;       // not initialIsOpen, not defaultOpen
+defaultIsExpanded?: boolean;
+defaultHasSelection?: boolean;
 ```
+
+This follows React's convention (`defaultValue`, `defaultChecked`) while preserving XDS's boolean prefix rules. The ESLint rule `@xds/boolean-prop-naming` enforces `defaultIs`/`defaultHas` prefixes.
 
 ### onChange Signature
 
@@ -525,7 +554,7 @@ XDSButton.displayName = 'XDSButton';
 
 **Always set `displayName`** — required for React DevTools and error messages.
 
-> **Migration note:** Existing components still use `forwardRef`. New components should use the `ref` prop pattern. Existing components will be migrated incrementally.
+> **Note:** Some existing components still use `forwardRef`. New components should use the `ref` prop pattern. The remaining `forwardRef` usages will be cleaned up before v1.
 
 ### Ref Types
 
