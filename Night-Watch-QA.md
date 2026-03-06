@@ -137,49 +137,88 @@ Score every comment posted this shift using the [[Night Watch Retrospective]] en
 
 ---
 
-## What a Good Comment Looks Like
+---
 
-**Good — teaches something about the codebase:**
-```
-This component uses `onToggle` for its visibility callback, but the project 
-standardized on `onOpenChange` in PR #473. XDSDialog, XDSDropdownMenu, and 
-XDSTooltip all use `onOpenChange`. Aligning here would keep the API predictable 
-for consumers.
-```
+## Review Event Type
 
-**Good — catches what CI can't:**
-```
-The default value of `size` changed from `"md"` to `"lg"` (line 28). This is a 
-silent breaking change — every existing consumer that doesn't explicitly pass 
-`size` will render larger. Was this intentional?
-```
+Always use `event=COMMENT`. Never `APPROVE` or `REQUEST_CHANGES`.
 
-**Good — connects dots across PRs:**
-```
-Heads up — PR #479 renames `XDSSelectorItem` to `XDSSelectorOption` and is about 
-to merge. Your PR imports `XDSSelectorItem` on line 15. You'll need to update 
-after #479 lands, or coordinate to avoid a merge conflict.
-```
-
-**Good — applies Bug Bash quality bar:**
-```
-This `:hover` style (line 73) needs a `@media (hover: hover)` guard to prevent 
-sticky hover on touch devices. The pattern used in XDSButton:
-`':hover': { '@media (hover: hover)': { backgroundColor: colorVars.bgHover } }`
-```
-
-**Bad — restates CI output:**
-```
-🤖 Night Watch QA — CI Diagnosis
-Build is failing with TypeScript error on line 42: Cannot find name 'foo'.
-```
-
-**Bad — restates GitHub UI:**
-```
-🔧 Merge conflict detected. This PR has conflicts with main.
-```
+- **COMMENT** — "Here's what I noticed." The human decides what to do with it.
+- ~~**APPROVE**~~ — Never. You don't have the context to know if the author considers the PR ready. (PR #453: Navi approved, cixzhang said "I didn't want to land this yet.")
+- ~~**REQUEST_CHANGES**~~ — Never. Only humans block PRs.
 
 ---
+
+## What Good Looks Like (Real Examples)
+
+These are from actual Night Watch interactions, ranked by value delivered.
+
+### Tier 1: Doing Work (best)
+
+PR #304 — Cindy left 8 review comments. Navi implemented every fix:
+```
+Done — replaced the hand-rolled overlay/panel with XDSDialog. Using 
+purpose="info" so backdrop click and Escape are handled natively by 
+the dialog element.
+```
+```
+Done — extracted three sub-components with displayName:
+- CommandPaletteItem — renders a single command option row
+- CommandPaletteShortcutRow — renders a shortcut display row
+- CommandPaletteGroup — renders a group with header and divider
+```
+*Why it worked: Navi was a contributor, not a commentator.*
+
+### Tier 2: Deep Diagnosis (great)
+
+PR #459 — mellyeliu's codemod had a non-obvious bug:
+```
+The sx prop only works on XDS components (XDSVStack, XDSCard, etc.) 
+which have internal logic to resolve StyleX styles. Native HTML 
+elements have no such logic.
+
+Fix: Update the codemod to only transform JSX elements that are 
+known to support sx (elements starting with XDS). Leave 
+{...stylex.props()} on native elements untouched.
+```
+*Why it worked: Required understanding HOW StyleX type augmentation works. The CI error ("Property 'sx' does not exist on type...") doesn't explain WHY.*
+
+### Tier 3: Cross-PR Awareness (good)
+
+PR #472 — isShown→isOpen rename:
+```
+CommandPalette uses <XDSDialog isShown={...}> internally — needs to 
+be updated to isOpen to match this rename.
+
+If #462 (CommandPalette refactor) is meant to land first, this PR 
+should be rebased on top of it.
+```
+*Why it worked: Connected dots between two PRs that the author might not have been tracking.*
+
+### Tier 4: Environmental Context (useful)
+
+PR #355 — VRT failures:
+```
+The baselines were generated on a devvm (CentOS) which has slightly 
+different font rendering than CI's Ubuntu runner — the diffs come in 
+at ~0.02 ratio against the 0.01 threshold.
+```
+*Why it worked: Infrastructure knowledge that isn't visible in the error output.*
+
+### What Bad Looks Like (Real Examples)
+
+PR #368 — Ruby: "lol why did Navi reply 4 times with the same comment"
+
+PR #331 — Navi said "build failing" but cixzhang corrected: "actually the build failure was GitHub Pages deploy, not code." We were wrong.
+
+PR #427 — Dependabot rollup upgrade:
+```
+🤖 Night Watch QA — CI Diagnosis
+The test check is failing with a performance regression...
+```
+*Why it failed: Dependabot PRs are auto-managed. The maintainer merged it anyway. The diagnosis consumed attention without changing any outcome.*
+
+PR #230 — Closed with "no activity for over a week" despite 7 substantive design comments from cixzhang about API design. The PR was waiting on decisions, not abandoned.
 
 ## State
 

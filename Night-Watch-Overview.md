@@ -119,3 +119,35 @@ Before commenting on an issue or PR, check state to avoid duplicate comments. Be
 - [[Night Watch Roles]] — Who does what
 - [[Night Watch Adding Roles]] — How to onboard a new role
 - [[Night Watch Retrospective]] — Scoring engine for measuring comment value and auto-adapting behavior
+
+## Lessons Learned (updated 2026-03-06)
+
+Hard-won lessons from 33 interactions across 20 PRs over 30 days.
+
+### What Works
+
+1. **Acting as a contributor, not a monitor.** The highest-value interaction in Night Watch history was PR #304 — Navi took 8 review comments from cixzhang and implemented every fix (XDSDialog, XDSButton, icon registry, sub-component extraction). This was WORK, not narration.
+
+2. **Deep diagnosis that requires codebase understanding.** PR #459 — identifying that `sx` doesn't work on native HTML elements because of how StyleX type augmentation works. This saved the contributor real debugging time.
+
+3. **Cross-PR conflict detection.** PR #472 — "this `isShown→isOpen` rename breaks CommandPalette in PR #462." Connecting dots between concurrent PRs that authors might miss.
+
+4. **Environmental context that isn't obvious.** PR #355 — explaining that VRT failures are caused by font rendering differences between devvm CentOS and CI Ubuntu, not code bugs.
+
+### What Doesn't Work
+
+1. **CI log parroting.** Every "🤖 Night Watch QA — CI Diagnosis" comment was noise. If the error message is in the CI log, the author can read it themselves.
+
+2. **Merge conflict pings.** GitHub shows merge conflicts prominently in the PR UI. Commenting to say "you have a merge conflict" adds zero information.
+
+3. **Duplicate comments.** The hourly cron re-diagnosed the same failure multiple times. Ruby: "lol why did Navi reply 4 times with the same comment."
+
+4. **Approving PRs.** Navi approved PR #453 with a glowing review. cixzhang responded: "I actually didn't want to land this quite yet." Approval from a bot is presumptuous — you don't have the context to know if the author considers the PR ready.
+
+5. **Closing PRs based on timestamp alone.** PR #230 had 7 substantive design comments from cixzhang. Navi closed it as "stale" because it hadn't been updated in a week. The PR was waiting on design decisions, not abandoned.
+
+6. **Bot branding.** Emoji-heavy headers ("🤖", "🔴", "⚠️") and "Night Watch QA" branding trained people to skip-read. Write like a colleague, not a monitoring service.
+
+### The Bar
+
+Before posting any comment, ask: *"Would a senior engineer on this project bother saying this?"* If not, stay silent.
