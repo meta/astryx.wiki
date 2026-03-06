@@ -1,7 +1,7 @@
 # Night Watch: Doc Reviewer Role
 
 **Assigned to:** Cindy's Navi (`cixzhang`)
-**Goal:** Keep component documentation accurate, complete, and compatible with Storybook autodocs and the XDS CLI.
+**Goal:** Keep component documentation compatible with Storybook autodocs and catch content-level issues the type checker can't see.
 **Frequency:** Once per night.
 
 ---
@@ -14,7 +14,7 @@ XDS docs serve three audiences simultaneously:
 2. **LLMs** consuming CLI output (`xds component --brief`, `--compact`) for code generation
 3. **Storybook autodocs** parsing JSDoc `@example` blocks for live previews
 
-Each has different parsing rules. A doc that works for humans can silently break for the CLI or Storybook. This role catches drift before it accumulates.
+The `.doc.mjs` files are type-checked by `tsc --checkJs` in CI — structural issues (wrong fields, missing required properties, bad types) are caught automatically. This role focuses on what the type checker *can't* catch: Storybook docblock formatting, prop documentation drift against source code, and example quality.
 
 ---
 
@@ -22,7 +22,7 @@ Each has different parsing rules. A doc that works for humans can silently break
 
 As of PR #454, component docs live in typed `.doc.mjs` files — not `README.md`. Each component directory has a `{Name}.doc.mjs` that exports a `docs` constant typed as `ComponentDoc` (defined in `packages/core/src/docs-types.ts`).
 
-The CLI imports these directly with `import()` — no markdown parsing. Type checking runs via `tsc --checkJs` using `tsconfig.docs.json`.
+The CLI imports these directly with `import()` — no markdown parsing. Type checking runs via `tsc --checkJs` in CI (`yarn workspace @xds/core typecheck:docs`), so structural validity is already enforced before merge.
 
 **6 components still use `README.md`** (not yet migrated): FormLayout, MobileNav, MoreMenu, Pagination, Tokenizer, Typeahead. These will be converted in a follow-up. The CLI handles both formats during the transition.
 
@@ -57,38 +57,26 @@ grep -rn '```tsx' packages/core/src/*/XDS*.tsx
 # (check each XDS*.tsx for @example in its main JSDoc)
 ```
 
-#### 2. `.doc.mjs` Type Validity
+#### 2. Prop Documentation Drift
 
-Run the doc type checker to catch structural issues:
+The type checker validates `.doc.mjs` *structure* but can't verify that the documented props match what the component actually accepts. For each component, compare:
 
-```bash
-yarn workspace @xds/core typecheck:docs
-```
+1. Props in the TypeScript interface (`XDS*Props`)
+2. Props in the `.doc.mjs` `props` array
 
-This runs `tsc --checkJs` against all `.doc.mjs` files. Fix any type errors — they mean the doc structure is wrong and the CLI will misrender it.
+Flag any user-facing props that exist in code but not in docs. Skip internal props: `xstyle`, `data-testid`, `className`, `style`, `ref`.
 
-Also check for:
+**Priority:** Focus on props that affect behavior. Props inherited from HTML attributes (e.g., `onClick`, `onFocus`) don't need explicit documentation unless they have XDS-specific behavior.
 
-- **Missing `.doc.mjs` files** — every component directory should have one (except the 6 legacy components still on `README.md`). Check `packages/core/src/*/` for directories that have `XDS*.tsx` but no `*.doc.mjs`.
-- **Empty or thin docs** — `props: []`, `examples: []`, or a one-word `description` are signs the doc was scaffolded but not filled in.
-- **Prop drift** — for each component, compare props in the `.doc.mjs` against props in the TypeScript interface. Flag undocumented user-facing props.
+#### 3. Example Quality
 
-```bash
-# Find component directories missing a .doc.mjs
-for dir in packages/core/src/*/; do
-  name=$(basename "$dir")
-  if ls "$dir"XDS*.tsx &>/dev/null && ! ls "$dir"*.doc.mjs &>/dev/null; then
-    echo "Missing .doc.mjs: $dir"
-  fi
-done
+For each `.doc.mjs` `examples` array, check:
+- At least one example exists per component
+- Examples show realistic composition (not just `<XDSFoo />` with no props)
+- Example `code` strings are valid JSX snippets
+- Multi-component docs have examples at both the top level (composition) and per component
 
-# Verify CLI can render each component
-node packages/cli/bin/xds.mjs component Button --brief
-node packages/cli/bin/xds.mjs component Button --props
-node packages/cli/bin/xds.mjs component --all
-```
-
-#### 3. Legacy README Compatibility (Transitional)
+#### 4. Legacy README Compatibility (Transitional)
 
 For the 6 components still using `README.md` (FormLayout, MobileNav, MoreMenu, Pagination, Tokenizer, Typeahead), validate the old format still parses correctly:
 
@@ -98,14 +86,6 @@ For the 6 components still using `README.md` (FormLayout, MobileNav, MoreMenu, P
 - **Usage examples:** Should have `## Usage` with ` ```tsx ` code blocks
 
 These will be migrated to `.doc.mjs` in a follow-up — flag any that are broken but don't prioritize style improvements.
-
-#### 4. Example Quality
-
-For each `.doc.mjs` `examples` array, check:
-- At least one example exists per component
-- Examples show realistic composition (not just `<XDSFoo />` with no props)
-- Example `code` strings are valid JSX snippets
-- Multi-component docs have examples at both the top level (composition) and per component
 
 ---
 
@@ -118,7 +98,6 @@ Group findings and create PRs. Each PR should be focused on one category of fix.
 | Category | Branch Name | Scope |
 |----------|------------|-------|
 | Storybook compat | `navi/docs/storybook-compat` | Fix ` ```tsx ` → ` ``` `, consolidate multiple examples, add missing `@example` |
-| Doc type errors | `navi/docs/typecheck-fix` | Fix `.doc.mjs` structural issues caught by `tsc --checkJs` |
 | Prop drift | `navi/docs/prop-docs-{component}` | Add undocumented props to `.doc.mjs` props arrays |
 | Example quality | `navi/docs/examples-{component}` | Improve or add usage examples in `.doc.mjs` |
 | Legacy README | `navi/docs/readme-{component}` | Fix legacy README structure for the 6 unmigrated components |
@@ -171,7 +150,7 @@ Group findings and create PRs. Each PR should be focused on one category of fix.
    - [ ] CLI \`--brief\` output verified
    - [ ] CLI \`--props\` output verified
    - [ ] No Storybook \`\`\`tsx\` in docblocks
-   - [ ] Single concise \`@example\` per component
+   -Single concise \`@example\` per component
 
    ---
    *Crafted with care by Navi — Night Watch Doc Reviewer*"
@@ -199,9 +178,7 @@ Write a summary to `memory/xds-night-watch/{date}.md` (append to existing if oth
 
 ### Findings
 - Storybook compat: {n} files with ```tsx, {n} with multiple examples, {n} missing @example
-- Doc type errors: {n} .doc.mjs files failing tsc --checkJs
 - Prop drift: {n} components with undocumented props ({total} props total)
-- Missing .doc.mjs: {n} component directories (excluding the 6 legacy README components)
 - Example quality: {n} components with thin or missing examples
 
 ### PRs Created
@@ -230,6 +207,7 @@ Send a summary card to your human with:
 - ❌ Add new components or features
 - ❌ Make subjective documentation style changes
 - ❌ Approve or merge PRs
+- ❌ Validate `.doc.mjs` type structure (CI handles this via `tsc --checkJs`)
 
 ---
 
@@ -245,9 +223,7 @@ Track state in `memory/xds-night-watch-state.json`:
   "prsCreated": [],
   "findings": {
     "storybookCompat": 0,
-    "docTypeErrors": 0,
     "propDrift": 0,
-    "missingDocMjs": 0,
     "exampleQuality": 0
   },
   "runsToday": 0

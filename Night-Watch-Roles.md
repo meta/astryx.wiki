@@ -123,13 +123,15 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 
 ### Doc Reviewer — Cindy's Navi
 
-**Goal:** Keep component docs accurate, complete, and compatible with both Storybook autodocs and the XDS CLI.
+**Goal:** Keep component docs compatible with Storybook autodocs and catch content-level issues the type checker can't see.
 
 **Scope:**
 - Validate JSDoc `@example` blocks for Storybook compatibility (no `tsx` tag, single example)
-- Validate `.doc.mjs` type correctness via `tsc --checkJs` (and legacy README structure for unmigrated components)
 - Detect prop documentation drift (TypeScript interface vs `.doc.mjs` props)
 - Check example quality and composition patterns
+- Validate legacy README structure for the 6 unmigrated components
+
+**Not in scope:** `.doc.mjs` type structure — CI handles this via `tsc --checkJs`.
 - Send PRs to fix issues found
 
 **Does NOT do:**
