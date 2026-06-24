@@ -1,6 +1,6 @@
 # Release Process
 
-> **Status: Active.** All packages ship at the same version to the registry. CI handles publishing automatically — merge a version bump to `main` and packages are published. Canary builds are published on every PR.
+> **Status: Active.** All packages ship at the same version to **public npm** (npmjs.com), under the `@astryxdesign/*` scope. CI handles publishing automatically — merge a version bump to `main` and packages are published. Publishing uses npm **trusted publishing (OIDC)** — there is **no `NPM_TOKEN`** anywhere. Current published baseline: `@astryxdesign/core@0.0.15`.
 
 ## Overview
 
@@ -9,27 +9,27 @@ Astryx releases all packages at the same version number for clear compatibility.
 1. **Accumulate changes** — PRs land on `main` with changesets
 2. **Identify codemods** — Breaking changes get AST-based codemods
 3. **Version bump** — `pnpm version-packages` applies changesets, create a PR
-4. **Merge** — CI builds and publishes to the registry automatically
+4. **Merge** — CI builds and publishes to public npm automatically (tokenless OIDC)
 5. **Post-release** — Tag, update agent docs, internal sync, announce
 
 ---
 
 ## Packages
 
-All non-private packages are published together at the same version (a Changesets `fixed` group):
+All non-private packages are published together at the same version (a Changesets `fixed` group). All 12 publishable packages share the `@astryxdesign/*` scope and are published to **public npm**:
 
 | Package | Contents |
 |---------|----------|
-| `@xds/core` | Components, hooks, utilities, tokens, CSS |
-| `@xds/cli` | CLI commands: init, swizzle, upgrade, agent-docs, component, docs, template |
-| `@xds/build` | Shared build tooling (tsup/StyleX config) |
-| `@xds/theme-default` | Default theme (Heroicons) |
-| `@xds/theme-neutral` | Neutral theme (Lucide icons) |
-| `@xds/theme-butter` · `theme-chocolate` · `theme-daily` · `theme-gothic` · `theme-matcha` · `theme-stone` · `theme-y2k` | Additional published themes |
+| `@astryxdesign/core` | Components, hooks, utilities, tokens, CSS |
+| `@astryxdesign/cli` | CLI commands: init, swizzle, upgrade, agent-docs, component, docs, template |
+| `@astryxdesign/build` | Shared build tooling (tsup/StyleX config) |
+| `@astryxdesign/theme-default` | Default theme (Heroicons) |
+| `@astryxdesign/theme-neutral` | Neutral theme (Lucide icons) |
+| `@astryxdesign/theme-butter` · `theme-chocolate` · `theme-daily` · `theme-gothic` · `theme-matcha` · `theme-stone` · `theme-y2k` | Additional published themes |
 
-`@xds/lab`, `@xds/vega`, `@xds/theme-brutalist`, and the apps/internal packages are **private** and never published. `@xds/storybook` and `@xds/sandbox` are in the changesets `ignore` list. (Source of truth: the `fixed` array in `.changeset/config.json`.)
+`@astryxdesign/lab`, `@astryxdesign/vega`, `@astryxdesign/theme-brutalist`, and the apps/internal packages are **private** and never published. `@astryxdesign/storybook` and `@astryxdesign/sandbox` are in the changesets `ignore` list. (Source of truth: the `fixed` array in `.changeset/config.json`.)
 
-**Rule: All packages bump to the same version.** This is enforced by the `fixed` group — a single changeset co-bumps every publishable package, so if you're on `@xds/core@0.0.15`, you use `@xds/theme-default@0.0.15`.
+**Rule: All packages bump to the same version.** This is enforced by the `fixed` group — a single changeset co-bumps every publishable package, so if you're on `@astryxdesign/core@0.0.15`, you use `@astryxdesign/theme-default@0.0.15`.
 
 ---
 
@@ -53,8 +53,8 @@ The changeset file is committed with the PR. The Astryx body convention is a `[c
 
 ```md
 ---
-'@xds/core': patch
-'@xds/cli': patch
+'@astryxdesign/core': patch
+'@astryxdesign/cli': patch
 ---
 
 [component] Added CommandPalette component and `xds upgrade` CLI command (#2717)
@@ -93,7 +93,7 @@ The bare `pnpm changeset` CLI still works, but then you must follow the body con
 
 ```md
 ---
-'@xds/core': patch
+'@astryxdesign/core': patch
 ---
 
 [breaking] Renamed `items` prop to `options` on Selector for clarity (#2717)
@@ -122,12 +122,12 @@ Before releasing, audit all changesets for breaking API changes that need codemo
 | New optional prop | ❌ No | Additive, non-breaking |
 | New component | ❌ No | Additive |
 | Bug fix | ❌ No | Unless it changes expected behavior |
-| Import path changed | ✅ Yes | `@xds/core/Layout` → `@xds/core/Stack` |
+| Import path changed | ✅ Yes | `@astryxdesign/core/Layout` → `@astryxdesign/core/Stack` |
 
 ### How to audit
 
 ```bash
-git log v0.0.13..HEAD --oneline -- packages/core/src/ | grep -iE 'rename|remove|refactor|unify|deprecat|breaking'
+git log v0.0.15..HEAD --oneline -- packages/core/src/ | grep -iE 'rename|remove|refactor|unify|deprecat|breaking'
 ```
 
 Or check the accumulated changesets:
@@ -201,16 +201,42 @@ Merge the PR. CI takes it from here.
 
 ---
 
-## Step 4: CI Publishes Automatically
+## Step 4: CI Publishes Automatically (Trusted Publishing)
 
 When the version bump PR merges to `main`, the **Deploy workflow** (`deploy.yml`) runs automatically:
 
 1. Tests pass
 2. All packages are built (`pnpm build`)
-3. `pnpm changeset publish` publishes any packages whose version is not yet on the registry
-4. Already-published versions are skipped (npm 409 Conflict → no-op)
+3. The `publish` job publishes any `@astryxdesign/*` package whose version is not yet on npm, via `pnpm publish ... --provenance --access public --no-git-checks`
+4. Already-published versions are skipped (npm 409 Conflict → no-op), so re-running `main` is safe
 
-**No manual `npm publish` needed.** No npm auth tokens on your machine. No corp network requirement. CI handles everything via a registry auth token secret.
+**No manual `npm publish` needed. No npm auth tokens — anywhere.** Publishing uses npm **trusted publishing (OIDC)**:
+
+- There is **no `NPM_TOKEN`** secret in CI or on anyone's machine. The `publish` (and `canary`) jobs are granted `id-token: write`; pnpm exchanges a short-lived GitHub OIDC token for a registry credential at publish time.
+- npm trusts **exactly one** GitHub Actions workflow — `deploy.yml` in `facebook/astryx` — and nothing else. The trust is matched against the OIDC token's `workflow_ref` (the *calling* workflow), so the file that must be trusted is the one that runs the publish (`deploy.yml`), not any reusable workflow.
+- Every published package carries **provenance** (`--provenance`) — a cryptographic attestation of where and how it was built, linking the npm tarball back to the exact GitHub commit + workflow run.
+
+> Background: PR #3037 migrated publishing to public npm; PR #3043 replaced the legacy token with OIDC trusted publishing. The repo doc `docs/release.md` is the deeper reference for the OIDC mechanics, pnpm/npm version floors, and the 2FA flow during setup.
+
+### Adding a NEW package (one-time bootstrap by an npm org owner)
+
+Trusted publishing is currently configured **per-package** — there is no org-wide trusted publishing yet. npm also can't register trust on a name that doesn't exist on the registry (unlike PyPI, there is no "pending publisher"). So **whenever a new `@astryxdesign/*` package is added to the publishable set, an npm org owner** (e.g. `@cixzhang`) **must bootstrap it before CI can publish it:**
+
+```bash
+npm i -g npm@latest
+npm login --registry https://registry.npmjs.org   # must be an @astryxdesign org owner
+pnpm run setup-trusted-publishing                  # audit: shows which packages need bootstrap/trust
+pnpm run setup-trusted-publishing --bootstrap --setup-trust
+```
+
+What this does:
+
+1. **Bootstrap** — publishes a deprecated placeholder `0.0.0-bootstrap.0` stub (under the `bootstrap` dist-tag, never `latest`) to *claim the package name* on npm. This is why a brand-new package first appears on npm at version `0.0.0-bootstrap.0`.
+2. **Setup-trust** — runs `npm trust github <pkg> --file deploy.yml --repo facebook/astryx` to register `deploy.yml` as the trusted OIDC publisher for that package.
+
+After the first real OIDC publish from CI, the bootstrap stub is superseded by the real version (it lingers only under the deprecated `bootstrap` dist-tag). **Skip this step and CI's publish of the new package will fail** — npm rejects the OIDC publish for a name it has no trust config for. This is a required manual step in the "add a package" path until org-wide trusted publishing exists.
+
+> The `pnpm run setup-trusted-publishing` script is a maintainer-only, run-locally tool with an interactive npm session — it is decoupled from CI and never publishes real releases. It supports `--dry-run` and an audit-only default (no flags). Requires npm ≥ 11.10 for `npm trust`.
 
 ---
 
@@ -233,7 +259,7 @@ When the version bump PR merges to `main`, the **Deploy workflow** (`deploy.yml`
 
 ## Step 6: Internal Sync
 
-After CI publishes to the registry, internal consumers need to be updated. This involves updating shared libraries in the internal monorepo and submitting a diff.
+After CI publishes to public npm, internal consumers need to be updated. This involves updating shared libraries in the internal monorepo and submitting a diff.
 
 ### How this enables the update loop
 
@@ -261,22 +287,24 @@ Write every line item from the **builder's perspective** — how they experience
 
 ## Canary Builds
 
-CI publishes a canary version on **every PR commit** automatically via the `canary` job in `ci.yml`. No manual steps needed.
+> **⚠️ Canaries are not publishing right now (repo is still private).** The `canary` job publishes with `--provenance`, and **npm provenance requires a public source repo** — it fails with HTTP 422 while `facebook/astryx` is private. Canary publishes will start working automatically once the repo goes public. The mechanics below describe the intended behavior post-go-live.
+
+The `canary` job in `deploy.yml` publishes a canary version on every push to `main`. The `@canary` dist-tag always points at the latest `main` commit. No manual steps needed.
 
 ### Version format
 
 ```
 <base-version>-canary.<short-sha>
-e.g. 0.0.13-canary.fd7c751
+e.g. 0.0.15-canary.fd7c751
 ```
 
 ### How consumers install a canary
 
 ```bash
-npm install @xds/core@canary
+npm install @astryxdesign/core@canary
 ```
 
-**Safety guarantee:** `npm install @xds/core` (no tag) always gets the stable `@latest` release. Canary versions live on a separate dist-tag.
+**Safety guarantee:** `npm install @astryxdesign/core` (no tag) always gets the stable `@latest` release. Canary versions live on a separate dist-tag.
 
 ### When to use canaries
 
@@ -289,17 +317,29 @@ npm install @xds/core@canary
 
 ---
 
+## Provenance (pending go-live)
+
+Astryx is configured to publish with **provenance** — a signed, cryptographic attestation that links each npm tarball to the exact GitHub commit and workflow run that built it. Because provenance does not work on private repos, the full provenance story is gated on the repo going public:
+
+- While `facebook/astryx` is **private**, provenance fails (HTTP 422). This is why canaries don't publish yet (see above).
+- **PR #3050** (`[DO NOT LAND]` until go-live) switches the stable `publish` job to a per-package loop that **enforces provenance on the `latest` tag** — a publish that can't attach provenance fails the job rather than silently shipping an unattested package. It lands once the repo is public.
+
+Once the repo is public, both stable and canary publishes attach provenance automatically with no further action.
+
+---
+
 ## Pre-Release Checklist
 
 - [ ] All breaking changes have codemods with tests
 - [ ] CHANGELOGs follow the standard format
 - [ ] All packages at the same version number
+- [ ] Any **new** package has been bootstrapped + trust-configured by an npm org owner (`pnpm run setup-trusted-publishing`)
 - [ ] Previous release is tagged
 - [ ] Version bump PR created and reviewed
 
 ### After merge (CI publishes)
 
-- [ ] Verify: `npm view @xds/core dist-tags`
+- [ ] Verify: `npm view @astryxdesign/core dist-tags`
 - [ ] Tag: `git tag vX.X.X && git push --tags`
 - [ ] Internal sync diff submitted
 - [ ] Release announcement posted
@@ -308,12 +348,14 @@ npm install @xds/core@canary
 
 ## Republishing an Older Version
 
-**⚠️ Never publish old version numbers from current `main`.** Always checkout the exact tag, build from that commit, and publish that build.
+**⚠️ Never publish old version numbers from current `main`.** Always checkout the exact tag, build from that commit, and re-run the deploy. Because publishing is tokenless OIDC trusted publishing (no local npm token), the supported path is to **re-trigger `deploy.yml`** for that commit rather than publishing by hand:
 
 ```bash
 git checkout vX.X.X
 pnpm install && pnpm build
-# Configure registry auth, then: pnpm changeset publish
+# Publishing happens in CI via deploy.yml (OIDC trusted publishing) — there is no
+# local npm token. Re-run the Deploy workflow for this ref (workflow_dispatch) so the
+# tokenless publish/provenance path runs; the publish job no-ops any already-live version.
 git checkout main
 ```
 
@@ -334,7 +376,11 @@ pnpm check:changesets
 # Version bump (changeset version + CHANGELOG formatting)
 pnpm version-packages
 
-# Create version bump PR, merge → CI publishes automatically
+# Create version bump PR, merge → CI publishes automatically (OIDC trusted publishing, no token)
+
+# Adding a NEW package: an npm org owner bootstraps + registers trust (one-time, local)
+pnpm run setup-trusted-publishing                            # audit
+pnpm run setup-trusted-publishing --bootstrap --setup-trust  # claim name + register deploy.yml as trusted publisher
 
 # Consumers upgrade
 npx xds upgrade --apply
