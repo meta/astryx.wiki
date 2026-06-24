@@ -259,7 +259,7 @@ If you're an AI assistant helping someone contribute to Astryx:
 
 This document is self-healing. When you encounter a pattern that isn't covered here — a new reason a PR got closed, a convention you had to learn the hard way, a research technique that worked well — **file an issue** on the Astryx repo with the label `contributing-guide` describing what should be added.
 
-The goal is that every mistake only happens once. If your PR got closed for a reason not listed in Common Patterns, that reason should be added so the next Navi doesn't repeat it.
+The goal is that every mistake only happens once. If your PR got closed for a reason not listed in Common Patterns, that reason should be added so the next agent doesn't repeat it.
 
 ---
 
