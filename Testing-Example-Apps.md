@@ -1,55 +1,60 @@
 # Testing Example Apps
 
-The example apps (`apps/example-vite`, `apps/example-nextjs`) live inside the Astryx monorepo but are intended to represent what an **external consumer** experiences when installing `@xds/core` from npm. Because of how monorepo workspaces work, the example apps may silently bypass issues that real consumers hit — workspace symlinks resolve outside `node_modules`, Vite skips pre-bundling for workspace packages, and shared `node_modules` hoisting can mask missing dependencies.
+The example apps (`apps/example-vite`, `apps/example-nextjs`) live inside the Astryx monorepo but are intended to represent what an **external consumer** experiences when installing `@astryxdesign/core` from npm. Because of how monorepo workspaces work, the example apps may silently bypass issues that real consumers hit — workspace symlinks resolve outside `node_modules`, Vite skips pre-bundling for workspace packages, and shared `node_modules` hoisting can mask missing dependencies.
 
 **Any change to an example app should be tested as an external consumer, not just inside the monorepo.**
+
+> Requires `pnpm`. Install (`npm i -g pnpm`) or prefix every `pnpm` command with `npx`.
 
 ---
 
 ## How to test as an external consumer
 
-### 1. Build and pack the packages
-
-From the repo root:
+### 1. Build and pack from the repo root
 
 ```bash
-# Build core (compiles JS + extracts CSS)
+pnpm install
 pnpm build
 
-# Pack into tarballs
-cd packages/core && pnpm pack --pack-destination /tmp/xds-core.tgz
-cd packages/themes/default && pnpm pack --pack-destination /tmp/xds-theme-default.tgz
+pnpm -F @astryxdesign/core          pack --out "/tmp/%s.tgz"
+pnpm -F @astryxdesign/theme-default pack --out "/tmp/%s.tgz"
+pnpm -F @astryxdesign/build         pack --out "/tmp/%s.tgz"
 ```
 
 ### 2. Set up a standalone test directory
 
-Create a directory **outside** the monorepo:
-
 ```bash
-mkdir ~/xds-test-app
-cd ~/xds-test-app
+mkdir ~/astryx-test-app
+cd ~/astryx-test-app
 ```
 
 ### 3. Copy the example app files
 
-Copy the example's source files, configs, and package.json into the test directory:
+Use `rsync` to skip `node_modules` (which is huge and contains symlink cycles):
 
 ```bash
-# For the Vite example:
-cp -r /path/to/xds/apps/example-vite/* ~/xds-test-app/
-# Or for the Next.js example:
-cp -r /path/to/xds/apps/example-nextjs/* ~/xds-test-app/
+# Vite:
+rsync -a --exclude node_modules --exclude dist /path/to/astryx/apps/example-vite/ .
+# Next.js:
+rsync -a --exclude node_modules --exclude .next /path/to/astryx/apps/example-nextjs/ .
 ```
 
-### 4. Update package.json to use tarballs
-
-Replace the workspace references with tarball paths:
+### 4. Update `package.json` to use the tarballs
 
 ```json
 {
   "dependencies": {
-    "@xds/core": "file:/tmp/xds-core.tgz",
-    "@xds/theme-default": "file:/tmp/xds-theme-default.tgz"
+    "@astryxdesign/core": "file:/tmp/astryxdesign-core.tgz",
+    "@astryxdesign/theme-default": "file:/tmp/astryxdesign-theme-default.tgz"
+  }
+}
+```
+
+For the Vite example, you'll need `build` as wel:
+```json
+{
+  "devDependencies": {
+    "@astryxdesign/build": "file:/tmp/astryxdesign-build.tgz"
   }
 }
 ```
@@ -81,7 +86,7 @@ npx next build && npx next start
 | Package resolution | Workspace symlinks (outside `node_modules`) | Real `node_modules` path |
 | Vite dep optimization | Skipped for workspace packages | Pre-bundles `node_modules` packages (breaks StyleX if not excluded) |
 | StyleX dependency | Available via workspace hoisting | Must be in consumer's `devDependencies` |
-| Resolve aliases | Point to `node_modules/@xds/core/src` (same as consumer) | Point to `node_modules/@xds/core/src` |
+| Resolve aliases | Point to `node_modules/@astryxdesign/core/src` (same as consumer) | Point to `node_modules/@astryxdesign/core/src` |
 | `lightningcss` targets | May not matter (monorepo has targets set) | Required — StyleX unplugin defaults to old browser targets |
 
 ---
