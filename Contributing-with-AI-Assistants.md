@@ -1,6 +1,6 @@
 # Contributing with AI Assistants
 
-Guide for contributing to Astryx OSS with the help of an AI assistant (Navi, Claude, etc).
+Guide for contributing to Astryx OSS with the help of an AI assistant (Claude, Codex, etc).
 
 ## The Core Idea
 
