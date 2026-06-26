@@ -93,18 +93,20 @@ All color tokens use `light-dark()` for automatic dark mode:
 
 ### Neutral Gray Tokens
 
-Three tokens cover "gray" backgrounds. Choosing the right one depends on what the element **is**, not what shade you want:
+Four tokens cover "gray" backgrounds. Choosing the right one depends on what the element **is**, not what shade you want:
 
 | Token | Role | Use for |
 |-------|------|---------|
 | `--color-secondary` | Neutral fill for self-contained elements | Buttons (default), badges, tokens, kbd, avatar fallback, pagination dots, status dots, selected nav items, icon containers in menus |
-| `--color-muted` | Background for containers with content inside | Sections, code blocks, table zebra stripes, progress/slider tracks, disabled input fills, featured cards |
+| `--color-muted` | Background for containers with content inside | Sections, code blocks, table zebra stripes, disabled input fills, featured cards |
+| `--color-track` | Slim channel affordances read against body luminance | Slider/ProgressBar tracks, Switch off-state, Spinner/CircularProgress rails |
 | `--color-overlay-hover` | Translucent hover/active feedback | Hover on ghost buttons, list/menu item highlights, table row hover. Always applied via `@media (hover: hover)` or keyboard-highlight state |
 
 **Decision tree:**
 1. Is it a **hover, active, or keyboard-highlighted state**? → `--color-overlay-hover`
-2. Is it a **container with other content inside** (text, icons, controls)? → `--color-muted`
-3. Is it a **self-contained element sitting on a surface**? → `--color-secondary`
+2. Is it a **slim track/rail** (slider, progress, switch)? → `--color-track`
+3. Is it a **container with other content inside** (text, icons, controls)? → `--color-muted`
+4. Is it a **self-contained element sitting on a surface**? → `--color-secondary`
 
 > **`--color-wash`** is reserved for **page-level backgrounds** only (AppShell body, nav areas). It should never appear on individual components — use `--color-muted` or `--color-secondary` instead.
 
