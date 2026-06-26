@@ -248,12 +248,41 @@ After the first real OIDC publish from CI, the bootstrap stub is superseded by t
    git push --tags
    ```
 
-2. **Update agent docs** in consumer projects:
+2. **Create the GitHub Release** on that tag, with release notes. CI publishes
+   to npm but does **not** open a GitHub Release — this is a manual step. The
+   release notes are compiled from the per-package `CHANGELOG.md` entries for
+   the version just shipped, grouped by package (Breaking Changes → New
+   Features → Fixes → Documentation → Other), plus the contributor list and a
+   compare link.
+
+   ```bash
+   # Pull the version's section out of each package CHANGELOG into one file
+   : > /tmp/notes.md
+   for pkg in core cli build lab; do
+     f="packages/$pkg/CHANGELOG.md"
+     section=$(awk '/^# X\.X\.X$/{flag=1;next} /^# [0-9]/{if(flag)exit} flag' "$f")
+     [ -n "$(echo "$section" | tr -d '[:space:]')" ] || continue
+     echo "## @astryxdesign/$pkg" >> /tmp/notes.md
+     echo "$section" >> /tmp/notes.md
+   done
+   # …then edit /tmp/notes.md: dedupe the per-package Contributors lists into one,
+   # and append a compare link.
+   echo "**Full Changelog**: https://github.com/facebook/astryx/compare/vPREV...vX.X.X" >> /tmp/notes.md
+
+   gh release create vX.X.X --title vX.X.X --notes-file /tmp/notes.md --verify-tag
+   ```
+
+   > **Public-repo hygiene:** release notes are a public surface. Scrub any
+   > internal references (task/diff numbers, internal infra, unixnames) — public
+   > GitHub `@handles` for contributor credit are fine. Publish as a normal
+   > (non-draft, non-prerelease) release.
+
+3. **Update agent docs** in consumer projects:
    ```bash
    npx xds agent-docs
    ```
 
-3. **Notify consumers** — post in the Astryx chat spaces with a summary of changes and the upgrade command.
+4. **Notify consumers** — post in the Astryx chat spaces with a summary of changes and the upgrade command.
 
 ---
 
@@ -341,6 +370,7 @@ Once the repo is public, both stable and canary publishes attach provenance auto
 
 - [ ] Verify: `npm view @astryxdesign/core dist-tags`
 - [ ] Tag: `git tag vX.X.X && git push --tags`
+- [ ] GitHub Release created on the tag with compiled release notes (`gh release create vX.X.X --notes-file …`)
 - [ ] Internal sync diff submitted
 - [ ] Release announcement posted
 
@@ -377,6 +407,10 @@ pnpm check:changesets
 pnpm version-packages
 
 # Create version bump PR, merge → CI publishes automatically (OIDC trusted publishing, no token)
+
+# After publish: tag + create the GitHub Release with compiled notes (manual — CI does not)
+git tag vX.X.X && git push --tags
+gh release create vX.X.X --title vX.X.X --notes-file /tmp/notes.md --verify-tag
 
 # Adding a NEW package: an npm org owner bootstraps + registers trust (one-time, local)
 pnpm run setup-trusted-publishing                            # audit
