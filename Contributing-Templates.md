@@ -145,9 +145,11 @@ If you're building a page template, follow these rules.
 
 Your template is a React component with a default export. It renders fullscreen (no sandbox shell wrapping it), so you control the entire page layout. Use `'use client';` at the top.
 
-### Templates are content-only — do NOT use `AppShell`
+### Templates are content-only — do NOT use `AppShell` (except the `Shell` category)
 
 **The rule: page templates must not render `AppShell` (or `TopNav` / `SideNav` as global app chrome). The page root is `Layout` (or `Center` for centered single-card pages).**
+
+**Exception — the `Shell` category.** Templates whose `category` begins with `Shell -` (e.g. `Shell - Top Nav`, `Shell - Left Sidebar`, `Shell - Top Nav + Left Sidebar`) exist specifically to demonstrate app shell + navigation composition. They **must** use `AppShell` as their root, render `TopNav` and/or `SideNav` as global chrome, and typically fill the body with `Skeleton` placeholders. Every **other** category is content-only and uses `Layout` (or `Center`) as its root, per the rest of this section.
 
 Templates are *page content*, not whole applications. Whoever consumes a template owns the surrounding chrome:
 
@@ -157,7 +159,7 @@ Templates are *page content*, not whole applications. Whoever consumes a templat
 
 A template that shipped its own `AppShell` would collide with the host's: you'd get a shell nested inside a shell (two viewport-claiming `100dvh` containers, doubled scroll regions, duplicated chrome), and the host would need conditional logic to detect and strip the inner shell before injecting its own. By keeping templates content-only, the host decides the shell exactly once, and there is no conditionality to maintain. (See the "Why content-only?" note below.)
 
-If you want to demonstrate shell composition itself (TopNav + SideNav + banner), that belongs in the **AppShell blocks** (`blocks/components/AppShell/`), not in page templates.
+If you want to demonstrate shell composition itself (TopNav + SideNav + banner) as a full page, use a **`Shell -` category page template** (root `AppShell`). Smaller, isolated shell-composition examples can also live in the **AppShell blocks** (`blocks/components/AppShell/`).
 
 #### Page root element
 
@@ -168,8 +170,9 @@ If you want to demonstrate shell composition itself (TopNav + SideNav + banner),
 | A page-level header (title + page-scoped search/actions) | `Layout` with a `header` slot | Page headers belong to the page; put them in `LayoutHeader`. (App chrome — global top nav — does not.) |
 | A standalone page with no chrome (login, auth, marketing, onboarding) | `Center` | Centered single-card layout. |
 | A sub-layout inside the content area | `Layout` nested inside the content | Split panes, detail panels, IDE-style multi-pane layouts. |
+| A `Shell -` category template (showcasing app shell + nav) | `AppShell` | The whole point is to demonstrate global chrome — render `TopNav` / `SideNav` in the shell and `Skeleton` placeholders for the body. |
 
-**Valid page root elements: `Layout` or `Center`.** No `AppShell`, no raw `<div>` roots.
+**Valid page root elements: `Layout` or `Center` — except `Shell -` category templates, which use `AppShell` as their root.** No raw `<div>` roots.
 
 > **Distinguish app chrome from in-page navigation.** *App chrome* is global navigation that belongs to the whole product (top-level nav between sections, a product logo, account menus, a File/Edit/View menubar) — delete it; the host provides it. *In-page navigation* switches content *within this one page* (settings tabs, a documentation component switcher, a VSCode-style activity bar) — keep it, rendered as an `LayoutPanel` in the layout's `start` slot.
 
@@ -327,11 +330,11 @@ Page templates used to wrap themselves in `AppShell`. As of [PR #2528](https://g
 
 2. **No internal-vs-external shell conditional.** Consumers each have their own shell — an internal product injects its company app chrome, the OSS sandbox uses a demo shell, some tools use none. The host *swaps in* its shell around the template. If the template also shipped an `AppShell`, the host would have to branch: "does this template already have a shell? if so, unwrap it before adding mine." That conditional is exactly what we wanted to avoid. A shell-inside-a-shell is also broken on its own — two `100dvh` viewport containers, nested scroll regions, and doubled chrome padding.
 
-The fix is structural, not cosmetic: the template never provides a shell, so the host owns it unconditionally. Shell + nav is a separate, swappable layer — demonstrated in the **AppShell blocks** (`blocks/components/AppShell/`), which is where shell-composition examples belong.
+The fix is structural, not cosmetic: the template never provides a shell, so the host owns it unconditionally. Shell + nav is a separate, swappable layer — demonstrated either in the **`Shell -` category page templates** (root `AppShell`) or in the **AppShell blocks** (`blocks/components/AppShell/`), which is where shell-composition examples belong. This content-only rule applies to every category *except* `Shell -`, whose entire purpose is to showcase the shell.
 
-What this means when authoring or migrating a template:
+What this means when authoring or migrating a template (every category except `Shell -`):
 
-- **Root is `Layout`** (or `Center`), never `AppShell`.
+- **Root is `Layout`** (or `Center`), never `AppShell`. (`Shell -` category templates are the sole exception — they use `AppShell`.)
 - **App chrome → delete it.** Global/product navigation (top-level section nav, product logo, account menu, File/Edit/View menubar) is the host's responsibility.
 - **Page header → `LayoutHeader`.** A title plus page-scoped search/actions belongs to the page (hosts don't supply page headers). Put it in the `header` slot.
 - **In-page section nav → `LayoutPanel`.** Navigation that switches content *within this page* (settings tabs, a docs catalog, an IDE activity bar) stays in the template, rendered in the `start` slot.
@@ -644,17 +647,17 @@ Templates should style through Astryx component props (`gap`, `padding`, `varian
 ##### For page templates
 
 **Rules:**
-1. The page root element must be `Layout` or `Center` — never `AppShell`, no raw `<div>` roots
-2. No `AppShell`, and no `TopNav` / `SideNav` used as global app chrome. In-page section nav goes in an `LayoutPanel` (start slot); page headers go in `LayoutHeader`
+1. The page root element must be `Layout` or `Center` — never `AppShell`, no raw `<div>` roots. **Exception:** `Shell -` category templates must use `AppShell` as their root.
+2. No `AppShell`, and no `TopNav` / `SideNav` used as global app chrome — **except `Shell -` category templates, which use `AppShell` with global `TopNav` / `SideNav` by design.** For all other categories, in-page section nav goes in an `LayoutPanel` (start slot); page headers go in `LayoutHeader`
 3. Responsive grids use `Grid` with `minChildWidth` (not fixed `columns` prop, not raw CSS grid)
 4. Centered content uses `Center` (not flexbox hacks)
 5. **Single page only** — the template is one `page.tsx` file rendering one page. No nested routes, no multi-page navigation that actually works, no router integration. The template demonstrates one page layout. Navigation links can exist but should be inert (`href="#"` or `onClick` handlers).
 
 | Condition | Points |
 |-----------|--------|
-| Content-only root (Layout or Center), no app shell, responsive grids, proper centering, single page | 15 |
+| Correct root for the category — `AppShell` for `Shell -` templates, `Layout` / `Center` for all others — plus responsive grids, proper centering, single page | 15 |
 | Valid root element but with issues (fixed columns, multi-page) | 8 |
-| Renders `AppShell`, raw div root, or no Astryx root element | 0 |
+| Wrong root for the category (`AppShell` in a non-Shell template, or a non-`AppShell` root in a `Shell -` template), raw div root, or no Astryx root element | 0 |
 
 ##### For block templates
 
