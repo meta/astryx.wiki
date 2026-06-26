@@ -184,31 +184,39 @@ git commit -m "vibe-test: nightly results $(date +%Y-%m-%d)"
 git push origin HEAD
 ```
 
-#### File GitHub issue:
+#### Append scores to the wiki ledger (NOT a new issue):
 
-Write the issue body to a temp file, then create with `--body-file`:
+**Scores are NO LONGER filed as a new GitHub issue per night.** They are appended as one row per run to the rolling wiki ledger: **[Vibe-Test-Scores](https://github.com/facebook/astryx/wiki/Vibe-Test-Scores)**.
 
 ```bash
-gh issue create   --title "Nightly Vibe Test $(date +%Y-%m-%d) — Astryx <score> vs Baseline <score> vs HTML <score>"   --label "vibe-test"   --body-file /tmp/vibe-test-issue-body.md
+# Clone the wiki with push auth (repo scope covers the wiki repo)
+TOKEN=$(gh auth token)
+git clone "https://x-access-token:${TOKEN}@github.com/facebook/astryx.wiki.git" /tmp/astryx-wiki
+cd /tmp/astryx-wiki
+
+# Append ONE row to the "## Overall" table (newest at the bottom):
+#   | <date> | <astryx> | <astryx+tw or —> | <baseline> | <html> | <winner> | [#<run-issue?>](...) |
+# And ONE row to the "## Astryx dimension breakdown" table:
+#   | <date> | <overall> | <correctness> | <a11y> | <code-quality> | <efficiency> | <maintainability> | ... |
+# Insert each row immediately before the next blank line / section after the table.
+# Use `—` for any target not run. Keep the 0–100 scale. Do not reformat existing rows.
+
+git -c user.name="Cindy Zhang" -c user.email="cixzhang@users.noreply.github.com" \
+  commit -am "vibe-test: scores $(date +%Y-%m-%d)"
+git push origin master
 ```
 
-**Issue body MUST include:**
-1. Summary scoreboard (overall + per-dimension)
-2. Per-prompt results table with winners
-3. **Correctness details section** — for each prompt with tsc errors:
-   - Prompt ID and category
-   - Error count
-   - The actual tsc error messages (truncated to first 3 per prompt)
-   - Which component/prop was wrong
-4. Key insights
-5. Iteration IDs
-6. Link to deployed report on gh-pages
+> **Optional run record:** the per-run detail (per-prompt table, tsc errors, iteration IDs) does NOT need its own issue. If you want a durable artifact, keep the results commit on the `vibe-test/nightly-<date>` branch (pushed above) and link its commit from the wiki row. Do not `gh issue create` for scores.
+
+#### Post API concerns to the rolling tracker (only if any):
+
+API concerns are tracked in ONE rolling issue: **[Vibe Test — API Concerns (#3164)](https://github.com/facebook/astryx/issues/3164)** — never a new issue. Only the **Vibe Test Debugger** (the 6 AM fix job) posts here, after it confirms a concern reproduces. The Runner does **not** post API concerns; it only records scores. (Correctness/tsc details stay with the results branch for the Debugger to analyze.)
 
 ### Phase 5: Verify
 
-1. Confirm the GH issue was created (read it back, verify body is correct — not some other content)
-2. Confirm the report URL is accessible: `https://facebook.github.io/astryx/reports/<xds-id>/`
-3. If either verification fails, retry once. If still failing, log the error.
+1. Confirm the wiki ledger updated: re-fetch `Vibe-Test-Scores.md` and verify the new date row is present in both tables with sane 0–100 values.
+2. Confirm the wiki page is reachable: `curl -s -o /dev/null -w "%{http_code}" https://github.com/facebook/astryx/wiki/Vibe-Test-Scores` returns `200`.
+3. If verification fails, retry the wiki push once. If still failing, log the error in state (do NOT fall back to filing a scores issue).
 
 ---
 
