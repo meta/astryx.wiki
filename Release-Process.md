@@ -1,6 +1,6 @@
 # Release Process
 
-> **Status: Active.** All packages ship at the same version to **public npm** (npmjs.com), under the `@astryxdesign/*` scope. CI handles publishing automatically — merge a version bump to `main` and packages are published. Publishing uses npm **trusted publishing (OIDC)** — there is **no `NPM_TOKEN`** anywhere. Current published baseline: `@astryxdesign/core@0.0.15`.
+> **Status: Active.** All packages ship at the same version to **public npm** (npmjs.com), under the `@astryxdesign/*` scope. Publishing lives in the dedicated **Release workflow** (`release.yml`) and uses npm **trusted publishing (OIDC)** — there is **no `NPM_TOKEN`** anywhere. **Stable (`latest`) publishing is a manual on-demand step**: merging the version-bump PR does *not* publish — you then dispatch `release.yml` to publish the bumped versions. Only **canary** publishes automatically (on every push to `main`). Current published baseline: `@astryxdesign/core@0.1.1`.
 
 ## Overview
 
@@ -9,8 +9,8 @@ Astryx releases all packages at the same version number for clear compatibility.
 1. **Accumulate changes** — PRs land on `main` with changesets
 2. **Identify codemods** — Breaking changes get AST-based codemods
 3. **Version bump** — `pnpm version-packages` applies changesets, create a PR
-4. **Merge** — CI builds and publishes to public npm automatically (tokenless OIDC)
-5. **Post-release** — Tag, update agent docs, internal sync, announce
+4. **Merge, then publish** — merge the version-bump PR (this bumps versions; it does **not** publish), then **dispatch the Release workflow** to publish the bumped versions to public npm (tokenless OIDC)
+5. **Post-release** — Tag, create the GitHub Release, update agent docs, internal sync, announce
 
 ---
 
@@ -197,26 +197,45 @@ git push -u origin chore/version-packages-vX.X.X
 gh pr create --title "chore: version packages for vX.X.X" --body "Version bump for release X.X.X"
 ```
 
-Merge the PR. CI takes it from here.
+Merge the PR. Merging bumps the versions on `main` but does **not** publish — continue to Step 4 to dispatch the Release workflow.
 
 ---
 
-## Step 4: CI Publishes Automatically (Trusted Publishing)
+## Step 4: Publish (manual dispatch of the Release workflow)
 
-When the version bump PR merges to `main`, the **Deploy workflow** (`deploy.yml`) runs automatically:
+All npm publishing lives in the dedicated **Release workflow** (`release.yml`) — *not* `deploy.yml` (which is website-only: it builds Storybook + Sandbox to GitHub Pages and publishes nothing to npm). `release.yml` has two jobs, selected by trigger:
 
-1. Tests pass
-2. All packages are built (`pnpm build`)
-3. The `publish` job publishes any `@astryxdesign/*` package whose version is not yet on npm, via `pnpm publish ... --provenance --access public --no-git-checks`
-4. Already-published versions are skipped (npm 409 Conflict → no-op), so re-running `main` is safe
+| Job | Trigger | dist-tag | Notes |
+|-----|---------|----------|-------|
+| `publish` (stable) | **`workflow_dispatch` only** | `latest` | Manual, on-demand. Version-gated + idempotent. Supports a `dry-run` input. |
+| `canary` | push to `main` (automatic) | `canary` | Publishes `0.x.y-canary.<short-sha>` on every push. |
+
+**Merging the version-bump PR does NOT publish the stable release.** It only lands the bumped `package.json` versions and CHANGELOGs on `main` (and triggers a canary). To ship the stable `latest` release you must **manually dispatch the Release workflow** against `main`:
+
+```bash
+# Optional dry-run first: build + resolve what would publish, publish nothing
+gh workflow run release.yml --ref main -f dry-run=true
+# Real publish
+gh workflow run release.yml --ref main
+# Watch it
+gh run list --workflow=release.yml -L 3
+```
+
+(You can also dispatch it from the GitHub UI: **Actions → Release → Run workflow → main**.)
+
+What the stable `publish` job does:
+
+1. Checks out the dispatched ref and builds all packages (`pnpm build`)
+2. For each `@astryxdesign/*` package, publishes the current `package.json` version via `pnpm publish ... --tag latest --provenance --access public --no-git-checks`
+3. **Version-gated + idempotent**: any version already on the registry is skipped, so re-running (or running `dry-run` first) is safe
 
 **No manual `npm publish` needed. No npm auth tokens — anywhere.** Publishing uses npm **trusted publishing (OIDC)**:
 
 - There is **no `NPM_TOKEN`** secret in CI or on anyone's machine. The `publish` (and `canary`) jobs are granted `id-token: write`; pnpm exchanges a short-lived GitHub OIDC token for a registry credential at publish time.
-- npm trusts **exactly one** GitHub Actions workflow — `deploy.yml` in `facebook/astryx` — and nothing else. The trust is matched against the OIDC token's `workflow_ref` (the *calling* workflow), so the file that must be trusted is the one that runs the publish (`deploy.yml`), not any reusable workflow.
-- Every published package carries **provenance** (`--provenance`) — a cryptographic attestation of where and how it was built, linking the npm tarball back to the exact GitHub commit + workflow run.
+- npm trusts **exactly one** GitHub Actions workflow per package. Because npm matches the OIDC token's `workflow_ref` (the *calling* workflow) and allows only one trusted publisher per package, **both** stable and canary publishing live in the single file `release.yml`, and the npm trust config must point at **`release.yml`**. (Re-point with `node scripts/npm/setup-trusted-publishing.mjs --setup-trust --replace --workflow release.yml`.)
+- Every published package carries **provenance** (`--provenance`) — a cryptographic attestation of where and how it was built, linking the npm tarball back to the exact GitHub commit + workflow run. `facebook/astryx` is **public**, so provenance works for both stable and canary.
 
-> Background: PR #3037 migrated publishing to public npm; PR #3043 replaced the legacy token with OIDC trusted publishing. The repo doc `docs/release.md` is the deeper reference for the OIDC mechanics, pnpm/npm version floors, and the 2FA flow during setup.
+> Background: PR #3037 migrated publishing to public npm; PR #3043 replaced the legacy token with OIDC trusted publishing; publishing was later split out of `deploy.yml` into the dedicated `release.yml` so a single npm trusted-publisher config covers both stable and canary, and so the `pages-deploy` concurrency group can't starve npm publishing.
 
 ### Adding a NEW package (one-time bootstrap by an npm org owner)
 
@@ -226,17 +245,17 @@ Trusted publishing is currently configured **per-package** — there is no org-w
 npm i -g npm@latest
 npm login --registry https://registry.npmjs.org   # must be an @astryxdesign org owner
 pnpm run setup-trusted-publishing                  # audit: shows which packages need bootstrap/trust
-pnpm run setup-trusted-publishing --bootstrap --setup-trust
+pnpm run setup-trusted-publishing --bootstrap --setup-trust --workflow release.yml
 ```
 
 What this does:
 
 1. **Bootstrap** — publishes a deprecated placeholder `0.0.0-bootstrap.0` stub (under the `bootstrap` dist-tag, never `latest`) to *claim the package name* on npm. This is why a brand-new package first appears on npm at version `0.0.0-bootstrap.0`.
-2. **Setup-trust** — runs `npm trust github <pkg> --file deploy.yml --repo facebook/astryx` to register `deploy.yml` as the trusted OIDC publisher for that package.
+2. **Setup-trust** — runs `npm trust github <pkg> --file release.yml --repo facebook/astryx` to register `release.yml` as the trusted OIDC publisher for that package.
 
-After the first real OIDC publish from CI, the bootstrap stub is superseded by the real version (it lingers only under the deprecated `bootstrap` dist-tag). **Skip this step and CI's publish of the new package will fail** — npm rejects the OIDC publish for a name it has no trust config for. This is a required manual step in the "add a package" path until org-wide trusted publishing exists.
+After the first real OIDC publish, the bootstrap stub is superseded by the real version (it lingers only under the deprecated `bootstrap` dist-tag). **Skip this step and the publish of the new package will fail** — npm rejects the OIDC publish for a name it has no trust config for. This is a required manual step in the "add a package" path until org-wide trusted publishing exists.
 
-> The `pnpm run setup-trusted-publishing` script is a maintainer-only, run-locally tool with an interactive npm session — it is decoupled from CI and never publishes real releases. It supports `--dry-run` and an audit-only default (no flags). Requires npm ≥ 11.10 for `npm trust`.
+> The `pnpm run setup-trusted-publishing` script is a maintainer-only, run-locally tool with an interactive npm session — it is decoupled from CI and never publishes real releases. It supports `--dry-run` and an audit-only default (no flags). Requires npm ≥ 11.10 for `npm trust`. (Note: the script's built-in `--workflow` default may still read `deploy.yml` in older checkouts — always pass `--workflow release.yml` to match where publishing now lives.)
 
 ---
 
@@ -248,8 +267,9 @@ After the first real OIDC publish from CI, the bootstrap stub is superseded by t
    git push --tags
    ```
 
-2. **Create the GitHub Release** on that tag, with release notes. CI publishes
-   to npm but does **not** open a GitHub Release — this is a manual step. The
+2. **Create the GitHub Release** on that tag, with release notes. The Release
+   workflow publishes to npm but does **not** open a GitHub Release — this is a
+   manual step. The
    release notes are compiled from the per-package `CHANGELOG.md` entries for
    the version just shipped, grouped by package (Breaking Changes → New
    Features → Fixes → Documentation → Other), plus the contributor list and a
@@ -288,7 +308,7 @@ After the first real OIDC publish from CI, the bootstrap stub is superseded by t
 
 ## Step 6: Internal Sync
 
-After CI publishes to public npm, internal consumers need to be updated. This involves updating shared libraries in the internal monorepo and submitting a diff.
+After the stable release is published to public npm, internal consumers need to be updated. This involves updating shared libraries in the internal monorepo and submitting a diff.
 
 ### How this enables the update loop
 
@@ -316,9 +336,7 @@ Write every line item from the **builder's perspective** — how they experience
 
 ## Canary Builds
 
-> **⚠️ Canaries are not publishing right now (repo is still private).** The `canary` job publishes with `--provenance`, and **npm provenance requires a public source repo** — it fails with HTTP 422 while `facebook/astryx` is private. Canary publishes will start working automatically once the repo goes public. The mechanics below describe the intended behavior post-go-live.
-
-The `canary` job in `deploy.yml` publishes a canary version on every push to `main`. The `@canary` dist-tag always points at the latest `main` commit. No manual steps needed.
+The `canary` job in **`release.yml`** publishes a canary version on **every push to `main`** (automatically — this is the one publish path that needs no manual dispatch). The `@canary` dist-tag always points at the latest `main` commit. `facebook/astryx` is public, so canary publishes carry `--provenance`.
 
 ### Version format
 
@@ -346,14 +364,9 @@ npm install @astryxdesign/core@canary
 
 ---
 
-## Provenance (pending go-live)
+## Provenance
 
-Astryx is configured to publish with **provenance** — a signed, cryptographic attestation that links each npm tarball to the exact GitHub commit and workflow run that built it. Because provenance does not work on private repos, the full provenance story is gated on the repo going public:
-
-- While `facebook/astryx` is **private**, provenance fails (HTTP 422). This is why canaries don't publish yet (see above).
-- **PR #3050** (`[DO NOT LAND]` until go-live) switches the stable `publish` job to a per-package loop that **enforces provenance on the `latest` tag** — a publish that can't attach provenance fails the job rather than silently shipping an unattested package. It lands once the repo is public.
-
-Once the repo is public, both stable and canary publishes attach provenance automatically with no further action.
+Both stable and canary publishes attach **provenance** — a signed, cryptographic attestation that links each npm tarball to the exact GitHub commit and workflow run that built it. Provenance requires a public source repo; `facebook/astryx` is **public**, so every publish from `release.yml` carries provenance automatically with no further action. The stable `publish` job publishes per package with `--provenance`; a publish that can't attach provenance fails the job rather than silently shipping an unattested package.
 
 ---
 
@@ -362,12 +375,13 @@ Once the repo is public, both stable and canary publishes attach provenance auto
 - [ ] All breaking changes have codemods with tests
 - [ ] CHANGELOGs follow the standard format
 - [ ] All packages at the same version number
-- [ ] Any **new** package has been bootstrapped + trust-configured by an npm org owner (`pnpm run setup-trusted-publishing`)
+- [ ] Any **new** package has been bootstrapped + trust-configured by an npm org owner (`pnpm run setup-trusted-publishing ... --workflow release.yml`)
 - [ ] Previous release is tagged
 - [ ] Version bump PR created and reviewed
 
-### After merge (CI publishes)
+### After merge — publish + post-release
 
+- [ ] Dispatch the Release workflow to publish stable: `gh workflow run release.yml --ref main` (optionally `-f dry-run=true` first)
 - [ ] Verify: `npm view @astryxdesign/core dist-tags`
 - [ ] Tag: `git tag vX.X.X && git push --tags`
 - [ ] GitHub Release created on the tag with compiled release notes (`gh release create vX.X.X --notes-file …`)
@@ -378,15 +392,13 @@ Once the repo is public, both stable and canary publishes attach provenance auto
 
 ## Republishing an Older Version
 
-**⚠️ Never publish old version numbers from current `main`.** Always checkout the exact tag, build from that commit, and re-run the deploy. Because publishing is tokenless OIDC trusted publishing (no local npm token), the supported path is to **re-trigger `deploy.yml`** for that commit rather than publishing by hand:
+**⚠️ Never publish old version numbers from current `main`.** Always checkout the exact tag and build from that commit. Because publishing is tokenless OIDC trusted publishing (no local npm token), the supported path is to **dispatch `release.yml` against that ref** rather than publishing by hand:
 
 ```bash
-git checkout vX.X.X
-pnpm install && pnpm build
-# Publishing happens in CI via deploy.yml (OIDC trusted publishing) — there is no
-# local npm token. Re-run the Deploy workflow for this ref (workflow_dispatch) so the
-# tokenless publish/provenance path runs; the publish job no-ops any already-live version.
-git checkout main
+# Dispatch the Release workflow for the exact tag/ref you want republished.
+# The publish job no-ops any version already live, and rebuilds from that commit.
+gh workflow run release.yml --ref vX.X.X
+gh run list --workflow=release.yml -L 3
 ```
 
 ---
@@ -406,15 +418,21 @@ pnpm check:changesets
 # Version bump (changeset version + CHANGELOG formatting)
 pnpm version-packages
 
-# Create version bump PR, merge → CI publishes automatically (OIDC trusted publishing, no token)
+# Create the version-bump PR, merge it (bumps versions on main — does NOT publish)
 
-# After publish: tag + create the GitHub Release with compiled notes (manual — CI does not)
+# Publish the stable release: manually dispatch the Release workflow against main
+gh workflow run release.yml --ref main -f dry-run=true   # optional: preview what would publish
+gh workflow run release.yml --ref main                   # real publish (latest dist-tag, OIDC, no token)
+gh run list --workflow=release.yml -L 3                  # watch
+# (canary publishes automatically on every push to main — no dispatch needed)
+
+# After publish: tag + create the GitHub Release with compiled notes (manual — neither workflow does)
 git tag vX.X.X && git push --tags
 gh release create vX.X.X --title vX.X.X --notes-file /tmp/notes.md --verify-tag
 
 # Adding a NEW package: an npm org owner bootstraps + registers trust (one-time, local)
-pnpm run setup-trusted-publishing                            # audit
-pnpm run setup-trusted-publishing --bootstrap --setup-trust  # claim name + register deploy.yml as trusted publisher
+pnpm run setup-trusted-publishing                                              # audit
+pnpm run setup-trusted-publishing --bootstrap --setup-trust --workflow release.yml  # claim name + register release.yml as trusted publisher
 
 # Consumers upgrade
 npx xds upgrade --apply
