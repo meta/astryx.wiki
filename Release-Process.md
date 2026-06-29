@@ -315,6 +315,25 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
 
 4. **Notify consumers** — post in the Astryx chat spaces with a summary of changes and the upgrade command.
 
+5. **Close the version milestone, open the next one.** Each release has a GitHub
+   milestone (`X.Y.Z`) that the Night Watch PM role stamps onto resolved issues so
+   reporters know which version ships their fix (see [[Night Watch PM]] section 5).
+   On publish, close the shipped milestone and create the next one so PM keeps
+   stamping going forward:
+   ```bash
+   # Close the milestone for the version just shipped
+   NUM=$(gh api repos/facebook/astryx/milestones --jq '.[] | select(.title=="X.Y.Z") | .number')
+   gh api -X PATCH repos/facebook/astryx/milestones/$NUM -f state=closed
+
+   # Create the next version's milestone (compute NEXT from the pending changeset bump levels)
+   gh api -X POST repos/facebook/astryx/milestones \
+     -f title="NEXT" -f state=open \
+     -f description="Next release. Issues whose fixes merged to main after vX.X.X."
+   ```
+   Any issues still open on the closed milestone (fix merged, shipped now) get
+   closed as part of the normal post-merge issue hygiene; leftover open items that
+   slipped the release should be moved to the new milestone.
+
 ---
 
 ## Step 6: Internal Sync
@@ -397,6 +416,7 @@ Both stable and canary publishes attach **provenance** — a signed, cryptograph
 - [ ] Verify: `npm view @astryxdesign/core dist-tags`
 - [ ] Tag: `git tag vX.X.X && git push --tags`
 - [ ] GitHub Release created on the tag with compiled release notes (`gh release create vX.X.X --notes-file …`)
+- [ ] Version milestone `X.X.X` closed and the next version's milestone created (PM role stamps issues onto it)
 - [ ] Internal sync diff submitted
 - [ ] Release announcement posted
 
