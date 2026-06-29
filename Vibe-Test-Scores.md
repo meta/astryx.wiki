@@ -74,10 +74,10 @@ _Appended automatically by the Night Watch Vibe Test Runner. Each row links its 
 | 2026-06-24 | 87 | — | 94 | 82 | Baseline | [#3035](https://github.com/facebook/astryx/issues/3035) |
 | 2026-06-25 | 87 | — | 94 | 81 | Baseline | [#3108](https://github.com/facebook/astryx/issues/3108) |
 | 2026-06-26 | 85 | — | 94 | 80 | Baseline | [#3154](https://github.com/facebook/astryx/issues/3154) |
-
 | 2026-06-27 | 88 | 96 | 95 | 82 | Astryx+TW | [results](https://github.com/facebook/astryx/tree/vibe-test/nightly-2026-06-27) |
 | 2026-06-28 | 77 | 84 | 95 | 81 | Baseline | [results](https://github.com/facebook/astryx/tree/vibe-test/nightly-2026-06-28) |
 | 2026-06-29 | 83 | 89 | 94 | 82 | Baseline | [results](https://github.com/facebook/astryx/tree/vibe-test/nightly-2026-06-29) |
+
 ## Astryx dimension breakdown
 
 Astryx's own five dimensions over time (where a 0–100 breakdown was recorded). Seeded with the latest run; the Runner appends one row per nightly going forward.
@@ -85,10 +85,10 @@ Astryx's own five dimensions over time (where a 0–100 breakdown was recorded).
 | Date | Overall | Correctness | Accessibility | Code Quality | Efficiency | Maintainability | Run |
 |------------|:-------:|:-----------:|:-------------:|:------------:|:----------:|:---------------:|-----|
 | 2026-06-26 | 85 | 56 | 98 | 98 | 82 | 93 | [#3154](https://github.com/facebook/astryx/issues/3154) |
-
 | 2026-06-27 | 88 | 54 | 100 | 100 | 84 | 100 | [results](https://github.com/facebook/astryx/tree/vibe-test/nightly-2026-06-27) |
 | 2026-06-28 | 77 | 2 | 98 | 99 | 91 | 96 | [results](https://github.com/facebook/astryx/tree/vibe-test/nightly-2026-06-28) |
 | 2026-06-29 | 83 | 28 | 99 | 100 | 91 | 95 | [results](https://github.com/facebook/astryx/tree/vibe-test/nightly-2026-06-29) |
+
 ## Notes
 
 - **Scale change:** runs before ~2026-04-13 used varying scoreboard formats. The following early runs used a non-comparable scale (tiers / 0–10 / metrics-only) and are **excluded** from the trend above to keep the 0–100 series clean:
