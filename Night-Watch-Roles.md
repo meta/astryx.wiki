@@ -7,7 +7,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 | Role | Assigned To | Goal |
 |------|-------------|------|
 | **QA** | DJ's Navi (`thedjpetersen`) | Keep PRs green and up to date |
-| **PM** | Cindy's Navi (`cixzhang`) | Keep tasks/issues tidy, wiki content up to date |
+| **PM** | Cindy's Navi (`cixzhang`) | Keep tasks/issues tidy, wiki current, milestones tracked |
 | **Reviewer** | Cindy's Navi (`cixzhang`) | Lightweight reviews for guidelines compliance |
 | **Vibe Test Runner** | Cindy's Navi (`cixzhang`) | Run nightly vibe tests; file ONE per-night run issue |
 | **Vibe Test Debugger** | Cindy's Navi (`cixzhang`) | Consume the nightly run: fix PRs, #3164, wiki ledger, close run issue |
@@ -50,6 +50,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 - Keep wiki documentation current and organized
 - Flag under-specified issues with clarifying questions
 - Track issue-to-PR linkage
+- Assign resolved issues to the next-release milestone so reporters know which version ships the fix
 
 **Does NOT do:**
 - Fix CI or push code (that's QA)

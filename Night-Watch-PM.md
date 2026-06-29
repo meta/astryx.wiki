@@ -247,6 +247,8 @@ echo "$MERGED_PRS" | jq '.[].title'
 }
 ```
 
+> After closing an issue here, stamp it with the next-release milestone if its fix is unreleased, see [§5 Milestones & Release Communication](#5-milestones--release-communication). Do this in the same pass, you already have the PR -> issue match.
+
 #### 4b. Explicit PR References (Cleanup)
 
 Search for open issues referenced in recently merged PR titles or bodies (e.g. "fixes #123", "closes #123", "resolves #123"). If the linked PR is merged and the issue is still open, close it:
@@ -392,6 +394,83 @@ Advance `auditCursor` by the number of issues audited each night. When you reach
 
 ---
 
+## 5. Milestones & Release Communication
+
+Milestones are how the project communicates **which released version** an issue is fixed in. When you close an issue in step 4 because a PR merged, that fix has not necessarily shipped yet, it lives on `main` until the next release is published. The milestone is the bridge: it tells the reporter and watchers "fixed, ships in X.Y.Z" without you having to comment on every issue.
+
+This step runs right after step 4 (you already have the merged-PR -> issue matches in hand). Reuse that work, do not re-scan.
+
+### Core principle
+
+**Milestone membership is decided by where the fix landed, NOT by the close date.** An issue belongs on milestone `X.Y.Z` only if its fix sits in the **unreleased range** `vPREV..origin/main`, i.e. merged after the last release tag and shipping in the next release. Closed-after-the-tag is necessary but not sufficient: a fix can land in the previous release yet the issue gets closed later, and issues get closed as `not planned` or as duplicates with no fix at all. Those do NOT go on the next milestone.
+
+### 5a. Determine the next version and ensure its milestone exists
+
+The unreleased changesets decide the version number, do not assume. Run on the `xds` node from a fresh `origin/main`:
+
+```bash
+cd /vercel/sandbox/repos/xds && git fetch origin main -q
+VPREV=$(git tag -l 'v*' | sort -V | tail -1)        # last release tag, e.g. v0.1.1
+# bump level: if every unreleased changeset is patch -> patch bump; any minor/major -> bump that
+for f in .changeset/*.md; do [ "$(basename "$f")" = README.md ] && continue; \
+  sed -n '2,10p' "$f" | grep -oiE 'patch|minor|major' | head -1; done | sort | uniq -c
+```
+
+Compute the next version from `$VPREV` + the highest bump level present (all patch -> `Z+1`; any minor -> `Y+1.0`; any major -> `X+1.0.0`). Then ensure the milestone exists (create once, reuse thereafter):
+
+```bash
+NEXT="0.1.2"   # computed above
+NUM=$(gh api repos/facebook/astryx/milestones --jq ".[] | select(.title==\"$NEXT\") | .number")
+if [ -z "$NUM" ]; then
+  NUM=$(gh api -X POST repos/facebook/astryx/milestones \
+    -f title="$NEXT" -f state=open \
+    -f description="Next release. Issues whose fixes merged to main after $VPREV." --jq '.number')
+fi
+echo "milestone $NEXT = #$NUM"
+```
+
+### 5b. Stamp newly-resolved issues onto the milestone
+
+For every issue you closed in step 4 (and any still-open issue whose fix has merged), verify the fix is in the unreleased range, then assign the milestone. The reliable signal is the closing PR/commit, not the close event:
+
+- **List the unreleased range** once per run:
+  - SHAs: `git log $VPREV..origin/main --format=%H`
+  - PRs: `git log $VPREV..origin/main --oneline | grep -oE '\(#[0-9]+\)$' | tr -d '(#)' | sort -un`
+- **Per issue**, pull its timeline and intersect with that range:
+  `gh api repos/facebook/astryx/issues/<n>/timeline --paginate` -> take `cross-referenced` events whose `source.issue.pull_request` is set (the closing PRs) and `referenced` events' `commit_id` (closing commits). A PR-merge close usually records **no** `commit_id` on the `closed` event, so the cross-referenced PR is the dependable signal.
+- **If the closing PR/commit is in the unreleased range**, assign the milestone (note: `--milestone` / the API field wants the milestone NUMBER, not the title):
+  ```bash
+  gh api -X PATCH repos/facebook/astryx/issues/<n> -F milestone=$NUM
+  ```
+  Open issues with a merged-but-unreleased fix go on the milestone too, kept open until the release ships.
+
+Per-issue timeline calls are slow. When stamping more than a handful, batch them in a single loop rather than many foreground calls.
+
+### 5c. Exclude non-release items
+
+Even if closed in the right window, do NOT put these on the milestone:
+
+- Fix actually shipped in `$VPREV` (the closing PR is in `$VPREV`, not in the unreleased range)
+- Closed as `not planned` / `wontfix` (no fix)
+- Duplicates closed without their own fix commit
+- Tracker / nightly-report / `discussion` / RFC issues (e.g. the rolling vibe-test issues)
+
+### 5d. Communicate "fixed, pending release"
+
+- **Default to the milestone as the signal.** Do NOT bulk-comment on every resolved issue, it spams watchers, and the milestone already shows the version on each issue.
+- **Do** leave a short comment on an **external bug report** where a reporter is actively waiting and the fix has merged, pointing them at the version: e.g. `Fixed on main (#PR); tracked for X.Y.Z, ships in the next release.`
+- When the release publishes, the milestone is closed by whoever runs the release; the published CHANGELOG (generated from the changesets) is the durable record. PM does not publish releases or close milestones, that is a human-driven release step.
+
+### Verify
+
+```bash
+gh api repos/facebook/astryx/milestones/$NUM --jq '"\(.title): open=\(.open_issues) closed=\(.closed_issues)"'
+```
+
+> Public surface: milestone descriptions and any issue comments are public. Scrub internal references (task/diff/SEV numbers, internal infra, unixnames in prose) and add no AI attribution, per the [[Night Watch Overview]] constraints.
+
+---
+
 ## State
 
 Track state in `memory/xds-night-watch-state.json`:
@@ -403,6 +482,12 @@ Track state in `memory/xds-night-watch-state.json`:
   "triagedIssues": {},
   "labeledIssues": [],
   "wikiCheckedAt": null,
-  "runsToday": 0
+  "runsToday": 0,
+  "milestones": {
+    "nextVersion": "0.1.2",
+    "milestoneNumber": 10,
+    "lastStampedAt": null,
+    "stampedIssues": []
+  }
 }
 ```
