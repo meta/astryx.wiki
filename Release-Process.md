@@ -8,7 +8,7 @@ Astryx releases all packages at the same version number for clear compatibility.
 
 1. **Accumulate changes** — PRs land on `main` with changesets
 2. **Identify codemods** — Breaking changes get AST-based codemods
-3. **Version bump** — `pnpm version-packages` applies changesets, create a PR
+3. **Version bump** — `pnpm version-packages` applies changesets, refresh the lockfile, create a PR
 4. **Merge, then publish** — merge the version-bump PR (this bumps versions; it does **not** publish), then **dispatch the Release workflow** to publish the bumped versions to public npm (tokenless OIDC)
 5. **Post-release** — Tag, create the GitHub Release, update agent docs, internal sync, announce
 
@@ -167,6 +167,17 @@ This runs `changeset version` (bumps versions, generates CHANGELOGs, deletes the
 
 All publishable packages are a Changesets `fixed` group, so a single changeset co-bumps **all of them to the same version** automatically — no need to manually bump packages to match. Only genuinely-affected packages receive a changelog entry; the rest get a clean version-only bump.
 
+### Update the lockfile (required)
+
+The version bump rewrites every publishable `package.json` version, but `pnpm version-packages` does **not** touch `pnpm-lock.yaml`. The lockfile still pins the *old* workspace versions (e.g. `@astryxdesign/core@0.1.1`), so it drifts out of sync the moment you bump. Refresh it and commit it in the same version-bump PR:
+
+```bash
+pnpm install --lockfile-only      # rewrite pnpm-lock.yaml to the new versions; no node_modules churn
+pnpm install --frozen-lockfile    # verify it matches (this is what CI + release.yml run)
+```
+
+> **⚠️ Don't skip this.** CI and **both** `release.yml` jobs install with `--frozen-lockfile`. A stale lockfile fails with `ERR_PNPM_OUTDATED_LOCKFILE` ("specifiers in the lockfile don't match specifiers in package.json"), which blocks the version-bump PR's CI **and** the publish job. Always commit the refreshed `pnpm-lock.yaml` alongside the bumped `package.json`/CHANGELOG files.
+
 ### CHANGELOG formatting (automatic)
 
 `pnpm version-packages` already runs `scripts/format-changelogs.mjs`, which rewrites each just-bumped package CHANGELOG into the doc-site format:
@@ -191,7 +202,7 @@ The `#### Contributors` section is generated from the `@handle` lines captured i
 
 ```bash
 git checkout -b chore/version-packages-vX.X.X
-git add .
+git add .   # bumped package.json + CHANGELOGs + the refreshed pnpm-lock.yaml
 git commit -m "chore: version packages for vX.X.X"
 git push -u origin chore/version-packages-vX.X.X
 gh pr create --title "chore: version packages for vX.X.X" --body "Version bump for release X.X.X"
@@ -377,6 +388,7 @@ Both stable and canary publishes attach **provenance** — a signed, cryptograph
 - [ ] All packages at the same version number
 - [ ] Any **new** package has been bootstrapped + trust-configured by an npm org owner (`pnpm run setup-trusted-publishing ... --workflow release.yml`)
 - [ ] Previous release is tagged
+- [ ] Lockfile refreshed (`pnpm install --lockfile-only`) and committed in the version-bump PR; `pnpm install --frozen-lockfile` passes
 - [ ] Version bump PR created and reviewed
 
 ### After merge — publish + post-release
@@ -417,6 +429,10 @@ pnpm check:changesets
 
 # Version bump (changeset version + CHANGELOG formatting)
 pnpm version-packages
+
+# Refresh the lockfile to the new versions (required — version-packages doesn't) and verify
+pnpm install --lockfile-only
+pnpm install --frozen-lockfile
 
 # Create the version-bump PR, merge it (bumps versions on main — does NOT publish)
 
