@@ -9,7 +9,8 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 | **QA** | DJ's Navi (`thedjpetersen`) | Keep PRs green and up to date |
 | **PM** | Cindy's Navi (`cixzhang`) | Keep tasks/issues tidy, wiki content up to date |
 | **Reviewer** | Cindy's Navi (`cixzhang`) | Lightweight reviews for guidelines compliance |
-| **Vibe Test Runner** | Cindy's Navi (`cixzhang`) | Run nightly vibe tests comparing Astryx vs baseline |
+| **Vibe Test Runner** | Cindy's Navi (`cixzhang`) | Run nightly vibe tests; file ONE per-night run issue |
+| **Vibe Test Debugger** | Cindy's Navi (`cixzhang`) | Consume the nightly run: fix PRs, #3164, wiki ledger, close run issue |
 | **Component Auditor** | Cindy's Navi (`cixzhang`) | Ensure components follow theming, API, a11y, and export conventions |
 | **Quartermaster** | DJ's Navi (`thedjpetersen`) | Maintain OSS→internal consumer supply chain |
 | **Doc Reviewer** | Joey's Navi (`josephfarina`) | Keep component docs accurate and parser-compatible |
@@ -87,18 +88,37 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 
 **Scope:**
 - Run the full vibe test pipeline once per night (not hourly)
-- Sample 10 prompts, spawn sub-agents for Astryx and baseline
-- Deploy report to gh-pages
-- Post results as a GitHub issue
-- Notify human with summary
+- Sample 10 prompts, spawn sub-agents for all four targets
+- Deploy report to gh-pages, push the `vibe-test/nightly-<date>` results branch
+- File ONE per-night run issue (label `vibe-test-nightly`) with scores + correctness failures
+- Trigger the Vibe Test Debugger as the final step
 
 **Does NOT do:**
-- Run more than once per night
-- Fix CI or push code (that's QA)
-- Review PRs (that's Reviewer)
-- Triage issues (that's PM)
+- Append the wiki ledger (that's the Debugger)
+- Post to the #3164 API Concerns tracker (that's the Debugger)
+- Fix CI or push code fixes (that's the Debugger / QA)
+- Review PRs (that's Reviewer); triage issues (that's PM)
 
 **Full instructions:** [[Night Watch Vibe Test Runner]]
+
+### Vibe Test Debugger — Cindy's Navi
+
+**Goal:** Consume each nightly vibe-test run, fix what's fixable, and record the durable history.
+
+**Scope:**
+- Run AFTER the Runner files its per-night issue (Runner-triggered; safety-net cron backs it up)
+- Classify correctness failures (CLI-doc / setup / API) and fix CLI-doc + setup issues via PR
+- Gate every fix with the Backwards-Validation Protocol (reproduce ≥2/3 before, resolve 0/3 after)
+- Comment API concerns on the rolling tracker #3164 (never a new issue)
+- Append the night's scores to the wiki ledger (correctly formatted — no table-breaking blank lines)
+- Close the per-night run issue once its content is absorbed (idempotency signal)
+
+**Does NOT do:**
+- Run the vibe test itself (that's the Runner)
+- Modify component source or TypeScript types (CLI docs / setup / env READMEs only)
+- File a new issue for API concerns or scores
+
+**Full instructions:** [[Night Watch Vibe Test Debugger]]
 
 ---
 
@@ -245,7 +265,7 @@ This role primarily operates on internal infrastructure. Detailed instructions a
 
 ## Coordination
 
-PM, Reviewer, Vibe Test Runner, Component Auditor, and Dependencies are assigned to Cindy's Navi. PM and Reviewer run once per night at 2am PST. Component Auditor runs at 3am PST. Vibe Test Runner runs at 4am PST. Dependencies runs weekly on Sundays at 6am PST. QA and Quartermaster run independently on DJ's Navi — QA focuses on PR health, Quartermaster on the import pipeline and ensuring @xds/core is consumable internally. Doc Reviewer runs on Joey's Navi with its own nightly schedule. Figma Librarian runs on Ernest's Navi once daily at 12pm PST (requires Mac + Figma MCP).
+PM, Reviewer, Vibe Test Runner, Vibe Test Debugger, Component Auditor, and Dependencies are assigned to Cindy's Navi. PM and Reviewer run once per night at 2am PST. Component Auditor runs at 3am PST. Vibe Test Runner runs at 4am PST and triggers the Vibe Test Debugger as its final step; a safety-net Debugger cron also runs at 7am PST (idempotent — it does nothing if the night's run issue is already closed). Dependencies runs weekly on Sundays at 6am PST. QA and Quartermaster run independently on DJ's Navi — QA focuses on PR health, Quartermaster on the import pipeline and ensuring @xds/core is consumable internally. Doc Reviewer runs on Joey's Navi with its own nightly schedule. Figma Librarian runs on Ernest's Navi once daily at 12pm PST (requires Mac + Figma MCP).
 
 ### Related Pages
 

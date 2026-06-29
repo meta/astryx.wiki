@@ -1,8 +1,17 @@
 # Night Watch: Vibe Test Runner Role
 
 **Assigned to:** Cindy's Navi (`cixzhang`)
-**Goal:** Run the nightly Astryx vibe test suite with fair, isolated environments.
-**Frequency:** Once per night (not every hour like other roles).
+**Goal:** Run the nightly Astryx vibe test suite with fair, isolated environments, then **file ONE per-night run issue** with the scores + correctness failures.
+**Frequency:** Once per night (~04:00 PDT).
+
+> **Division of labor (read this first).** The Runner is the **dumb, reliable** half: run the
+> test, push the results branch, file the per-night run issue, hand off. It does **NOT** touch
+> the wiki ledger and does **NOT** post to the API Concerns tracker (#3164). All of the stateful,
+> tricky work — consuming the results, opening fix PRs, commenting #3164, **appending the wiki
+> ledger**, and **closing the per-night issue** — belongs to the **[Vibe Test Debugger](https://github.com/facebook/astryx/wiki/Night-Watch-Vibe-Test-Debugger)**,
+> which the Runner triggers as its final step. This split exists because the old "Runner appends
+> the wiki itself" flow kept corrupting the ledger (blank-line-in-table bugs) and scattered
+> insight-handling. Keep the Runner mechanical.
 
 ---
 
@@ -13,7 +22,7 @@ NAVI (orchestrator)
   │
   ├─ Phase 0: Preflight — verify CLI + environment
   │   pnpm install, pnpm build (packages/cli)
-  │   Verify npx xds --help works in a test project dir
+  │   Verify npx astryx --help works in a test project dir
   │
   ├─ Phase 1: Setup + Generate code
   │   setup-nightly.mjs → creates per-agent isolated project dirs
@@ -21,25 +30,19 @@ NAVI (orchestrator)
   │   Each agent works in its own project directory (no cross-contamination)
   │   Output: .tsx/.json in each agent's project dir
   │
-  ├─ Phase 1.5: Collect results
-  │   collect-results.mjs → copies .tsx/.json to results/<iter>/results/
+  ├─ Phase 1.5: Collect results (collect-results.mjs)
+  ├─ Phase 2: Build previews + tsc type-checking (build-previews.ts → build-errors.json)
+  ├─ Phase 3: Evaluate (universal-aggregate.ts, universal-compare.ts)
   │
-  ├─ Phase 2: Build previews + tsc type-checking
-  │   build-previews.ts → self-contained HTML with inlined CSS + build-errors.json
-  │   Produces per-prompt correctness data (tsc errors) for debugging
-  │
-  ├─ Phase 3: Evaluate
-  │   universal-eval.ts → 5-dimension scoring
-  │   universal-compare.ts → cross-target comparison
-  │
-  ├─ Phase 4: Report + Persist
+  ├─ Phase 4: Persist + File issue
   │   Deploy report to gh-pages
-  │   Commit results to repo (branch: vibe-test/nightly-YYYY-MM-DD)
-  │   File GitHub issue with full breakdown
+  │   Commit results to branch: vibe-test/nightly-YYYY-MM-DD (push)
+  │   File ONE per-night run issue (label: vibe-test-nightly) with scores + correctness failures
+  │   Record the issue number in state (vibeTestRunner.lastIssue)
   │
-  └─ Phase 5: Verify
-      Confirm GH issue was filed with correct body
-      Confirm report is accessible at gh-pages URL
+  ├─ Phase 5: Verify the issue was filed (read it back)
+  │
+  └─ Phase 6: Hand off to the Debugger (trigger it; safety-net cron backs this up)
 ```
 
 ## Checker Protocol
@@ -58,10 +61,10 @@ Each agent gets an isolated project directory cloned from `environments/project-
 
 | Target | Agent sees | Discovery path |
 |--------|-----------|----------------|
-| **Astryx** | `package.json` + `node_modules/@xds/core/` (symlinked to real source) + working CLI | `ls` → `npx xds --help` or `node_modules/@xds/core/README.md` → `docs.mjs` → component docs |
+| **Astryx** | `package.json` + `node_modules/@astryxdesign/core/` (symlinked to real source) + working CLI | `ls` → `npx astryx --help` or `node_modules/@astryxdesign/core/README.md` → component docs |
 | **Astryx+TW** | Same as Astryx + Tailwind CSS available | Same discovery + Tailwind utility classes |
-| **Baseline** | `package.json` + `components/ui/*.tsx` + `lib/` + `README.md` | `ls` → `README.md` → `cat components/ui/button.tsx` → real shadcn source |
-| **HTML** | `package.json` only (bare React project) | No design system — agent uses plain HTML + inline CSS |
+| **Baseline** | `package.json` + `components/ui/*.tsx` + `lib/` + `README.md` | `ls` → `README.md` → real shadcn source |
+| **HTML** | `package.json` only (bare React project) | No design system — plain HTML + inline CSS |
 
 Agent prompts say: "Your project is at `<path>`. Explore it to find how to look up component docs." No README paths, no CLI commands, no component names are given.
 
@@ -72,164 +75,98 @@ Agent prompts say: "Your project is at `<path>`. Explore it to find how to look 
 ### Phase 0: Preflight (CRITICAL — do not skip)
 
 ```bash
-# Ensure repo is up to date
 cd /vercel/sandbox/repos/xds
 git fetch origin main && git checkout origin/main
-
-# Install dependencies
 pnpm install
-
-# Build the CLI package (required for npx xds to work in agent project dirs)
-pnpm --filter @xds/cli build
-
-# Verify CLI works
-cd internal/vibe-tests
-node -e "
-const {createAgentProject} = await import('./src/setup-environment.mjs');
-const fs = await import('fs');
-const path = await import('path');
-const {execSync} = await import('child_process');
-const testDir = '/tmp/vibe-preflight-test';
-fs.mkdirSync(testDir + '/results/test/projects/preflight', {recursive: true});
-// Just verify the symlink target exists and CLI binary is accessible
-const cliPath = path.join('/vercel/sandbox/repos/xds/packages/cli/bin/xds.mjs');
-if (!fs.existsSync(cliPath)) { console.error('CLI not found at', cliPath); process.exit(1); }
-console.log('✓ CLI binary exists');
-try { execSync('node ' + cliPath + ' --help', {stdio: 'pipe'}); console.log('✓ CLI runs'); }
-catch(e) { console.error('✗ CLI failed:', e.message); process.exit(1); }
-"
+pnpm --filter @astryxdesign/cli build   # required for npx astryx to work in agent project dirs
+# Verify the CLI binary exists and runs (npx astryx --help) before spawning agents.
 ```
 
-**If preflight fails:** STOP. Do not proceed. Log the error in state and report in the daily note. The CLI must work for Astryx agents to discover component APIs.
+**If preflight fails:** STOP. Do not proceed. Log the error in state and the daily note.
 
 ### Phase 1: Setup + Generate Code
 
 ```bash
-# Run setup (creates iterations + per-agent project dirs)
 node internal/vibe-tests/src/setup-nightly.mjs --sample 10
 ```
 
-This outputs:
-- 4 iteration IDs (xds, xds-tailwind, baseline, html)
-- 40 task files (10 per target)
-- 40 isolated project directories (one per agent)
+Outputs 4 iteration IDs (astryx, astryx-tailwind, baseline, html), 40 task files, 40 isolated project dirs.
 
-**Before spawning:** Read the generated task files and verify checker protocol:
-- Same task text across all targets ✓
-- No expectedComponents in any prompt ✓
-- No system-specific coaching rules ✓
-- Each project dir contains only what a real consumer would see ✓
+**Before spawning,** verify the checker protocol on the generated task files (same task text across targets, no `expectedComponents`, no system-specific coaching). **Spawn 40 fresh, context-free sub-agents** — each works in its own project dir and writes `.tsx` + `.json`.
 
-**Astryx agent verification:** For at least one Astryx project dir, verify:
-```bash
-ls <project-dir>/node_modules/.bin/xds  # symlink exists
-ls <project-dir>/node_modules/@xds/core/README.md  # docs accessible
-```
-
-**Spawn 40 sub-agents** — each works in its own project directory on the Astryx sandbox node. Agents write output (.tsx + .json) to their project directory.
-
-### Phase 1.5: Collect Results
-
-After all agents complete, copy output to the standard results path:
+### Phase 1.5 / 2 / 3: Collect, Build, Evaluate
 
 ```bash
 cd internal/vibe-tests
-node src/collect-results.mjs <xds-iteration-id>
-node src/collect-results.mjs <xds-tailwind-iteration-id>
-node src/collect-results.mjs <baseline-iteration-id>
-node src/collect-results.mjs <html-iteration-id>
+node src/collect-results.mjs <each-iteration-id>            # expect 10 .tsx + 10 .json each
+npx tsx src/build-previews.ts --iterations "<a>,<a-tw>,<b>,<h>"   # → build-errors.json (key debugging artifact)
+npx tsx src/universal-aggregate.ts --iteration <each>
+npx tsx src/universal-compare.ts --astryx <a> --baseline <b> --html <h>
+npx tsx src/universal-compare.ts --astryx <a> --baseline <a-tw>
 ```
 
-**Check completeness:** Each iteration should have 10 .tsx + 10 .json files. If any are missing, log which prompts failed and why (agent timeout, crash, etc.).
+Read `build-errors.json` for each iteration and record total error count, clean vs erroring prompts, and the actual error messages (for the issue body).
 
-### Phase 2: Build Previews + Type Checking
+### Phase 4: Persist + File the per-night run issue
 
-```bash
-# Run tsc AND build previews (not --tsc-only — we want the HTML previews for debugging)
-npx tsx src/build-previews.ts --iterations "<xds>,<xds-tw>,<baseline>,<html>"
-```
-
-This produces per-iteration:
-- `build-errors.json` — per-prompt tsc error details (THE key debugging artifact)
-- `previews/` — standalone HTML pages for each generated component
-
-**Read build-errors.json** for each iteration. Record:
-- Total error count
-- Which prompts are clean vs have errors
-- The actual error messages (for the GH issue)
-
-### Phase 3: Evaluate
+**Deploy report + push results branch:**
 
 ```bash
-npx tsx src/universal-aggregate.ts --iteration <xds-id>
-npx tsx src/universal-aggregate.ts --iteration <xds-tw-id>
-npx tsx src/universal-aggregate.ts --iteration <baseline-id>
-npx tsx src/universal-aggregate.ts --iteration <html-id>
-npx tsx src/universal-compare.ts --astryx <xds-id> --baseline <baseline-id> --html <html-id>
-npx tsx src/universal-compare.ts --astryx <xds-id> --baseline <xds-tw-id>
-```
-
-### Phase 4: Report + Persist
-
-#### Deploy report to gh-pages:
-```bash
-npx tsx src/deploy-report.ts --iteration <xds-id> --baseline <baseline-id> --html <html-id> --xds-tailwind <xds-tw-id>
-```
-
-#### Commit results to repo:
-```bash
+npx tsx src/deploy-report.ts --iteration <a> --baseline <b> --html <h> --xds-tailwind <a-tw>
+cd /vercel/sandbox/repos/xds
 git checkout -b vibe-test/nightly-$(date +%Y-%m-%d)
 git add internal/vibe-tests/results/
-git commit -m "vibe-test: nightly results $(date +%Y-%m-%d)"
+git -c user.name="Cindy Zhang" -c user.email="cixzhang@users.noreply.github.com" \
+  commit -m "vibe-test: nightly results $(date +%Y-%m-%d)"
 git push origin HEAD
 ```
 
-#### Append scores to the wiki ledger (NOT a new issue):
-
-**Scores are NO LONGER filed as a new GitHub issue per night.** They are appended as one row per run to the rolling wiki ledger: **[Vibe-Test-Scores](https://github.com/facebook/astryx/wiki/Vibe-Test-Scores)**.
+**File ONE per-night run issue** (this is the breadcrumb the Debugger consumes and then closes — NOT a permanent record). Use `--body-file`, label `vibe-test-nightly`, and a dated title:
 
 ```bash
-# Clone the wiki with push auth (repo scope covers the wiki repo)
-TOKEN=$(gh auth token)
-git clone "https://x-access-token:${TOKEN}@github.com/facebook/astryx.wiki.git" /tmp/astryx-wiki
-cd /tmp/astryx-wiki
-
-# Append ONE row to the "## Overall" table (newest at the bottom):
-#   | <date> | <astryx> | <astryx+tw or —> | <baseline> | <html> | <winner> | [#<run-issue?>](...) |
-# And ONE row to the "## Astryx dimension breakdown" table:
-#   | <date> | <overall> | <correctness> | <a11y> | <code-quality> | <efficiency> | <maintainability> | ... |
-# Insert each row immediately before the next blank line / section after the table.
-# Use `—` for any target not run. Keep the 0–100 scale. Do not reformat existing rows.
-
-git -c user.name="Cindy Zhang" -c user.email="cixzhang@users.noreply.github.com" \
-  commit -am "vibe-test: scores $(date +%Y-%m-%d)"
-git push origin master
+gh issue create --repo facebook/astryx \
+  --title "Vibe Test — nightly $(date +%Y-%m-%d)" \
+  --label "vibe-test-nightly" \
+  --body-file /tmp/vibe-issue-body.md
 ```
 
-> **Optional run record:** the per-run detail (per-prompt table, tsc errors, iteration IDs) does NOT need its own issue. If you want a durable artifact, keep the results commit on the `vibe-test/nightly-<date>` branch (pushed above) and link its commit from the wiki row. Do not `gh issue create` for scores.
+The issue body MUST contain:
+- The 4-target scores table (Overall + the 5 Astryx dimensions).
+- Winner.
+- Iteration IDs + the results branch link (`vibe-test/nightly-<date>`).
+- The **Correctness Failures** section (see template below) with per-prompt tsc errors — this is what the Debugger uses to classify CLI-doc vs setup vs API issues.
 
-#### Post API concerns to the rolling tracker (only if any):
-
-API concerns are tracked in ONE rolling issue: **[Vibe Test — API Concerns (#3164)](https://github.com/facebook/astryx/issues/3164)** — never a new issue. Only the **Vibe Test Debugger** (the 6 AM fix job) posts here, after it confirms a concern reproduces. The Runner does **not** post API concerns; it only records scores. (Correctness/tsc details stay with the results branch for the Debugger to analyze.)
+> **Do NOT** append to the wiki ledger and **do NOT** post to #3164. Those are the Debugger's job.
+> The Runner only files the per-night issue.
 
 ### Phase 5: Verify
 
-1. Confirm the wiki ledger updated: re-fetch `Vibe-Test-Scores.md` and verify the new date row is present in both tables with sane 0–100 values.
-2. Confirm the wiki page is reachable: `curl -s -o /dev/null -w "%{http_code}" https://github.com/facebook/astryx/wiki/Vibe-Test-Scores` returns `200`.
-3. If verification fails, retry the wiki push once. If still failing, log the error in state (do NOT fall back to filing a scores issue).
+Read the issue back (`gh issue view <n> --repo facebook/astryx`) and confirm the body posted correctly (not a `@/tmp/...` path). Record the issue number in `memory/xds-night-watch-state.json` under `vibeTestRunner.lastIssue` along with `lastIterations`, `results`, `correctnessDetails`, and a `note`.
+
+### Phase 6: Hand off to the Debugger
+
+The Debugger does all downstream work (PRs, #3164, wiki ledger, closing this issue). Trigger it now so there's no 4 AM/6 AM race:
+
+1. **Preferred (tight trigger):** create a one-shot schedule that fires the Debugger ~immediately. Point it at the Debugger protocol (do not inline the protocol):
+   - name: `Vibe Test Debugger — triggered run`
+   - schedule: one-shot `at` ≈ now + 5 min, `deleteAfterRun: true`, `silent: false`
+   - message: *"Run the Night Watch Vibe Test Debugger for tonight's nightly. Read https://github.com/facebook/astryx/wiki/Night-Watch-Vibe-Test-Debugger and execute it against the per-night run issue #&lt;N&gt; (the one just filed) and branch `vibe-test/nightly-&lt;date&gt;`."*
+2. **Safety net (always present):** the standing **Vibe Test Debugger — Nightly Fix** cron runs later the same morning and is idempotent — if tonight's per-night issue is already closed, it does nothing. So even if the tight trigger fails, the Debugger still runs.
+
+If the trigger step itself errors, that is non-fatal — log it and rely on the safety-net cron.
 
 ---
 
 ## Correctness Debugging Section (Issue Template)
 
-When correctness < 100%, include this section in the GH issue:
+When correctness < 100%, include this in the per-night issue:
 
 ```markdown
 ### Correctness Failures
 
-| Prompt | Target | Errors | Root Cause |
-|--------|--------|--------|------------|
-| fwc-6 | Astryx | 3 | Wrong prop type for `variant` — passed "primary" but Astryx expects "filled" |
+| Prompt | Target | Errors | Root Cause (Debugger fills/validates) |
+|--------|--------|--------|---------------------------------------|
+| fwc-6 | Astryx | 3 | Wrong prop type for `variant` — passed "primary", expects "filled" |
 | sd-1 | Astryx | 5 | Used `Spinner` (doesn't exist), should be `ProgressCircle` |
 
 <details>
@@ -239,13 +176,13 @@ When correctness < 100%, include this section in the GH issue:
 ```
 fwc-6.tsx(12,5): error TS2322: Type '"primary"' is not assignable to type '"filled" | "outlined" | "ghost"'.
 ```
-
-**sd-1.tsx:**
-```
-sd-1.tsx(3,10): error TS2305: Module '@xds/core/Spinner' has no exported member 'Spinner'.
-```
 </details>
 ```
+
+> **Known harness caveat:** Astryx correctness is often depressed by TS2307 "cannot find module"
+> errors when tsc can't resolve the symlinked `@astryxdesign/core/*` subpaths in the isolated
+> project dirs. Note this in the issue so the Debugger doesn't chase module-resolution noise as a
+> real API/CLI defect.
 
 ---
 
@@ -253,29 +190,17 @@ sd-1.tsx(3,10): error TS2305: Module '@xds/core/Spinner' has no exported member 
 
 | Failure | Recovery |
 |---------|----------|
-| CLI not built / `npx xds` fails | Run `pnpm --filter @xds/cli build` first. If that fails, skip Astryx iteration and report. |
-| Agent didn't read docs (correctness tanks) | Check if `docsRead` in result .json is empty — indicates discovery failure |
+| CLI not built / `npx astryx` fails | `pnpm --filter @astryxdesign/cli build`. If it still fails, skip Astryx iteration and report. |
+| Agent didn't read docs (correctness tanks) | Check if `docsRead` in result .json is empty — discovery failure |
 | Symlinks broken | Re-run `setup-nightly.mjs` — it recreates project dirs fresh |
-| Some agents timed out | Log missing prompts, proceed with partial results. Note in issue body. |
-| `gh issue create` body mismatch | Always use `--body-file`. Read back the issue after creation to verify. |
-| Results not in repo | The branch push failed — try again. Results MUST be persisted. |
-
----
-
-## Known Accepted Asymmetries
-
-These slightly favor baseline, making Astryx wins more credible:
-
-- **Efficiency:** Tailwind's single-line `className` gets a lower styling ratio than Astryx's multi-line `stylex.create`, despite encoding more decisions
-- **Maintainability:** Tailwind scale values (`p-4`, `text-sm`) get generous semantic credit
-- **Baseline docs:** Hand-written README (more guidance than a real shadcn project would have)
+| Some agents timed out | Log missing prompts, proceed with partial results, note in the issue |
+| `gh issue create` body mismatch | Always use `--body-file`. Read the issue back to verify. |
+| Results not in repo | Branch push failed — retry. Results MUST be persisted before filing the issue. |
 
 ## State
 
-Track in `memory/xds-night-watch-state.json` under `vibeTestRunner` key:
-- `lastRun`: ISO timestamp
-- `lastIterations`: `{xds, "xds-tailwind", baseline, html}` iteration IDs
-- `lastIssue`: GitHub issue number (MUST be set — if null, the run didn't complete properly)
-- `results`: per-target scores
-- `correctnessDetails`: `{promptId: {errorCount, errors[]}}` for debugging
-- `note`: human-readable summary of what happened
+Track in `memory/xds-night-watch-state.json` under `vibeTestRunner`:
+- `lastRun`, `lastIterations` `{astryx, "astryx-tailwind", baseline, html}`
+- `lastIssue`: the per-night run issue number (MUST be set — the Debugger reads it)
+- `results`: per-target scores, `correctnessDetails`: `{promptId: {errorCount, errors[]}}`
+- `note`: human-readable summary
