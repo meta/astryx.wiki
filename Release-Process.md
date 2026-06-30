@@ -330,9 +330,17 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
      -f title="NEXT" -f state=open \
      -f description="Next release. Issues whose fixes merged to main after vX.X.X."
    ```
-   Any issues still open on the closed milestone (fix merged, shipped now) get
-   closed as part of the normal post-merge issue hygiene; leftover open items that
-   slipped the release should be moved to the new milestone.
+   Before closing the milestone, reconcile its still-open issues. Each open issue is
+   one of three cases:
+   - **Fully shipped** (the issue's whole ask merged and is in the tag): close it as
+     completed with a "Shipped in `X.Y.Z`" comment, as part of normal post-merge hygiene.
+   - **Partially shipped** (a feature/umbrella issue where only part of the ask landed,
+     e.g. one of several requested changes): do NOT close it. Comment what shipped vs.
+     what remains, and move it to the new milestone so the remainder is tracked forward.
+   - **Slipped** (didn't make the release at all): move it to the new milestone.
+
+   Only close the milestone once it has no open issues left (everything is either closed
+   or moved forward).
 
 ---
 
