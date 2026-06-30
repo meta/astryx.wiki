@@ -274,6 +274,7 @@ PM, Reviewer, Vibe Test Runner, Vibe Test Debugger, Component Auditor, and Depen
 - [[Night Watch Theme Auditor]] — *(Deprecated, merged into Component Auditor)*
 - [[Night Watch QA Journal]] — Operational log for QA role runs
 - [[Night Watch Retrospective]] — Measures whether Night Watch comments provide value and adapts behavior
+- [[Vibe Test Scores]] — Rolling nightly vibe-test score ledger
 
 All roles share the same "What NOT to Do" constraints from the [[Night Watch Overview]].
 
