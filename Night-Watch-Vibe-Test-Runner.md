@@ -112,7 +112,7 @@ Read `build-errors.json` for each iteration and record total error count, clean 
 **Deploy report + push results branch:**
 
 ```bash
-npx tsx src/deploy-report.ts --iteration <a> --baseline <b> --html <h> --xds-tailwind <a-tw>
+npx tsx src/deploy-report.ts --iteration <a> --baseline <b> --html <h> --astryx-tailwind <a-tw>
 cd /vercel/sandbox/repos/xds
 git checkout -b vibe-test/nightly-$(date +%Y-%m-%d)
 git add internal/vibe-tests/results/
