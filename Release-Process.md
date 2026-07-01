@@ -16,20 +16,19 @@ Astryx releases all packages at the same version number for clear compatibility.
 
 ## Packages
 
-All non-private packages are published together at the same version (a Changesets `fixed` group). All 12 publishable packages share the `@astryxdesign/*` scope and are published to **public npm**:
+All non-private packages are published together at the same version (a Changesets `fixed` group). All 10 publishable packages share the `@astryxdesign/*` scope and are published to **public npm**:
 
 | Package | Contents |
 |---------|----------|
 | `@astryxdesign/core` | Components, hooks, utilities, tokens, CSS |
-| `@astryxdesign/cli` | CLI commands: init, swizzle, upgrade, agent-docs, component, docs, template |
+| `@astryxdesign/cli` | CLI commands: init, swizzle, upgrade, component, docs, template |
 | `@astryxdesign/build` | Shared build tooling (tsup/StyleX config) |
-| `@astryxdesign/theme-default` | Default theme (Heroicons) |
-| `@astryxdesign/theme-neutral` | Neutral theme (Lucide icons) |
-| `@astryxdesign/theme-butter` · `theme-chocolate` · `theme-daily` · `theme-gothic` · `theme-matcha` · `theme-stone` · `theme-y2k` | Additional published themes |
+| `@astryxdesign/theme-neutral` | Default theme (ships with core) |
+| `@astryxdesign/theme-butter` · `theme-chocolate` · `theme-gothic` · `theme-matcha` · `theme-stone` · `theme-y2k` | Additional published themes |
 
-`@astryxdesign/lab`, `@astryxdesign/vega`, `@astryxdesign/theme-brutalist`, and the apps/internal packages are **private** and never published. `@astryxdesign/storybook` and `@astryxdesign/sandbox` are in the changesets `ignore` list. (Source of truth: the `fixed` array in `.changeset/config.json`.)
+`@astryxdesign/lab` and `@astryxdesign/vega`, and the apps/internal packages are **private** and never published. `@astryxdesign/storybook` and `@astryxdesign/sandbox` are in the changesets `ignore` list. (Source of truth: the `fixed` array in `.changeset/config.json`.)
 
-**Rule: All packages bump to the same version.** This is enforced by the `fixed` group — a single changeset co-bumps every publishable package, so if you're on `@astryxdesign/core@0.0.15`, you use `@astryxdesign/theme-default@0.0.15`.
+**Rule: All packages bump to the same version.** This is enforced by the `fixed` group — a single changeset co-bumps every publishable package, so if you're on `@astryxdesign/core@0.1.1`, you use `@astryxdesign/theme-neutral@0.1.1`.
 
 ---
 

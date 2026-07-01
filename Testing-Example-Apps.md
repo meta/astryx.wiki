@@ -17,7 +17,7 @@ pnpm install
 pnpm build
 
 pnpm -F @astryxdesign/core          pack --out "/tmp/%s.tgz"
-pnpm -F @astryxdesign/theme-default pack --out "/tmp/%s.tgz"
+pnpm -F @astryxdesign/theme-neutral pack --out "/tmp/%s.tgz"
 pnpm -F @astryxdesign/build         pack --out "/tmp/%s.tgz"
 ```
 
@@ -45,7 +45,7 @@ rsync -a --exclude node_modules --exclude .next /path/to/astryx/apps/example-nex
 {
   "dependencies": {
     "@astryxdesign/core": "file:/tmp/astryxdesign-core.tgz",
-    "@astryxdesign/theme-default": "file:/tmp/astryxdesign-theme-default.tgz"
+    "@astryxdesign/theme-neutral": "file:/tmp/astryxdesign-theme-neutral.tgz"
   }
 }
 ```

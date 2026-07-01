@@ -19,7 +19,7 @@ import { Button, Stack, Card } from '@astryxdesign/core';
 </Stack>
 ```
 
-90+ components. Four published packages. See [[Distribution]] for details on what ships and how.
+90+ components. Ten published packages (core, cli, build, and seven themes). See [[Distribution]] for details on what ships and how.
 
 ---
 
