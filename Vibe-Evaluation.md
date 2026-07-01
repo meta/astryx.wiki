@@ -45,7 +45,7 @@ This is the system's health check, not a design tool. For using vibe tests as a 
 | **Astryx** | `@astryxdesign/core` components + StyleX | Auto-generated from source via CLI |
 | **Baseline** | shadcn/ui + Tailwind CSS | `.baseline-docs/` |
 | **HTML** | Raw HTML + CSS | None (just HTML/CSS knowledge) |
-| **Astryx + Tailwind** | `@astryxdesign/core` + Tailwind (no StyleX) | `.generated/xds-tailwind-skill.md` |
+| **Astryx + Tailwind** | `@astryxdesign/core` + Tailwind (no StyleX) | `.generated/astryx-tailwind-skill.md` |
 
 ---
 
@@ -94,17 +94,17 @@ When using the automated harness, `pnpm universal:compare` handles this. For man
 
 ```bash
 # All-in-one: score, compare, build, deploy
-pnpm report:deploy --iteration <xds-id> --baseline <baseline-id>
+pnpm report:deploy --iteration <astryx-id> --baseline <baseline-id>
 ```
 
 Or step by step:
 
 ```bash
-pnpm universal --iteration <xds-id>                                # Score Astryx
+pnpm universal --iteration <astryx-id>                                # Score Astryx
 pnpm universal --iteration <baseline-id>                           # Score baseline
-pnpm universal:compare --astryx <xds-id> --baseline <baseline-id>    # Compare (uses judge)
-pnpm report:build --iteration <xds-id> --baseline <baseline-id>   # Build HTML
-pnpm report:deploy --iteration <xds-id> --baseline <baseline-id>  # Deploy to gh-pages
+pnpm universal:compare --astryx <astryx-id> --baseline <baseline-id>    # Compare (uses judge)
+pnpm report:build --iteration <astryx-id> --baseline <baseline-id>   # Build HTML
+pnpm report:deploy --iteration <astryx-id> --baseline <baseline-id>  # Deploy to gh-pages
 ```
 
 Reports are self-contained HTML deployed to GitHub Pages at:
