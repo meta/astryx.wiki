@@ -485,7 +485,7 @@ Follow these steps whether you're adding images to a new template or replacing l
 
 **Step 1: Find the asset name.**
 
-- **Humans** — browse the full set at `https://www.internalfb.com/assets/set/astryx`.
+- **Humans** — browse the full set by previewing any image at `https://lookaside.facebook.com/assets/astryx/{IMAGE_NAME}`.
 - **AI agents / CLI** — the browser UI requires internal auth. Use the CLI to list all available names:
 
 ```bash
