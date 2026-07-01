@@ -469,7 +469,9 @@ All templates that need images must use the images in Asset Manager. No exceptio
 
 ### What's available
 
-The `astryx` set currently has ~80 images. Most follow the pattern `{style}-{category}-{orientation}-{number}`:
+> 📋 **Browsing?** See **[Template Assets](Template-Assets)** for the full, categorized list of every image and video in the set, with direct links to preview each one.
+
+The `astryx` set currently has ~140 images plus one video. Most images follow the pattern `{style}-{category}-{orientation}-{number}`:
 
 | Dimension | Options |
 |---|---|
@@ -477,7 +479,7 @@ The `astryx` set currently has ~80 images. Most follow the pattern `{style}-{cat
 | Category | `home`, `lifestyle`, `working`, `product`, `scene` |
 | Orientation | `horizontal`, `vertical`, `square` |
 
-Some assets have unique names outside this pattern (e.g., `building`, `AppleLogo`, `GoogleLogo`). Not all combinations exist — always check the full list before assuming a name is valid.
+Some assets have unique names outside this pattern (e.g., `building`, theme-example families like `Butter-*` / `Y2K-*`, generic demo people `DATA-*`). Not all combinations exist — always check the full list before assuming a name is valid.
 
 ### How to find and use an image
 
