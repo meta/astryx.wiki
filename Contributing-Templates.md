@@ -13,14 +13,14 @@ Both live in `packages/cli/templates/` and are automatically discovered by the s
 
 1. Create a folder in `packages/cli/templates/pages/` with your template name
 2. Add a `page.tsx` (your template) and a `template.doc.mjs` (metadata)
-3. Run `pnpm --filter @xds/sandbox dev`
+3. Run `pnpm --filter @astryxdesign/sandbox dev`
 4. Visit `http://localhost:3000/templates/<your-folder-name>/`
 
 ### Block templates
 
 1. Create files in `packages/cli/templates/blocks/` — for component-specific blocks, use `blocks/components/<Component>/`
 2. Add a `<Name>.tsx` file (the block) and a matching `<Name>.doc.mjs` file (metadata)
-3. Run `pnpm --filter @xds/sandbox dev`
+3. Run `pnpm --filter @astryxdesign/sandbox dev`
 4. Visit `http://localhost:3000/templates/<Name>/`
 
 ## File Structure
@@ -181,8 +181,8 @@ If you want to demonstrate shell composition itself (TopNav + SideNav + banner) 
 ```tsx
 'use client';
 
-import {Layout, LayoutContent} from '@xds/core/Layout';
-import {Heading, Text} from '@xds/core/Text';
+import {Layout, LayoutContent} from '@astryxdesign/core/Layout';
+import {Heading, Text} from '@astryxdesign/core/Text';
 
 export default function MyTemplate() {
   return (
@@ -211,9 +211,9 @@ import {
   LayoutContent,
   LayoutHeader,
   LayoutPanel,
-} from '@xds/core/Layout';
-import {Heading} from '@xds/core/Text';
-import {List, ListItem} from '@xds/core/List';
+} from '@astryxdesign/core/Layout';
+import {Heading} from '@astryxdesign/core/Text';
+import {List, ListItem} from '@astryxdesign/core/List';
 
 const SECTIONS = ['Profile', 'Account', 'Notifications'];
 
@@ -260,7 +260,7 @@ export default function MyTemplate() {
 
 > Don't paint a background or claim the viewport in the template — that's the host shell's job. Pick `height="fill"` for app-style pages whose content scrolls internally (the host gives them a full-height region) and `height="auto"` for document-style pages.
 
-Use Astryx components from `@xds/core/*`. StyleX works for custom styles. Check `npx xds component --list` to see what's available.
+Use Astryx components from `@astryxdesign/core/*`. StyleX works for custom styles. Check `npx astryx component --list` to see what's available.
 
 ### Composition rules for pages
 
@@ -269,7 +269,7 @@ Wrap SVG icons in `<Icon>` to get consistent sizing, color tokens, and alignment
 
 ```tsx
 // ✅ Correct — themed color + consistent size
-import {Icon} from '@xds/core/Icon';
+import {Icon} from '@astryxdesign/core/Icon';
 import {ShieldCheckIcon} from '@heroicons/react/24/outline';
 
 <Icon icon={ShieldCheckIcon} size="md" color="secondary" />
@@ -352,7 +352,7 @@ Blocks are smaller, focused components. They render centered in a contained prev
 ```tsx
 'use client';
 
-import {Button} from '@xds/core/Button';
+import {Button} from '@astryxdesign/core/Button';
 
 export default function ButtonBasic() {
   return <Button label="Click me" variant="primary" />;
@@ -408,7 +408,7 @@ Blocks can be **component-specific** or **general**:
 
 ```bash
 # From the repo root
-pnpm --filter @xds/sandbox dev
+pnpm --filter @astryxdesign/sandbox dev
 
 # All templates and blocks:
 # http://localhost:3000/templates/<slug>/
@@ -433,27 +433,27 @@ The PR comment includes a link to the sandbox preview.
 
 ```bash
 # List all templates (pages and blocks)
-npx xds template --list
+npx astryx template --list
 
 # List only page templates
-npx xds template --list --type page
+npx astryx template --list --type page
 
 # List only block templates
-npx xds template --list --type block
+npx astryx template --list --type block
 
 # Show a template's source
-npx xds template <name>
+npx astryx template <name>
 
 # Copy a template to your project
-npx xds template <name> ./src/pages/my-page
+npx astryx template <name> ./src/pages/my-page
 
 # View a component with its related blocks
-npx xds component Button
+npx astryx component Button
 ```
 
 ## General Tips
 
-- Keep templates self-contained. All imports should come from `@xds/core/*` or be defined in the template itself.
+- Keep templates self-contained. All imports should come from `@astryxdesign/core/*` or be defined in the template itself.
 - Use realistic fake data. Templates should look like a real app, not a placeholder.
 - Set `isReady: false` while you're still working on it. Flip to `true` when you're happy with it.
 
@@ -463,13 +463,13 @@ npx xds component Button
 
 All templates that need images must use the images in Asset Manager. No exceptions.
 
-- ✅ Use CDN URLs from the `xds_oss` asset set
+- ✅ Use CDN URLs from the `astryx` asset set
 - ❌ Do NOT check image files into the codebase
 - ❌ Do NOT link to external URLs
 
 ### What's available
 
-The `xds_oss` set currently has ~80 images. Most follow the pattern `{style}-{category}-{orientation}-{number}`:
+The `astryx` set currently has ~80 images. Most follow the pattern `{style}-{category}-{orientation}-{number}`:
 
 | Dimension | Options |
 |---|---|
@@ -485,11 +485,11 @@ Follow these steps whether you're adding images to a new template or replacing l
 
 **Step 1: Find the asset name.**
 
-- **Humans** — browse the full set by previewing any image at `https://lookaside.facebook.com/assets/xds_oss/{IMAGE_NAME}`.
+- **Humans** — browse the full set by previewing any image at `https://lookaside.facebook.com/assets/astryx/{IMAGE_NAME}`.
 - **AI agents / CLI** — the browser UI requires internal auth. Use the CLI to list all available names:
 
 ```bash
-meta assets.group list --set xds_oss --output=json | jq -r '.[].id'
+meta assets.group list --set astryx --output=json | jq -r '.[].id'
 ```
 
 - **Replacing a local path?** The local filename usually matches the group name (e.g., `/templates/light-working-vertical-1.png` → `light-working-vertical-1`). If it doesn't match (e.g., `login-sso-bg.jpg`), view the local image and browse the set to find the equivalent.
@@ -502,11 +502,11 @@ Use the **permanent lookaside URL** — it never expires and requires no authent
 https://lookaside.facebook.com/assets/{set}/{asset}.{ext}
 ```
 
-For `xds_oss` images, the extension is usually `.jpg` or `.png`. Examples:
+For `astryx` images, the extension is usually `.jpg` or `.png`. Examples:
 
 ```
-https://lookaside.facebook.com/assets/xds_oss/light-working-vertical-1.jpg
-https://lookaside.facebook.com/assets/xds_oss/colorful-product-3.png
+https://lookaside.facebook.com/assets/astryx/light-working-vertical-1.jpg
+https://lookaside.facebook.com/assets/astryx/colorful-product-3.png
 ```
 
 > **⚠️ Do NOT use the signed CDN URLs** from `meta assets.file list` (the `https://scontent.xx.fbcdn.net/...?oh=...&oe=...` URLs). Those contain time-limited tokens that expire after a few days. The lookaside URLs are permanent.
@@ -514,17 +514,17 @@ https://lookaside.facebook.com/assets/xds_oss/colorful-product-3.png
 If you need to check the file extension for an asset, you can use:
 
 ```bash
-meta assets.file list -s xds_oss -g light-working-vertical-1 --output=json | jq -r '.[].ext'
+meta assets.file list -s astryx -g light-working-vertical-1 --output=json | jq -r '.[].ext'
 ```
 
 **Step 3: Add it to your template with a comment.**
 
-Always add a comment with the xds_oss asset name above the URL so the next person knows which image it is:
+Always add a comment with the astryx asset name above the URL so the next person knows which image it is:
 
 ```tsx
-// light-working-vertical-1 from xds_oss asset set
+// light-working-vertical-1 from astryx asset set
 const COVER_IMAGE_URL =
-  'https://lookaside.facebook.com/assets/xds_oss/light-working-vertical-1.jpg';
+  'https://lookaside.facebook.com/assets/astryx/light-working-vertical-1.jpg';
 ```
 
 **Step 4: Verify the image is correct.**
@@ -554,7 +554,7 @@ Quality rubric for grading templates. Use this to evaluate any template (page or
 
 Count every JSX opening tag in the .tsx file. Classify each as **Astryx** or **raw HTML**.
 
-- **Astryx element**: Any tag starting with `Astryx` (e.g. `<Button>`, `<VStack>`, `<Card>`)
+- **Astryx element**: Any component imported from `@astryxdesign/core` (e.g. `<Button>`, `<VStack>`, `<Card>`). Component names are unprefixed.
 - **Raw HTML element**: Any lowercase intrinsic JSX tag: `div`, `span`, `button`, `nav`, `aside`, `main`, `section`, `article`, `header`, `footer`, `figure`, `ul`, `ol`, `li`, `p`, `h1`–`h6`, `form`, `input`, `textarea`, `select`, `option`, `label`, `a`, `table`, `thead`, `tbody`, `tr`, `td`, `th`, `dl`, `dt`, `dd`, `hr`, `br`, `pre`, `code`, `blockquote`, `details`, `summary`, `dialog`, `menu`, `img`, `picture`, `video`, `audio`, `canvas`, `iframe`
 - **Don't count**: React fragments (`<>` / `<Fragment>`), locally-defined PascalCase components (e.g. `<Sidebar>`, `<KPICard>`) — these are fine as long as they're defined in the same file and internally use Astryx components
 
@@ -589,14 +589,14 @@ Use this to judge "necessary" vs "unnecessary":
 | `<textarea>` | `TextArea` |
 | `<select>` | `Selector` |
 | `<table>`, `<tr>`, `<td>` | `Table` (data-driven API) |
-| `<img>` | Acceptable IF using xds_oss CDN URLs |
+| `<img>` | Acceptable IF using astryx CDN URLs |
 | `<form>` | `FormLayout` |
 | `<hr>` | `Divider` |
 | `<dialog>` | `Dialog` |
 | `<details>`, `<summary>` | `Collapsible` |
 
 **Necessary exceptions** (don't penalize):
-- `<img>` with xds_oss CDN src (Astryx doesn't have a general Image component)
+- `<img>` with astryx CDN src (Astryx doesn't have a general Image component)
 - `<form>` wrapping `FormLayout` for native submission semantics
 - `<input type="hidden">` for form state
 
@@ -713,12 +713,12 @@ Read the `.doc.mjs` file and check for required fields.
 
 Search the .tsx for image URLs or `<img>` tags.
 
-- **Correct**: CDN URLs from `xds_oss` asset set (`https://scontent.xx.fbcdn.net/...`). Names follow `{style}-{category}-{orientation}-{number}`.
+- **Correct**: CDN URLs from `astryx` asset set (`https://scontent.xx.fbcdn.net/...`). Names follow `{style}-{category}-{orientation}-{number}`.
 - **Incorrect**: External URLs (unsplash, placehold.co, picsum, placeholder.com, any non-CDN URL), checked-in image files, data URIs for real images.
 
 | Condition | Points |
 |-----------|--------|
-| No images needed, or all from xds_oss CDN | 5 |
+| No images needed, or all from astryx CDN | 5 |
 | Placeholder services (placehold.co, picsum, etc.) | 2 |
 | External URLs (unsplash, etc.) or checked-in files | 0 |
 
@@ -730,7 +730,7 @@ Search the .tsx for image URLs or `<img>` tags.
 |-------|--------|---------------|
 | `'use client'` directive | 2 | First line of .tsx is `'use client';` |
 | Default export | 2 | File has `export default function ComponentName()` |
-| Self-contained imports | 2 | ALL imports from `@xds/core/*` or `@heroicons/react/*` or defined in same file. No external packages. |
+| Self-contained imports | 2 | ALL imports from `@astryxdesign/core/*` or `@heroicons/react/*` or defined in same file. No external packages. |
 | Realistic mock data | 2 | Uses names like "Sarah Chen", amounts like "$12,450", dates, etc. NOT "Lorem ipsum", "Item 1", "Placeholder", "Example", "Test", "foo", "bar". |
 | No dead code | 2 | No unused imports, no unused variables, no commented-out blocks, no defined-but-never-called functions. |
 

@@ -16,20 +16,19 @@ Astryx releases all packages at the same version number for clear compatibility.
 
 ## Packages
 
-All non-private packages are published together at the same version (a Changesets `fixed` group). All 12 publishable packages share the `@astryxdesign/*` scope and are published to **public npm**:
+All non-private packages are published together at the same version (a Changesets `fixed` group). All 10 publishable packages share the `@astryxdesign/*` scope and are published to **public npm**:
 
 | Package | Contents |
 |---------|----------|
 | `@astryxdesign/core` | Components, hooks, utilities, tokens, CSS |
-| `@astryxdesign/cli` | CLI commands: init, swizzle, upgrade, agent-docs, component, docs, template |
+| `@astryxdesign/cli` | CLI commands: init, swizzle, upgrade, component, docs, template |
 | `@astryxdesign/build` | Shared build tooling (tsup/StyleX config) |
-| `@astryxdesign/theme-default` | Default theme (Heroicons) |
-| `@astryxdesign/theme-neutral` | Neutral theme (Lucide icons) |
-| `@astryxdesign/theme-butter` · `theme-chocolate` · `theme-daily` · `theme-gothic` · `theme-matcha` · `theme-stone` · `theme-y2k` | Additional published themes |
+| `@astryxdesign/theme-neutral` | Default theme (ships with core) |
+| `@astryxdesign/theme-butter` · `theme-chocolate` · `theme-gothic` · `theme-matcha` · `theme-stone` · `theme-y2k` | Additional published themes |
 
-`@astryxdesign/lab`, `@astryxdesign/vega`, `@astryxdesign/theme-brutalist`, and the apps/internal packages are **private** and never published. `@astryxdesign/storybook` and `@astryxdesign/sandbox` are in the changesets `ignore` list. (Source of truth: the `fixed` array in `.changeset/config.json`.)
+`@astryxdesign/lab` and `@astryxdesign/vega`, and the apps/internal packages are **private** and never published. `@astryxdesign/storybook` and `@astryxdesign/sandbox` are in the changesets `ignore` list. (Source of truth: the `fixed` array in `.changeset/config.json`.)
 
-**Rule: All packages bump to the same version.** This is enforced by the `fixed` group — a single changeset co-bumps every publishable package, so if you're on `@astryxdesign/core@0.0.15`, you use `@astryxdesign/theme-default@0.0.15`.
+**Rule: All packages bump to the same version.** This is enforced by the `fixed` group — a single changeset co-bumps every publishable package, so if you're on `@astryxdesign/core@0.1.1`, you use `@astryxdesign/theme-neutral@0.1.1`.
 
 ---
 
@@ -57,7 +56,7 @@ The changeset file is committed with the PR. The Astryx body convention is a `[c
 '@astryxdesign/cli': patch
 ---
 
-[component] Added CommandPalette component and `xds upgrade` CLI command (#2717)
+[component] Added CommandPalette component and `astryx upgrade` CLI command (#2717)
 @yourhandle
 ```
 
@@ -99,7 +98,7 @@ The bare `pnpm changeset` CLI still works, but then you must follow the body con
 [breaking] Renamed `items` prop to `options` on Selector for clarity (#2717)
 @yourhandle
 
-**Codemod:** `npx xds upgrade --codemod rename-selector-items-to-options`
+**Codemod:** `npx astryx upgrade --codemod rename-selector-items-to-options`
 ```
 
 ---
@@ -308,9 +307,9 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    > GitHub `@handles` for contributor credit are fine. Publish as a normal
    > (non-draft, non-prerelease) release.
 
-3. **Update agent docs** in consumer projects:
+3. **Update agent docs** in consumer projects (the agent-docs step is now part of `init`):
    ```bash
-   npx xds agent-docs
+   npx astryx init
    ```
 
 4. **Notify consumers** — post in the Astryx chat spaces with a summary of changes and the upgrade command.
@@ -351,7 +350,7 @@ After the stable release is published to public npm, internal consumers need to 
 ### How this enables the update loop
 
 Once the internal sync lands:
-1. When an AI agent runs `xds component <Name>`, the CLI reads `LATEST_VERSION` via the `xds.versionFile` config
+1. When an AI agent runs `astryx component <Name>`, the CLI reads `LATEST_VERSION` via the `astryx.versionFile` config
 2. If the installed version is older, the CLI prints an upgrade nudge
 3. The user decides when to upgrade — the agent won't upgrade automatically
 
@@ -479,7 +478,7 @@ pnpm run setup-trusted-publishing                                              #
 pnpm run setup-trusted-publishing --bootstrap --setup-trust --workflow release.yml  # claim name + register release.yml as trusted publisher
 
 # Consumers upgrade
-npx xds upgrade --apply
+npx astryx upgrade --apply
 ```
 
 ---

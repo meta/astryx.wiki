@@ -4,13 +4,13 @@
 
 **Assigned to:** Cindy's Navi (`cixzhang`)
 
-**Goal:** Ensure all components are fully compatible with theming — using CSS variables, reusing primitives correctly for swizzle, and applying xdsThemeProps on the right elements.
+**Goal:** Ensure all components are fully compatible with theming — using CSS variables, reusing primitives correctly for swizzle, and applying themeProps on the right elements.
 
 ---
 
 ## Why This Role Exists
 
-Theming compatibility regresses silently. A hardcoded color, a missing xdsThemeProps, a component that renders its own close button instead of using Button — these don't break tests or CI but they break the theming contract. When a consumer applies a theme, they expect it to cascade consistently. This role catches the gaps.
+Theming compatibility regresses silently. A hardcoded color, a missing themeProps, a component that renders its own close button instead of using Button — these don't break tests or CI but they break the theming contract. When a consumer applies a theme, they expect it to cascade consistently. This role catches the gaps.
 
 ---
 
@@ -59,39 +59,39 @@ Components should compose from core primitives so theming cascades correctly.
 **Nuance:**
 - Not every button-like thing should be the same. Nav items, tab items, and toolbar buttons have distinct theming needs — they shouldn't be ghost buttons just because they look similar. The test is: *would a theme author expect changing ghost button styles to affect this element?*
 - **Prefer borders over extra DOM elements for dividers.** When a component needs visual separators between items (e.g. list dividers), use `borderBlockEnd` with `colorVars['--color-border']` on the existing elements rather than injecting `<hr>`, `<Divider>`, or any additional DOM nodes. Use `:last-child` to suppress the final border. This keeps the DOM minimal while still using theme tokens. Only use `<Divider>` when the divider is a standalone structural element (e.g. separating sections in a dropdown menu), not when separating repeated siblings.
-- **Skip compositions that wrap other themed components.** If a component is primarily a composition of other Astryx components (e.g. PowerSearch wraps Tokenizer), adding xdsThemeProps to the wrapper creates specificity conflicts with the inner component's own theming. The rational target for styling is the inner component, not the wrapper. When in doubt, skip and flag for human review.
+- **Skip compositions that wrap other themed components.** If a component is primarily a composition of other Astryx components (e.g. PowerSearch wraps Tokenizer), adding themeProps to the wrapper creates specificity conflicts with the inner component's own theming. The rational target for styling is the inner component, not the wrapper. When in doubt, skip and flag for human review.
 - When in doubt, flag it for human review rather than filing a fix
 
-### 3. xdsThemeProps Application
+### 3. themeProps Application
 
-Every component and visual variant must apply `xdsThemeProps` on the correct DOM element so themes can target them with `@scope`. **`xdsThemeProps` is the primary mechanism for per-component theming** — it is how theme authors reach into components to override visual properties. Component CSS vars (`--card-radius`, etc.) are only used when values participate in `calc()` or are referenced by multiple elements.
+Every component and visual variant must apply `themeProps` on the correct DOM element so themes can target them with `@scope`. **`themeProps` is the primary mechanism for per-component theming** — it is how theme authors reach into components to override visual properties. Component CSS vars (`--card-radius`, etc.) are only used when values participate in `calc()` or are referenced by multiple elements.
 
 **Check for:**
-- The element receiving visual styles has the correct `xdsThemeProps` — this is not always the root element. **The main visual styles (background, border-radius, shadow, typography) determine which element gets the className.** For example, a dialog's `xdsThemeProps` goes on the panel element where the visual styling lives, not the backdrop wrapper. A tooltip's `xdsThemeProps` goes on the container div with the background and border-radius, not the positioning wrapper.
+- The element receiving visual styles has the correct `themeProps` — this is not always the root element. **The main visual styles (background, border-radius, shadow, typography) determine which element gets the className.** For example, a dialog's `themeProps` goes on the panel element where the visual styling lives, not the backdrop wrapper. A tooltip's `themeProps` goes on the container div with the background and border-radius, not the positioning wrapper.
 - Visual variants that need distinct theming get variant-specific classNames (e.g. `astryx-button-ghost`, `astryx-button-secondary`)
-- **Props that drive visual styles must be included in `xdsThemeProps`.** If a prop selects between different StyleX style objects (e.g. `statusStyles[status]`, `colorStyles[color]`), that prop must appear in the `xdsThemeProps` call on the same element. Otherwise themes can't target those visual states. Look for patterns like `fooStyles[prop]` in `stylex.props()` and verify `prop` is in the corresponding `xdsThemeProps()` call.
+- **Props that drive visual styles must be included in `themeProps`.** If a prop selects between different StyleX style objects (e.g. `statusStyles[status]`, `colorStyles[color]`), that prop must appear in the `themeProps` call on the same element. Otherwise themes can't target those visual states. Look for patterns like `fooStyles[prop]` in `stylex.props()` and verify `prop` is in the corresponding `themeProps()` call.
 - Composed sub-components (e.g. dialog close button) get their own component's className, not the parent's
 
 **Common mistakes from past audits:**
-- **Placing xdsThemeProps on the wrong element.** Layer-based components (Tooltip, HoverCard, Popover) have a positioning wrapper and a visual container — the className goes on the visual container where background/shadow/radius live, not the positioning wrapper ([#749](https://github.com/facebook/astryx/pull/749), [#744](https://github.com/facebook/astryx/pull/744)).
+- **Placing themeProps on the wrong element.** Layer-based components (Tooltip, HoverCard, Popover) have a positioning wrapper and a visual container — the className goes on the visual container where background/shadow/radius live, not the positioning wrapper ([#749](https://github.com/facebook/astryx/pull/749), [#744](https://github.com/facebook/astryx/pull/744)).
 - **Using hardcoded shadow strings with only the color tokenized.** A shadow like `` `0 4px 12px ${colorVars['--color-shadow']}` `` is only half-themed — the offsets and blur are hardcoded. Use the full shadow token (e.g. `shadowVars['--shadow-menu']`) so the entire shadow is themeable ([#746](https://github.com/facebook/astryx/pull/746), [#670](https://github.com/facebook/astryx/pull/670)).
-- **Adding xdsThemeProps to composition wrappers.** If a component wraps other themed Astryx components (e.g. Tokenizer wraps Token, MoreMenuToggle wraps Button), adding xdsThemeProps to the wrapper creates specificity conflicts with the inner component's theming. Skip it and flag for review ([#749](https://github.com/facebook/astryx/pull/749), [#672](https://github.com/facebook/astryx/pull/672)).
-- **Visual props missing from xdsThemeProps.** A prop that selects between different StyleX style objects must be in the `xdsThemeProps` call, or themes can't target those states. Example: Banner's `status` prop drove `statusStyles[status]` (per-status background colors) but wasn't included in `xdsThemeProps('banner', {variant})` — themes couldn't override per-status backgrounds without a CSS custom property escape hatch. Fixed in [#808](https://github.com/facebook/astryx/pull/808) by adding `status` to the call: `xdsThemeProps('banner', {variant, status})`. The detection pattern: find `fooStyles[prop]` in any `stylex.props()` call and check if `prop` appears in the nearest `xdsThemeProps()` call on the same element or a parent wrapper.
+- **Adding themeProps to composition wrappers.** If a component wraps other themed Astryx components (e.g. Tokenizer wraps Token, MoreMenuToggle wraps Button), adding themeProps to the wrapper creates specificity conflicts with the inner component's theming. Skip it and flag for review ([#749](https://github.com/facebook/astryx/pull/749), [#672](https://github.com/facebook/astryx/pull/672)).
+- **Visual props missing from themeProps.** A prop that selects between different StyleX style objects must be in the `themeProps` call, or themes can't target those states. Example: Banner's `status` prop drove `statusStyles[status]` (per-status background colors) but wasn't included in `themeProps('banner', {variant})` — themes couldn't override per-status backgrounds without a CSS custom property escape hatch. Fixed in [#808](https://github.com/facebook/astryx/pull/808) by adding `status` to the call: `themeProps('banner', {variant, status})`. The detection pattern: find `fooStyles[prop]` in any `stylex.props()` call and check if `prop` appears in the nearest `themeProps()` call on the same element or a parent wrapper.
 
 ### 4. Sub-Element Targeting
 
-Visually distinct sub-elements within a component need their own `xdsThemeProps` so theme authors can target them directly. This is the equivalent of CSS `::part()` (which requires Shadow DOM and is not available to us).
+Visually distinct sub-elements within a component need their own `themeProps` so theme authors can target them directly. This is the equivalent of CSS `::part()` (which requires Shadow DOM and is not available to us).
 
-**A sub-element needs an `xdsThemeProps` when:**
+**A sub-element needs an `themeProps` when:**
 - It has its own color, background, or border distinct from the parent (e.g. a switch thumb, a radio dot, a progress bar fill)
 - It cannot be styled via a CSS descendant selector from the root class due to specificity or structural reasons
 
-**A sub-element does NOT need an `xdsThemeProps` when:**
+**A sub-element does NOT need an `themeProps` when:**
 - It is structural only (wrapper divs for layout, flex containers)
 - It is text content that inherits from the parent (labels, descriptions)
 - Its appearance is fully controlled by global tokens with no per-component override need
 
-**Standard: prefer `xdsThemeProps` targeting over component CSS vars.** Theme authors write plain CSS property overrides on class targets — no per-component token vocabulary to learn, no API surface to maintain, and components can refactor internals without breaking a token contract. State overrides use CSS pseudo-selectors on the targets (`:hover`, `:checked`, `[aria-selected]`), not state-specific vars.
+**Standard: prefer `themeProps` targeting over component CSS vars.** Theme authors write plain CSS property overrides on class targets — no per-component token vocabulary to learn, no API surface to maintain, and components can refactor internals without breaking a token contract. State overrides use CSS pseudo-selectors on the targets (`:hover`, `:checked`, `[aria-selected]`), not state-specific vars.
 
 **Reference — current sub-element targets:**
 
@@ -141,7 +141,7 @@ For each of the selected components:
 1. **Read the source files** — main component file, any sub-components, style definitions
 2. **Check CSS variable usage** — scan StyleX `stylex.create()` calls for hardcoded visual values
 3. **Check component reuse** — look for raw HTML elements that should be Astryx primitives
-4. **Check xdsThemeProps** — verify it's applied on the right element for all variants
+4. **Check themeProps** — verify it's applied on the right element for all variants
 
 ### Step 4: Report Findings
 

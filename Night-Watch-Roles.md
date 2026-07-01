@@ -129,7 +129,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 
 **Scope:**
 - Audit CSS variable usage (no hardcoded colors, shadows, spacing, radii, typography)
-- Verify xdsThemeProps placement, variant classNames, sub-element targeting
+- Verify themeProps placement, variant classNames, sub-element targeting
 - Check component reuse (Button for close buttons, Icon with registry, Divider)
 - Enforce prop naming (boolean `is`/`has`, callback `on{Verb}`, `start`/`end`)
 - Verify type/context naming (unprefixed `<Component>*`), component structure (displayName, file header, BaseProps)
@@ -266,7 +266,7 @@ This role primarily operates on internal infrastructure. Detailed instructions a
 
 ## Coordination
 
-PM, Reviewer, Vibe Test Runner, Vibe Test Debugger, Component Auditor, and Dependencies are assigned to Cindy's Navi. PM and Reviewer run once per night at 2am PST. Component Auditor runs at 3am PST. Vibe Test Runner runs at 4am PST and triggers the Vibe Test Debugger as its final step; a safety-net Debugger cron also runs at 7am PST (idempotent — it does nothing if the night's run issue is already closed). Dependencies runs weekly on Sundays at 6am PST. QA and Quartermaster run independently on DJ's Navi — QA focuses on PR health, Quartermaster on the import pipeline and ensuring @xds/core is consumable internally. Doc Reviewer runs on Joey's Navi with its own nightly schedule. Figma Librarian runs on Ernest's Navi once daily at 12pm PST (requires Mac + Figma MCP).
+PM, Reviewer, Vibe Test Runner, Vibe Test Debugger, Component Auditor, and Dependencies are assigned to Cindy's Navi. PM and Reviewer run once per night at 2am PST. Component Auditor runs at 3am PST. Vibe Test Runner runs at 4am PST and triggers the Vibe Test Debugger as its final step; a safety-net Debugger cron also runs at 7am PST (idempotent — it does nothing if the night's run issue is already closed). Dependencies runs weekly on Sundays at 6am PST. QA and Quartermaster run independently on DJ's Navi — QA focuses on PR health, Quartermaster on the import pipeline and ensuring @astryxdesign/core is consumable internally. Doc Reviewer runs on Joey's Navi with its own nightly schedule. Figma Librarian runs on Ernest's Navi once daily at 12pm PST (requires Mac + Figma MCP).
 
 ### Related Pages
 

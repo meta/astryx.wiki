@@ -178,8 +178,8 @@ which have internal logic to resolve StyleX styles. Native HTML
 elements have no such logic.
 
 Fix: Update the codemod to only transform JSX elements that are 
-known to support sx (elements starting with Astryx). Leave 
-{...stylex.props()} on native elements untouched.
+known to support sx (components imported from Astryx, which are 
+unprefixed). Leave {...stylex.props()} on native elements untouched.
 ```
 *Why it worked: Required understanding HOW StyleX type augmentation works. The CI error ("Property 'sx' does not exist on type...") doesn't explain WHY.*
 

@@ -42,7 +42,7 @@
 
 | Package | Extra Verification |
 |---------|-------------------|
-| vite | `pnpm --filter @xds/vibe-tests interactive --sample 1` |
+| vite | `pnpm --filter @astryxdesign/vibe-tests interactive --sample 1` |
 | vitest | Test suite itself is the verification |
 | esbuild | Build is the verification |
 | storybook | `pnpm storybook:build` |
@@ -78,10 +78,10 @@ These hard-won rules prevent build breakage from resolution side-effects:
 
 ## Git Workflow Notes
 
-- Worktree: `~/xds/worktrees/night-watch-YYYYMMDD`
+- Worktree: `~/astryx/worktrees/night-watch-YYYYMMDD`
 - Branch: `navi/chore/dependency-night-watch-YYYYMMDD`
 - Commits: `--no-verify` (husky pre-commit hooks hang in worktrees)
-- Push: use `git -C ~/xds/.bare push origin <branch>` (worktree path hangs due to fsmonitor)
+- Push: use `git -C ~/astryx/.bare push origin <branch>` (worktree path hangs due to fsmonitor)
 - PR creation: use `gh api` from a node with GitHub auth, not the MacBook CLI
 
 ## State

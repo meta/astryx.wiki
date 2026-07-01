@@ -5,7 +5,7 @@ Consolidated reference for Astryx component API conventions. This is a decision 
 For related decisions, see:
 - [[Why StyleX]] — Styling architecture rationale
 - [[Distribution]] — Packages, versioning, and how Astryx ships
-- [[Theming Infrastructure]] — CSS tokens, xdsThemeProps, variant maps, sub-element targeting
+- [[Theming Infrastructure]] — CSS tokens, themeProps, variant maps, sub-element targeting
 - [[Night Watch Component Auditor]] — Automated nightly enforcement of these conventions
 
 > ⚠️ **Keep in sync.** The [[Night Watch Component Auditor]] enforces these conventions automatically. When updating rules here, update the corresponding auditor check. When the auditor finds a gap not documented here, add it.
@@ -55,7 +55,7 @@ This also informs the [Composition vs Config](#composition-vs-config) section be
 | Type      | ✓        | `Input`, `Button` | The component's role                                                           |
 | Postfixes |          | `Item`, `Group`   | Compositional parts                                                            |
 
-Component names are unprefixed — `Button`, not `XDSButton`.
+Component names are unprefixed — `Button`, not `AstryxButton`.
 
 **Examples:** `Button`, `TextInput`, `Selector`, `CheckboxInput`, `VStack`
 
@@ -121,7 +121,7 @@ Public hooks use the `use` prefix and an unprefixed name:
 | `use<Name>` | Public API | `useCollapsible`, `usePopover`, `useTheme` |
 | `use<Name>` | Internal only | `useFocusTrap`, `useControllableState` |
 
-Hook names are unprefixed — `usePopover`, not `useXDSPopover`. Utility hooks that can be generally applied (e.g., `useGridFocus`, `useListFocus`) follow the same convention.
+Hook names are unprefixed — `usePopover`, not `useAstryxPopover`. Utility hooks that can be generally applied (e.g., `useGridFocus`, `useListFocus`) follow the same convention.
 
 ---
 
@@ -441,7 +441,7 @@ Components use `mergeProps()` internally to merge all three. Never spread `{...s
 ```tsx
 // ✅ All styling goes through mergeProps
 <div {...mergeProps(
-  xdsThemeProps('card'),
+  themeProps('card'),
   stylex.props(styles.base, xstyle),
   className,
   style,
@@ -466,7 +466,7 @@ interface Props {
 
 // xstyle merges inside stylex.props; className/style merge after
 <div {...mergeProps(
-  xdsThemeProps('component'),
+  themeProps('component'),
   stylex.props(styles.base, xstyle),
   className,
   style,
@@ -525,7 +525,7 @@ export function ClickableCard({
 
   return (
     <Card
-      className={classNameProp ? `${xdsThemeProps(...)} ${classNameProp}` : xdsThemeProps(...)}
+      className={classNameProp ? `${themeProps(...)} ${classNameProp}` : themeProps(...)}
       xstyle={[styles.internal, xstyleProp]}
       style={style}
       onMouseUp={handleMouseUp}
@@ -538,7 +538,7 @@ export function ClickableCard({
 export function ClickableCard({...props}: ClickableCardProps) {
   return (
     <Card
-      className={xdsThemeProps(...)}
+      className={themeProps(...)}
       xstyle={[styles.internal]}
       onClick={onClick}
       onMouseUp={onMouseUp}
@@ -672,7 +672,7 @@ defaultIsExpanded?: boolean;
 defaultHasSelection?: boolean;
 ```
 
-This follows React's convention (`defaultValue`, `defaultChecked`) while preserving Astryx's boolean prefix rules. The ESLint rule `@xds/boolean-prop-naming` enforces `defaultIs`/`defaultHas` prefixes.
+This follows React's convention (`defaultValue`, `defaultChecked`) while preserving Astryx's boolean prefix rules. The ESLint rule `@astryx/boolean-prop-naming` enforces `defaultIs`/`defaultHas` prefixes.
 
 ### Boolean-or-Config Props
 

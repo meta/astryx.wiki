@@ -118,7 +118,7 @@ See [[Contributing with AI Assistants]] for the full guide. The short version:
 
 **For designers**: themes give you full visual control via `defineTheme()`. Gap reports ("I tried to build X and couldn't") are the most valuable signal you can give. You don't need to write specs — your contribution is surfacing what's needed.
 
-**For AI-assisted workflows**: point your tool at [[API Conventions]] and the CLI (`npx xds component <Name>`). Don't let it skip the issue. Always `gh pr create --draft`.
+**For AI-assisted workflows**: point your tool at [[API Conventions]] and the CLI (`npx astryx component <Name>`). Don't let it skip the issue. Always `gh pr create --draft`.
 
 **Self-review AI output before requesting review.** Review your AI's work before opening a PR — the same way you'd review your own code. Read every line, verify component usage against the CLI, and make sure nothing was hallucinated.
 

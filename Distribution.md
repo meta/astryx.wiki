@@ -6,35 +6,34 @@ How Astryx packages are structured, built, versioned, and shipped. Covers the mo
 
 ## Packages
 
-Astryx is a pnpm workspaces monorepo. The published packages (all versioned together as a Changesets `fixed` group) are `@xds/core`, `@xds/cli`, `@xds/build`, and the public themes (`@xds/theme-default`, `@xds/theme-neutral`, `@xds/theme-butter`, `@xds/theme-chocolate`, `@xds/theme-daily`, `@xds/theme-gothic`, `@xds/theme-matcha`, `@xds/theme-stone`, `@xds/theme-y2k`):
+Astryx is a pnpm workspaces monorepo. The published packages (all versioned together as a Changesets `fixed` group) are `@astryxdesign/core`, `@astryxdesign/cli`, `@astryxdesign/build`, and the public themes (`@astryxdesign/theme-neutral`, `@astryxdesign/theme-butter`, `@astryxdesign/theme-chocolate`, `@astryxdesign/theme-gothic`, `@astryxdesign/theme-matcha`, `@astryxdesign/theme-stone`, `@astryxdesign/theme-y2k`):
 
 | Package | Purpose | Current Version |
 |---------|---------|-----------------|
-| `@xds/core` | Components, hooks, utilities, tokens, CSS | 0.0.15 |
-| `@xds/cli` | CLI tooling (`npx xds component`, `npx xds theme build`, etc.) | 0.0.15 |
-| `@xds/build` | Shared build tooling (tsup/StyleX config) | 0.0.15 |
-| `@xds/theme-default` | Default theme (ships with core) | 0.0.15 |
-| `@xds/theme-neutral` | Neutral theme variant | 0.0.15 |
-| `@xds/theme-*` | Additional published themes (butter, chocolate, daily, gothic, matcha, stone, y2k) | 0.0.15 |
+| `@astryxdesign/core` | Components, hooks, utilities, tokens, CSS | 0.1.1 |
+| `@astryxdesign/cli` | CLI tooling (`npx astryx component`, `npx astryx theme build`, etc.) | 0.1.1 |
+| `@astryxdesign/build` | Shared build tooling (tsup/StyleX config) | 0.1.1 |
+| `@astryxdesign/theme-neutral` | Default theme (ships with core) | 0.1.1 |
+| `@astryxdesign/theme-*` | Additional published themes (butter, chocolate, gothic, matcha, stone, y2k) | 0.1.1 |
 
-All published packages are versioned together — a single version bump applies to all. See the [[Release Process]] for the `fixed`-group mechanics. (`@xds/lab`, `@xds/vega`, and `@xds/theme-brutalist` are private and not published.)
+All published packages are versioned together — a single version bump applies to all. See the [[Release Process]] for the `fixed`-group mechanics. (`@astryxdesign/lab` and `@astryxdesign/vega` are private and not published.)
 
 ### Package Scopes
 
 ```
 packages/
-├── core/           → @xds/core
-├── cli/            → @xds/cli
+├── core/           → @astryxdesign/core
+├── cli/            → @astryxdesign/cli
 └── themes/
-    ├── default/    → @xds/theme-default
-    └── neutral/    → @xds/theme-neutral
+    ├── neutral/    → @astryxdesign/theme-neutral
+    └── butter/     → @astryxdesign/theme-butter
 ```
 
 ---
 
-## What Ships in @xds/core
+## What Ships in @astryxdesign/core
 
-`@xds/core` ships **both source and dist**. The `files` field includes `dist/`, `src/`, and `xds.md`:
+`@astryxdesign/core` ships **both source and dist**. The `files` field includes `dist/`, `src/`, and `astryx.md`:
 
 ### dist/ — Pre-compiled output
 
@@ -46,7 +45,7 @@ dist/
 ├── index.mjs         # ESM bundle  
 ├── index.d.ts        # CJS type declarations
 ├── index.d.mts       # ESM type declarations
-├── xds.css           # Pre-compiled StyleX → atomic CSS (@layer xds)
+├── astryx.css        # Pre-compiled StyleX → atomic CSS (@layer astryx-base)
 ├── index.css         # Component CSS (imported by JS)
 ├── Button/
 │   ├── index.js      # Per-component CJS entry
@@ -62,17 +61,17 @@ Each component is a separate entry point for tree-shaking:
 
 ```tsx
 // Barrel import (entire library)
-import { Button, Card } from '@xds/core';
+import { Button, Card } from '@astryxdesign/core';
 
 // Direct import (tree-shakeable)
-import { Button } from '@xds/core/Button';
+import { Button } from '@astryxdesign/core/Button';
 ```
 
 ### src/ — Source code
 
 Shipped for transparency and advanced use cases:
 
-- **Swizzle**: `npx xds swizzle Button` copies from `src/` so consumers get the real implementation
+- **Swizzle**: `npx astryx swizzle Button` copies from `src/` so consumers get the real implementation
 - **Source maps**: IDEs can jump to source for debugging
 - **StyleX consumers**: Apps that run StyleX in their own build can compile from source for optimal atomic dedup
 
@@ -80,13 +79,13 @@ Shipped for transparency and advanced use cases:
 
 | File | What it contains | When to import |
 |------|-----------------|----------------|
-| `@xds/core/xds.css` | All component styles, pre-compiled from StyleX, wrapped in `@layer xds` | Always — this is the main CSS entry point |
-| `@xds/core/reset.css` | Minimal CSS reset (box-sizing, margin reset) | Optional — if you don't have your own reset |
-| `@xds/core/typography.css` | Typography defaults (font stacks, base sizes) | Optional — if you want Astryx typography defaults |
+| `@astryxdesign/core/astryx.css` | All component styles, pre-compiled from StyleX, wrapped in `@layer astryx-base` | Always — this is the main CSS entry point |
+| `@astryxdesign/core/reset.css` | Minimal CSS reset (box-sizing, margin reset) | Optional — if you don't have your own reset |
+| `@astryxdesign/core/tailwind-theme.css` | Astryx tokens mapped to Tailwind theme variables | Optional — if you consume Astryx tokens from Tailwind |
 
-### xds.md
+### astryx.md
 
-A machine-readable summary of all components, props, and examples. Used by the CLI (`xds component --brief-all`) and AI assistants as context.
+A machine-readable summary of all components, props, and examples. Used by the CLI (`astryx component --brief-all`) and AI assistants as context.
 
 ---
 
@@ -96,24 +95,24 @@ A machine-readable summary of all components, props, and examples. Used by the C
 
 ```tsx
 // 1. Import CSS (once, in your app root)
-import '@xds/core/xds.css';
+import '@astryxdesign/core/astryx.css';
 
 // 2. Use components
-import { Button } from '@xds/core';
+import { Button } from '@astryxdesign/core';
 
 <Button variant="primary" className="mt-4">Save</Button>
 ```
 
 No Babel plugin. No PostCSS config. The CSS is pre-compiled — consumers just import the file.
 
-The `@layer xds` wrapper means consumer styles (Tailwind, CSS modules, plain CSS) naturally win over Astryx defaults in specificity, without needing `!important`.
+The `@layer astryx-base` wrapper means consumer styles (Tailwind, CSS modules, plain CSS) naturally win over Astryx defaults in specificity, without needing `!important`.
 
 ### With a theme
 
 ```tsx
-import '@xds/core/xds.css';
-import { Theme } from '@xds/core';
-import { neutral } from '@xds/theme-neutral';
+import '@astryxdesign/core/astryx.css';
+import { Theme } from '@astryxdesign/core';
+import { neutral } from '@astryxdesign/theme-neutral';
 
 <Theme theme={neutral}>
   <App />
@@ -131,7 +130,7 @@ Consumers who use StyleX in their own apps can compile Astryx from source for op
 stylexPlugin({
   include: [
     'src/**/*.{ts,tsx}',
-    'node_modules/@xds/core/src/**/*',  // Compile from source
+    'node_modules/@astryxdesign/core/src/**/*',  // Compile from source
   ],
 });
 ```
@@ -160,7 +159,7 @@ Stable class names enable:
 
 ## Theme Packages
 
-Theme packages (`@xds/theme-default`, `@xds/theme-neutral`) ship the same dual structure:
+Theme packages (`@astryxdesign/theme-neutral`, `@astryxdesign/theme-butter`) ship the same dual structure:
 
 ```
 dist/
@@ -172,17 +171,17 @@ src/
 └── index.ts       # Theme source
 ```
 
-Themes are JavaScript objects created with `defineTheme()`. They can optionally be pre-compiled to static CSS via `npx xds theme build` for zero-runtime theming.
+Themes are JavaScript objects created with `defineTheme()`. They can optionally be pre-compiled to static CSS via `npx astryx theme build` for zero-runtime theming.
 
 ---
 
 ## CLI Package
 
-`@xds/cli` ships executable scripts and templates:
+`@astryxdesign/cli` ships executable scripts and templates:
 
 ```
 bin/
-├── xds.mjs        # CLI entry point
+├── astryx.mjs     # CLI entry point
 src/
 ├── commands/       # Command implementations
 templates/
@@ -192,20 +191,20 @@ docs/
 ```
 
 Key commands:
-- `npx xds component <Name>` — View component docs
-- `npx xds component --brief-all` — All components in brief format (for AI context)
-- `npx xds theme build` — Pre-compile a theme to static CSS
-- `npx xds create-component <Name>` — Scaffold a new component
+- `npx astryx component <Name>` — View component docs
+- `npx astryx component --brief-all` — All components in brief format (for AI context)
+- `npx astryx theme build <file>` — Pre-compile a theme to static CSS
+- `npx astryx init` — Scaffold a new project
 
 ---
 
 ## Versioning
 
-All packages are versioned together on the same number. This keeps dependency alignment simple — if you're on `@xds/core@0.0.15`, you use `@xds/theme-default@0.0.15`.
+All packages are versioned together on the same number. This keeps dependency alignment simple — if you're on `@astryxdesign/core@0.1.1`, you use `@astryxdesign/theme-neutral@0.1.1`.
 
 ### Pre-1.0
 
-Current versions are `0.0.x`. Breaking changes can happen between patches during pre-1.0. The [[Release Process]] documents the full workflow: changesets, version bumps, build, publish, tag.
+Current versions are `0.1.x`. Breaking changes can happen between patches during pre-1.0. The [[Release Process]] documents the full workflow: changesets, version bumps, build, publish, tag.
 
 ### Registry
 
@@ -219,7 +218,7 @@ Packages are published to the registry. CI publishes automatically when a versio
 
 1. **TypeScript compilation** — tsup compiles `.tsx` → `.js` + `.mjs` + `.d.ts` + `.d.mts`
 2. **StyleX extraction** — StyleX plugin extracts all `stylex.create()` calls → atomic CSS
-3. **CSS bundling** — Extracted CSS is concatenated into `xds.css`, wrapped in `@layer xds`
+3. **CSS bundling** — Extracted CSS is concatenated into `astryx.css`, wrapped in `@layer astryx-base`
 4. **Per-component entries** — Each component directory gets its own entry point for tree-shaking
 
 The `sync-exports.js` script auto-generates `package.json` exports from the source directory structure. Manual export additions go in `STATIC_EXPORTS` in that script (otherwise they get clobbered on the next sync).

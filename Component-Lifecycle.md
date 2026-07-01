@@ -136,13 +136,13 @@ The [[Night Watch Component Auditor]] runs every night against all components. I
 ### What It Does
 
 - Audits 5 components per night (rotating queue)
-- Checks all 9 audit dimensions: tokens, xdsThemeProps, component reuse, prop naming, type naming, structure, input consistency, accessibility contracts, export hygiene
+- Checks all 9 audit dimensions: tokens, themeProps, component reuse, prop naming, type naming, structure, input consistency, accessibility contracts, export hygiene
 - Batches findings into a single PR per night
 - Drives the PR to green via the [PR Refinement Loop](#pr-refinement-loop)
 
 ### Why It Matters
 
-Components regress silently. A hardcoded color sneaks in. A new variant forgets `xdsThemeProps`. A refactor drops `displayName`. None of these break tests or CI — but they break the developer and theming contracts. The auditor catches drift before it compounds.
+Components regress silently. A hardcoded color sneaks in. A new variant forgets `themeProps`. A refactor drops `displayName`. None of these break tests or CI — but they break the developer and theming contracts. The auditor catches drift before it compounds.
 
 ### Growing the Auditor
 
@@ -168,8 +168,8 @@ A structured checklist posted on every PR as a review comment. It leaves a paper
 
 | Version | When to use | Items |
 |---|---|---|
-| **Full** (27 items) | New components | Composition, theming, icons, xdsThemeProps, wrapper divs, hover guards, elevation, spacing, shorthands, ARIA, useEffect smells, slot consistency, family alignment, naming, escape hatches, extraction, hooks, status states, stories, theming story, defaults, shared implementation, spec compliance, surface area, system integration, standalone extractions, local tests |
-| **Quick** (8 items) | Refactors and updates | Icons from registry, xdsThemeProps present, no wrapper divs, no CSS shorthands, ARIA still correct, tests pass, stories updated, popover background |
+| **Full** (27 items) | New components | Composition, theming, icons, themeProps, wrapper divs, hover guards, elevation, spacing, shorthands, ARIA, useEffect smells, slot consistency, family alignment, naming, escape hatches, extraction, hooks, status states, stories, theming story, defaults, shared implementation, spec compliance, surface area, system integration, standalone extractions, local tests |
+| **Quick** (8 items) | Refactors and updates | Icons from registry, themeProps present, no wrapper divs, no CSS shorthands, ARIA still correct, tests pass, stories updated, popover background |
 
 The full checklist is in [[Component Build Protocol]] Phase 10. Use it during both build (on the initial PR) and hardening (on fix PRs).
 

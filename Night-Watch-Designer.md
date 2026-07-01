@@ -233,7 +233,7 @@ curl -sL "<redirect-url>" -o screenshots.zip
 
 # 3. From Mac: push to gh-pages
 unzip screenshots.zip -d screenshots/
-cd ~/xds/worktrees/gh-pages-deploy
+cd ~/astryx/worktrees/gh-pages-deploy
 cp screenshots/*/*.png reports/{id}/screenshots/
 git add . && git commit -m "screenshots: {id}" && git push origin HEAD:gh-pages
 ```

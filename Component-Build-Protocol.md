@@ -99,7 +99,7 @@ After the PR is created, post a review using this checklist. This leaves a paper
 1. **Compose, don't rebuild** — any system components reimplemented as raw HTML?
 2. **Everything through theming/swizzle** — any raw `<button>`, `<hr>`, `<svg>`?
 3. **Icons from registry** — any hardcoded SVGs? Use `getIcon()` from `globalIconRegistry`.
-4. **xdsThemeProps on interactive roots** — every component root element that consumers might style via `@scope` needs `xdsThemeProps()` via `mergeProps`.
+4. **themeProps on interactive roots** — every component root element that consumers might style via `@scope` needs `themeProps()` via `mergeProps`.
 5. **No wrapper divs** — handlers/refs go on the interactive element itself (the button, the link), not a wrapping div. Extra DOM breaks flex layouts and complicates styling.
 6. **:hover guards** — all `:hover` in `@media (hover: hover)`?
 7. **Elevation tokens** — any raw `boxShadow` strings?
@@ -131,7 +131,7 @@ After the PR is created, post a review using this checklist. This leaves a paper
 When updating existing components (not building from scratch), use this lighter checklist:
 
 1. **Icons from registry** — replaced any hardcoded SVGs with `getIcon()`?
-2. **xdsThemeProps present** — new interactive elements have `xdsThemeProps()` via `mergeProps`?
+2. **themeProps present** — new interactive elements have `themeProps()` via `mergeProps`?
 3. **No wrapper divs** — handlers go directly on the interactive element?
 4. **No CSS shorthands** — explicit `flexGrow`/`flexShrink`/`flexBasis`, not `flex`?
 5. **ARIA still correct** — changing primitives (hooks, layers) may change ARIA attributes. Check tests.

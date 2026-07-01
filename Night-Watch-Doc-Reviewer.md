@@ -11,7 +11,7 @@
 Astryx docs serve three audiences simultaneously:
 
 1. **Humans** browsing Storybook or reading `.doc.mjs` files for API reference
-2. **LLMs** consuming CLI output (`xds component --brief`, `--compact`, `--lang zh`, `--lang dense`, and `xds hook`) for code generation
+2. **LLMs** consuming CLI output (`astryx component --brief`, `--compact`, `--lang zh`, `--lang dense`, and `astryx hook`) for code generation
 3. **Storybook autodocs** parsing JSDoc `@example` blocks for live previews
 
 The `.doc.mjs` files are type-checked by `tsc --checkJs` in CI — structural issues (wrong fields, missing required properties, bad types) are caught automatically. This role focuses on what the type checker *can't* catch: Storybook docblock formatting, prop documentation drift against source code, template metadata accuracy, and showcase/block completeness.
@@ -22,7 +22,7 @@ The `.doc.mjs` files are type-checked by `tsc --checkJs` in CI — structural is
 
 Component docs live in typed `.doc.mjs` files. Each component directory has a `{Name}.doc.mjs` that exports a `docs` constant typed as `ComponentDoc` (defined in `packages/core/src/docs-types.ts`).
 
-The CLI imports these directly with `import()` — no markdown parsing. Type checking runs via `tsc --checkJs` in CI (`pnpm --filter @xds/core typecheck:docs`), so structural validity is already enforced before merge.
+The CLI imports these directly with `import()` — no markdown parsing. Type checking runs via `tsc --checkJs` in CI (`pnpm --filter @astryxdesign/core typecheck:docs`), so structural validity is already enforced before merge.
 
 ### Template System (PR #1393+)
 
@@ -275,7 +275,7 @@ And this `.doc.mjs` entry:
 
 #### 5. Theming Section Accuracy
 
-Every component that calls `xdsThemeProps()` in its source should have a matching `theming` section in its `.doc.mjs`. The `theming` section documents the CSS class names and visual props that `defineTheme` can target via `@scope` selectors.
+Every component that calls `themeProps()` in its source should have a matching `theming` section in its `.doc.mjs`. The `theming` section documents the CSS class names and visual props that `defineTheme` can target via `@scope` selectors.
 
 **Format:**
 ```javascript
@@ -286,29 +286,29 @@ theming: {
 },
 ```
 
-- `className` — the stable CSS class name from `xdsThemeProps('button', ...)` → `astryx-button`
-- `visualProps` — the prop names passed as the second argument to `xdsThemeProps()` (the variant classes)
+- `className` — the stable CSS class name from `themeProps('button', ...)` → `astryx-button`
+- `visualProps` — the prop names passed as the second argument to `themeProps()` (the variant classes)
 
 **Audit steps:**
 
-1. Extract all `xdsThemeProps()` calls from source (excluding test files)
+1. Extract all `themeProps()` calls from source (excluding test files)
 2. Extract all `theming.targets` from `.doc.mjs` files
 3. Flag any mismatches:
-   - Component has `xdsThemeProps()` but no `theming` section in docs → **missing**
+   - Component has `themeProps()` but no `theming` section in docs → **missing**
    - `theming.targets` lists a className that doesn't exist in source → **stale**
-   - `visualProps` in docs don't match the props passed to `xdsThemeProps()` → **drift**
+   - `visualProps` in docs don't match the props passed to `themeProps()` → **drift**
 
 **Audit script:**
 ```bash
 python3 -c "
 import re, glob, os
 
-# Collect xdsThemeProps calls from source
+# Collect themeProps calls from source
 source_map = {}  # className -> set of visualProps
 for f in sorted(glob.glob('packages/core/src/**/*.tsx', recursive=True)):
     if '.test.' in f: continue
     with open(f) as fh:
-        for m in re.finditer(r\"xdsThemeProps\('([^']+)'(?:,\s*\{([^}]*)\})?\)\", fh.read()):
+        for m in re.finditer(r\"themeProps\('([^']+)'(?:,\s*\{([^}]*)\})?\)\", fh.read()):
             cn = m.group(1)
             if cn not in source_map: source_map[cn] = set()
             if m.group(2):
@@ -331,16 +331,16 @@ for cn in sorted(set(source_map) & set(doc_map)):
     if source_map[cn] != doc_map[cn]:
         print(f'DRIFT astryx-{cn}: source={sorted(source_map[cn])} docs={sorted(doc_map[cn])}')
 for cn in sorted(set(source_map) - set(doc_map)):
-    print(f'MISSING astryx-{cn}: has xdsThemeProps() but no theming doc')
+    print(f'MISSING astryx-{cn}: has themeProps() but no theming doc')
 for cn in sorted(set(doc_map) - set(source_map)):
-    print(f'STALE astryx-{cn}: in docs but no xdsThemeProps() in source')
+    print(f'STALE astryx-{cn}: in docs but no themeProps() in source')
 if not (set(source_map) - set(doc_map)) and not (set(doc_map) - set(source_map)):
     if all(source_map.get(cn, set()) == doc_map.get(cn, set()) for cn in source_map):
         print('All theming docs are in sync with source!')
 "
 ```
 
-**Fix:** Add or update the `theming` section. Derive targets directly from `xdsThemeProps()` calls — don't guess.
+**Fix:** Add or update the `theming` section. Derive targets directly from `themeProps()` calls — don't guess.
 
 #### 5b. CSS Property Documentation
 
@@ -399,10 +399,10 @@ A clean run prints nothing. A component with no `isShowcase: true` block has no 
 
 #### 7. Block Template `componentsUsed` Accuracy
 
-For each block `.tsx` file, parse the imports for `@xds/core/*` and compare against the `componentsUsed` array in the matching `.doc.mjs`. Flag mismatches:
+For each block `.tsx` file, parse the imports for `@astryxdesign/core/*` and compare against the `componentsUsed` array in the matching `.doc.mjs`. Flag mismatches:
 
-- Block imports `Button` from `@xds/core/Button` but doesn't list `'Button'` in `componentsUsed` → **missing**
-- `componentsUsed` lists `'Button'` but the block doesn't import from `@xds/core/Button` → **stale**
+- Block imports `Button` from `@astryxdesign/core/Button` but doesn't list `'Button'` in `componentsUsed` → **missing**
+- `componentsUsed` lists `'Button'` but the block doesn't import from `@astryxdesign/core/Button` → **stale**
 
 **Audit script:**
 ```bash
@@ -424,9 +424,9 @@ for doc_file in sorted(glob.glob(f'{blocks_dir}/**/*.doc.mjs', recursive=True)):
     if not m: continue
     documented = set(re.findall(r\"'(\w+)'\", m.group(1)))
 
-    # Extract @xds/core imports from tsx
+    # Extract @astryxdesign/core imports from tsx
     imported = set()
-    for im in re.finditer(r\"from\s+['\\\"]@xds/core/(\w+)['\\\"]\" , tsx_content):
+    for im in re.finditer(r\"from\s+['\\\"]@astryxdesign/core/(\w+)['\\\"]\" , tsx_content):
         imported.add(im.group(1))
 
     missing = imported - documented
@@ -639,12 +639,12 @@ for f in sorted(glob.glob('packages/cli/templates/blocks/**/*.doc.mjs', recursiv
 
 Astryx ships translated/compressed doc overlays alongside the English `docs` export in the same `.doc.mjs` file:
 
-- **`docsZh`** — Chinese Simplified translation. Served by `xds component <Name> --lang zh`.
-- **`docsDense`** — token-compressed English. Served by `xds component <Name> --lang dense`.
+- **`docsZh`** — Chinese Simplified translation. Served by `astryx component <Name> --lang zh`.
+- **`docsDense`** — token-compressed English. Served by `astryx component <Name> --lang dense`.
 
 Both are typed as `TranslationDoc` (components) or `HookTranslationDoc` (hooks) in `docs-types.ts`. The CLI loader (`packages/cli/src/lib/component-loader.mjs`, `mergeTranslation`) merges the overlay onto the English `docs` at render time. **When an overlay is missing or incomplete, the CLI silently falls back to English** — the user sees uncompressed/untranslated output with no error. This check exists to catch that silent fidelity loss the type checker can't see.
 
-> **Scope note:** This applies to **both components and hooks**, and to **theme docs** (`packages/core/src/theme/*.doc.mjs`, reached via `xds component <ThemeName>`). Hooks live at `packages/core/src/hooks/*.doc.mjs` and co-located `packages/core/src/<Comp>/use*.doc.mjs`.
+> **Scope note:** This applies to **both components and hooks**, and to **theme docs** (`packages/core/src/theme/*.doc.mjs`, reached via `astryx component <ThemeName>`). Hooks live at `packages/core/src/hooks/*.doc.mjs` and co-located `packages/core/src/<Comp>/use*.doc.mjs`.
 
 **What the loader actually merges** (anything else in an overlay is dead — flag it):
 
@@ -698,8 +698,8 @@ for(const[k,v]of Object.entries(I)){console.log(`## ${k}: ${v.length}`);v.forEac
 
 Also spot-check rendering after any fix — confirm the dense/zh output actually changed and the duplicate-`(required)` bug is absent:
 ```bash
-node packages/cli/bin/xds.mjs component Card --lang dense | head -20
-node packages/cli/bin/xds.mjs hook useFocusTrap --lang dense | sed -n '/Parameters/,/Returns/p'   # expect single **(required)**
+node packages/cli/bin/astryx.mjs component Card --lang dense | head -20
+node packages/cli/bin/astryx.mjs hook useFocusTrap --lang dense | sed -n '/Parameters/,/Returns/p'   # expect single **(required)**
 ```
 
 #### 14. Hooks Doc Quality
@@ -766,7 +766,7 @@ Group findings and create PRs. Each PR should be focused on one category of fix.
 | Storybook compat | `navi/docs/storybook-compat` | Fix ` ```tsx ` → ` ``` `, remove blank lines/comments/bare `>` from code blocks, consolidate multiple examples, add missing `@example` |
 | Common props | `navi/docs/common-props` | Add/standardize `xstyle`, `id`, `className`, `data-testid`, `style` prop docs |
 | Prop drift | `navi/docs/prop-docs-{component}` | Add undocumented props to `.doc.mjs` props arrays |
-| Theming sync | `navi/docs/theming-sync` | Add/fix `theming` sections to match `xdsThemeProps()` calls in source |
+| Theming sync | `navi/docs/theming-sync` | Add/fix `theming` sections to match `themeProps()` calls in source |
 | Block template metadata | `navi/docs/block-metadata` | Fix `componentsUsed` accuracy, missing `type` fields, aspect ratio issues, file pairing |
 | Hero showcase | `navi/docs/showcase` | Set `isShowcase: true` on the canonical hero block template for components missing one |
 | Import paths | `navi/docs/import-paths` | Fix incorrect relative import paths in template `.doc.mjs` files |
@@ -794,14 +794,14 @@ Group findings and create PRs. Each PR should be focused on one category of fix.
 3. Validate fixes:
    ```bash
    # Verify type checking passes
-   pnpm --filter @xds/core typecheck:docs
+   pnpm --filter @astryxdesign/core typecheck:docs
 
    # Verify block template types pass
    npx tsc --project packages/cli/tsconfig.template-docs.json --noEmit
 
    # Verify CLI renders correctly
-   node packages/cli/bin/xds.mjs component {Name} --brief
-   node packages/cli/bin/xds.mjs component {Name} --props
+   node packages/cli/bin/astryx.mjs component {Name} --brief
+   node packages/cli/bin/astryx.mjs component {Name} --props
 
    # Build to ensure no breakage
    pnpm build
@@ -820,7 +820,7 @@ Group findings and create PRs. Each PR should be focused on one category of fix.
    {summary of findings and fixes}
 
    ## Checklist
-   - [ ] \`pnpm --filter @xds/core typecheck:docs\` passes
+   - [ ] \`pnpm --filter @astryxdesign/core typecheck:docs\` passes
    - [ ] \`npx tsc --project packages/cli/tsconfig.template-docs.json --noEmit\` passes
    - [ ] CLI \`--brief\` output verified
    - [ ] CLI \`--props\` output verified

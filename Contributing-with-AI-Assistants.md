@@ -42,7 +42,7 @@ Themes are the visual layer of the system. They define what tokens resolve to �
 Themes are created with `defineTheme()` — a plain JavaScript API that takes a flat token map and produces CSS. No StyleX knowledge required, no build plugin needed.
 
 ```tsx
-import {defineTheme} from '@xds/core/theme';
+import {defineTheme} from '@astryxdesign/core/theme';
 
 const myTheme = defineTheme({
   name: 'my-brand',
@@ -68,7 +68,7 @@ What you can do in themes:
 - **Adjust token values** — Make the neutral grey darker, tighten the spacing scale, change the border radius curve. Just override the token in your `defineTheme()` call.
 - **Create new themes** — A denser theme for data-heavy tools, a warmer palette for consumer-facing surfaces, a high-contrast accessibility theme. Use `[light, dark]` tuples for automatic mode switching.
 - **Override component styles** — Use `components` to scope visual overrides to specific components (e.g., pill-shaped buttons, thicker card borders) without touching core.
-- **Pre-compile for production** — Run `npx xds build-theme` to generate a static CSS file. `Theme` detects built themes and skips runtime CSS generation.
+- **Pre-compile for production** — Run `npx astryx theme build <file>` to generate a static CSS file. `Theme` detects built themes and skips runtime CSS generation.
 
 #### Theme vs Core: Where does the change go?
 
@@ -90,7 +90,7 @@ Core components should have the least amount of visual opinion possible. Every v
 
 ### Lab Components (`packages/lab/src/`)
 
-Lab is a staging area for experimental components that aren't ready for `@xds/core`. It's the place to build and iterate on new component ideas without the full quality bar of core.
+Lab is a staging area for experimental components that aren't ready for `@astryxdesign/core`. It's the place to build and iterate on new component ideas without the full quality bar of core.
 
 - **Lower bar than core** — Components need to work and have basic props, but don't need full accessibility hardening, vibe testing, or spec compliance.
 - **Breakable** — APIs can change freely. Lab is explicitly high-risk. Don't depend on stability.
@@ -136,7 +136,7 @@ Astryx OSS is converging multiple internal design systems and will be the single
 | Codebase | What it tells you |
 |---|---|
 | **Internal design systems** | The original APIs, years of usage data. Which props are actually used at scale, which are dead weight. How the same concepts map across different API surfaces. |
-| **Astryx OSS** (`@xds/core`) | The canonical OSS API. What we've already decided, what's missing, what needs to change. Search via GitHub or locally. |
+| **Astryx OSS** (`@astryxdesign/core`) | The canonical OSS API. What we've already decided, what's missing, what needs to change. Search via GitHub or locally. |
 
 Before proposing a solution, research across these sources:
 
@@ -208,7 +208,7 @@ Closed. The real question was: should padding adjust at the button level (so all
 
 ### Putting things in the wrong place
 
-> "Add `@xds/data` entity schema package for typed mock data"
+> "Add `@astryxdesign/data` entity schema package for typed mock data"
 
 Closed. Mock data belongs colocated with the sandbox, not as a published package in `packages/`. Understanding the project structure matters: `packages/` is for shipped code, `apps/` is for development tooling. **Fix:** Check the [[System Architecture]] page to understand where things go.
 
@@ -246,7 +246,7 @@ If you're an AI assistant helping someone contribute to Astryx:
 
 8. **Self-review before requesting team review.** AI-authored contributions must be reviewed by the contributor before requesting maintainer review. This means:
    - Read every line of generated code — don't just check that it runs
-   - Verify component usage against `npx xds component <Name>`
+   - Verify component usage against `npx astryx component <Name>`
    - Confirm tokens, accessibility attributes, and prop values are real (not hallucinated)
    - Run the linter and tests locally
    - Check that the output matches the design brief, not just the prompt

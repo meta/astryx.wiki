@@ -58,4 +58,4 @@ These pages capture design explorations and forward-looking research that inform
 
 ---
 
-> **Note:** For component-specific documentation, see the `{Name}.doc.mjs` file in each component's directory under `packages/core/src/`. Run `xds component <Name>` to view formatted docs.
+> **Note:** For component-specific documentation, see the `{Name}.doc.mjs` file in each component's directory under `packages/core/src/`. Run `astryx component <Name>` to view formatted docs.
