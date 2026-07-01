@@ -79,7 +79,7 @@ The [[Night Watch Component Auditor]] runs these checks nightly. They can also b
 ### Checks
 
 1. **Token usage** — No hardcoded colors, shadows, spacing, radii, or typography. Semantic type scale tokens over raw text size tokens. Correct neutral gray token semantics.
-2. **xdsThemeProps** — Present on the correct element (the one with visual styles). Variant props included. Sub-elements targeted where visually distinct.
+2. **themeProps** — Present on the correct element (the one with visual styles). Variant props included. Sub-elements targeted where visually distinct.
 3. **Component reuse** — Close buttons use `Button`, dividers use `Divider`, icons use registry.
 4. **Prop naming** — Boolean `is`/`has` prefix. Callbacks `on{Verb}`. Uncontrolled defaults `default` prefix.
 5. **Type naming** — `<Component>Props`, `<Component>Variant`, `<Component>Context`.
@@ -234,7 +234,7 @@ Over time, the wiki specs stack up:
 | Wiki spec | Auditor checks |
 |---|---|
 | Token semantics (exists) | Gray token usage, type scale tokens |
-| xdsThemeProps rules (exists) | Placement, variant props, sub-elements |
+| themeProps rules (exists) | Placement, variant props, sub-elements |
 | **Motion** (future) | Which components animate, transition values, easing |
 | **Edge compensation** (future) | Optical padding adjustments, alignment rules |
 | **Density** (future) | Compact mode token values, minimum touch targets |
@@ -272,7 +272,7 @@ The long-term goal is to push Layers 1 and 2 toward full automation:
 | Check | Current | Target |
 |---|---|---|
 | Token usage | Night Watch auditor (nightly) | CI check on every PR |
-| xdsThemeProps | Night Watch auditor (nightly) | CI check on every PR |
+| themeProps | Night Watch auditor (nightly) | CI check on every PR |
 | Prop/type naming | Night Watch auditor (nightly) | ESLint rule |
 | State coverage | Manual checklist | Storybook interaction tests |
 | Visual regression | Manual checklist | Chromatic or Playwright VRT |

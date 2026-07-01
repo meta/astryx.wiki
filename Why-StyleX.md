@@ -14,7 +14,7 @@ StyleX gives the Astryx team compile-time enforcement, atomic CSS output, and th
 ┌──────────────────────────────────────────────────────────┐
 │  WHAT CONSUMERS SEE                                       │
 │                                                           │
-│  import '@xds/core/xds.css';                              │
+│  import '@astryxdesign/core/astryx.css';                              │
 │  <Button variant="primary" className="mt-4">Save</Button>  │
 │                                                           │
 │  • Pre-compiled CSS — no build plugin needed              │
@@ -73,7 +73,7 @@ export const colorTokens = stylex.defineVars({
 
 ### 4. Atomic CSS and Bundle Scaling
 
-StyleX deduplicates identical property-value pairs across the entire component library. The compiled `xds.css` output grows sublinearly — it plateaus as components reuse the same atomic styles. For a library with 90+ components, this keeps the CSS bundle small.
+StyleX deduplicates identical property-value pairs across the entire component library. The compiled `astryx.css` output grows sublinearly — it plateaus as components reuse the same atomic styles. For a library with 90+ components, this keeps the CSS bundle small.
 
 ### 5. Scoped Internal Theming
 
@@ -91,10 +91,10 @@ Astryx compiles all StyleX internally and ships a single CSS file:
 
 ```tsx
 // That's it — no Babel plugin, no PostCSS config
-import '@xds/core/xds.css';
+import '@astryxdesign/core/astryx.css';
 ```
 
-The CSS is wrapped in `@layer xds` so consumers can control specificity relative to their own styles.
+The CSS is wrapped in `@layer astryx-base` so consumers can control specificity relative to their own styles.
 
 ### className for Overrides
 
@@ -197,12 +197,12 @@ Tailwind has far more community components, templates, and tooling. For the Astr
 |---------|-------------|
 | Internal styling | StyleX — compile-time enforcement, atomic output, private internals |
 | Consumer styling | `className` — any library (Tailwind, CSS modules, plain CSS) |
-| Consumer build requirement | None — import `xds.css`, done |
+| Consumer build requirement | None — import `astryx.css`, done |
 | Theming | CSS custom properties via `defineTheme()` |
 | Component overrides | Stable class names + CSS selectors |
 | AI/LLM friendliness | Consumers use props + className (high fluency), not StyleX |
 | Token enforcement | Compile-time for authors, CSS custom properties for consumers |
-| Bundle strategy | Pre-compiled atomic CSS in `@layer xds` |
+| Bundle strategy | Pre-compiled atomic CSS in `@layer astryx-base` |
 
 StyleX is the right internal authoring tool because constraints are the product. Consumers get full freedom because that's what makes adoption frictionless. The two concerns are cleanly separated — what's good for system authors and what's good for system consumers don't have to be the same thing.
 

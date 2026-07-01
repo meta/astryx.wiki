@@ -1,6 +1,6 @@
 # Agent Init Prompt Vibe Testing
 
-A lightweight loop for testing and improving the Astryx agent init prompt — the block that `pnpm xds init` injects into CLAUDE.md, .cursorrules, and AGENTS.md via `generateCompressedIndex()`.
+A lightweight loop for testing and improving the Astryx agent init prompt — the block that `pnpm astryx init` injects into CLAUDE.md, .cursorrules, and AGENTS.md via `generateCompressedIndex()`.
 
 Give tasks, agents build UI using only that prompt + CLI access, an adversarial evaluator scores them, tweak the prompt, repeat until all agents score ≥95.
 
@@ -13,7 +13,7 @@ This is separate from the full [[Vibe Tests]] harness — no report pipeline, no
 Paste this into Cursor agent mode:
 
 ```
-Run a vibe test on the Astryx agent init prompt. Read /Users/joeyfarina/code/xds/vibe-test-runs/GUIDE.md and follow it exactly. Here are the tasks I want to test:
+Run a vibe test on the Astryx agent init prompt. Read /Users/joeyfarina/code/astryx/vibe-test-runs/GUIDE.md and follow it exactly. Here are the tasks I want to test:
 
 1. "Build a login page with email and password inputs, a remember me checkbox, and a sign in button"
 2. "Build a pricing page with 3 plan cards (Free, Pro, Enterprise) and a monthly/annual toggle"
@@ -40,12 +40,12 @@ for each task:
 ### Builder agents receive:
 - The exact output of `generateCompressedIndex()` (the init prompt being tested)
 - The task description
-- Shell access to run `pnpm xds component`, `pnpm xds template`, etc.
+- Shell access to run `pnpm astryx component`, `pnpm astryx template`, etc.
 - Instructions to return trajectory (what CLI commands they ran) + code
 
 ### Evaluator agent receives:
 - The 3 generated .tsx files
-- Shell access to verify every component/prop against `pnpm xds component <Name>`
+- Shell access to verify every component/prop against `pnpm astryx component <Name>`
 - A deduction-based scoring rubric (start at 100, lose points per issue)
 
 ### Scoring rubric (deduction-based, start at 100):
@@ -137,7 +137,7 @@ The session also found two design system gaps (not prompt-fixable):
 The complete step-by-step instructions (with exact prompt templates for builders and evaluators) are in the repo:
 
 ```
-/Users/joeyfarina/code/xds/vibe-test-runs/GUIDE.md
+/Users/joeyfarina/code/astryx/vibe-test-runs/GUIDE.md
 ```
 
 That file is what the Cursor agent reads when you use the quick start command. It contains:

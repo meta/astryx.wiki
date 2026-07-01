@@ -9,8 +9,8 @@ Astryx is a design system for building internal tools and products. It serves th
 A component library that ships pre-compiled CSS and typed React components. Consumers import a CSS file and use props — no build plugin needed, no styling library required. Internally, Astryx uses StyleX for authoring (see [[Why StyleX]]), but that's an implementation detail consumers don't interact with.
 
 ```tsx
-import '@xds/core/xds.css';
-import { Button, Stack, Card } from '@xds/core';
+import '@astryxdesign/core/astryx.css';
+import { Button, Stack, Card } from '@astryxdesign/core';
 
 <Stack gap="md">
   <Card>
@@ -90,7 +90,7 @@ const myTheme = defineTheme({
 
 Every component references tokens — when the theme changes them, all components respond automatically. Token values can be `[light, dark]` tuples for automatic mode switching via CSS `light-dark()`.
 
-Themes can be pre-compiled to static CSS with `npx xds theme build` for zero-runtime theming.
+Themes can be pre-compiled to static CSS with `npx astryx theme build` for zero-runtime theming.
 
 ### Theme component overrides (change specific component styles)
 
@@ -126,15 +126,15 @@ Every component renders stable, predictable class names (`astryx-button`, `astry
 <Button variant="primary" className="my-override">Save</Button>
 ```
 
-Consumers can use Tailwind, CSS modules, plain CSS — whatever they prefer. The pre-compiled CSS is wrapped in `@layer xds` so consumer styles naturally win in specificity.
+Consumers can use Tailwind, CSS modules, plain CSS — whatever they prefer. The pre-compiled CSS is wrapped in `@layer astryx-base` so consumer styles naturally win in specificity.
 
 ### Swizzle (eject and own the component source)
 
 When you need to change structure or behavior, swizzle ejects the full component source into your project:
 
 ```bash
-npx xds swizzle Button
-# → src/components/xds/Button/Button.tsx
+npx astryx swizzle Button
+# → src/components/astryx/Button/Button.tsx
 ```
 
 You get the real implementation. You own it. It doesn't auto-update.
@@ -147,7 +147,7 @@ You get the real implementation. You own it. It doesn't auto-update.
 | **Token overrides** | `defineTheme({ tokens })` | Colors, spacing, radii, typography | ✅ Always |
 | **Component overrides** | `defineTheme({ components })` | Per-component variant styles | ✅ Theme-scoped |
 | **CSS overrides** | `className` targeting stable classes | Anything CSS can reach | ⚠️ Manual |
-| **Swizzle** | `npx xds swizzle` | Full source, yours to own | ❌ Ejected |
+| **Swizzle** | `npx astryx swizzle` | Full source, yours to own | ❌ Ejected |
 
 ---
 
@@ -188,14 +188,14 @@ Astryx treats AI compatibility as a first-class architectural concern, not an af
 
 ### CLI as the LLM Interface
 
-The CLI (`npx xds`) is how AI assistants discover and learn components. Instead of bundling massive doc files into context, agents retrieve what they need on demand:
+The CLI (`npx astryx`) is how AI assistants discover and learn components. Instead of bundling massive doc files into context, agents retrieve what they need on demand:
 
 ```bash
-npx xds component --list              # All components by category
-npx xds component Button              # Full docs for Button
-npx xds component Button --compact    # Token-optimized for LLMs
-npx xds component --brief-all         # All components, ~250 chars each
-npx xds component Button --source     # Read the source code
+npx astryx component --list              # All components by category
+npx astryx component Button              # Full docs for Button
+npx astryx component Button --compact    # Token-optimized for LLMs
+npx astryx component --brief-all         # All components, ~250 chars each
+npx astryx component Button --source     # Read the source code
 ```
 
 The `agent-docs` command injects a compressed component index into project `AGENTS.md` / `CLAUDE.md` files, directing agents to use CLI retrieval rather than prior knowledge. This means agents discover components through browsing, not hallucination.
@@ -227,7 +227,7 @@ The component API is designed so that valid usage is easy and invalid usage is h
 | **No arbitrary styling values** | Can't generate off-token colors or spacing |
 | **Constrained composition** | Slots and children, not arbitrary nesting |
 
-The gap report system (`npx xds gap-report`) provides a structured way for agents (and humans) to report when the component library doesn't cover a use case — turning gaps into signals rather than hallucinations.
+The gap report system (`npx astryx gap-report`) provides a structured way for agents (and humans) to report when the component library doesn't cover a use case — turning gaps into signals rather than hallucinations.
 
 ---
 
@@ -235,10 +235,10 @@ The gap report system (`npx xds gap-report`) provides a structured way for agent
 
 | Package | Purpose |
 |---------|---------|
-| `@xds/core` | Components, hooks, utilities, tokens, pre-compiled CSS |
-| `@xds/cli` | CLI tooling (`xds component`, `xds theme build`, etc.) |
-| `@xds/theme-default` | Default theme |
-| `@xds/theme-neutral` | Neutral theme variant |
+| `@astryxdesign/core` | Components, hooks, utilities, tokens, pre-compiled CSS |
+| `@astryxdesign/cli` | CLI tooling (`astryx component`, `astryx theme build`, etc.) |
+| `@astryxdesign/theme-neutral` | Default theme (ships with core) |
+| `@astryxdesign/theme-butter` | Additional theme variant |
 
 All versioned together. See [[Distribution]] for what's in each bundle, the build pipeline, and consumer setup.
 

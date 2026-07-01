@@ -59,9 +59,9 @@ The Astryx docsite lives at [xds-sandbox.vercel.app](https://xds-sandbox.vercel.
 **URL pattern:** [`/packages/[name]`](https://xds-sandbox.vercel.app/packages/core)
 
 **What it shows:** Adapts based on package type:
-- **Component package** (`@xds/core`): heading + grouped component grid with preview cards
-- **Theme package** (`@xds/theme-*`): live theme preview with install steps
-- **Other** (`@xds/cli`): README rendered as markdown
+- **Component package** (`@astryxdesign/core`): heading + grouped component grid with preview cards
+- **Theme package** (`@astryxdesign/theme-*`): live theme preview with install steps
+- **Other** (`@astryxdesign/cli`): README rendered as markdown
 
 **Data source:** `packageRegistry`, `groupedComponentRegistry`, `themeRegistry`
 
@@ -255,7 +255,7 @@ The sidebar navigation is built in `DocsShell.tsx` from the generated registries
 | **Guide → Foundations** | `docsRegistry` | Topics with `category === 'foundations'`, "tokens" pinned first, rest alphabetical |
 | **Libraries** | `packageRegistry` | Non-theme packages, filtered to non-private + installed in docsite |
 | **Themes** | `packageRegistry` | Packages where name includes `theme-`, uses `displayName` |
-| **Components** | `groupedComponentRegistry` | Grouped items from `@xds/core` (see grouping logic below) |
+| **Components** | `groupedComponentRegistry` | Grouped items from `@astryxdesign/core` (see grouping logic below) |
 | **Utilities** | `groupedComponentRegistry` | Hooks/utilities separated from main component list |
 
 ### Component Grouping Logic

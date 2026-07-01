@@ -6,7 +6,7 @@
 
 **Source of truth documents:**
 - [[API Conventions]] — API rules (naming, structure, composition, a11y, exports)
-- [[Theming Infrastructure]] — Theming rules (tokens, xdsThemeProps, variant maps, sub-element targeting)
+- [[Theming Infrastructure]] — Theming rules (tokens, themeProps, variant maps, sub-element targeting)
 
 > ⚠️ **Keep in sync.** When updating conventions in those pages, update the corresponding check in this auditor. When the auditor finds a pattern not covered by those pages, add it there first, then update the check here.
 
@@ -14,7 +14,7 @@
 
 ## Why This Role Exists
 
-Component quality regresses silently. A hardcoded color, a missing xdsThemeProps, a boolean prop without `is` prefix, a missing `displayName` — these don't break tests or CI but they break the developer and theming contracts. This role catches the drift across all dimensions in a single pass per component.
+Component quality regresses silently. A hardcoded color, a missing themeProps, a boolean prop without `is` prefix, a missing `displayName` — these don't break tests or CI but they break the developer and theming contracts. This role catches the drift across all dimensions in a single pass per component.
 
 ---
 
@@ -81,7 +81,7 @@ Component-specific CSS custom properties must follow the naming convention:
 --[_]<component>[-<part>]-<property>
 ```
 
-- **`<component>`** — lowercase component name without Astryx prefix, matching `xdsThemeProps` output (e.g. `button`, `dropdown-menu`, `segmented-control`)
+- **`<component>`** — lowercase component name without Astryx prefix, matching `themeProps` output (e.g. `button`, `dropdown-menu`, `segmented-control`)
 - **`<part>`** (optional) — sub-element within the component (e.g. `composer` in `chat-composer`)
 - **`<property>`** — what the var controls (e.g. `radius`, `padding`, `opacity`)
 - **`--_` prefix** — private vars (managed by the derived expansion pipeline); public vars omit it
@@ -95,18 +95,18 @@ Component-specific CSS custom properties must follow the naming convention:
 - Public vars (no standard CSS property equivalent — e.g. `--button-press-scale`) must:
   - NOT use the `--_` prefix
   - NOT have `private: true`
-- Var names must use the component key from `xdsThemeProps`, not abbreviations or different names. For sub-elements, include the parent component name (e.g. `--_chat-composer-radius`, not `--_composer-radius`).
+- Var names must use the component key from `themeProps`, not abbreviations or different names. For sub-elements, include the parent component name (e.g. `--_chat-composer-radius`, not `--_composer-radius`).
 
 **Auto-fix:** Rename vars that don't match the convention. Update source files, doc files, and `derivedVarRegistry.ts` together.
 
-### 3. xdsThemeProps Application (Theming)
+### 3. themeProps Application (Theming)
 
-Every component and visual variant must apply `xdsThemeProps` on the correct DOM element so themes can target them.
+Every component and visual variant must apply `themeProps` on the correct DOM element so themes can target them.
 
 **Check for:**
-- The element receiving visual styles has the correct `xdsThemeProps` — **not always the root element.** The main visual styles (background, border-radius, shadow, typography) determine which element gets the className.
+- The element receiving visual styles has the correct `themeProps` — **not always the root element.** The main visual styles (background, border-radius, shadow, typography) determine which element gets the className.
 - Visual variants that need distinct theming get variant-specific classNames (e.g. `astryx-button-ghost`, `astryx-button-secondary`)
-- **Props that drive visual styles must be included in `xdsThemeProps`.** If a prop selects between different StyleX style objects (e.g. `statusStyles[status]`), that prop must appear in the `xdsThemeProps` call. Look for `fooStyles[prop]` in `stylex.props()` and verify `prop` is in the corresponding `xdsThemeProps()` call.
+- **Props that drive visual styles must be included in `themeProps`.** If a prop selects between different StyleX style objects (e.g. `statusStyles[status]`), that prop must appear in the `themeProps` call. Look for `fooStyles[prop]` in `stylex.props()` and verify `prop` is in the corresponding `themeProps()` call.
 - **Visual variation props must use the variant map pattern for extensibility.** When a prop drives visual styles (e.g. `status`, `color`, `variant`), the style lookup should use a variant map registered via `defineTheme`'s `variants` field — not a hardcoded `Record<KnownValue, StyleXStyles>`. This lets theme packages add new values (e.g. a custom Banner status) without modifying the component. The pattern:
   - Component declares a default variant map: `const statusStyles = { info: {...}, warning: {...}, error: {...} }`
   - Theme extends it via `defineTheme({ variants: { bannerStatus: { custom: {...} } } })`
@@ -114,13 +114,13 @@ Every component and visual variant must apply `xdsThemeProps` on the correct DOM
   - If a visual prop uses a hardcoded lookup that would break on unknown values, flag it for migration to the variant map pattern (#759)
 - Composed sub-components get their own component's className, not the parent's
 
-**Sub-element targeting:** Visually distinct sub-elements need their own `xdsThemeProps` when they have their own color, background, or border distinct from the parent (e.g. switch thumb, radio dot, progress bar fill). Structural-only wrappers do not.
+**Sub-element targeting:** Visually distinct sub-elements need their own `themeProps` when they have their own color, background, or border distinct from the parent (e.g. switch thumb, radio dot, progress bar fill). Structural-only wrappers do not.
 
 **Common mistakes from past audits:**
-- Placing xdsThemeProps on positioning wrapper instead of visual container (#749, #744)
+- Placing themeProps on positioning wrapper instead of visual container (#749, #744)
 - Hardcoded shadow strings with only color tokenized (#746, #670)
-- Adding xdsThemeProps to composition wrappers that wrap other themed Astryx components (#749, #672)
-- Visual props missing from xdsThemeProps call (#808)
+- Adding themeProps to composition wrappers that wrap other themed Astryx components (#749, #672)
+- Visual props missing from themeProps call (#808)
 - Hardcoded variant style maps that reject unknown theme values — use extensible variant map pattern (#759)
 
 ### 4. Component Reuse (Theming + API)
@@ -131,7 +131,7 @@ Components should compose from core primitives so theming cascades correctly and
 - Close buttons should use `Button` (ghost variant)
 - Dividers should use `Divider` for standalone structural elements. For repeated siblings, prefer `borderBlockEnd` with `colorVars['--color-border']` + `:last-child` suppression
 - Icons should use `Icon` with the registry — not inline SVGs
-- **Skip compositions that wrap other themed components** — adding xdsThemeProps to the wrapper creates specificity conflicts. Flag for human review instead.
+- **Skip compositions that wrap other themed components** — adding themeProps to the wrapper creates specificity conflicts. Flag for human review instead.
 
 ### 5. Prop Naming (API)
 
@@ -245,7 +245,7 @@ The auditor runs **two passes** per night with **separate PRs** to keep hardenin
 For each component, run **all** checks (sections 1-10 above) in a single pass:
 
 1. Read the source files — component, sub-components, types, styles, index.ts
-2. Check theming: CSS variables, xdsThemeProps, component reuse
+2. Check theming: CSS variables, themeProps, component reuse
 3. Check API: prop naming, type naming, structure, composition, input consistency, a11y, exports
 
 ### Step 4: Report Findings

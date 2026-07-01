@@ -42,10 +42,10 @@ This is the system's health check, not a design tool. For using vibe tests as a 
 
 | Target | What it uses | Docs provided |
 |--------|-------------|---------------|
-| **Astryx** | `@xds/core` components + StyleX | Auto-generated from source via CLI |
+| **Astryx** | `@astryxdesign/core` components + StyleX | Auto-generated from source via CLI |
 | **Baseline** | shadcn/ui + Tailwind CSS | `.baseline-docs/` |
 | **HTML** | Raw HTML + CSS | None (just HTML/CSS knowledge) |
-| **Astryx + Tailwind** | `@xds/core` + Tailwind (no StyleX) | `.generated/xds-tailwind-skill.md` |
+| **Astryx + Tailwind** | `@astryxdesign/core` + Tailwind (no StyleX) | `.generated/xds-tailwind-skill.md` |
 
 ---
 
@@ -68,7 +68,7 @@ This generates the skill doc from source, spawns parallel sub-agents, self-evalu
 cd internal/vibe-tests
 
 # 1. Run Astryx — note the iteration ID and prompt IDs
-pnpm interactive --target xds --persona naive --sample 10
+pnpm interactive --target astryx --persona naive --sample 10
 
 # 2. Run baseline with the SAME prompts (critical!)
 pnpm interactive --target baseline --persona naive --prompts <comma-separated-ids>

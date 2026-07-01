@@ -170,7 +170,7 @@ When the queue is empty (all components audited), clear `completedComponents` an
 ## Does NOT Do
 
 - Subjective API design decisions — only convention enforcement
-- Theme auditing (CSS variables, xdsThemeProps — that's Theme Auditor)
+- Theme auditing (CSS variables, themeProps — that's Theme Auditor)
 - Review PRs (that's Reviewer)
 - Fix CI (that's QA)
 - Triage issues (that's PM)

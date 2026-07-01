@@ -101,7 +101,7 @@ export const docs = {
 The `ComponentDoc` type is defined in `packages/core/src/docs-types.ts`. Run type checking with:
 
 ```bash
-pnpm --filter @xds/core typecheck:docs
+pnpm --filter @astryxdesign/core typecheck:docs
 ```
 
 This uses `tsc --checkJs` to validate all `.doc.mjs` files against the `ComponentDoc` type. CI runs this automatically.
@@ -357,7 +357,7 @@ export const MyComponent = forwardRef<HTMLDivElement, MyComponentProps>(
 
 ```tsx
 import * as stylex from '@stylexjs/stylex';
-import {colorTokens, radiusTokens} from '@xds/core';
+import {colorTokens, radiusTokens} from '@astryxdesign/core';
 
 const customStyles = stylex.create({
   highlight: {
@@ -599,30 +599,30 @@ Use transition tokens (`transitionTokens.fast`, `transitionTokens.normal`) for d
 
 If your component needs to escape container padding (like Table or Divider), read `--container-padding-inline` and/or `--container-padding-block` and apply negative margins. If your component creates a new container context, reset both variables for descendants. See [[Container Padding System]] for the full reference and patterns.
 
-### xdsThemeProps — Theme Targeting
+### themeProps — Theme Targeting
 
-Every component must apply `xdsThemeProps` so theme authors can target it via `defineTheme` component overrides. This is the **primary mechanism for per-component theming**.
+Every component must apply `themeProps` so theme authors can target it via `defineTheme` component overrides. This is the **primary mechanism for per-component theming**.
 
 ```tsx
-import {xdsThemeProps, mergeProps} from '../utils';
+import {themeProps, mergeProps} from '../utils';
 
 // On the element with visual styles (background, shadow, radius)
 <div
   {...mergeProps(
-    xdsThemeProps('card'),
+    themeProps('card'),
     stylex.props(styles.cardOuter),
   )}>
 ```
 
 **Key rules:**
-- `xdsThemeProps` goes on the **element with the visual styles** — not necessarily the root element. For layer-based components (Tooltip, HoverCard, Popover), it goes on the visual container, not the positioning wrapper.
-- Pass variant props for variant-specific targeting: `xdsThemeProps('button', {variant, size})`
-- Use `mergeProps` to combine `xdsThemeProps` with `stylex.props`
-- Do NOT add `xdsThemeProps` to composition wrappers that just wrap other themed Astryx components — it creates specificity conflicts
+- `themeProps` goes on the **element with the visual styles** — not necessarily the root element. For layer-based components (Tooltip, HoverCard, Popover), it goes on the visual container, not the positioning wrapper.
+- Pass variant props for variant-specific targeting: `themeProps('button', {variant, size})`
+- Use `mergeProps` to combine `themeProps` with `stylex.props`
+- Do NOT add `themeProps` to composition wrappers that just wrap other themed Astryx components — it creates specificity conflicts
 
 ### Sub-Element Targeting
 
-Visually distinct sub-elements within a component need their own `xdsThemeProps` so theme authors can target them independently.
+Visually distinct sub-elements within a component need their own `themeProps` so theme authors can target them independently.
 
 **Add a target when the sub-element:**
 - Has its own color, background, or border distinct from the parent
@@ -634,9 +634,9 @@ Visually distinct sub-elements within a component need their own `xdsThemeProps`
 - Has appearance fully controlled by global tokens
 
 ```tsx
-// Switch: track gets root xdsThemeProps, thumb gets sub-element target
-<div {...mergeProps(xdsThemeProps('switch'), stylex.props(styles.track))}>
-  <div {...mergeProps(xdsThemeProps('switch-thumb'), stylex.props(styles.thumb))} />
+// Switch: track gets root themeProps, thumb gets sub-element target
+<div {...mergeProps(themeProps('switch'), stylex.props(styles.track))}>
+  <div {...mergeProps(themeProps('switch-thumb'), stylex.props(styles.thumb))} />
 </div>
 ```
 
@@ -644,7 +644,7 @@ Visually distinct sub-elements within a component need their own `xdsThemeProps`
 
 ### Component CSS Vars (When Needed)
 
-Prefer `xdsThemeProps` targeting for most theming. Only expose a CSS custom property when:
+Prefer `themeProps` targeting for most theming. Only expose a CSS custom property when:
 - The value participates in a `calc()` expression (e.g. concentric radius)
 - Multiple sibling elements reference the same value
 
@@ -693,8 +693,8 @@ export type ButtonVariant = keyof ButtonVariantMap;
 Theme packages can then extend the map:
 
 ```ts
-// In @xds/theme-meta/types.ts
-declare module '@xds/core/Button' {
+// In @astryxdesign/theme-meta/types.ts
+declare module '@astryxdesign/core/Button' {
   interface ButtonVariantMap {
     'primary-muted': true;
     'primary-outline': true;
@@ -714,7 +714,7 @@ defineTheme({
 });
 ```
 
-Render `data-variant={variant}` on the element with `xdsThemeProps` so theme CSS can target custom variants.
+Render `data-variant={variant}` on the element with `themeProps` so theme CSS can target custom variants.
 
 ### Consuming Theme Overrides
 

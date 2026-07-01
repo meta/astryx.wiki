@@ -222,13 +222,13 @@ Animation customization follows the dual-path swizzle model (see [[Swizzle Ergon
 For timing/easing/type changes:
 
 ```bash
-npx xds customize motion --theme=corporate
+npx astryx customize motion --theme=corporate
 ```
 
 Generates `themes/corporate/motion.ts`:
 
 ```tsx
-import { extendTheme } from '@xds/core';
+import { extendTheme } from '@astryxdesign/core';
 
 export const corporateMotionTheme = extendTheme({
   motion: {
@@ -249,7 +249,7 @@ export const corporateMotionTheme = extendTheme({
 For completely custom animation behavior:
 
 ```bash
-npx xds swizzle Dialog
+npx astryx swizzle Dialog
 ```
 
 Full component source with animation implementation. Yours to modify.
@@ -404,7 +404,7 @@ We chose CSS/StyleX over Motion. Here's the detailed comparison:
 **StyleX animation example:**
 ```tsx
 import * as stylex from '@stylexjs/stylex';
-import { motionTokens } from '@xds/theme';
+import { motionTokens } from '@astryxdesign/theme';
 
 const styles = stylex.create({
   dialog: {
@@ -422,7 +422,7 @@ const styles = stylex.create({
 Ship `<Fade>`, `<Slide>`, `<Collapse>` as public components.
 
 ```tsx
-import { Fade } from '@xds/motion'
+import { Fade } from '@astryxdesign/motion'
 
 <Fade in={isOpen}>
   <Dialog>...</Dialog>
