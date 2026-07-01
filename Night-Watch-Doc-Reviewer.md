@@ -312,8 +312,14 @@ for f in sorted(glob.glob('packages/core/src/**/*.tsx', recursive=True)):
             cn = m.group(1)
             if cn not in source_map: source_map[cn] = set()
             if m.group(2):
-                for p in re.findall(r'(\w+)', m.group(2)):
-                    source_map[cn].add(p)
+                # Capture only the prop NAME (object key), not the value. Handles
+                # shorthand ({variant}), key:value ({size: resolvedSize}), and spreads.
+                for part in m.group(2).split(','):
+                    part = part.strip()
+                    if not part: continue
+                    key = part.split(':')[0].strip().lstrip('.').strip()
+                    if re.match(r'^\w+$', key):
+                        source_map[cn].add(key)
 
 # Collect theming targets from docs
 doc_map = {}  # className -> set of visualProps
@@ -572,7 +578,10 @@ import glob, re
 
 for f in sorted(glob.glob('packages/cli/templates/blocks/**/*.doc.mjs', recursive=True)):
     with open(f) as fh: content = fh.read()
-    m = re.search(r'aspectRatio:\s*([\d./-]+)', content)
+    # Match a bare number OR a ratio like `16 / 9` (with optional spaces). The old
+    # pattern [\d./-]+ stopped at the space in `16 / 9` and matched just `16`, which
+    # then tripped the >10 SUSPICIOUS branch on every widescreen block (271 false hits).
+    m = re.search(r'aspectRatio:\s*(\d+(?:\.\d+)?\s*/\s*\d+(?:\.\d+)?|-?\d+(?:\.\d+)?)', content)
     if not m:
         name = f.split('/')[-1].replace('.doc.mjs', '')
         print(f'MISSING aspectRatio: {name}')
