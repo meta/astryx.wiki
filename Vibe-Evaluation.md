@@ -45,7 +45,7 @@ This is the system's health check, not a design tool. For using vibe tests as a 
 | **Astryx** | `@astryxdesign/core` components + StyleX | Auto-generated from source via CLI |
 | **Baseline** | shadcn/ui + Tailwind CSS | `.baseline-docs/` |
 | **HTML** | Raw HTML + CSS | None (just HTML/CSS knowledge) |
-| **Astryx + Tailwind** | `@astryxdesign/core` + Tailwind (no StyleX) | `.generated/astryx-tailwind-skill.md` |
+| **Astryx + Tailwind** | `@astryxdesign/core` + Tailwind (no StyleX) | `.generated/xds-tailwind-skill.md` |
 
 ---
 
