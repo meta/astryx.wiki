@@ -1,6 +1,6 @@
 # Docsite Architecture
 
-The Astryx docsite lives at [xds-sandbox.vercel.app](https://xds-sandbox.vercel.app/) and is a Next.js 15 app that renders documentation from generated registries. All content originates from `.doc.mjs` files colocated with source code — there is no separate CMS or markdown content directory.
+The Astryx docsite lives at [astryx.atmeta.com](https://astryx.atmeta.com/) (the Vercel deployment at [xds-sandbox.vercel.app](https://xds-sandbox.vercel.app/) serves the same site) and is a Next.js 15 app that renders documentation from generated registries. All content originates from `.doc.mjs` files colocated with source code — there is no separate CMS or markdown content directory.
 
 ---
 
@@ -25,7 +25,7 @@ The Astryx docsite lives at [xds-sandbox.vercel.app](https://xds-sandbox.vercel.
 
 ### 1. Home / Overview
 
-**URL:** [`/`](https://xds-sandbox.vercel.app/)
+**URL:** [`/`](https://astryx.atmeta.com/)
 
 **What it shows:** Hero section, package grid (libraries + themes), and foundations card grid.
 
@@ -37,7 +37,7 @@ The Astryx docsite lives at [xds-sandbox.vercel.app](https://xds-sandbox.vercel.
 
 ### 2. Component Detail
 
-**URL pattern:** [`/components/[name]`](https://xds-sandbox.vercel.app/components/Button)
+**URL pattern:** [`/components/[name]`](https://astryx.atmeta.com/components/Button)
 
 **What it shows:** Two tabs — **Overview** (showcase preview, usage description, import path, best practices, examples) and **Playground** (interactive preview with live prop controls).
 
@@ -56,7 +56,7 @@ The Astryx docsite lives at [xds-sandbox.vercel.app](https://xds-sandbox.vercel.
 
 ### 3. Package Page
 
-**URL pattern:** [`/packages/[name]`](https://xds-sandbox.vercel.app/packages/core)
+**URL pattern:** [`/packages/[name]`](https://astryx.atmeta.com/packages/core)
 
 **What it shows:** Adapts based on package type:
 - **Component package** (`@astryxdesign/core`): heading + grouped component grid with preview cards
@@ -71,7 +71,7 @@ The Astryx docsite lives at [xds-sandbox.vercel.app](https://xds-sandbox.vercel.
 
 ### 4. Doc Topic (Guides & Foundations)
 
-**URL pattern:** [`/docs/[topic]`](https://xds-sandbox.vercel.app/docs/tokens)
+**URL pattern:** [`/docs/[topic]`](https://astryx.atmeta.com/docs/tokens)
 
 **What it shows:** Long-form reference documentation. Two rendering modes:
 - **Token topics** (color, elevation, motion, shape, spacing, typography, tokens): rendered via `TokensDocView` with live token tables
@@ -89,7 +89,7 @@ The Astryx docsite lives at [xds-sandbox.vercel.app](https://xds-sandbox.vercel.
 
 ### 5. Changelog
 
-**URL:** [`/changelog`](https://xds-sandbox.vercel.app/changelog)
+**URL:** [`/changelog`](https://astryx.atmeta.com/changelog)
 
 **What it shows:** Aggregated changelogs from all non-private packages, with component name cross-referencing for linking.
 
@@ -101,7 +101,7 @@ The Astryx docsite lives at [xds-sandbox.vercel.app](https://xds-sandbox.vercel.
 
 ### 6. Craft (Template Gallery)
 
-**URL:** [`/craft`](https://xds-sandbox.vercel.app/craft)
+**URL:** [`/craft`](https://astryx.atmeta.com/craft)
 
 **What it shows:** Tabbed gallery of templates, themes, and component showcases with hover-overlay cards.
 
@@ -135,7 +135,7 @@ The Astryx docsite lives at [xds-sandbox.vercel.app](https://xds-sandbox.vercel.
 
 ### 9. Playground
 
-**URL:** [`/playground`](https://xds-sandbox.vercel.app/playground)
+**URL:** [`/playground`](https://astryx.atmeta.com/playground)
 
 **What it shows:** Full-page Monaco code editor with live preview iframe. Users write TSX and see it rendered.
 
@@ -341,4 +341,4 @@ Tests live in `apps/docsite/src/__tests__/data-extraction.test.ts` and verify th
 
 ## Deployment
 
-The docsite deploys to Vercel at `xds-sandbox.vercel.app`. It uses Next.js static export (`generateStaticParams`) for component and doc pages. The build step runs `generate-data.mjs` automatically via `prebuild`.
+The docsite deploys to Vercel at `xds-sandbox.vercel.app` and is served canonically at `astryx.atmeta.com`. It uses Next.js static export (`generateStaticParams`) for component and doc pages. The build step runs `generate-data.mjs` automatically via `prebuild`.
