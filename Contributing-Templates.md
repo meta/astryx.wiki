@@ -487,14 +487,9 @@ Follow these steps whether you're adding images to a new template or replacing l
 
 **Step 1: Find the asset name.**
 
-- **Humans** — browse the full set by previewing any image at `https://lookaside.facebook.com/assets/astryx/{IMAGE_NAME}`.
-- **AI agents / CLI** — the browser UI requires internal auth. Use the CLI to list all available names:
-
-```bash
-meta assets.group list --set astryx --output=json | jq -r '.[].id'
-```
-
-- **Replacing a local path?** The local filename usually matches the group name (e.g., `/templates/light-working-vertical-1.png` → `light-working-vertical-1`). If it doesn't match (e.g., `login-sso-bg.jpg`), view the local image and browse the set to find the equivalent.
+- See the **[Template Assets](Template-Assets)** page for the full, categorized list of every image and video in the set, with direct preview links.
+- Or browse individual images by URL: `https://lookaside.facebook.com/assets/astryx/{IMAGE_NAME}.png`.
+- **Replacing a local path?** The local filename usually matches the asset name (e.g., `/templates/light-working-vertical-1.png` → `light-working-vertical-1`). If it doesn't match (e.g., `login-sso-bg.jpg`), view the local image and browse the set to find the equivalent.
 
 **Step 2: Get the image URL.**
 
@@ -504,20 +499,14 @@ Use the **permanent lookaside URL** — it never expires and requires no authent
 https://lookaside.facebook.com/assets/{set}/{asset}.{ext}
 ```
 
-For `astryx` images, the extension is usually `.jpg` or `.png`. Examples:
+For `astryx` images, the extension is `.png`. Examples:
 
 ```
-https://lookaside.facebook.com/assets/astryx/light-working-vertical-1.jpg
+https://lookaside.facebook.com/assets/astryx/light-working-vertical-1.png
 https://lookaside.facebook.com/assets/astryx/colorful-product-3.png
 ```
 
-> **⚠️ Do NOT use the signed CDN URLs** from `meta assets.file list` (the `https://scontent.xx.fbcdn.net/...?oh=...&oe=...` URLs). Those contain time-limited tokens that expire after a few days. The lookaside URLs are permanent.
-
-If you need to check the file extension for an asset, you can use:
-
-```bash
-meta assets.file list -s astryx -g light-working-vertical-1 --output=json | jq -r '.[].ext'
-```
+> **⚠️ Do NOT use signed CDN URLs** (the `https://scontent.xx.fbcdn.net/...?oh=...&oe=...` form that some tooling emits). Those contain time-limited tokens that expire after a few days. The lookaside URLs above are permanent.
 
 **Step 3: Add it to your template with a comment.**
 
