@@ -16,7 +16,7 @@ An AI could score 100/100 on all code dimensions and still produce a UI that use
 │                                                                │
 │  vibe-screenshots.yml → Playwright on ubuntu-latest            │
 │  Captures: {prompt}-{target}-{viewport}-{theme}.png            │
-│  Targets: xds, baseline, html                                  │
+│  Targets: astryx, baseline, html                               │
 │  Viewports: desktop (1280×800), mobile (375×812)               │
 │  Themes: light, dark                                           │
 │  Output: GHA artifact "vibe-test-screenshots" (Azure blob)     │
@@ -49,7 +49,7 @@ An AI could score 100/100 on all code dimensions and still produce a UI that use
 │  Rate limit: ~2s delay between calls                           │
 │                                                                │
 │  For each prompt with an ideal:                                │
-│    For each target (xds, baseline, html):                      │
+│    For each target (astryx, baseline, html):                   │
 │      1. Base64-encode ideal PNG + screenshot PNG                │
 │      2. Send both images + scoring prompt to Gemini             │
 │      3. Parse JSON response with 5 sub-signal scores           │
@@ -247,7 +247,7 @@ GitHub issue comments can embed images, but gh-pages URLs require auth. Use draf
 gh release create design-judge-{id} --title "Design Judge — {id}" --draft
 
 # Upload images
-gh release upload design-judge-{id} ideal-dd-2.png screenshot-dd-2-xds.png ...
+gh release upload design-judge-{id} ideal-dd-2.png screenshot-dd-2-astryx.png ...
 
 # Reference in issue comment markdown
 ![dd-2 ideal](https://github.com/facebook/astryx/releases/download/design-judge-{id}/ideal-dd-2.png)
