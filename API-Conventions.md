@@ -617,6 +617,41 @@ All input components that represent a form field implement a standard set of pro
 | `status`       | `{type, message?}` | -       | Inputs with validation     | Error/warning/success state        |
 | `labelTooltip` | `string`           | -       | Inputs needing explanation | Tooltip on info icon next to label |
 | `startIcon`    | `IconType`      | -       | Inputs with icon support   | Icon at start of input             |
+| `disabledMessage` | `string`        | -       | Disableable inputs         | Explains *why* the input is disabled; shows a tooltip on hover and keyboard focus. See [Explaining a disabled input](#explaining-a-disabled-input) |
+
+### Explaining a disabled input
+
+A disabled control with no explanation is a dead end — the user can see they can't proceed, but not why or what to do about it. The instinct is to wrap the control in `Tooltip`:
+
+```tsx
+// ❌ Silently fails — a disabled control emits no pointer events,
+// so the Tooltip wrapper never receives the hover it needs.
+<Tooltip content="You need the Editor role to change this">
+  <Selector label="Owner" options={owners} isDisabled />
+</Tooltip>
+```
+
+This type-checks, renders, and does nothing. Use `disabledMessage` instead — the input owns the tooltip and handles the disabled-element event problem internally:
+
+```tsx
+// ✅ The input renders its own tooltip on the trigger.
+<Selector
+  label="Owner"
+  options={owners}
+  isDisabled
+  disabledMessage="You need the Editor role to change this"
+/>
+```
+
+**Rules for the pattern:**
+
+- `disabledMessage` only shows when `isDisabled` is also `true`. On its own it renders nothing.
+- With no `disabledMessage`, disabled behavior is unchanged (native `disabled` attribute, not focusable — see [Disabled vs Busy](#disabled-vs-busy)).
+- Compose the existing tooltip system (`useTooltip`) — never rebuild it or wrap the control in extra DOM. Attach the tooltip's anchor/interaction ref to the trigger container that already exists in the input's anatomy.
+- If the component also has a `tooltip` prop and is disabled, combine both in the tooltip display (the disabled reason plus the tooltip text) rather than letting one replace the other.
+- Keep the message a short explanation of the *reason* ("You need the Editor role to change this"), not an instruction to click something that can't be clicked.
+
+Reference implementation: `Selector` / `MultiSelector`.
 
 ### Size Variants
 
@@ -824,7 +859,7 @@ const handleClick = e => {
 | Description       | `aria-describedby` linking to description element     |
 | Required state    | `aria-required="true"` when `isRequired`              |
 | Invalid state     | `aria-invalid="true"` when `status.type === 'error'`  |
-| Disabled state    | Native `disabled` attribute (correct semantics)       |
+| Disabled state    | Native `disabled` attribute (correct semantics). Exception: with `disabledMessage`, the trigger keeps focusability via `aria-disabled="true"` so the reason is discoverable — activation stays blocked |
 | Busy state        | `aria-busy="true"` during async operations            |
 | Icon-only buttons | `label` used as `aria-label` when no visible text     |
 
@@ -836,6 +871,8 @@ const handleClick = e => {
 | `isBusy`     | Guarded in handler | Kept  | ✗                | Reduced opacity, spinner (buttons), `aria-busy` |
 
 **Key rule:** Neither inputs nor buttons use native `disabled` for busy state. Busy is visual-only (`aria-busy`, `aria-disabled`, opacity). Buttons guard against re-triggering in the click handler. This prevents focus loss during async operations.
+
+**Disabled with a reason:** When `disabledMessage` is set alongside `isDisabled`, the trigger drops the native `disabled` attribute and uses `aria-disabled="true"` with `tabIndex={0}` so keyboard and AT users can focus it and discover the reason (linked via `aria-describedby`). Activation stays blocked by the component's existing `isDisabled` guards — `aria-disabled` communicates the state without letting the interaction through. Without `disabledMessage`, disabled inputs use the native `disabled` attribute and are not focusable (the row above).
 
 ### Focus Preservation
 
