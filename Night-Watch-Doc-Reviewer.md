@@ -742,6 +742,8 @@ This is a *prose* check. It applies to natural-language strings only, never to c
 
 **Meaning is sacred.** Only remove filler and normalize typography; never delete information, never reword a technical claim, never fabricate. If cutting a word changes the meaning, leave it. Regex is for *detection only*; every fix is a judgment call made by reading the sentence.
 
+**Escape sequences count.** A tell authored as a JS escape (`\u2014`, `\u2013`, `\u2018`/`\u2019`, `\u201c`/`\u201d`, `\u2026`) is the same tell as the raw character: it decodes to an em/en dash, curly quote, or ellipsis and reaches rendered output. Fix these too. When you do, prefer replacing the escape with the correct plain character directly (`\u2014` for an aside becomes `; ` or `, ` or `: `; `\u2026` becomes `...`; `\u2019` becomes a straight `'`, escaped as `\'` inside a single-quoted string). The same exemptions below apply (`\u2014\u2014` is CJK, numeric-range en dashes are fine).
+
 **Triage before fixing. These are NOT slop:**
 - API/domain identifiers that happen to match a buzzword: `isShowcase`, `showcase` blocks/registry, the `'elevated'` prop value/token, "test harness", "flexible" when it describes flexbox behavior, "first-class" when it means genuine first-class support, "scroll lock". Match the whole word in *prose*, then confirm it isn't a real term.
 - Numeric/identifier ranges with dashes (`h1–h6`, `6–8`, `0–2`).
@@ -749,8 +751,15 @@ This is a *prose* check. It applies to natural-language strings only, never to c
 
 ```bash
 # Detection helper (DETECTION ONLY; then read each hit and judge):
-# Typographic tells outside code:
+# Typographic tells outside code (raw Unicode chars):
 grep -rnP '[\x{2014}\x{2013}\x{2018}\x{2019}\x{201c}\x{201d}\x{2026}]' packages apps internal \
+  --include='*.doc.mjs' --include='*.md' | grep -v node_modules
+# ALSO catch the SAME tells authored as JS escape sequences. A byte/char scan
+# misses these, but they decode to em/en dash, curly quotes, and ellipsis at
+# runtime and reach rendered CLI/docs output just the same. Scan for the escapes
+# too (\u2014 em, \u2013 en, \u2018/\u2019 curly single, \u201c/\u201d curly
+# double, \u2026 ellipsis); \u2014\u2014 is CJK double, exempt.
+grep -rnP '\\u201[89cd]|\\u2013|\\u2014|\\u2026' packages apps internal \
   --include='*.doc.mjs' --include='*.md' | grep -v node_modules
 # Vocab/filler (case-insensitive, word-boundary), e.g.:
 grep -rniE '\b(seamless(ly)?|leverage|utilize|robust|delve|effortless(ly)?|plethora|myriad|cutting[- ]edge|game[- ]chang(er|ing))\b' \
