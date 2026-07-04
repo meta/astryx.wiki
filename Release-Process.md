@@ -156,7 +156,34 @@ pnpm test --run packages/cli/src/codemods/
 
 ## Step 3: Version Bump
 
-Once all PRs are merged and codemods are ready:
+### Verify attribution coverage (before you bump)
+
+Contributors are credited from the `@handle` lines in changesets, and the version bump **consumes and deletes** those changesets — so any published change without a changeset (or with a missing/wrong `@handle`) is silently uncredited in the CHANGELOG forever. Before running the bump, confirm the pending changesets account for **every** published change and credit the right people.
+
+1. **List what merged since the last release** and what's staged to be credited:
+   ```bash
+   git log vPREV..origin/main --oneline    # everything landing in this release
+   ls .changeset/*.md                      # the changesets that will be consumed
+   ```
+2. **Reconcile the two.** Every merged PR that changes published package behavior (see the "When to create a changeset" table — new component/feature/fix/perf/breaking) must be represented by a changeset. Changes that legitimately need none (docs-only, tests-only, ignored/private packages) can be skipped.
+3. **Check attribution.** Each qualifying changeset must carry a correct `@handle` contributor line (space-separated for multiple authors). Watch for old-format changesets that predate the convention, squashed PRs that folded in co-authors, and community contributions where the author isn't the merger.
+
+**If anything is missing or miscredited, fix the changeset first — via a PR, before you bump:**
+
+```bash
+git checkout -b docs/changeset-attribution-<pr>
+# add a missing changeset, or edit an existing one to add/correct the @handle line
+pnpm check:changesets     # CI backstop: rejects a missing category/contributor
+git commit -am "docs: credit contributor(s) for #<pr>"
+gh pr create --title "docs: fix changeset attribution for v<X.X.X>" \
+  --body "Add/correct changeset attribution so v<X.X.X> credits all contributors."
+```
+
+Merge that PR **before** running `pnpm version-packages` so the bump consumes the corrected changesets. (If a bad changeset is only caught after the bump, you can still add the `@handle` to the generated `#### Contributors` list by hand — see *Contributors (automatic)* above — but fixing it at the changeset stage is cleaner and keeps CHANGELOG and credit in sync.)
+
+### Run the bump
+
+Once all PRs are merged, attribution is verified, and codemods are ready:
 
 ```bash
 pnpm version-packages
@@ -281,9 +308,11 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    workflow publishes to npm but does **not** open a GitHub Release — this is a
    manual step. The
    release notes are compiled from the per-package `CHANGELOG.md` entries for
-   the version just shipped, grouped by package (Breaking Changes → New
-   Features → Fixes → Documentation → Other), plus the contributor list and a
-   compare link.
+   the version just shipped, grouped by package in the same canonical category
+   order the formatter uses (Breaking Changes → New Components → New Features →
+   Fixes → Performance → Documentation → Other Changes — see
+   [CHANGELOG formatting](#changelog-formatting-automatic)), plus the contributor
+   list and a compare link.
 
    ```bash
    # Pull the version's section out of each package CHANGELOG into one file
@@ -343,13 +372,15 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
 
 ---
 
-## Step 6: Internal Sync
+## Step 6: Sync Downstream Consumers
 
-After the stable release is published to public npm, internal consumers need to be updated. This involves updating shared libraries in the internal monorepo and submitting a diff.
+After the stable release is published to public npm, downstream consumers need to be
+updated to the new version. Maintainers who mirror Astryx into a downstream project
+bump their pinned version there as part of their own process.
 
 ### How this enables the update loop
 
-Once the internal sync lands:
+Once a consumer is on the new version:
 1. When an AI agent runs `astryx component <Name>`, the CLI reads `LATEST_VERSION` via the `astryx.versionFile` config
 2. If the installed version is older, the CLI prints an upgrade nudge
 3. The user decides when to upgrade — the agent won't upgrade automatically
@@ -358,7 +389,7 @@ Once the internal sync lands:
 
 ## Step 7: Release Announcement
 
-Post a release announcement to the **Astryx Open Source** Workplace group and GChat space (`spaces/AAQAmz6AQ8Y`).
+Announce the release to the Astryx community wherever consumers follow along.
 
 Write every line item from the **builder's perspective** — how they experience the change in their product or dev workflow.
 
@@ -409,6 +440,7 @@ Both stable and canary publishes attach **provenance** — a signed, cryptograph
 
 ## Pre-Release Checklist
 
+- [ ] Attribution coverage verified: pending changesets account for every published change since `vPREV`, each with a correct `@handle` (missing/incorrect ones fixed via PR before the bump)
 - [ ] All breaking changes have codemods with tests
 - [ ] CHANGELOGs follow the standard format
 - [ ] All packages at the same version number
