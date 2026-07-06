@@ -471,6 +471,43 @@ gh api repos/facebook/astryx/milestones/$NUM --jq '"\(.title): open=\(.open_issu
 
 ---
 
+## 6. Quarterly Milestone — Major Features & Library Updates
+
+Separate from the per-version `X.Y.Z` milestones in section 5, there is one **quarterly milestone** (e.g. `Q3 2026`) that tracks the half's **major feature and library updates** — the big, roadmap-level lines of work, not fixes or docs. It answers "what are the significant things landing this half?" at a glance.
+
+This is a lightweight weekly (not hourly) pass. Its whole job is to keep the quarterly milestone reflecting reality.
+
+### Core principle
+
+**Every major feature or library update is represented by a single master (tracker) issue on the quarterly milestone.** Small issues — bugs, individual enhancements, proposals — are **linked inside the relevant master** but are **NOT** added to the milestone themselves. The milestone stays a clean, one-line-per-theme roadmap; the detail lives in each master's checklist.
+
+What qualifies for the quarterly milestone:
+
+- ✅ A new library/package (e.g. charts, a code library), a new component *family* or major surface (e.g. chat components), or a cross-cutting capability (e.g. i18n & RTL, Windows dev support, a community-managed content space).
+- ❌ Individual bug fixes, single small enhancements, doc/story-only work, one-off nits. These belong **linked in a master**, never on the milestone directly.
+
+### 6a. Keep masters current
+
+Once per week (and whenever a major theme clearly emerges), reconcile the quarterly milestone:
+
+```bash
+# What's on the quarterly milestone now
+gh issue list --repo facebook/astryx --milestone "Q3 2026" --state all --limit 50 \
+  --json number,title,state --jq '.[] | "#\(.number) [\(.state)] \(.title)"'
+```
+
+- **New major theme with no master?** File a master (tracker) issue: problem-first body, a `Scope (on this milestone)` checklist of the sub-issues, and a `Related bugs (linked, not on the milestone)` section. Add it to the milestone. Title it `[Tracker] <theme> — <short scope>`.
+- **Small issue that belongs to an existing theme?** Reference it from that master's checklist (a mention auto-creates the backlink). Do **not** add it to the milestone.
+- **A small/bug/doc issue landed on the milestone by mistake?** Remove it (`gh api -X DELETE` the milestone field is not supported; PATCH it off with `-F milestone=` empty via the REST API, or reassign). Keep the milestone to masters only.
+
+### 6b. Delegate theme decisions to the team
+
+Deciding *what counts as a major theme* is a human/roadmap call, not something PM should invent autonomously. When unsure whether something rises to a milestone master, leave it off and surface it — don't manufacture masters. The team owns the roadmap; PM keeps the milestone tidy and asks when a new master might be warranted.
+
+> Same public-surface rules as section 5: master issue bodies and milestone descriptions are public — no internal refs, no AI attribution.
+
+---
+
 ## State
 
 Track state in `memory/xds-night-watch-state.json`:
