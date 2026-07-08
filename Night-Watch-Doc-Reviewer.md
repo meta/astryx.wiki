@@ -288,6 +288,7 @@ theming: {
 
 - `className` — the stable CSS class name from `themeProps('button', ...)` → `astryx-button`
 - `visualProps` — the prop names passed as the second argument to `themeProps()` (the variant classes)
+- `states` — an ALTERNATIVE to `visualProps` on a target: state-based selector names (e.g. `selected`, `disabled`, `today`, `in-range`) rather than variant props. A target may carry `visualProps` OR `states`. A `states`-only target is a valid, intentional theme surface and must NOT be flagged as a `visualProps` drift; the audit tracks the two separately.
 
 **Audit steps:**
 
@@ -321,28 +322,39 @@ for f in sorted(glob.glob('packages/core/src/**/*.tsx', recursive=True)):
                     if re.match(r'^\w+$', key):
                         source_map[cn].add(key)
 
-# Collect theming targets from docs
-doc_map = {}  # className -> set of visualProps
+# Collect theming targets from docs. Targets are objects that may span multiple
+# lines and expose EITHER visualProps (variant props) OR states (state selectors
+# like selected/disabled/today) — both are valid theme surfaces. A states-only
+# target is intentional and must NOT be flagged as a visualProps drift.
+doc_map = {}     # className -> set of visualProps
+doc_states = {}  # className -> set of state names (tracked separately)
 for f in sorted(glob.glob('packages/core/src/*/*.doc.mjs')):
     with open(f) as fh: content = fh.read()
-    for m in re.finditer(r\"className:\s*'astryx-([^']+)',\s*visualProps:\s*\[([^\]]*)\]\", content):
-        cn = m.group(1)
-        doc_map[cn] = set(re.findall(r\"'(\w+)'\", m.group(2)))
-    for m in re.finditer(r\"className:\s*'astryx-([^']+)'\", content):
-        cn = m.group(1)
-        if cn not in doc_map: doc_map[cn] = set()
+    # Match each target OBJECT containing a className (non-greedy, DOTALL for multiline)
+    for tm in re.finditer(r\"\{[^{}]*?className:\s*'astryx-([^']+)'[^{}]*?\}\", content, re.S):
+        cn = tm.group(1); block = tm.group(0)
+        doc_map.setdefault(cn, set())
+        vp = re.search(r\"visualProps:\s*\[([^\]]*)\]\", block, re.S)
+        if vp:
+            doc_map[cn] |= set(re.findall(r\"'(\w+)'\", vp.group(1)))
+        st = re.search(r\"states:\s*\[([^\]]*)\]\", block, re.S)
+        if st:
+            doc_states[cn] = doc_states.get(cn, set()) | set(re.findall(r\"'[\w-]+'\", st.group(1)))
 
-# Compare
+# Compare (visualProps only; states-only targets are a separate, intentional surface)
 for cn in sorted(set(source_map) & set(doc_map)):
+    # target documents states but no visualProps -> state selector surface, not a drift
+    if cn in doc_states and not doc_map[cn]:
+        continue
     if source_map[cn] != doc_map[cn]:
         print(f'DRIFT astryx-{cn}: source={sorted(source_map[cn])} docs={sorted(doc_map[cn])}')
 for cn in sorted(set(source_map) - set(doc_map)):
     print(f'MISSING astryx-{cn}: has themeProps() but no theming doc')
 for cn in sorted(set(doc_map) - set(source_map)):
     print(f'STALE astryx-{cn}: in docs but no themeProps() in source')
-if not (set(source_map) - set(doc_map)) and not (set(doc_map) - set(source_map)):
-    if all(source_map.get(cn, set()) == doc_map.get(cn, set()) for cn in source_map):
-        print('All theming docs are in sync with source!')
+if all(source_map.get(cn, set()) == doc_map.get(cn, set()) for cn in source_map) \
+   and not (set(source_map) ^ set(doc_map)):
+    print('All theming docs are in sync with source!')
 "
 ```
 
@@ -405,12 +417,15 @@ A clean run prints nothing. A component with no `isShowcase: true` block has no 
 
 #### 7. Block Template `componentsUsed` Accuracy
 
-For each block `.tsx` file, parse the imports for `@astryxdesign/core/*` and compare against the `componentsUsed` array in the matching `.doc.mjs`. Flag mismatches:
+For each block `.tsx` file, parse the imports for `@astryxdesign/core/*` and compare against the `componentsUsed` array in the matching `.doc.mjs`.
 
-- Block imports `Button` from `@astryxdesign/core/Button` but doesn't list `'Button'` in `componentsUsed` → **missing**
-- `componentsUsed` lists `'Button'` but the block doesn't import from `@astryxdesign/core/Button` → **stale**
+> **KNOWN-NOISY CHECK — do NOT auto-PR from its raw output.** The `componentsUsed` convention is not uniform in the source, so a naive comparison produces hundreds of false positives (400+ on recent main). Two independent causes:
+> 1. **Module vs named import.** The old script captured the module path segment (`@astryxdesign/core/Chat` → `Chat`), but `componentsUsed` usually lists the *named* import (`ChatComposer`, `ChatMessageList`). Comparing module names against named entries flags nearly everything.
+> 2. **Layout-primitive aliasing is inconsistent in the data itself.** `HStack`/`VStack`/`Center`/`Spacer` are imported from `@astryxdesign/core/Stack` (or `/Layout`), but `componentsUsed` records them sometimes as the alias (`'VStack'`), sometimes as the module (`'Stack'`/`'Layout'`) — different blocks do it differently. There is no single normalization rule that reconciles them, because the source is not internally consistent.
+>
+> As a result this check cannot be made reliably green by a regex tweak. Treat it as **advisory only**: use it to eyeball obviously-wrong entries (a listed component that is genuinely not used at all), never as a batch fix source. A real fix requires a maintainer decision on the canonical `componentsUsed` contract (named exports vs module names, and whether sub-components must be listed), followed by a one-time normalization. Until then, do NOT open `block-metadata` PRs off this check's output. The detection helper below compares against the UNION of named imports and module names, which removes cause (1) but not (2); its remaining hits are still dominated by the aliasing inconsistency.
 
-**Audit script:**
+**Audit script (advisory — union of named imports + module names; still noisy, see above):**
 ```bash
 python3 -c "
 import glob, re, os
@@ -425,27 +440,32 @@ for doc_file in sorted(glob.glob(f'{blocks_dir}/**/*.doc.mjs', recursive=True)):
     with open(doc_file) as f: doc_content = f.read()
     with open(tsx_file) as f: tsx_content = f.read()
 
-    # Extract componentsUsed from doc
     m = re.search(r'componentsUsed:\s*\[([^\]]*)\]', doc_content)
     if not m: continue
     documented = set(re.findall(r\"'(\w+)'\", m.group(1)))
 
-    # Extract @astryxdesign/core imports from tsx
-    imported = set()
-    for im in re.finditer(r\"from\s+['\\\"]@astryxdesign/core/(\w+)['\\\"]\" , tsx_content):
-        imported.add(im.group(1))
+    # Collect BOTH the named imports and the module names, since componentsUsed
+    # mixes the two. A documented entry is accepted if it matches either.
+    named, mods = set(), set()
+    for im in re.finditer(r\"import\s*\{([^}]+)\}\s*from\s*['\\\"]@astryxdesign/core/(\w+)['\\\"]\", tsx_content):
+        mods.add(im.group(2))
+        for n in im.group(1).split(','):
+            n = n.strip()
+            if n and not n.startswith('use') and n[:1].isupper():
+                named.add(n)
 
-    missing = imported - documented
-    stale = documented - imported
+    valid = named | mods
+    stale = documented - valid            # listed but neither a named import nor a used module
+    missing = named - documented - mods   # imported component absent under its own name AND module
 
     name = os.path.basename(tsx_file).replace('.tsx', '')
-    if missing:
-        issues.append(f'{name}: imports {sorted(missing)} but not in componentsUsed')
     if stale:
         issues.append(f'{name}: componentsUsed lists {sorted(stale)} but not imported')
+    if missing:
+        issues.append(f'{name}: imports {sorted(missing)} but not in componentsUsed (may be layout-alias noise)')
 
 if issues:
-    print(f'componentsUsed drift ({len(issues)} blocks):')
+    print(f'componentsUsed advisory ({len(issues)} blocks — EXPECT layout-alias false positives, do not batch-fix):')
     for i in issues: print(f'  {i}')
 else:
     print('All block componentsUsed arrays match imports.')
