@@ -44,9 +44,9 @@ Once these are filled in, this is ready to build. Happy to help draft any of the
 - Are labeled `discussion` or `design`
 - Already have a triage comment from a previous run
 
-### 2. Issue Labeling
+### 2. Issue & PR Labeling
 
-If an issue is missing labels, add them:
+**Issues** — if an issue is missing labels, add them:
 
 - Component name mentioned → `component`
 - Bug report → `bug`
@@ -57,6 +57,45 @@ If an issue is missing labels, add them:
 ```bash
 gh issue edit {number} --repo facebook/astryx --add-label "{label}"
 ```
+
+**Pull requests** — every open PR should carry labels on three axes (see the
+**Pull Request Labels** section of `CONTRIBUTING.md` for the full definitions).
+Find open PRs missing our taxonomy and tag them:
+
+```bash
+# Open PRs that have no area:/type: label yet (ignore the CLA bot + dependabot labels)
+gh pr list --repo facebook/astryx --state open --limit 200 \
+  --json number,title,labels \
+  --jq '.[] | select([.labels[].name] | any(startswith("area:") or startswith("type:")) | not)
+        | {number, title}'
+```
+
+For each, apply labels from the taxonomy based on the PR's files and title:
+
+- **`area:*`** (one or more) — from the paths touched: `packages/cli` → `area:cli`,
+  `packages/core` → `area:core`, `Table` → `area:tables`, charts → `area:charts`,
+  theme/`packages/themes` → `area:theming`, `apps/docsite` → `area:docs`,
+  `apps/storybook` → `area:storybook`, `apps/example-*` → `area:examples`,
+  `packages/lab` → `area:lab`, and add `area:a11y` alongside the component area when
+  the change touches ARIA/roles/keyboard/focus/accessibility.
+- **`type:*`** (exactly one) — a brand-new component file → `type:new-component`;
+  otherwise from the conventional-commit prefix: `feat` → `type:feature`,
+  `fix` → `type:fix`, `docs` → `type:docs`, `test` → `type:test`; example-app-only →
+  `type:example`; lockfile/dependency bumps → `deps`. Leave the type off if it's pure
+  build/CI/tooling (tsconfig, workflows, Flow) that fits none of these — don't force it.
+- **`needs:*`** (opt-in) — add `needs:api-review` when it touches public/exported API
+  (new component, new props, new exports); add `needs:design-review` when it affects
+  visuals (StyleX/styles, theme tokens, layout, Storybook).
+
+⚠️ `gh pr edit --add-label` can fail on this node when the token lacks `read:org`
+(it resolves org reviewers). Use the REST issues-labels endpoint instead — it works for PRs:
+
+```bash
+gh api -X POST "repos/facebook/astryx/issues/{number}/labels" \
+  -f "labels[]=area:core" -f "labels[]=type:fix" -f "labels[]=needs:design-review"
+```
+
+Skip PRs that already carry an `area:`/`type:` label (they were triaged on a prior run).
 
 ### 3. Wiki Hygiene
 
