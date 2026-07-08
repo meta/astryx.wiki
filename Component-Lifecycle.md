@@ -136,7 +136,7 @@ The [[Night Watch Component Auditor]] runs every night against all components. I
 ### What It Does
 
 - Audits 5 components per night (rotating queue)
-- Checks all 9 audit dimensions: tokens, themeProps, component reuse, prop naming, type naming, structure, input consistency, accessibility contracts, export hygiene
+- Checks all audit dimensions: tokens, themeProps, component reuse, prop naming, type naming, structure, input consistency, accessibility contracts, export hygiene, and the objectively-checkable [[Design Conventions]] (spacing grid, concentric radius, contrast, type hierarchy, motion safety, stacking)
 - Batches findings into a single PR per night
 - Drives the PR to green via the [PR Refinement Loop](#pr-refinement-loop)
 

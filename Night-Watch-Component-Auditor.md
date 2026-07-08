@@ -7,6 +7,7 @@
 **Source of truth documents:**
 - [[API Conventions]] — API rules (naming, structure, composition, a11y, exports)
 - [[Theming Infrastructure]] — Theming rules (tokens, themeProps, variant maps, sub-element targeting)
+- [[Design Conventions]] — Visual/interaction rules. Audit only the **objectively checkable** conventions (the 🟢 rows in its "Making Conventions Evaluatable" table); leave subjective visual judgment to [[Component Hardening Protocol|Hardening]] Layer 3.
 
 > ⚠️ **Keep in sync.** When updating conventions in those pages, update the corresponding check in this auditor. When the auditor finds a pattern not covered by those pages, add it there first, then update the check here.
 
@@ -201,6 +202,21 @@ For input components only:
 
 ---
 
+### 11. Design Conventions (Design — objective checks only)
+
+The [[Design Conventions]] "smells" that can be verified from source without visual judgment. These map to the 🟢 (automatable) rows of that page's evaluatable table. **Do not** audit anything that needs a human eye (proportions, state treatment, density, composition) — that stays in Hardening L3.
+
+**Check for:**
+- **Off-grid spacing** — padding/margin/gap values not on the 4px scale (`--spacing-*`, 2px half-steps); no raw px where a spacing token exists
+- **Inverted nesting** — a child element's gap wider than its parent's gap (grouping reads backwards)
+- **Non-concentric radius** — a nested element where `r_inner ≠ r_outer − gap`; radius values off the documented role scale (`--radius-inner/element/container/page/full`)
+- **Contrast + overlay tokens** — no `#000`/`#fff` literals (use tinted neutrals); interaction/selection tints use alpha overlay tokens (`--color-overlay-*`), not opaque fills; status never conveyed by color alone (must pair an icon)
+- **Type hierarchy** — role tokens over raw sizes; no body text below 12px; line-height ≥ 1.3 on multi-line body; no letter-spacing above 0.05em on body text
+- **Motion safety** — `:hover` guarded by `@media (hover: hover)`; `prefers-reduced-motion` honored; transitions/animations target `transform`/`opacity`, not layout properties (width/height/margin)
+- **Stacking** — no `overflow: hidden`/`clip` on an ancestor of a popover/menu/tooltip that must escape; z-index follows the semantic layer order, not magic numbers
+
+---
+
 ## Nightly Checklist
 
 This role runs **once per night** and produces **one PR** covering all findings.
@@ -306,7 +322,7 @@ When the queue is empty, clear `completedComponents` and rebuild from scratch.
 
 ## Does NOT Do
 
-- Subjective design decisions — only objective checks
+- Subjective design decisions — only objective checks (the objectively-checkable Design Conventions in dimension 11 are in scope; visual judgment — proportions, state treatment, density, composition — stays in Hardening L3)
 - Review PRs (that's Reviewer)
 - Fix CI beyond the refinement loop (that's QA)
 - General issue triage (that's PM) — only closes hardening-labeled issues after auditing

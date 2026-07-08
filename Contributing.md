@@ -104,7 +104,7 @@ Both must pass. The design brief we issue reflects both.
 
 ## Design Review
 
-*Coming. Visual and interaction design is reviewed by our design team before graduation from lab to core.*
+Visual and interaction design is reviewed against [[Design Conventions]] — the intention behind our token choices, the standard state representations, and the checkable "smells" that indicate a component is off-system. Much of it is objectively verifiable (tokens, spacing grid, concentric radius, contrast, stacking order); the rest — proportions, state treatment, density, composition — is human visual judgment applied during [[Component Hardening Protocol|Hardening]] Layer 3 before graduation from lab to core.
 
 ---
 
@@ -146,6 +146,7 @@ If you're unsure whether something is worth an RFC, [open a discussion](https://
 
 - [[Astryx Philosophy]] — How we think about building Astryx
 - [[API Conventions]] — Naming, prop patterns, composition rules
+- [[Design Conventions]] — Visual and interaction conventions, state representations, design-quality checks
 - [[API Arbitration]] — How we resolve API disputes with vibe testing
 - [[Component Lifecycle]] — Specify → build → harden
 - [[Contributing with AI Assistants]] — Detailed AI contribution guide

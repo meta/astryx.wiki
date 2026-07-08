@@ -27,6 +27,7 @@ Astryx is a design system for building internal tools. This wiki documents archi
 ### Decisions
 
 - [[API Conventions]] — Naming, props, composition, and styling conventions for all components
+- [[Design Conventions]] — Visual and interaction conventions: the intention behind token choices, state representations, and how design quality is evaluated
 - [[API Arbitration]] — How we resolve API design disputes with data (vibe testing)
 - [[Vibe Evaluation]] — Nightly benchmarks measuring Astryx vs alternatives
 - [[RSC Compatibility]] — Why all components declare `'use client'` and what changes when pre-compiled CSS lands
