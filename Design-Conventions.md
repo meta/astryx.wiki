@@ -21,7 +21,8 @@ The design-side sibling of [[API Conventions]]. Where API Conventions states wha
 
 Each foundation pairs a **design principle** with the **token category** that expresses it. The defaults aren't arbitrary — they encode these intentions, which are also the rubric for judging whether a custom theme is well-designed.
 
-### Clear relationship hierarchy <sub>· spacing</sub>
+### Clear relationship hierarchy
+ <sub>· spacing</sub>
 
 |  |  |
 |---|---|
