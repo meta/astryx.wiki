@@ -21,8 +21,7 @@ The design-side sibling of [[API Conventions]]. Where API Conventions states wha
 
 Each foundation pairs a **design principle** with the **token category** that expresses it. The defaults aren't arbitrary — they encode these intentions, which are also the rubric for judging whether a custom theme is well-designed.
 
-### Clear relationship hierarchy
- <sub>· spacing</sub>
+### Clear relationship hierarchy (Spacing)
 
 |  |  |
 |---|---|
@@ -31,7 +30,7 @@ Each foundation pairs a **design principle** with the **token category** that ex
 | **Smells** <br><sub>checkable</sub> | <ul><li>**Monotonous spacing** — one value carrying most gaps (≤3 unique values across a screen) flattens relationships</li><li>**Inverted nesting** — a child gap wider than its parent reads backwards</li><li>**Off-grid values** — anything off the 4px scale</li><li>**Nested cards** — containers inside containers instead of spacing to group</li></ul> |
 | **Got it right** | you can squint at the layout and still see the groupings; gaps step up monotonically with grouping order; every value traces to a spacing token. Tight where related, generous where separate — never uniform. |
 
-### Consistent vertical rhythm <sub>· size & density</sub>
+### Consistent vertical rhythm (Size | Density)
 
 |  |  |
 |---|---|
@@ -40,7 +39,7 @@ Each foundation pairs a **design principle** with the **token category** that ex
 | **Smells** <br><sub>checkable</sub> | <ul><li>**Size/density mismatch** — a fixed-height control and a variable-height one that don't align in the same row</li><li>**Off-scale heights** — a height that isn't 28/32/36</li><li>**Cramped padding** — density padding too low for the font size, or text flush to the container edge</li><li>**Inflated visuals** — enlarging the whole control to reach a touch target instead of expanding the hit area</li></ul> |
 | **Got it right** | fixed- and variable-height elements in a row share a baseline; size and density were adjusted together; touch targets clear ~44px without the visual growing to match. *(Open: density padding may deserve a themeable token so rhythm can be tuned system-wide.)* |
 
-### Concentric shapes <sub>· radius + spacing</sub>
+### Concentric shapes (Radius | Spacing)
 
 |  |  |
 |---|---|
@@ -49,7 +48,7 @@ Each foundation pairs a **design principle** with the **token category** that ex
 | **Smells** <br><sub>checkable</sub> | <ul><li>**Non-concentric nesting** — `r_inner ≠ r_outer − gap` (a 10px radius in a 12px card with 8px padding should be ~4px)</li><li>**Thick accent border on a rounded corner** — border clashes with the radius</li><li>**Side-tab accent** — a thick colored stripe on one edge of a rounded card (a classic AI tell). **Radius off the documented scale.**</li></ul> |
 | **Got it right** | every nested pair satisfies `r_inner ≈ r_outer − gap`; radius comes from a role token; sharpness/roundness is one theme dial (`radius.multiplier`), not per-element overrides. |
 
-### Predictable stacking <sub>· elevation</sub>
+### Predictable stacking (Elevation)
 
 |  |  |
 |---|---|
@@ -58,7 +57,7 @@ Each foundation pairs a **design principle** with the **token category** that ex
 | **Smells** <br><sub>checkable</sub> | <ul><li>**Elevation/z-index mismatch** — a surface that looks higher but stacks lower, so something appears beneath it</li><li>**Clipped overflow** — an `overflow:hidden` ancestor cutting off a menu/tooltip/popover that must escape</li><li>**Arbitrary z-index** — magic numbers instead of the semantic order. **Hairline border + wide diffuse shadow** together, or</li><li>**colored glow shadows** — commit to a defined edge *or* soft elevation, and keep it quiet</li></ul> |
 | **Got it right** | each surface's shadow tier matches its place in the stacking order; nothing renders underneath a higher layer; popovers escape their containers; shadows are subtle enough that you feel depth without noticing the blur. |
 
-### Content legibility <sub>· typography</sub>
+### Content legibility (Typography)
 
 |  |  |
 |---|---|
@@ -67,7 +66,7 @@ Each foundation pairs a **design principle** with the **token category** that ex
 | **Smells** <br><sub>checkable</sub> | <ul><li>**Flat hierarchy** — size steps under ~1.25× (14/15/16 blur together)</li><li>**Tight leading** — line-height under 1.3 on body (aim 1.5–1.7)</li><li>**Tiny text** — body under 12px</li><li>**Crushed or wide tracking** — letter-spacing that destroys word shapes (>0.05em on body, or display crushed past legibility). **All-caps body**, **justified body**, **gradient text**, and **over-long lines** (>~75ch)</li><li>**Off-role sizing** — a raw size instead of a role token</li></ul> |
 | **Got it right** | heading, body, and supporting text are unmistakably different at a glance; sizes come from role tokens; leading gives multi-line text room; line length stays ~65–75ch; and the scale's density matches the surface's intent. |
 
-### Appropriate visual emphasis <sub>· color</sub>
+### Appropriate visual emphasis (Color)
 
 |  |  |
 |---|---|
@@ -76,7 +75,7 @@ Each foundation pairs a **design principle** with the **token category** that ex
 | **Smells** <br><sub>checkable</sub> | <ul><li>**Low contrast** — any fg/bg below WCAG AA (4.5:1 text, 3:1 large/UI); light-gray placeholder on white is the classic fail</li><li>**Gray on color** — washed-out and dead</li><li>**Pure black/white** — untinted `#000`/`#fff` instead of tinted neutrals</li><li>**Opaque overlay** — a solid hover fill instead of an alpha tint</li><li>**Color alone** — status by hue with no icon/text</li><li>**Every action emphasized** — when every button is primary, nothing is</li></ul> |
 | **Got it right** | every fg/bg pair passes AA in both modes; the neutral matches the element's role; interaction tints are alpha overlays; status pairs color with an icon; and one clear primary action carries the emphasis. |
 
-### Predictable movement <sub>· motion</sub>
+### Predictable movement (Motion)
 
 |  |  |
 |---|---|
@@ -129,16 +128,16 @@ States the system drives: waiting, validating, reporting outcome. Status always 
 
 **Mostly undefined.** The intentions are named but the visuals aren't settled — the highest-value open design questions for an AI-native system. Propose treatments via the [[Component Specification Protocol|spec loop]]; keep new visuals close to the Foundation / Async language.
 
-| State | Description | Approved visuals |
-|---|---|---|
-| **Thinking** | agent reasoning / processing | 🔲 open |
-| **Reasoning** | chain-of-thought, thinking out loud | 🔲 open |
-| **Streaming** | receiving incremental text | 🔲 open |
-| **Tool Executing** | backend tool running | 🔲 open |
-| **Awaiting Input** | waiting for user response | 🔲 open |
-| **Syncing / Synchronized** | state synchronization | 🔲 open |
-| **Inspecting** | agent browsing / inspecting UI | 🔲 open |
-| **Rendering** | UI being generated & mounted | 🔲 open |
+| State | Approved visuals |
+|---|---|
+| **Thinking**<br><sub>agent reasoning / processing</sub> | 🔲 open |
+| **Reasoning**<br><sub>chain-of-thought, thinking out loud</sub> | 🔲 open |
+| **Streaming**<br><sub>receiving incremental text</sub> | 🔲 open |
+| **Tool Executing**<br><sub>backend tool running</sub> | 🔲 open |
+| **Awaiting Input**<br><sub>waiting for user response</sub> | 🔲 open |
+| **Syncing / Synchronized**<br><sub>state synchronization</sub> | 🔲 open |
+| **Inspecting**<br><sub>agent browsing / inspecting UI</sub> | 🔲 open |
+| **Rendering**<br><sub>UI being generated & mounted</sub> | 🔲 open |
 ---
 
 ## Making Conventions Evaluatable
