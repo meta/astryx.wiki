@@ -87,48 +87,48 @@ Each foundation pairs a **design principle** with the **token category** that ex
 
 ## State Representations
 
-Every component expresses **state**. Astryx organizes state visuals by *who drives the change* — the user (**Foundation**), the system (**Async**), or an agent (**Generative**). Each state has a small set of **approved visual representations**; reuse one before inventing. Where a state has clearly different visual treatments, each is its own row. Captions read *`token`* + how it's applied.
+Every component expresses **state**. Astryx organizes state visuals by *who drives the change* — the user, the system, or an agent. Each state has a small set of **approved visual representations**; reuse one before inventing. Labels follow `State (variant style)`; a row can show several example components sharing one representation. Captions read *`token`* + how it's applied.
 
-> **Design names vs. API names.** Labels are *design* states (how it looks); the API / ARIA reference is in each state's cell. Per [[API Conventions]]: booleans use `is`/`has` (`isDisabled`, `isLoading`); validation uses `status={type, message?}` with `type: 'error' | 'warning' | 'success'`; selection varies by component. Rest, hover, and focus are CSS states, not props.
+> **Design names vs. API names.** Labels are *design* states; the API / ARIA reference is in each row. Per [[API Conventions]]: booleans use `is`/`has` (`isDisabled`, `isLoading`); validation uses `status={type, message?}` with `type: 'error' | 'warning' | 'success'`; selection varies by component. Rest, hover, and focus are CSS states, not props.
 
-### Foundation States — *user interaction*
+### User Interaction States Visuals
 
 States a person drives directly by pointing, clicking, typing, or tabbing.
 
-| State | Approved visuals |
-|---|---|
-| **Rest**<br><sub>neutral default · base tokens</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-button--secondary.png" width="190"><br>base tokens |
-| **Hovered**<br><sub>cursor over · `:hover`, guarded</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-button--secondary__hover.png" width="190"><br>`--color-overlay-hover` tint |
-| **Pressed**<br><sub>being clicked · `:active`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-button--secondary__active.png" width="190"><br>`scale(0.98)` + `--color-overlay-pressed` |
-| **Focused**<br><sub>keyboard focus · `:focus-visible`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-button--secondary__focus.png" width="190"><br>`--color-accent` outline (2px, 3px offset) |
-| **Focused (Input)**<br><sub>keyboard focus on a field</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-textinput--with-value__focus.png" width="190"><br>`--color-accent` border + inset ring |
-| **Selected (Toggles)**<br><sub>on/off · `aria-checked`, `value`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-checkboxinput--checked.png" width="190"><br>`--color-accent` fill (checkbox) <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-radiolist--default.png" width="190"><br>`--color-accent` fill (radio) <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-switch--on.png" width="190"><br>`--color-accent` track (switch) |
-| **Selected (Control)**<br><sub>active segment · `aria-checked`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-segmentedcontrol--default.png" width="190"><br>`--color-background-surface` + `--shadow-low` |
-| **Selected (Navigation)**<br><sub>current tab / entry / step · `aria-selected`/`-current`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-tablist--default.png" width="190"><br>`--color-accent` underline (tabs) <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-outline--basic.png" width="190"><br>`--color-accent` edge bar + bold text (outline) <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-stepper--status-all-states.png" width="190"><br>`--color-accent` bar (stepper) |
-| **Selected (Container)**<br><sub>chosen card · `isSelected`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-selectablecard--single-select.png" width="190"><br>`--color-accent` border + inset ring |
-| **Selected (List)**<br><sub>current row · `aria-current`, `aria-selected`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-navmenu--default.png" width="190"><br>`--color-neutral` fill (nav item) <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-checkboxlist--default.png" width="190"><br>`--color-accent-muted` fill (list row) |
-| **Disabled**<br><sub>non-interactive · `isDisabled` → native `disabled`; `disabledMessage`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-button--disabled.png" width="190"><br>`--color-text-disabled` <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-selector--disabled-with-message.png" width="190"><br>`--color-text-disabled` + message |
+| State | Visuals | Representation |
+|---|---|---|
+| **Rest**<br><sub>neutral default</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-button--secondary.png" width="180"> | base tokens, no interaction |
+| **Hovered**<br><sub>`:hover`, guarded</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-button--secondary__hover.png" width="180"> | `--color-overlay-hover` tint layered over the base |
+| **Pressed**<br><sub>`:active`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-button--secondary__active.png" width="180"> | `scale(0.98)` + `--color-overlay-pressed` |
+| **Focused (Outline style)**<br><sub>`:focus-visible`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-button--secondary__focus.png" width="180"> | 2px `--color-accent` outline at 3px offset |
+| **Focused (Ring style)**<br><sub>`:focus-visible` on a field</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-textinput--with-value__focus.png" width="180"> | `--color-accent` border + inset ring |
+| **Selected (Filled style)**<br><sub>toggles · `aria-checked`, `value`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-checkboxinput--checked.png" width="180"> <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-radiolist--default.png" width="180"> <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-switch--on.png" width="180"> | `--color-accent` fills the control to signal *on* |
+| **Selected (Surface style)**<br><sub>segmented · `aria-checked`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-segmentedcontrol--default.png" width="180"> | active segment lifts on `--color-background-surface` + `--shadow-low` |
+| **Selected (Edge style)**<br><sub>tabs / entries / steps · `aria-selected`/`-current`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-tablist--default.png" width="180"> <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-outline--basic.png" width="180"> <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-stepper--status-all-states.png" width="180"> | `--color-accent` edge bar / underline marks the current item |
+| **Selected (Border style)**<br><sub>cards · `isSelected`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-selectablecard--single-select.png" width="180"> | `--color-accent` border + inset ring around the chosen card |
+| **Selected (Depressed style)**<br><sub>list & nav rows, toggle buttons · `aria-current`/`-selected`/`-pressed`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-sidenav--selected.png" width="180"> <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-treelist--selected.png" width="180"> <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-checkboxlist--default.png" width="180"> <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-togglebutton--selected.png" width="180"> | `--color-neutral` / `--color-accent-muted` fills the current item |
 
-*Selection is one intention with many treatments **and** many code states — split above by the kind of thing being selected. Pick the row that matches your component and stay consistent within its family.*
+*Selection is one intention with many treatments **and** many code states — split above by the visual style. Pick the style that fits your component and stay consistent within its family.*
 
-### Async States — *system interaction*
+### System Interaction States Visuals
 
-States the system drives: waiting, validating, reporting outcome. Status always pairs a semantic token with an icon — **never color alone**. Status rows show the three **prominence tiers** side by side — same meaning, scaled by prominence and permanence (muted surface for persistent in-flow messages, solid fill for compact chips, inverted surface for transient toasts).
+States the system drives: disabling, waiting, validating, and reporting outcome. Status always pairs a semantic token with an icon — **never color alone**. Status is shown by **prominence tier** — the same meaning scaled from quiet in-flow surfaces up to bold transient overlays.
 
-| State | Approved visuals |
-|---|---|
-| **Loading / Processing**<br><sub>waiting or computing · `isLoading` → `aria-busy`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-button--loading.png" width="190"><br>`color: transparent` + spinner (action) <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-skeleton--default.png" width="190"><br>skeleton placeholder (content) <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-checkboxlist--loading.png" width="190"><br>busy overlay (input group) |
-| **Success**<br><sub>succeeded · `status.type='success'`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-textinput--success-status.png" width="190"><br>input — `--color-success` border + `--shadow-inset-success` <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-banner--success.png" width="190"><br>muted surface — `--color-success-muted` |
-| **Warning**<br><sub>non-blocking · `status.type='warning'`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-textinput--warning-status.png" width="190"><br>input — `--color-warning` border + `--shadow-inset-warning` <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-banner--warning.png" width="190"><br>muted surface — `--color-warning-muted` |
-| **Error**<br><sub>blocking · `status.type='error'` → `aria-invalid`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-textinput--error-status.png" width="190"><br>input — `--color-error` border + `--shadow-inset-error` + message <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-banner--error.png" width="190"><br>muted surface — `--color-error-muted` <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-badge--status-labels.png" width="190"><br>compact chip — `--color-{status}` solid fill <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/toast-error.png" width="190"><br>transient — `--color-error` solid fill |
+| State | Visuals | Representation |
+|---|---|---|
+| **Disabled**<br><sub>`isDisabled` → native `disabled`; `disabledMessage`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-button--disabled.png" width="180"> <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-selector--disabled-with-message.png" width="180"> | `--color-text-disabled`, muted and non-interactive; a message explains why |
+| **Loading / Processing**<br><sub>`isLoading` → `aria-busy`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-button--loading.png" width="180"> <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-skeleton--default.png" width="180"> | content hidden with a spinner (`color: transparent`) or a skeleton placeholder; dimensions stay stable |
+| **Status (Muted style)**<br><sub>low prominence, persistent · `status.type`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-textinput--success-status.png" width="180"> <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-banner--info.png" width="180"> | muted `--color-{status}-muted` background + colored text/border + icon — inputs and in-flow surfaces |
+| **Status (Inverted style)**<br><sub>high prominence · `status.type`</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-badge--status-labels.png" width="180"> <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/toast-error.png" width="180"> | solid `--color-{status}` fill with `--color-on-{status}` text — compact chips and high-severity toasts |
+| **Temporal (Overlay style)**<br><sub>brief, high prominence, transient</sub> | <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/toast-info.png" width="180"> <img src="https://raw.githubusercontent.com/wiki/facebook/astryx/dc-tooltip.png" width="180"> | `--color-background-inverted` overlay that appears briefly and dismisses — toasts and tooltips |
 
-> **Prominence tiers, one meaning.** Info/success/warning/error each render across tiers: **muted surface** (Banner — persistent, in-flow), **solid fill** (Badge — compact chip), **inverted / solid** (Toast — transient). A low-severity toast inverts (`--color-background-inverted`) to stand off the page; a high-severity toast escalates to the solid status color, the same fill a Badge uses. The token + icon keep the meaning constant across all tiers.
+> **Prominence tiers, one meaning.** A status renders quietly as a **muted** surface (inputs, banners — persistent, in-flow), boldly as an **inverted / solid** fill (badges, high-severity toasts), and briefly as a **temporal overlay** (default toasts, tooltips). The token + icon keep the meaning constant across tiers.
 
-### Generative States — *agent interaction*
+### Agent Interaction States Visuals
 
-**Mostly undefined.** The intentions are named but the visuals aren't settled — the highest-value open design questions for an AI-native system. Propose treatments via the [[Component Specification Protocol|spec loop]]; keep new visuals close to the Foundation / Async language.
+**Mostly undefined.** The intentions are named but the visuals aren't settled — the highest-value open design questions for an AI-native system. Propose treatments via the [[Component Specification Protocol|spec loop]]; keep new visuals close to the User / System language.
 
-| State | Approved visuals |
+| State | Representation |
 |---|---|
 | **Thinking**<br><sub>agent reasoning / processing</sub> | 🔲 open |
 | **Reasoning**<br><sub>chain-of-thought, thinking out loud</sub> | 🔲 open |
