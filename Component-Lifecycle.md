@@ -129,6 +129,36 @@ Hardening operates in three layers:
 
 ---
 
+## Promotion Gates
+
+Two points in the lifecycle are explicit, gated promotions — a thing moves from a lower-stability tier to a higher one only after it clears a bar. These aren't new process; they consolidate what the team already enforces so a reviewer (or the [[Night Watch Component Auditor]]) can cite a canonical source. The gate is a diff, and the diff is the promotion event.
+
+### `lab` → `core` (component graduation)
+
+New components are expected to develop and harden in `@astryxdesign/lab` first, then graduate to `@astryxdesign/core`. The two packages are different stability tiers:
+
+| Package | Tier | Bar |
+|---|---|---|
+| `@astryxdesign/lab` | Canary-only staging. Works, has basic props, maybe stories. API might change. **Not** accessibility-hardened, **not** vibe-tested, **not** fully themed. | Compose with core, follow naming conventions. No stability promise. |
+| `@astryxdesign/core` | Stable, shipped to consumers on `latest`. | Full keyboard/a11y, hover guards, theming story, status states, spec compliance, vibe tested. |
+
+**The gate:** a component graduates only after thorough engineering review confirms it meets the core bar above. That review is the [[Component Hardening Protocol]] — a component is not core-ready until it clears hardening.
+
+**Publishing guarantee (do not break):** `packages/lab/package.json` keeps `"private": true` plus `"astryx": { "canaryOnly": true }`. Lab publishes *only* under the `@canary` dist-tag and never as a stable `latest` release. The committed `private: true` is npm's hard guarantee against an accidental stable publish — **it must never be removed.** Graduation is a real move into `core`, not a flag flip on lab.
+
+### `hidden` → `visible` (template & block reveal)
+
+CLI templates and blocks under `packages/cli/templates/` start life **hidden** and are revealed only after they've been hardened to the template design bar. This lets a template land, iterate, and get polished without users discovering a half-finished experience.
+
+**The mechanism:** the CLI's discovery reads two fields from a template's `.doc.mjs` file (see `packages/cli/src/lib/component-discovery.mjs`):
+
+- `hidden: true` — skips the entire template/directory from `--list`.
+- `hiddenComponents: ['Name', ...]` — skips the named entries within an otherwise-visible template.
+
+**The gate:** the promotion event is the diff that **removes `hidden: true`** (or drops a name from `hiddenComponents`). That diff is what reveals the template to users, so it should land only once the template is hardened and meets the template design bar — target grade **B or above** on the design-judge visual axes. See [[Contributing Templates]] and [[Design Conventions]] for the bar and the review workflow.
+
+---
+
 ## Ongoing: The Nightly Auditor
 
 The [[Night Watch Component Auditor]] runs every night against all components. It enforces the same conventions that Layer 1 of hardening checks — but continuously, not just during a hardening pass.
