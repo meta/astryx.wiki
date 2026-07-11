@@ -1,5 +1,3 @@
-# Blog Review Rubric
-
 How we review Astryx docsite blog posts (`apps/docsite/src/content/blog/posts/<slug>.md`). Blog posts are **human-authored prose** (see the blog folder README); this rubric protects that bar. It is **advisory** — a review produces a scorecard and specific, quotable findings with concrete fixes. It never auto-blocks merge and never rewrites the author's voice.
 
 The same rubric backs three surfaces so a post gets the same read everywhere: this page (canonical), the Copilot reviewer at `.github/instructions/blog.instructions.md` (auto-applies to blog-post PRs), and the `blog-review` reviewer skill for local/interactive checks.
