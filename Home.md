@@ -19,6 +19,7 @@ Astryx is a design system for building internal tools. This wiki documents archi
 - [[Contributing]] — How contributions work, what we accept, the RFC process, and what to expect
 - [[Contributing with AI Assistants]] — How to contribute with Navi or other AI assistants. Start here if you're new.
 - [[Contributing Templates]] — How to build and register full-page templates for the sandbox and CLI.
+- [[Blog Review Rubric]] — How we review docsite blog posts: type-aware profiles, an accuracy gate, and a craft/voice check.
 - [[Component Lifecycle]] — End-to-end guide: specification → build → hardening → ongoing maintenance
 - [[Component Authoring Guide]] — File structure, StyleX patterns, token usage, and conventions
 - [[Vibe Tests]] — Evaluating API decisions with structured LLM testing
