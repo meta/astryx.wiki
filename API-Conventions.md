@@ -617,9 +617,49 @@ export function SegmentedControl({value, onChange, label, xstyle, className, sty
 **Rules:**
 
 - Any component that extends `BaseProps` (or `Pick`/`Omit` of it) must destructure `...rest` and spread it onto the primary rendered element — the same element that carries `themeProps` / the interactive role, not a wrapper.
-- **Place `{...rest}` *before* the component's own semantic props** (`role`, `aria-*`, computed `id`) so consumer input can't clobber the contract the component guarantees. Place it *after* `mergeProps(...)` so it doesn't fight the merged `className`/`style` (which `mergeProps` already handled).
+- Place `{...rest}` *after* `mergeProps(...)` so it doesn't fight the merged `className`/`style` (which `mergeProps` already handled).
 - This is distinct from the [composed-component](#composed-component-prop-forwarding) rules below: there the risk is `{...rest}` *overwriting* explicit props; here the risk is having *no* `...rest` at all. Both are failures of the same contract — the consumer's pass-through props must reach the DOM intact.
 - Fixed in [#3738](https://github.com/facebook/astryx/pull/3738) (`CheckboxInput`) and [#3852](https://github.com/facebook/astryx/pull/3852) (`SegmentedControl` / `SegmentedControlItem`).
+
+#### Precedence: combine, compose, or clobber
+
+"Spread `...rest`" is only the crude half. The interesting question is what happens when a consumer's prop *collides* with one the component sets itself. The answer is **per prop category** — pick the policy deliberately, don't let raw spread order decide by accident:
+
+| Prop category | Policy | How |
+|---|---|---|
+| `className` / `style` / `xstyle` | **Combine** | `mergeProps()` — concatenates className, merges style; never overwrites |
+| Contract props: `role`, `aria-*` the component owns, computed `id`, `type` | **Component wins** | Set them *after* `{...rest}` on the element so consumer input can't clobber the contract (a consumer `role="tablist"` must not turn a radiogroup into a tablist) |
+| Handlers the component also implements (`onClick` that selects, `onKeyDown` that drives arrow nav) | **Compose** | `composeEventHandlers()` — never rely on spread order, which silently drops one side |
+| Neutral pass-throughs: `data-testid`, other `data-*`, aria/handlers the component does *not* implement | **Forward** | Just let `{...rest}` carry them through |
+
+So the element ends up shaped like:
+
+```tsx
+<button
+  {...mergeProps(themeProps('segmented-control-item', ...), stylex.props(...))}
+  {...rest}                                   // neutral pass-throughs
+  role="radio"                                // contract props: component wins (after rest)
+  aria-checked={isSelected}
+  onClick={composeEventHandlers(onClickProp, handleSelect)}  // owned handler: composed
+/>
+```
+
+**Composing handlers — `composeEventHandlers`.** When the component owns an interaction *and* accepts a consumer handler for the same event, compose them instead of clobbering. Destructure the consumer's handler out of `...rest` (alias with the `Prop` suffix — `onClickProp`) so it doesn't double-fire through the spread, then compose:
+
+```tsx
+import {composeEventHandlers} from '../utils';
+
+// Consumer-first: the consumer can call preventDefault() to opt out of the
+// component's built-in behavior. Handlers run in argument order and stop when
+// one prevents default.
+const handleClick = composeEventHandlers(onClickProp, () => {
+  if (!isDisabled && !isSelected) ctx.onChange(value);
+});
+```
+
+- **Default order is consumer-first** so a consumer can `preventDefault()` to cancel built-in behavior (matches the keyboard-nav pattern in `Toolbar` / `TabList`). Put the component's handler first only when its behavior must run unconditionally.
+- Destructure the consumer handler out of `...rest` — otherwise it also lands on the element via the spread and fires twice (or, if the component's own handler is placed after `{...rest}`, the consumer's is dropped entirely, which is the bug #3852 fixed for `SegmentedControlItem`).
+- Don't hand-roll `consumer?.(e); if (e.defaultPrevented) return; own(e);` in each component — that logic lived copy-pasted across `Button`, `ClickableCard`, `Toolbar`, `TabList`, and others; `composeEventHandlers` is the one place it belongs. Added in [#3863](https://github.com/facebook/astryx/pull/3863).
 
 ---
 

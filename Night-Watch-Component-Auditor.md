@@ -168,13 +168,20 @@ All props must follow naming conventions.
 - Not using `mergeProps()` for style merging
 - **Missing `'use client'` directive** on files using React client APIs. Run `node scripts/check-use-client.mjs` to verify.
 - Public hooks: must have file header, `'use client'` if using client APIs, and follow standard hook patterns (return type, options object for complex args)
-- **Components that extend `BaseProps` must capture `...rest` and spread it onto the rendered element.** Extending `BaseProps` only makes pass-through props (`data-testid`, `aria-*`, `id`, `role`, `tabIndex`, event handlers) *type-check* — it does not wire them to the DOM. If the component destructures a fixed set of named props but has no `...rest` in its destructure (or captures `...rest` but never spreads it), those attributes are **silently dropped**: it type-checks, renders, and quietly does nothing. This is invisible to tests and CI. Detection:
-  - For each component whose props extend `BaseProps` (or `Pick`/`Omit` of it), check that the function-parameter destructure ends with `...rest` **and** that `{...rest}` (or the alias) is spread onto the primary rendered element — the element carrying `themeProps` / the interactive role, not a wrapper.
-  - Flag: props interface extends `BaseProps` but the destructure has **no** rest element → attributes are dropped. Category: `structure-issue`.
-  - Flag: `...rest` is captured but never spread onto any element → same effect.
-  - **Placement rule (also verify):** `{...rest}` must come *after* `mergeProps(...)` (so it doesn't fight the merged `className`/`style`) but *before* the component's own semantic props (`role`, `aria-*`, computed `id`) so a consumer can't override the contract. A `{...rest}` placed after `role="radiogroup"` lets a consumer clobber the computed role — flag it.
-  - This is the counterpart to the composed-component check below: there the risk is `{...rest}` *overwriting* explicit props; here the risk is having *no* `...rest` at all. See [[API Conventions#capture-and-forward-rest]]. Fixed in #3738 (CheckboxInput) and #3852 (SegmentedControl / SegmentedControlItem).
-- **Composed components must not let `{...rest}` overwrite explicit props.** When a component delegates to another Astryx component, every prop set explicitly on the inner component must be destructured from the rest spread and properly merged (className concatenated, xstyle appended to array, event handlers composed, style forwarded). See [[API Conventions#composed-component-prop-forwarding]].
+- **Components that extend `BaseProps` must capture `...rest`, forward it, and resolve prop collisions deliberately.** Extending `BaseProps` only makes pass-through props (`data-testid`, `aria-*`, `id`, `role`, `tabIndex`, event handlers) *type-check* — it does not wire them to the DOM. Two failure modes, both invisible to tests and CI:
+  - **Dropped entirely.** The component destructures a fixed set of named props with no `...rest` (or captures `...rest` but never spreads it) → every pass-through attribute vanishes. Detection: props extend `BaseProps` (or `Pick`/`Omit` of it) but the destructure has no rest element, **or** `...rest` is never spread onto the primary rendered element (the one carrying `themeProps` / the interactive role, not a wrapper). Category: `structure-issue`.
+  - **Clobbered by collision.** `{...rest}` is spread but a prop the consumer passed collides with one the component sets. The fix is not one rule — it is **per prop category**. Verify each collision is handled by the right policy:
+
+    | Prop category | Correct policy | What to check |
+    |---|---|---|
+    | `className` / `style` / `xstyle` | **combine** | merged via `mergeProps()`, not overwritten by a bare spread |
+    | contract props (`role`, owned `aria-*`, computed `id`, `type`) | **component wins** | set *after* `{...rest}` on the element (a `{...rest}` placed after `role="radiogroup"` lets a consumer clobber the computed role → flag) |
+    | handlers the component also implements (`onClick` that selects, `onKeyDown` that navigates) | **compose** | consumer handler destructured out of `...rest` and combined via `composeEventHandlers()`; a component that spreads `{...rest}` then sets its own `onClick` after it **drops the consumer's** (bug #3852 fixed for `SegmentedControlItem`) → flag |
+    | neutral pass-throughs (`data-testid`, other `data-*`, aria/handlers the component does not implement) | **forward** | carried through by `{...rest}` |
+
+  - Do **not** flag a `{...rest}` placed before contract props as wrong — that is the *correct* placement for the component to win. Only flag when an owned handler or contract prop can be clobbered by the consumer, or when a handler the component implements is not composed with the consumer's.
+  - See [[API Conventions#capture-and-forward-rest]] and [[API Conventions#precedence-combine-compose-or-clobber]]. Fixed/added in #3738 (CheckboxInput), #3852 (SegmentedControl), #3863 (`composeEventHandlers` + SegmentedControlItem onClick).
+- **Composed components must not let `{...rest}` overwrite explicit props.** When a component delegates to another Astryx component, every prop set explicitly on the inner component must be destructured from the rest spread and properly merged (className concatenated, xstyle appended to array, event handlers composed via `composeEventHandlers`, style forwarded). See [[API Conventions#composed-component-prop-forwarding]].
 
 ### 8. Input Component Consistency (API)
 
