@@ -591,6 +591,36 @@ export interface TopNavProps extends Omit<BaseProps, 'title'> {
 
 > **Decision (March 2026):** Started with a curated allowlist approach (React Aria style), but the maintenance burden of anticipating every use case (drag-and-drop, pointer events, gestures) wasn't worth it. The Omit approach gives consumers what they need with zero friction for new DOM features.
 
+### Capture and Forward `...rest`
+
+Extending `BaseProps` only makes the pass-through props *type-check* — it does **not** wire them to the DOM. A component must also **capture the remaining props with `...rest` and spread them onto its rendered element**, or every attribute it doesn't explicitly destructure (`data-testid`, `aria-*`, `id`, `role`, `tabIndex`, event handlers, …) is **silently dropped**. This is the most invisible bug in the system: it type-checks, renders, and quietly does nothing — nothing fails until a consumer's `data-testid` never shows up in the DOM.
+
+```tsx
+// ❌ Extends BaseProps but never captures rest — data-testid, aria-*, id all vanish
+export function SegmentedControl({value, onChange, label, xstyle, className, style}: SegmentedControlProps) {
+  return <div {...mergeProps(themeProps('segmented-control'), ...)} role="radiogroup" aria-label={label} />;
+}
+
+// ✅ Capture ...rest and spread it on the rendered element
+export function SegmentedControl({value, onChange, label, xstyle, className, style, ...rest}: SegmentedControlProps) {
+  return (
+    <div
+      {...mergeProps(themeProps('segmented-control'), ...)}
+      {...rest}
+      role="radiogroup"        // component-owned props come AFTER {...rest}
+      aria-label={label}       // so a consumer can't override the computed role
+    />
+  );
+}
+```
+
+**Rules:**
+
+- Any component that extends `BaseProps` (or `Pick`/`Omit` of it) must destructure `...rest` and spread it onto the primary rendered element — the same element that carries `themeProps` / the interactive role, not a wrapper.
+- **Place `{...rest}` *before* the component's own semantic props** (`role`, `aria-*`, computed `id`) so consumer input can't clobber the contract the component guarantees. Place it *after* `mergeProps(...)` so it doesn't fight the merged `className`/`style` (which `mergeProps` already handled).
+- This is distinct from the [composed-component](#composed-component-prop-forwarding) rules below: there the risk is `{...rest}` *overwriting* explicit props; here the risk is having *no* `...rest` at all. Both are failures of the same contract — the consumer's pass-through props must reach the DOM intact.
+- Fixed in [#3738](https://github.com/facebook/astryx/pull/3738) (`CheckboxInput`) and [#3852](https://github.com/facebook/astryx/pull/3852) (`SegmentedControl` / `SegmentedControlItem`).
+
 ---
 
 ## Input Component Props
