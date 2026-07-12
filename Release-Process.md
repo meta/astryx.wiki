@@ -10,7 +10,7 @@ Astryx releases all packages at the same version number for clear compatibility.
 2. **Identify codemods** — Breaking changes get AST-based codemods
 3. **Version bump** — `pnpm version-packages` applies changesets, refresh the lockfile, create a PR
 4. **Merge, then publish** — merge the version-bump PR (this bumps versions; it does **not** publish), then **dispatch the Release workflow** to publish the bumped versions to public npm (tokenless OIDC)
-5. **Post-release** — Tag, advance the `latest` branch to the tagged commit, create the GitHub Release, update agent docs, internal sync, announce
+5. **Post-release** — Tag, create the GitHub Release, update agent docs, internal sync, announce
 
 ---
 
@@ -304,20 +304,7 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    git push --tags
    ```
 
-2. **Advance the `latest` branch to the release commit.** The docsite
-   production deployment tracks the `latest` branch (while `main` is the
-   preview/canary deploy), so production keeps documenting the last published
-   release until this branch is moved. Fast-forward `latest` to the commit the
-   version tag points at:
-   ```bash
-   git fetch origin
-   git push origin vX.X.X^{commit}:refs/heads/latest
-   ```
-   This publishes the just-released state to the production docsite. If a
-   non-fast-forward is reported, reconcile it deliberately (`latest` should only
-   ever move forward to a tagged release commit) rather than force-pushing blindly.
-
-3. **Create the GitHub Release** on that tag, with release notes. The Release
+2. **Create the GitHub Release** on that tag, with release notes. The Release
    workflow publishes to npm but does **not** open a GitHub Release — this is a
    manual step. The
    release notes are compiled from the per-package `CHANGELOG.md` entries for
@@ -349,14 +336,14 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    > GitHub `@handles` for contributor credit are fine. Publish as a normal
    > (non-draft, non-prerelease) release.
 
-4. **Update agent docs** in consumer projects (the agent-docs step is now part of `init`):
+3. **Update agent docs** in consumer projects (the agent-docs step is now part of `init`):
    ```bash
    npx astryx init
    ```
 
-5. **Notify consumers** — post in the Astryx chat spaces with a summary of changes and the upgrade command.
+4. **Notify consumers** — post in the Astryx chat spaces with a summary of changes and the upgrade command.
 
-6. **Close the version milestone, open the next one.** Each release has a GitHub
+5. **Close the version milestone, open the next one.** Each release has a GitHub
    milestone (`X.Y.Z`) that the Night Watch PM role stamps onto resolved issues so
    reporters know which version ships their fix (see [[Night Watch PM]] section 5).
    On publish, close the shipped milestone and create the next one so PM keeps
@@ -516,7 +503,6 @@ gh run list --workflow=release.yml -L 3                  # watch
 
 # After publish: tag + create the GitHub Release with compiled notes (manual — neither workflow does)
 git tag vX.X.X && git push --tags
-git push origin vX.X.X^{commit}:refs/heads/latest   # advance the docsite production branch to the release
 gh release create vX.X.X --title vX.X.X --notes-file /tmp/notes.md --verify-tag
 
 # Adding a NEW package: an npm org owner bootstraps + registers trust (one-time, local)
