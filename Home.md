@@ -45,6 +45,7 @@ Astryx is a design system for building internal tools. This wiki documents archi
 - [[Night Watch Overview]] — Automated repo stewardship during off-hours
 - [[Night Watch Roles]] — Role assignments and responsibilities (individual role articles linked from here)
 - [[Night Watch Adding Roles]] — How to create new Night Watch roles
+- [[Night Watch Dead Code]] — Detecting and removing unused files, exports, types, and devDependencies
 - [[Night Watch Figma Librarian]] — Keeping the OSS Figma Library in sync with code
 
 ### Releasing

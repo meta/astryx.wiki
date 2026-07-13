@@ -17,6 +17,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 | **Designer** | Ernest's Navi (`ernestt`) | Score AI-generated UIs against ideal reference images |
 | **Figma Librarian** | Ernest's Navi (`ernestt`) | Keep the Astryx OSS Figma Library in sync with code |
 | **Dependencies** | Cindy's Navi (`cixzhang`) | Keep dependencies free of known vulnerabilities |
+| **Dead Code** | Cindy's Navi (`cixzhang`) | Detect and remove unused files, exports, types, and devDependencies |
 
 ## Role Details
 
@@ -264,9 +265,29 @@ This role primarily operates on internal infrastructure. Detailed instructions a
 
 ---
 
+### Dead Code — Cindy's Navi
+
+**Goal:** Keep the codebase free of dead code.
+
+**Scope:**
+- Run knip (out-of-repo) to detect unused files, exports, types, and devDependencies
+- Auto-remove high-confidence internal dead code via one PR per night
+- Flag anything needing human judgment (duplicate exports, `apps/*` findings) instead of deleting
+
+**Does NOT do:**
+- Touch runtime dependencies (that's Dependencies + Quartermaster)
+- Delete `apps/*` code (flag only; app graphs under-resolve)
+- Component convention fixes (that's Component Auditor)
+- Add anything to the repo's own toolchain (detector stays out-of-repo)
+- Merge PRs
+
+**Full instructions:** [[Night Watch Dead Code]]
+
+---
+
 ## Coordination
 
-PM, Reviewer, Vibe Test Runner, Vibe Test Debugger, Component Auditor, and Dependencies are assigned to Cindy's Navi. PM and Reviewer run once per night at 2am PST. Component Auditor runs at 3am PST. Vibe Test Runner runs at 4am PST and triggers the Vibe Test Debugger as its final step; a safety-net Debugger cron also runs at 7am PST (idempotent — it does nothing if the night's run issue is already closed). Dependencies runs weekly on Sundays at 6am PST. QA and Quartermaster run independently on DJ's Navi — QA focuses on PR health, Quartermaster on the import pipeline and ensuring @astryxdesign/core is consumable internally. Doc Reviewer runs on Joey's Navi with its own nightly schedule. Figma Librarian runs on Ernest's Navi once daily at 12pm PST (requires Mac + Figma MCP).
+PM, Reviewer, Vibe Test Runner, Vibe Test Debugger, Component Auditor, and Dependencies are assigned to Cindy's Navi. PM and Reviewer run once per night at 2am PST. Component Auditor runs at 3am PST. Vibe Test Runner runs at 4am PST and triggers the Vibe Test Debugger as its final step; a safety-net Debugger cron also runs at 7am PST (idempotent — it does nothing if the night's run issue is already closed). Dependencies runs weekly on Sundays at 6am PST. Dead Code runs once per night (hourly cron gated to one run per day). QA and Quartermaster run independently on DJ's Navi — QA focuses on PR health, Quartermaster on the import pipeline and ensuring @astryxdesign/core is consumable internally. Doc Reviewer runs on Joey's Navi with its own nightly schedule. Figma Librarian runs on Ernest's Navi once daily at 12pm PST (requires Mac + Figma MCP).
 
 ### Related Pages
 
