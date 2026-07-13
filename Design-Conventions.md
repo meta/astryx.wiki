@@ -2,7 +2,13 @@
 
 The design-side sibling of [[API Conventions]]. Where API Conventions states what the *code* conventions are, this page states what *good design* looks like in Astryx — and **why** the defaults are what they are — so designers and engineers can build in compliance and reviewers can evaluate against a shared bar.
 
-> **Consolidation, not invention.** Every convention here already lives in the token system, component source, theming infrastructure, or the review rubrics. This page gathers them into one reference and, where possible, into checks you can run. New standards enter via the [[Component Specification Protocol]]; [[Component Hardening Protocol|Hardening]] Layer 3 decisions roll *up* into this page so judgments compound. Over time the checkable ones become [[Night Watch Component Auditor|Component Auditor]] checks.
+This page is **content, not process**: it states the conventions and marks how each is verified. It gathers what already lives in the token system, component source, and review rubrics — it doesn't invent. The 🟢 checks are run by the [[Night Watch Component Auditor|Component Auditor]]; the 🟡/🔴 calls are made in [[Component Hardening Protocol|Hardening]] L3. New standards enter via the [[Component Specification Protocol]]; L3 decisions roll back *up* into this page so judgments compound.
+
+| Marker | Meaning | Verified by |
+|---|---|---|
+| 🟢 | **Objective** — clear pass/fail, no taste | [[Night Watch Component Auditor|Component Auditor]] |
+| 🟡 | **Assisted** — tool flags, human confirms | Auditor → [[Component Hardening Protocol|Hardening]] L3 |
+| 🔴 | **Judgment** — proportion, composition, fit | [[Component Hardening Protocol|Hardening]] L3 |
 
 ---
 
@@ -19,70 +25,254 @@ The design-side sibling of [[API Conventions]]. Where API Conventions states wha
 
 ## Design Foundations — the intention behind token choices
 
-Each foundation pairs a **design principle** with the **token category** that expresses it. The defaults aren't arbitrary — they encode these intentions, which are also the rubric for judging whether a custom theme is well-designed.
+Each foundation pairs a **design principle** with the **token category** that expresses it. The defaults aren't arbitrary — they encode these intentions, which are also the rubric for judging whether a custom theme is well-designed. For each: *why it matters*, then the **principle**, the **smells** that signal drift, and what it looks like **got right**.
 
 ### Clear relationship hierarchy (Spacing)
 
-|  |  |
-|---|---|
-| **Principle** | Space is the primary signal for how elements relate. Closely-related things sit tight; separate concerns sit apart; and the gap *grows with each level of grouping* — label→input < fields in a group < groups in a section < section→section. The 4px grid (`--spacing-*`, 2px half-steps for optical work) gives enough steps to express these tiers. |
-| **Why it matters** | Before a word is read, proximity has already told the user what belongs together (Gestalt). Get relationships right and a dense screen still feels organized; get them wrong and no color or border will rescue it. Spacing does structural work — so it must be *varied and intentional*, not one value everywhere. |
-| **Smells** <br><sub>checkable</sub> | <ul><li>**Monotonous spacing** — one value carrying most gaps (≤3 unique values across a screen) flattens relationships</li><li>**Inverted nesting** — a child gap wider than its parent reads backwards</li><li>**Off-grid values** — anything off the 4px scale</li><li>**Nested cards** — containers inside containers instead of spacing to group</li></ul> |
-| **Got it right** | you can squint at the layout and still see the groupings; gaps step up monotonically with grouping order; every value traces to a spacing token. Tight where related, generous where separate — never uniform. |
+*Why it matters.* Before a word is read, proximity has already told the user what belongs together (Gestalt). Get relationships right and a dense screen still feels organized; get them wrong and no color or border will rescue it. Spacing does structural work — so it must be *varied and intentional*, not one value everywhere.
 
-### Consistent vertical rhythm (Size | Density)
+<table>
+<tr>
+<td width="130"><strong>Principle</strong></td>
+<td>
 
-|  |  |
-|---|---|
-| **Principle** | Elements come in two flavors: **fixed-height** ones use **size** props (control heights sm 28 / md 32 / lg 36px); **variable-height** ones (inputs, list rows, menu items) use **density** props (internal padding). Both must be tuned *together* so a stack of mixed elements shares one vertical rhythm — a `md` Button and a default-density input should land on the same height. |
-| **Why it matters** | Rhythm is what makes a stack of controls feel engineered rather than assembled. Because size and density are set by different props, they drift apart easily. Visual size and *touch* size are also different jobs: a control can look compact but must still offer a ~44px hit area. |
-| **Smells** <br><sub>checkable</sub> | <ul><li>**Size/density mismatch** — a fixed-height control and a variable-height one that don't align in the same row</li><li>**Off-scale heights** — a height that isn't 28/32/36</li><li>**Cramped padding** — density padding too low for the font size, or text flush to the container edge</li><li>**Inflated visuals** — enlarging the whole control to reach a touch target instead of expanding the hit area</li></ul> |
-| **Got it right** | fixed- and variable-height elements in a row share a baseline; size and density were adjusted together; touch targets clear ~44px without the visual growing to match. *(Open: density padding may deserve a themeable token so rhythm can be tuned system-wide.)* |
+Space is the primary signal for how elements relate. Closely-related things sit tight; separate concerns sit apart; and the gap *grows with each level of grouping* — label→input < fields in a group < groups in a section < section→section. The 4px grid (`--spacing-*`, 2px half-steps for optical work) gives enough steps to express these tiers.
 
-### Concentric shapes (Radius | Spacing)
+</td>
+</tr>
+<tr>
+<td><strong>Smells</strong></td>
+<td>
 
-|  |  |
-|---|---|
-| **Principle** | Radius is chosen by an element's *role* (`--radius-inner` 4 · `-element` 8 · `-container` 12 · `-page` 28 · `-full`), and a nested element's radius equals its parent's minus the padding between them (`r_inner = r_outer − gap`) so curves stay parallel. This ties radius to the spacing scale, not to free choice. |
-| **Why it matters** | Non-concentric corners are one of the most recognizable tells of unconsidered UI — the inner curve visibly fights the outer. Astryx derives child radii via `calc()` so concentricity falls out; a theme that sets radius freely breaks it. |
-| **Smells** <br><sub>checkable</sub> | <ul><li>**Non-concentric nesting** — `r_inner ≠ r_outer − gap` (a 10px radius in a 12px card with 8px padding should be ~4px)</li><li>**Thick accent border on a rounded corner** — border clashes with the radius</li><li>**Side-tab accent** — a thick colored stripe on one edge of a rounded card (a classic AI tell). **Radius off the documented scale.**</li></ul> |
-| **Got it right** | every nested pair satisfies `r_inner ≈ r_outer − gap`; radius comes from a role token; sharpness/roundness is one theme dial (`radius.multiplier`), not per-element overrides. |
+- 🟢 **Off-grid values** — anything off the 4px scale (2px half-steps allowed)
+- 🟢 **Inverted nesting** — a child gap wider than its parent reads backwards
+- 🟡 **Monotonous spacing** — one value carrying most gaps (≤3 unique values across a component or block) flattens relationships
+- 🟡 **Nested cards** — containers inside containers instead of spacing to group
+
+</td>
+</tr>
+<tr>
+<td><strong>Got it right</strong></td>
+<td>
+
+you can squint at the layout and still see the groupings; gaps step up monotonically with grouping order; every value traces to a spacing token. Tight where related, generous where separate — never uniform.
+
+</td>
+</tr>
+</table>
+
+### Consistent vertical rhythm (Size · Density)
+
+*Why it matters.* Rhythm is what makes a stack of controls feel engineered rather than assembled. Because size and density are set by different props, they drift apart easily. Visual size and *touch* size are also different jobs: a control can look compact but must still offer a 44px hit area.
+
+<table>
+<tr>
+<td width="130"><strong>Principle</strong></td>
+<td>
+
+Elements come in two flavors: **fixed-height** ones use **size** props (control heights sm 28 / md 32 / lg 36px); **variable-height** ones (inputs, list rows, menu items) use **density** props (internal padding). Both must be tuned *together* so a stack of mixed elements shares one vertical rhythm — a `md` Button and a default-density input should land on the same height.
+
+</td>
+</tr>
+<tr>
+<td><strong>Smells</strong></td>
+<td>
+
+- 🟢 **Off-scale heights** — a fixed-height control whose height isn't 28 / 32 / 36
+- 🟢 **Small target** — an interactive hit area below 44px
+- 🟡 **Size/density mismatch** — a fixed-height control and a variable-height one that don't align in the same row
+- 🟡 **Cramped padding** — density padding too low for the font size, or text flush to the container edge
+- 🔴 **Inflated visuals** — enlarging the whole control to reach a touch target instead of expanding the hit area
+
+</td>
+</tr>
+<tr>
+<td><strong>Got it right</strong></td>
+<td>
+
+fixed- and variable-height elements in a row share a baseline; size and density were adjusted together; touch targets clear 44px without the visual growing to match. *(Open: density padding may deserve a themeable token so rhythm can be tuned system-wide.)*
+
+</td>
+</tr>
+</table>
+
+### Concentric shapes (Radius · Spacing)
+
+*Why it matters.* Non-concentric corners are one of the most recognizable tells of unconsidered UI — the inner curve visibly fights the outer. Astryx derives child radii via `calc()` so concentricity falls out; a theme that sets radius freely breaks it.
+
+<table>
+<tr>
+<td width="130"><strong>Principle</strong></td>
+<td>
+
+Radius is chosen by an element's *role* (`--radius-inner` 4 · `-element` 8 · `-container` 12 · `-page` 28 · `-full`), and a nested element's radius equals its parent's minus the padding between them (`r_inner = r_outer − gap`) so curves stay parallel. This ties radius to the spacing scale, not to free choice.
+
+</td>
+</tr>
+<tr>
+<td><strong>Smells</strong></td>
+<td>
+
+- 🟢 **Radius off the documented scale** — a value outside the role scale
+- 🟢 **Non-concentric nesting** — `r_inner ≠ r_outer − gap` (a 10px radius in a 12px card with 8px padding should be ~4px)
+- 🟡 **Thick accent border on a rounded corner** — border clashes with the radius
+- 🔴 **Side-tab accent** — a thick colored stripe on one edge of a rounded card (a classic AI tell)
+
+</td>
+</tr>
+<tr>
+<td><strong>Got it right</strong></td>
+<td>
+
+every nested pair satisfies `r_inner ≈ r_outer − gap`; radius comes from a role token; sharpness/roundness is one theme dial (`radius.multiplier`), not per-element overrides.
+
+</td>
+</tr>
+</table>
 
 ### Predictable stacking (Elevation)
 
-|  |  |
-|---|---|
-| **Principle** | Outer shadows ascend `--shadow-low` < `-med` < `-high` to signal height, and height implies a *stacking order*: base < dropdown < sticky < overlay/modal < toast < tooltip. Input state rings are a separate inset family, not elevation. |
-| **Why it matters** | Elevation is a promise about what sits above what. Get the order wrong and content renders *underneath* where it should cover (a dropdown clipped by a sticky header, a toast behind a modal). Shadow strength carries meaning too — an over-strong shadow reads as a higher layer than intended. |
-| **Smells** <br><sub>checkable</sub> | <ul><li>**Elevation/z-index mismatch** — a surface that looks higher but stacks lower, so something appears beneath it</li><li>**Clipped overflow** — an `overflow:hidden` ancestor cutting off a menu/tooltip/popover that must escape</li><li>**Arbitrary z-index** — magic numbers instead of the semantic order. **Hairline border + wide diffuse shadow** together, or</li><li>**colored glow shadows** — commit to a defined edge *or* soft elevation, and keep it quiet</li></ul> |
-| **Got it right** | each surface's shadow tier matches its place in the stacking order; nothing renders underneath a higher layer; popovers escape their containers; shadows are subtle enough that you feel depth without noticing the blur. |
+*Why it matters.* Elevation is a promise about what sits above what. Get the order wrong and content renders *underneath* where it should cover (a dropdown clipped by a sticky header, a toast behind a modal). Shadow strength carries meaning too — an over-strong shadow reads as a higher layer than intended.
+
+<table>
+<tr>
+<td width="130"><strong>Principle</strong></td>
+<td>
+
+Outer shadows ascend `--shadow-low` < `-med` < `-high` to signal height, and height implies a *stacking order*: base < dropdown < sticky < overlay/modal < toast < tooltip. Input state rings are a separate inset family, not elevation.
+
+</td>
+</tr>
+<tr>
+<td><strong>Smells</strong></td>
+<td>
+
+- 🟢 **Arbitrary z-index** — magic numbers instead of the semantic order
+- 🟢 **Clipped overflow** — an `overflow:hidden` ancestor cutting off a menu/tooltip/popover that must escape
+- 🟡 **Elevation/z-index mismatch** — a surface that looks higher but stacks lower, so something appears beneath it
+- 🟡 **Hairline border + wide diffuse shadow** together — commit to a defined edge *or* soft elevation
+- 🔴 **Colored glow shadows** — keep depth quiet, not tinted
+
+</td>
+</tr>
+<tr>
+<td><strong>Got it right</strong></td>
+<td>
+
+each surface's shadow tier matches its place in the stacking order; nothing renders underneath a higher layer; popovers escape their containers; shadows are subtle enough that you feel depth without noticing the blur.
+
+</td>
+</tr>
+</table>
 
 ### Content legibility (Typography)
 
-|  |  |
-|---|---|
-| **Principle** | Type is a geometric scale (base 14, ratio 1.2) exposed as **roles** — headings 1–6, body/large/label/code/supporting, display 1–3 — with four meaningful weights (400 body · 500 label+dataviz · 600 titles+headings · 700 strong). Base+ratio is a personality dial: lower/tighter reads dense (dashboards), higher/larger reads editorial (reading surfaces). |
-| **Why it matters** | Hierarchy is what lets the eye triage a screen, and it comes from real *contrast* in size and weight — not many sizes that are almost the same. Line-heights snap to the 4px grid so text shares the spacing rhythm. |
-| **Smells** <br><sub>checkable</sub> | <ul><li>**Flat hierarchy** — size steps under ~1.25× (14/15/16 blur together)</li><li>**Tight leading** — line-height under 1.3 on body (aim 1.5–1.7)</li><li>**Tiny text** — body under 12px</li><li>**Crushed or wide tracking** — letter-spacing that destroys word shapes (>0.05em on body, or display crushed past legibility). **All-caps body**, **justified body**, **gradient text**, and **over-long lines** (>~75ch)</li><li>**Off-role sizing** — a raw size instead of a role token</li></ul> |
-| **Got it right** | heading, body, and supporting text are unmistakably different at a glance; sizes come from role tokens; leading gives multi-line text room; line length stays ~65–75ch; and the scale's density matches the surface's intent. |
+*Why it matters.* Hierarchy is what lets the eye triage a screen, and it comes from real *contrast* in size and weight — not many sizes that are almost the same. Line-heights snap to the 4px grid so text shares the spacing rhythm.
+
+<table>
+<tr>
+<td width="130"><strong>Principle</strong></td>
+<td>
+
+Type is a geometric scale (base 14, ratio 1.2) exposed as **roles** — headings 1–6, body/large/label/code/supporting, display 1–3 — with four meaningful weights (400 body · 500 label+dataviz · 600 titles+headings · 700 strong). Base+ratio is a personality dial: lower/tighter reads dense (dashboards), higher/larger reads editorial (reading surfaces).
+
+</td>
+</tr>
+<tr>
+<td><strong>Smells</strong></td>
+<td>
+
+- 🟢 **Off-role sizing** — a raw size instead of a role token
+- 🟢 **Flat hierarchy** — adjacent size steps under 1.25× (14/15/16 blur together)
+- 🟢 **Tight leading** — line-height under 1.3 on body (target 1.5)
+- 🟢 **Tiny text** — body under 12px
+- 🟢 **Over-long lines** — measure over 75ch
+- 🟢 **Crushed or wide tracking** — letter-spacing over 0.05em on body, or display crushed past legibility
+- 🟢 **All-caps body** / **justified body**
+- 🟡 **Gradient text**
+
+</td>
+</tr>
+<tr>
+<td><strong>Got it right</strong></td>
+<td>
+
+heading, body, and supporting text are unmistakably different at a glance; sizes come from role tokens; leading gives multi-line text room; line length stays ~65–75ch; and the scale's density matches the surface's intent.
+
+</td>
+</tr>
+</table>
 
 ### Appropriate visual emphasis (Color)
 
-|  |  |
-|---|---|
-| **Principle** | A color is only meaningful relative to what it sits on, so foreground and background are decided together. Every token ships a `light-dark()` pair; neutrals are chosen by *role* — `--color-overlay-hover` (states), `--color-track` (rails), `--color-muted` (containers with content), `--color-secondary` (self-contained elements). `--color-wash` is page-level only. |
-| **Why it matters** | Contrast is legibility, and emphasis is hierarchy: color is how the eye finds the primary action and reads status. The wrong neutral (a resting fill where an overlay belongs) reads as the wrong *thing* even when the shade looks similar. Overlays must be alpha, not opaque, so a tint composites over any surface. |
-| **Smells** <br><sub>checkable</sub> | <ul><li>**Low contrast** — any fg/bg below WCAG AA (4.5:1 text, 3:1 large/UI); light-gray placeholder on white is the classic fail</li><li>**Gray on color** — washed-out and dead</li><li>**Pure black/white** — untinted `#000`/`#fff` instead of tinted neutrals</li><li>**Opaque overlay** — a solid hover fill instead of an alpha tint</li><li>**Color alone** — status by hue with no icon/text</li><li>**Every action emphasized** — when every button is primary, nothing is</li></ul> |
-| **Got it right** | every fg/bg pair passes AA in both modes; the neutral matches the element's role; interaction tints are alpha overlays; status pairs color with an icon; and one clear primary action carries the emphasis. |
+*Why it matters.* Contrast is legibility, and emphasis is hierarchy: color is how the eye finds the primary action and reads status. The wrong neutral (a resting fill where an overlay belongs) reads as the wrong *thing* even when the shade looks similar. Overlays must be alpha, not opaque, so a tint composites over any surface.
+
+<table>
+<tr>
+<td width="130"><strong>Principle</strong></td>
+<td>
+
+A color is only meaningful relative to what it sits on, so foreground and background are decided together. Every token ships a `light-dark()` pair; neutrals are chosen by *role* — `--color-overlay-hover` (states), `--color-track` (rails), `--color-muted` (containers with content), `--color-secondary` (self-contained elements). `--color-wash` is page-level only.
+
+</td>
+</tr>
+<tr>
+<td><strong>Smells</strong></td>
+<td>
+
+- 🟢 **Low contrast** — any fg/bg below WCAG AA (4.5:1 text, 3:1 large/UI); light-gray placeholder on white is the classic fail
+- 🟢 **Pure black/white** — untinted `#000`/`#fff` instead of tinted neutrals
+- 🟢 **Opaque overlay** — a solid hover fill instead of an alpha tint
+- 🟡 **Color alone** — status by hue with no icon/text
+- 🟡 **Gray on color** — washed-out and dead
+- 🔴 **Every action emphasized** — when every button is primary, nothing is
+
+</td>
+</tr>
+<tr>
+<td><strong>Got it right</strong></td>
+<td>
+
+every fg/bg pair passes AA in both modes; the neutral matches the element's role; interaction tints are alpha overlays; status pairs color with an icon; and one clear primary action carries the emphasis.
+
+</td>
+</tr>
+</table>
 
 ### Predictable movement (Motion)
 
-|  |  |
-|---|---|
-| **Principle** | Motion matches the visual weight of the change: micro-interactions use the fast band (~175ms), entrances/exits medium (~410ms), continuous/large motions slow, all eased with `--ease-standard`. Reduced-motion collapses transitions to 0s. |
-| **Why it matters** | Motion should clarify a change, not perform. Natural movement decelerates smoothly and animates cheap properties; anything else reads as either janky or gimmicky, and unbounded motion is an accessibility problem. |
-| **Smells** <br><sub>checkable</sub> | <ul><li>**Bounce / elastic easing** — dated and tacky; real objects decelerate smoothly (ease-out-quart/quint/expo)</li><li>**Layout-property animation** — animating width/height/margin causes jank; animate `transform`/`opacity` instead</li><li>**Decorative motion** — image hover scale/rotate and other movement without meaning. **Ignoring `prefers-reduced-motion`.**</li></ul> |
-| **Got it right** | duration matches the change's weight; easing decelerates smoothly; only transform/opacity animate; motion carries meaning; and reduced-motion is honored. |
+*Why it matters.* Motion should clarify a change, not perform. Natural movement decelerates smoothly and animates cheap properties; anything else reads as either janky or gimmicky, and unbounded motion is an accessibility problem.
+
+<table>
+<tr>
+<td width="130"><strong>Principle</strong></td>
+<td>
+
+Motion matches the visual weight of the change: micro-interactions use the fast band (~175ms), entrances/exits medium (~410ms), continuous/large motions slow, all eased with `--ease-standard`. Reduced-motion collapses transitions to 0s.
+
+</td>
+</tr>
+<tr>
+<td><strong>Smells</strong></td>
+<td>
+
+- 🟢 **Ignoring `prefers-reduced-motion`**
+- 🟢 **Layout-property animation** — animating width/height/margin causes jank; animate `transform`/`opacity` instead
+- 🟡 **Bounce / elastic easing** — dated and tacky; real objects decelerate smoothly (ease-out-quart/quint/expo)
+- 🔴 **Decorative motion** — image hover scale/rotate and other movement without meaning
+
+</td>
+</tr>
+<tr>
+<td><strong>Got it right</strong></td>
+<td>
+
+duration matches the change's weight; easing decelerates smoothly; only transform/opacity animate; motion carries meaning; and reduced-motion is honored.
+
+</td>
+</tr>
+</table>
+
 ---
 
 ## State Representations
@@ -90,6 +280,8 @@ Each foundation pairs a **design principle** with the **token category** that ex
 Every component expresses **state**. Astryx organizes state visuals by *who drives the change* — the user, the system, or an agent. Each state has a small set of **approved visual representations**; reuse one before inventing. Labels follow `State (variant style)`; a row can show several example components sharing one representation. Captions read *`token`* + how it's applied.
 
 > **Design names vs. API names.** Labels are *design* states; the API / ARIA reference is in each row. Per [[API Conventions]]: booleans use `is`/`has` (`isDisabled`, `isLoading`); validation uses `status={type, message?}` with `type: 'error' | 'warning' | 'success'`; selection varies by component. Rest, hover, and focus are CSS states, not props.
+
+*Picking the **right** representation for an archetype is 🔴 human judgment. The mechanics underneath are 🟢 — hover guarded, focus `:focus-visible`, status pairs an icon with the token, loading preserves dimensions.*
 
 ### User Interaction States Visuals
 
@@ -138,26 +330,20 @@ States the system drives: disabling, waiting, validating, and reporting outcome.
 | **Syncing / Synchronized**<br><sub>state synchronization</sub> | 🔲 open |
 | **Inspecting**<br><sub>agent browsing / inspecting UI</sub> | 🔲 open |
 | **Rendering**<br><sub>UI being generated & mounted</sub> | 🔲 open |
+
 ---
 
-## Making Conventions Evaluatable
+## What's checkable, and where it's checked
 
-Let designers and engineers build *in compliance* with objective feedback, not taste alone. Many conventions can be expressed as deterministic detectors with a clear pass/fail signal. Conventions tier by how they can be checked:
+The conventions above split by how they're verified. This page owns the *what* and *why*; the mechanics live in the linked docs.
 
-| Convention | Tier |
-|---|---|
-| Tokens only — no raw color/space/radius/shadow | 🟢 Automatable |
-| Spacing on the 4px grid; child gap ≤ parent gap | 🟢 Automatable |
-| Concentric radius (`r_inner ≈ r_outer − gap`) | 🟢 Automatable |
-| Size/density aligned for vertical rhythm | 🟡 Assisted |
-| WCAG AA contrast; overlays use alpha; no color-alone status | 🟢 Automatable |
-| Type hierarchy ≥1.25 ratio; leading ≥1.3; body ≥12px | 🟢 Automatable |
-| Hover guarded; focus-visible; reduced-motion; transform/opacity only | 🟢 Automatable |
-| Elevation ↔ z-index order; popovers escape overflow | 🟢 Automatable |
-| Right state representation for the archetype | 🔴 Human |
-| Proportions / density / composition feel | 🔴 Human |
+| Kind | Reader | Home |
+|---|---|---|
+| 🟢 **Objective** — tokens-only, 4px grid, concentric radius, AA contrast, alpha overlays, type hierarchy/leading/size, motion safety, elevation↔z-index | Agent / linter | Implemented by the [[Night Watch Component Auditor|Component Auditor]] — see its *Design Conventions* dimension for the check definitions, categories, and report format |
+| 🟡 **Assisted** — monotonous spacing, size/density rhythm, color-alone status | Agent flags, human confirms | Flagged by the Auditor as **Needs Review**; resolved in [[Component Hardening Protocol|Hardening]] L3 |
+| 🔴 **Human** — right representation for the archetype, proportion, density, composition, AI tells | Human | [[Component Hardening Protocol|Hardening]] Layer 3 |
 
-**Direction:** the 🟢 rows are candidates for a design linter / [[Night Watch Component Auditor|Component Auditor]] checks and a theme-quality report (the concentric + contrast checks). The 🔴 rows stay in [[Component Hardening Protocol|Hardening]] Layer 3. This is how design quality becomes enforceable, not just documented — mirroring how the API side already works.
+> **One source of truth.** These conventions are the source; the Auditor's checks derive from them. When a convention changes here, update the corresponding Auditor check. When the Auditor finds a pattern not covered here, add it here first — see the Auditor's *keep in sync* rule.
 
 ---
 
@@ -165,20 +351,20 @@ Let designers and engineers build *in compliance* with objective feedback, not t
 
 Templates — **page templates** (full-page scaffolds) and **blocks** (drop-in patterns) — carry design responsibility beyond any single component. These consolidate the existing [[Contributing Templates]] rubric, the [[Night Watch Designer|design-judge]] axes, and [[Component Hardening Protocol|Hardening]] L3 — a checklist, not a new invention.
 
-**Component & token purity**
+**Component & token purity** (🟢)
 - Compose from Astryx, not raw HTML (`VStack`/`Grid`/`Card` over `<div>`, `Text`/`Heading`, `Button`, `Link`, `Table`, `FormLayout`). Necessary exceptions: `<img>` with a CDN src, `<form>` for native submit.
 - Icons via `Icon` / icon props — never raw `<svg>`.
 - Style through props, not custom CSS. Tokens, never raw values.
 
-**Layout & structure**
+**Layout & structure** (🟢)
 - Page root is `Layout` or `Center`, content-only — templates don't ship `AppShell` (the host owns chrome); the exception is the `Shell -` category.
 - App chrome vs in-page nav: omit global nav; section nav → `LayoutPanel` start slot; page headers → `LayoutHeader`.
 - Responsive grids use `Grid` + `minChildWidth`, not fixed columns. Blocks are single-pattern, ~20–100 lines, with a correct `aspectRatio`.
 
-**Content & imagery**
+**Content & imagery** (🟡)
 - Realistic mock data — never "Lorem ipsum" / "Item 1". Images from the astryx CDN only. Accurate `.doc.mjs` (required fields, complete `componentsUsed`).
 
-**Visual quality (the design-judge axes)** — beyond purity, a template is judged as a *design* on the same 5 axes the vision judge uses, the page-level analog of Hardening L3:
+**Visual quality (the design-judge axes)** (🔴) — beyond purity, a template is judged as a *design* on the same 5 axes the vision judge uses, the page-level analog of Hardening L3:
 
 | Axis | What it checks |
 |---|---|
@@ -188,7 +374,7 @@ Templates — **page templates** (full-page scaffolds) and **blocks** (drop-in p
 | **Component fidelity** | Right components/variants, correct affordances |
 | **Color & theming** | Correct surface/accent usage, holds in light + dark |
 
-> **Bar:** every gallery template should grade **B or above** on the [[Contributing Templates]] rubric *and* read well on the 5 visual axes. Purity/structure is largely automatable; the visual axes are the human layer.
+> **Bar:** every gallery template should grade **B or above** on the [[Contributing Templates]] rubric *and* read well on the 5 visual axes. Purity/structure is largely automatable (🟢); the visual axes are the human layer (🔴).
 
 ---
 
@@ -212,7 +398,7 @@ Themes control what things look like; core controls what things are.
 
 **Designers:** you don't write specs. Highest-value contributions: **themes** (judged against the foundations' rationale), **gap reports**, **stories**, **templates**, and **hardening review**. See [[Contributing with AI Assistants]].
 
-**Reviewers (Hardening L3):** run the 🟢 automatable checks first (tokens, grid, concentric radius, contrast, z-index), then judge state representation, proportions, density, and composition. When a review resolves a new design question, **record the decision back into this page** so the conventions compound.
+**Reviewers (Hardening L3):** let the [[Night Watch Component Auditor|Component Auditor]] run the 🟢 objective checks first, then judge the 🟡/🔴 calls — state representation, proportions, density, and composition. When a review resolves a new design question, **record the decision back into this page** so the conventions compound.
 
 ---
 
@@ -222,5 +408,6 @@ Themes control what things look like; core controls what things are.
 - [[Astryx Philosophy]] — the principles these express
 - [[Theming Infrastructure]] — token layers, neutral-gray semantics, scales, concentric radius
 - [[Container Padding System]] — the layout / bleed contract
-- [[Component Hardening Protocol]] — where these apply as a review rubric
+- [[Night Watch Component Auditor]] — runs the 🟢 objective checks
+- [[Component Hardening Protocol]] — where the 🟡/🔴 judgment calls apply as a review rubric
 - [[Contributing Templates]] · [[Contributing with AI Assistants]]
