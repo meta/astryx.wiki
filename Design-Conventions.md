@@ -1,5 +1,3 @@
-# Design Conventions
-
 The design-side sibling of [[API Conventions]]. Where API Conventions states what the *code* conventions are, this page states what *good design* looks like in Astryx — and **why** the defaults are what they are — so designers and engineers can build in compliance and reviewers can evaluate against a shared bar.
 
 This page is **content, not process**: it states the conventions and marks how each is verified. It gathers what already lives in the token system, component source, and review rubrics — it doesn't invent. The 🟢 checks are run by the [[Night Watch Component Auditor|Component Auditor]]; the 🟡/🔴 calls are made in [[Component Hardening Protocol|Hardening]] L3. New standards enter via the [[Component Specification Protocol]]; L3 decisions roll back *up* into this page so judgments compound.
@@ -275,13 +273,9 @@ duration matches the change's weight; easing decelerates smoothly; only transfor
 
 ---
 
-## State Representations
+## Consistent State Representations
 
-Every component expresses **state**. Astryx organizes state visuals by *who drives the change* — the user, the system, or an agent. Each state has a small set of **approved visual representations**; reuse one before inventing. Labels follow `State (variant style)`; a row can show several example components sharing one representation. Captions read *`token`* + how it's applied.
-
-> **Design names vs. API names.** Labels are *design* states; the API / ARIA reference is in each row. Per [[API Conventions]]: booleans use `is`/`has` (`isDisabled`, `isLoading`); validation uses `status={type, message?}` with `type: 'error' | 'warning' | 'success'`; selection varies by component. Rest, hover, and focus are CSS states, not props.
-
-*Picking the **right** representation for an archetype is 🔴 human judgment. The mechanics underneath are 🟢 — hover guarded, focus `:focus-visible`, status pairs an icon with the token, loading preserves dimensions.*
+Every component expresses state. Astryx organizes state visuals by *who drives the change* — the user, the system, or an agent. Each state has a small set of **approved visual representations**.  **Reuse one before inventing**. Picking the right representation for an archetype is 🔴 human judgment. 
 
 ### User Interaction States Visuals
 
