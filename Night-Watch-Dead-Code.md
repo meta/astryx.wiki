@@ -6,14 +6,14 @@
 
 **Tooling:** [knip](https://knip.dev), run from **outside the repo**. knip only reads a checkout to resolve the module graph, so the binary, its config (`knip.jsonc`), and the runner live in the Night Watch operator's workspace, not in `facebook/astryx`. Nothing is added to the public repo's `package.json` or lockfile. knip reads each package's `exports`/`bin` as entry points, so published API surfaces are never reported as unused.
 
-The canonical tooling lives in the operator's workspace at `memory/xds-night-watch/deadcode-tools/`:
+The tooling ships **in this wiki repo** under `tools/deadcode/`, so it travels with the instructions the Night Watch already clones each run (no cross-node file transfer, version-controlled alongside the checklist):
 
 - `knip.jsonc`: the public-API-safe config (entry patterns + ignores)
 - `check-deadcode.mjs`: the runner (invokes knip with `--directory <checkout> --config knip.jsonc`, handles the small-host memory workaround)
-- `package.json`: pins `knip`
-- `bootstrap.sh`: re-materializes the tools dir on the (ephemeral) xds node and installs knip
+- `package.json`: pins `knip` (`node_modules` is gitignored, installed on first use)
+- `bootstrap.sh`: installs knip into `tools/deadcode/` on the node
 
-Because the xds node is wiped on sandbox reset, each run first bootstraps the tools dir from the workspace copies, then runs the detector against a checkout that has `node_modules` installed.
+Each run clones the wiki, bootstraps knip, then runs the detector against a checkout that has `node_modules` installed. Nothing is written to the `facebook/astryx` repo toolchain.
 
 ## Schedule
 
@@ -78,15 +78,15 @@ If any check fails, **flag it, do not delete it.**
 2. Apply the business-hours guard. If business hours, NO_REPLY.
 3. Check `memory/xds-night-watch-state.json` for `deadCode.lastRunAt`. If it is from today (PST), skip and NO_REPLY.
 4. On the `xds` node, fetch latest `origin/main` and create a worktree from it (for the PR branch).
-5. Bootstrap the out-of-repo tools: run `bash memory/xds-night-watch/deadcode-tools/bootstrap.sh` (copied to the node). This installs knip in the tools dir if needed.
+5. Bootstrap the tools from the fresh wiki clone: `bash tools/deadcode/bootstrap.sh`. This installs knip into `tools/deadcode/` if needed.
 
 ### Step 2: Detect
 
 knip needs a checkout **with `node_modules`** to resolve imports. The shared main checkout has them; the analysis is read-only, so point the detector at a checkout that is installed:
 
 ```bash
-TOOLS=/vercel/sandbox/repos/xds-nightwatch-tools/deadcode
-node "$TOOLS/check-deadcode.mjs" --repo /vercel/sandbox/repos/xds --reporter json > /tmp/deadcode.json
+# from the freshly cloned wiki:
+node tools/deadcode/check-deadcode.mjs --repo /vercel/sandbox/repos/xds --reporter json > /tmp/deadcode.json
 ```
 
 Parse the JSON. Bucket every finding into the confidence tiers above. Discard the runtime-dependency and `apps/*` buckets (flag-only).
@@ -134,7 +134,7 @@ Same as the Component Auditor: record the pushed HEAD sha, schedule a one-shot r
 
 ## Config Maintenance
 
-`knip.jsonc` (in the operator's workspace) is the source of truth for what counts as an entry point. When a finding is a false positive because a legitimate entry pattern is missing (a new codegen file type, a new app route convention), **fix `knip.jsonc` first**, then re-run. Do not silence a real category with a blanket ignore. Keep the workspace copy and the node copy in sync via `bootstrap.sh`.
+`knip.jsonc` (in the wiki at `tools/deadcode/`) is the source of truth for what counts as an entry point. When a finding is a false positive because a legitimate entry pattern is missing (a new codegen file type, a new app route convention), **fix `knip.jsonc` first** and commit it to the wiki, then re-run. Do not silence a real category with a blanket ignore.
 
 ## Notes
 

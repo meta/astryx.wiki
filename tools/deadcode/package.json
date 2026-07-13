@@ -1,0 +1,8 @@
+{
+  "name": "astryx-nightwatch-deadcode",
+  "private": true,
+  "description": "Out-of-repo dead-code tooling for the Night Watch Dead Code role. Not part of facebook/astryx.",
+  "dependencies": {
+    "knip": "6.24.0"
+  }
+}

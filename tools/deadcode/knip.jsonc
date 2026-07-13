@@ -1,0 +1,24 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": [
+    "**/dist/**",
+    "**/build/**",
+    "packages/cli/templates/**",
+    "internal/vibe-tests/.baseline/**"
+  ],
+  "workspaces": {
+    ".": {
+      "entry": ["scripts/*.{js,mjs,cjs}", ".github/scripts/**/*.js"],
+      "project": ["scripts/**/*.{js,mjs,cjs}"]
+    },
+    "packages/*": {
+      "entry": ["**/*.doc.mjs", "**/*.stories.{ts,tsx}"]
+    },
+    "packages/themes/*": {
+      "entry": ["src/source.ts", "src/index.ts"]
+    },
+    "apps/docsite": {
+      "entry": ["src/app/**/{page,layout,route,loading,error,not-found}.{ts,tsx}", "scripts/**/*.mjs"]
+    }
+  }
+}
