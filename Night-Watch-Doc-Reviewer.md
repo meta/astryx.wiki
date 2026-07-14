@@ -47,7 +47,7 @@ Run all checks against `origin/main`. Collect findings into categories.
 
 #### 1. Storybook Compatibility — Docblock `@example` Blocks
 
-Scan every `Astryx*.tsx` file (excluding `*Context*`, `*test*`, `*story*`) for JSDoc `@example` blocks.
+Scan every component and hook `.tsx` source file under `packages/core/src` and `packages/lab/src` (excluding `*Context*`, `*.test.*`, `*.story*`/`*.stories.*`) for JSDoc `@example` blocks. NOTE: components were unprefixed in the Astryx rebrand — they are NO LONGER named `Astryx*.tsx`. A glob like `packages/core/src/*/Astryx*.tsx` matches ZERO files now and makes this check silently pass on nothing. Scan bare-named `.tsx` recursively instead.
 
 **Rules:**
 
@@ -94,11 +94,11 @@ Scan every `Astryx*.tsx` file (excluding `*Context*`, `*test*`, `*story*`) for J
 
 **Audit commands:**
 ```bash
-# Find ```tsx in docblocks
-grep -rn '```tsx' packages/core/src/*/Astryx*.tsx
+# Find ```tsx in docblocks (bare-named components/hooks, both packages; exclude tests)
+grep -rn '```tsx' packages/core/src packages/lab/src --include='*.tsx' | grep -viE '\.(test|story|stories)\.|Context'
 
 # Find components missing @example
-# (check each Astryx*.tsx for @example in its main JSDoc)
+# (check each component/hook .tsx for @example in its main JSDoc)
 ```
 
 Use the audit script to find blank lines, comments, and bare `>` inside code blocks:
@@ -106,8 +106,10 @@ Use the audit script to find blank lines, comments, and bare `>` inside code blo
 # Scan all components for @example issues
 python3 -c "
 import re, glob, os
-for f in sorted(glob.glob('packages/core/src/*/Astryx*.tsx')):
-    if 'test' in f or 'story' in f or 'Context' in f: continue
+tsx_files = glob.glob('packages/core/src/**/*.tsx', recursive=True) + \
+            glob.glob('packages/lab/src/**/*.tsx', recursive=True)
+for f in sorted(tsx_files):
+    if '.test.' in f or '.story' in f or 'Context' in f: continue
     comp = os.path.basename(f).replace('.tsx', '')
     with open(f) as fh: content = fh.read()
     for m in re.finditer(r'/\*\*(.*?)\*/', content, re.DOTALL):
