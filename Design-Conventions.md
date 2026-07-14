@@ -77,10 +77,9 @@ Elements come in two flavors: **fixed-height** ones use **size** props (control 
 <td>
 
 - 🟢 **Off-scale heights** — a fixed-height control whose height isn't 28 / 32 / 36
-- 🟢 **Small target** — an interactive hit area below 44px
+- 🟢 **Small target** — an interactive hit area below 20px for high precision pointers
 - 🟡 **Size/density mismatch** — a fixed-height control and a variable-height one that don't align in the same row
 - 🟡 **Cramped padding** — density padding too low for the font size, or text flush to the container edge
-- 🔴 **Inflated visuals** — enlarging the whole control to reach a touch target instead of expanding the hit area
 
 </td>
 </tr>
@@ -88,7 +87,7 @@ Elements come in two flavors: **fixed-height** ones use **size** props (control 
 <td><strong>Got it right</strong></td>
 <td>
 
-fixed- and variable-height elements in a row share a baseline; size and density were adjusted together; touch targets clear 44px without the visual growing to match. *(Open: density padding may deserve a themeable token so rhythm can be tuned system-wide.)*
+fixed- and variable-height elements in a row share a baseline; size and density were adjusted together. *(Open: density padding may deserve a themeable token so rhythm can be tuned system-wide.)*
 
 </td>
 </tr>
