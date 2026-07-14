@@ -12,7 +12,15 @@
       "project": ["scripts/**/*.{js,mjs,cjs}"]
     },
     "packages/*": {
-      "entry": ["**/*.doc.mjs", "**/*.stories.{ts,tsx}"]
+      "entry": ["**/*.doc.mjs", "**/*.doc.dense.mjs", "**/*.doc.zh.mjs", "**/*.stories.{ts,tsx}"]
+    },
+    "packages/cli": {
+      "entry": [
+        "bin/astryx.mjs",
+        "src/index.mjs",
+        "src/commands/**/*.mjs",
+        "docs/**/*.doc.{mjs,dense.mjs,zh.mjs}"
+      ]
     },
     "packages/themes/*": {
       "entry": ["src/source.ts", "src/index.ts"]
