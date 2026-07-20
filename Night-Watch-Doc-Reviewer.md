@@ -733,6 +733,44 @@ node packages/cli/bin/astryx.mjs component Card --lang dense | head -20
 node packages/cli/bin/astryx.mjs hook useFocusTrap --lang dense | sed -n '/Parameters/,/Returns/p'   # expect single **(required)**
 ```
 
+**Reference docs are a separate overlay system with a different shape.** Everything above covers component and hook docs (`TranslationDoc` / `HookTranslationDoc`, merged by `component-loader.mjs`). Reference docs are the topic docs served by `astryx docs <topic> --lang zh|dense` (`theme`, `tokens`, `principles`, `layout`, and friends), and they use their own contract:
+
+- Base files: `packages/cli/docs/<topic>.doc.mjs`. Overlays live in sibling files `<topic>.doc.dense.mjs` / `<topic>.doc.zh.mjs`, exporting `docsDense` / `docsZh` typed as `ReferenceTranslationDoc`. The loader is `packages/cli/src/api/docs.mjs`.
+
+Reference overlays are anchored, prose-only, and fail-safe. Generate them in this shape only:
+
+```js
+/** @type {import('../../core/src/docs-types').ReferenceTranslationDoc} */
+export const docsDense = {
+  description: 'compressed doc description',
+  sections: [
+    {
+      section: 'Quick Start',   // base section title, verbatim English (the anchor)
+      title: 'Quick Start',     // optional translated or compressed heading
+      blocks: [
+        { id: 'built-setup', text: 'compressed prose' },        // base prose block id + prose
+        { id: 'core-ideas', items: ['compressed', 'list'] },    // base list block id + items
+      ],
+    },
+  ],
+};
+```
+
+Hard rules:
+
+- Anchor by name, never by position. Sections key on `section` (the base title). Blocks key on `id` (the base block's `id`). Do NOT use the old positional `content: [null, ...]` array. The gate rejects it.
+- Prose only. A block override may carry `id` plus `text` (for a base `prose` block) or `items` (for a base `list` block), and nothing else. Structure stays canonical: types, code, and tables are never in an overlay.
+- Every `id` must resolve to a real block id in the anchored base section. `text` requires a `prose` base block; `items` requires a `list` base block.
+- Whatever the overlay does not name falls back to canonical English, so cover the blocks worth compressing or translating and leave the rest.
+
+Canonical block ids: `packages/cli/docs/tokens.doc.mjs` is generated, so its ids come from `scripts/generate-token-docs.mjs` (rerun after edits, then `--check` in CI). The hand-written reference docs (`theme`, `layout`, `principles`) carry an `id` on each block; a block with no id cannot be overlaid.
+
+Gate: `packages/cli/src/api/docOverlays.test.mjs` enforces all of the above (id resolves, prose only, unique base ids, no legacy `content`). Run it after any reference-overlay change:
+
+```bash
+node_modules/.bin/vitest run packages/cli/src/api/docOverlays.test.mjs
+```
+
 #### 14. Hooks Doc Quality
 
 The checks above (prop drift, common props, showcase) were originally written for components and glob `Astryx*.tsx` / component `.doc.mjs`. **Extend them to hooks** (`packages/core/src/hooks/*.doc.mjs` and co-located `use*.doc.mjs`):
