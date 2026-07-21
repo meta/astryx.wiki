@@ -831,6 +831,78 @@ grep -rniE "it'?s worth noting|it'?s important to (note|remember)|plays? a (cruc
 
 After fixing a `.doc.mjs`, **always parse-check it** (`node --input-type=module -e "import('file://$PWD/<file>').then(()=>{}).catch(e=>{console.error(e.message);process.exit(1)})"`). The most common breakage is an unescaped apostrophe created when straightening a curly quote inside a single-quoted string.
 
+#### 18. CLI Config & Integration Doc Drift
+
+The CLI README (`packages/cli/README.md`) documents two typed APIs in field tables: the consumer `astryx.config` surface (under `## Configuration`) and the author `astryx.integration` manifest (under `## Integrations`). Both are validated at runtime by Zod schemas in `packages/cli/src/lib/config-schema.mjs` (`AstryxConfigSchema` and `AstryxIntegrationSchema`), which are the source of truth. When a field is added, removed, or renamed in a schema, the README table drifts and consumers get docs that no longer match what the CLI accepts.
+
+For each schema, compare the top-level field names against the README's field table (the table whose header is `Field | Type | Purpose`):
+
+- **Field in schema but not in the README table**: a new or renamed field is undocumented. Add a row.
+- **Field in the README table but not in schema**: the field was removed or renamed and the doc is stale. Remove or fix the row.
+
+Nested config fields are surfaced in the README with dotted names: `hooks` → `hooks.postCodemod`, `experimental` → `experimental.xle.components`. Treat those dotted names as the schema keys when comparing the `## Configuration` table. The manifest fields (`components`, `templates`, `codemods`, `issuesUrl`) map one-to-one.
+
+This is a **names-in-sync** check, not a prose check. Flag added/removed/renamed fields. Do not rewrite descriptions to taste (that is a subjective style change and out of scope per "Does NOT Do"); only add a row for a genuinely new field, or remove one for a genuinely deleted field. When the config source of truth in `packages/core/src/config.ts` (the `AstryxConfig` TypeScript interface) and the Zod schema disagree, trust the Zod schema. It is what the CLI enforces at load time. Note the interface drift in the report for human follow-up.
+
+**Audit script** (detection only; exits 1 on drift, 0 in sync; run from the repo root):
+
+```python
+python3 - <<'PY'
+import re, sys, pathlib
+ROOT = pathlib.Path('.')
+SCHEMA = (ROOT/'packages/cli/src/lib/config-schema.mjs').read_text()
+README = (ROOT/'packages/cli/README.md').read_text()
+
+def zod_block(name):
+    m = re.search(rf'export const {name}\s*=\s*z', SCHEMA)
+    if not m: return ''
+    tail = SCHEMA[m.start():]
+    end = re.search(r'\n\s*\.strict\(\);', tail)
+    return tail[:end.end()] if end else tail
+
+def top_keys(block):
+    body = re.search(r'\.object\(\{(.*)\}\)\s*\.strict\(\);', block, re.S)
+    if not body: return set()
+    return set(re.findall(r'^    ([A-Za-z_][\w-]*)\s*:', body.group(1), re.M))
+
+cfg = top_keys(zod_block('AstryxConfigSchema'))
+integ = top_keys(zod_block('AstryxIntegrationSchema'))
+if 'hooks' in cfg: cfg.discard('hooks'); cfg.add('hooks.postCodemod')
+if 'experimental' in cfg: cfg.discard('experimental'); cfg.add('experimental.xle.components')
+
+def field_tables(section_heading):
+    idx = README.find(section_heading)
+    if idx < 0: return set()
+    nxt = README.find('\n## ', idx+1)
+    section = README[idx: nxt if nxt>0 else len(README)]
+    fields=set(); in_ft=False
+    for line in section.splitlines():
+        if line.strip().startswith('|'):
+            header = re.sub(r'[`*]','',line).lower()
+            if 'field' in header and 'purpose' in header: in_ft=True; continue
+            if set(line.replace('|','').strip()) <= set('-: '): continue
+            if in_ft:
+                m = re.match(r'\|\s*`([^`]+)`', line)
+                if m: fields.add(m.group(1).strip())
+        else: in_ft=False
+    return fields
+
+def report(label, truth, doc):
+    missing, extra = truth - doc, doc - truth
+    ok = not missing and not extra
+    print(f"[{'OK' if ok else 'DRIFT'}] {label}")
+    if missing: print(f"    MISSING from README: {sorted(missing)}")
+    if extra:   print(f"    STALE in README (not in schema): {sorted(extra)}")
+    return not ok
+
+drift = report('astryx.config (## Configuration)', cfg, field_tables('## Configuration'))
+drift |= report('astryx.integration (## Integrations)', integ, field_tables('## Integrations'))
+sys.exit(1 if drift else 0)
+PY
+```
+
+When it reports DRIFT, update the README field table to match the schema (add the missing row with a short type + purpose, or remove the stale one), then re-run until it prints `OK` for both. PR category: `docs` (branch `navi/docs/config-readme-sync`).
+
 ---
 
 ### Phase 2: Fix
@@ -950,6 +1022,7 @@ Write a summary to `memory/xds-night-watch/{date}.md` (append to existing if oth
 - Translation coverage: {n} missing docsDense, {n} bullet-count drifts, {n} prop/param/return coverage gaps, {n} invalid short-key overlays, {n} duplicate (required) markers
 - Hooks docs: {n} hooks with param/return drift, {n} hooks missing docsDense
 - AI-slop prose: {n} files with tells fixed (A typographic: {n}, B vocab: {n}, C padding: {n}, D structural: {n}, E intensifiers: {n}, F redundancy: {n})
+- Config/README drift: {n} config fields, {n} manifest fields out of sync (added/removed/renamed)
 
 ### PRs Created
 - #{number}: {title}
@@ -1005,7 +1078,8 @@ Track state in `memory/xds-night-watch-state.json`:
     "examplesWatchdog": 0,
     "importPaths": 0,
     "translationCoverage": 0,
-    "hooksDocs": 0
+    "hooksDocs": 0,
+    "configDocDrift": 0
   },
   "runsToday": 0
 }
