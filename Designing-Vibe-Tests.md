@@ -23,6 +23,19 @@ The four ingredients:
 
 Work through them in order — each answer feeds the next.
 
+### Ask early: ad-hoc or stored?
+
+Not every vibe test needs a pipeline. Pin this down during the intake, because it changes how much scaffolding you build:
+
+| | **Ad-hoc** (most tests) | **Stored / scheduled** |
+|---|---|---|
+| Purpose | Settle a question *now* — an API shape, a doc wording, "does this help?" | Track a system over time; a nightly benchmark |
+| Results | **Just show a results table** in chat / the issue / PR | Structured JSON per run, aggregated + reported |
+| Overhead | None — no schema, no storage, no reporting job | Result schema, storage path, report/self-healing loop |
+| Reuse | Throwaway once the decision is made | Compared across runs; trend matters |
+
+**Default to ad-hoc.** Only build the [[#Presenting Results]] JSON schema and [[#Reporting and Self-Healing (stored tests only)]] machinery when the user actually needs to compare across runs or run it on a schedule. For a one-off decision, a table is the deliverable.
+
 ---
 
 ### 1 — Goal & measure: *"What decides the winner?"*
@@ -145,8 +158,8 @@ Testing agents must behave like a user with **no prior knowledge**:
 ### Judge separately and comparatively
 A dedicated judge that sees all arms side-by-side scores far more reliably than sub-agents grading themselves. Self-judging kills the ability to spot differences.
 
-### Store everything
-Prompt batteries, per-run JSON, and reports all persist — future runs need to compare and reproduce. The trend matters more than any single run.
+### Store what you'll reuse
+For **stored/scheduled** tests, persist prompt batteries, per-run JSON, and reports — future runs need to compare and reproduce, and the trend matters more than any single run. For **ad-hoc** tests, skip this: a results table is the whole deliverable. Do keep the prompt battery if you think you'll want to re-run the same comparison later.
 
 ---
 
@@ -222,9 +235,28 @@ Output JSON to: {result_path}
 
 ---
 
-## Result Schema
+## Presenting Results
 
-Each sub-agent writes structured JSON. Adapt fields to your domain; the tool-call trace and self-report are always worth keeping.
+### Ad-hoc → just show a table
+
+For a one-off decision, the deliverable is a **results table** — no schema, no storage, no reporting job. Show the judge's scores per condition and a one-line verdict. That's enough to make the call and cite it in a PR or issue comment.
+
+```
+| Prompt        | json-only | markdown-only | hybrid | Notes                          |
+|---------------|-----------|---------------|--------|--------------------------------|
+| p01 lookup    | 5         | 5             | 5      | all correct                    |
+| p04 arithmetic| 3         | 5             | 5      | json arm dropped a line item   |
+| p08 edge      | 5         | 2             | 5      | markdown lost the 2nd receipt  |
+| **avg**       | **4.3**   | **4.0**       | **5.0**| hybrid: markdown UX + json safety |
+
+Verdict: ship hybrid — markdown for the summary, raw JSON so nothing is lost.
+```
+
+Keep the prompt battery around if you think you'll re-run the comparison later; otherwise it's throwaway.
+
+### Stored/scheduled → structured JSON
+
+Only when you need to compare across runs or run on a schedule. Each sub-agent writes structured JSON; adapt fields to your domain (the tool-call trace and self-report are always worth keeping).
 
 ```json
 {
@@ -247,9 +279,11 @@ Each sub-agent writes structured JSON. Adapt fields to your domain; the tool-cal
 
 ---
 
-## Reporting and Self-Healing
+## Reporting and Self-Healing (stored tests only)
 
-Results should live somewhere referenceable — an issue, a scored wiki page, a report — so they can be cited in PRs and future decisions. Consider running vibe tests **on a schedule** (a nightly "night watch") so regressions surface automatically.
+*Skip this section for ad-hoc tests — a results table is enough.*
+
+For stored/scheduled tests, results should live somewhere referenceable — an issue, a scored wiki page, a report — so they can be cited in PRs and future decisions. Consider running vibe tests **on a schedule** (a nightly "night watch") so regressions surface automatically.
 
 One trap when acting on failures: naively fixing the single issue an agent hit tends to **over-fit to that one case**. Require recurring patterns across multiple runs, and reproduce the issue before shipping a fix.
 
@@ -271,15 +305,15 @@ One trap when acting on failures: naively fixing the single issue an agent hit t
 ## Checklist: Before Running a Vibe Test
 
 - [ ] Ran the four-ingredient intake; user reacted to a proposed default for each
+- [ ] Decided ad-hoc vs stored (default ad-hoc — a table is the deliverable)
 - [ ] Clear question + dimensions + tie-breaker defined *before* running
 - [ ] Prompt battery covers easy / medium / hard and edge cases
 - [ ] Prompts describe UX and name no solutions
 - [ ] Same prompts used across all conditions
 - [ ] Each condition fairly constrained (single variable; no context leakage)
 - [ ] Sub-agents isolated (self-contained tasks, anti-contamination language)
-- [ ] Result schema + output paths defined
 - [ ] Separate judge (or scripted checker) planned for any comparison
-- [ ] Storage plan (where results live for later reference)
+- [ ] *(stored only)* Result schema, output paths, and storage plan defined
 
 ---
 
