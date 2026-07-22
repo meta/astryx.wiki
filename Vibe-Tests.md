@@ -4,6 +4,14 @@ Vibe testing in Astryx serves two distinct purposes. Each has its own page:
 
 ---
 
+## New to Vibe Tests? → [[Designing Vibe Tests]]
+
+The generic, domain-agnostic playbook for **designing** a vibe test — for *any* decision, not just component APIs (a tool's output format, a skill's wording, a workflow, a model). It teaches an AI agent the intake interview: the right questions to ask a user to turn "I want to test X" into a runnable, fair test.
+
+**Point your agent here** if you're vibe testing something new.
+
+---
+
 ## For API Decisions → [[API Arbitration]]
 
 When you're choosing between API shapes (hook vs prop, one name vs another, composition vs config), run an ad-hoc vibe test to resolve the debate with data.
@@ -47,6 +55,7 @@ Both workflows share core methodology documented in [[Vibe Evaluation]]:
 
 ## Related
 
+- [[Designing Vibe Tests]] — Generic playbook: how to design a vibe test for anything
 - [[Agent Init Prompt Vibe Testing]] — Testing the CLI init prompt (separate workflow)
 - [[Component Lifecycle]] — Where vibe testing fits in specify → build → harden
 - [[Contributing with AI Assistants]] — How contributors encounter this
