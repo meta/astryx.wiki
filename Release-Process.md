@@ -44,9 +44,9 @@ pnpm changeset:new
 
 This Astryx wrapper (around the Changesets CLI):
 1. **Auto-detects** which publishable packages your working tree touched and pre-selects them — no hand-enumerating the frontmatter.
-2. Prompts for a **category** (`breaking`, `component`, `feat`, `fix`, `perf`, `docs`, `chore`) — this drives changelog grouping, *not* the semver bump.
+2. Prompts for a **category** (`breaking`, `component`, `feat`, `fix`, `perf`, `docs`, `chore`) — this drives changelog grouping **and** the semver bump.
 3. Captures the **contributor(s)** — defaults to your `gh`/git identity, so credit is recorded at authoring time.
-4. **Forces a `patch` bump** while we're pre-1.0 (see the rule below).
+4. **Derives the bump from the category**: a `[breaking]` change bumps the **minor**; every other category bumps the **patch** (see the rule below).
 
 The changeset file is committed with the PR. The Astryx body convention is a `[category]` headline followed by a `@handle` line:
 
@@ -66,19 +66,19 @@ You can pass everything as flags for non-interactive use:
 pnpm changeset:new --category fix --summary "…" --pr 2717 --contributor yourhandle
 ```
 
-The bare `pnpm changeset` CLI still works, but then you must follow the body convention by hand. CI (`pnpm check:changesets`, part of `check:repo`) rejects any changeset that is missing a category or contributor, declares a `minor`/`major` bump while pre-1.0, or names a private/ignored package.
+The bare `pnpm changeset` CLI still works, but then you must follow the body convention by hand (and pick the right bump). CI (`pnpm check:changesets`, part of `check:repo`) rejects any changeset that is missing a category or contributor, whose bump doesn't match its category (see the rule below), declares a `major` bump while 0.x, or names a private/ignored package.
 
-> **⚠️ Pre-1.0 rule:** Always use `patch` for changesets while we're on 0.0.x. The Changesets CLI treats `minor` as a semver-minor bump, which jumps 0.0.x → 0.1.0. Signal a breaking change with the `[breaking]` **category**, not a `minor`/`major` bump. `pnpm changeset:new` enforces `patch` automatically; `pnpm check:changesets` is the CI backstop. (When we hit 1.0, the patch-only gate lifts automatically — it keys off whether publishable packages are still `0.x`.)
+> **⚠️ 0.x semver rule:** The bump follows standard semver for the `0.x.y` range, where **the minor is the breaking tier**. Under a caret range like `^0.1.8`, npm resolves anything `<0.2.0`, so `0.1.x → 0.2.0` is exactly the bump that signals "this may break you." A `[breaking]` changeset bumps the **minor** (`0.x.y → 0.(x+1).0`); every other category bumps the **patch**. `major` is never used while 0.x — it would jump to `1.0.0`. `pnpm changeset:new` writes the right bump from the category you pick; `pnpm check:changesets` is the CI backstop that enforces the coupling **both ways** (a `[breaking]` that isn't `minor`, or a `minor` that isn't `[breaking]`, both fail). (When we hit 1.0, this coupling lifts automatically — it keys off whether publishable packages are still `0.x`.)
 
 ### When to create a changeset
 
-| Change type | Category | Bump (pre-1.0) | Changeset needed? |
+| Change type | Category | Bump (0.x) | Changeset needed? |
 |-------------|----------|----------------|-------------------|
 | New component | `component` | patch | Yes |
 | New feature/prop | `feat` | patch | Yes |
 | Bug fix | `fix` | patch | Yes |
-| Prop rename | `breaking` | patch | Yes — also needs a codemod |
-| Component removal | `breaking` | patch | Yes — also needs a codemod |
+| Prop rename | `breaking` | minor | Yes — also needs a codemod |
+| Component removal | `breaking` | minor | Yes — also needs a codemod |
 | Perf improvement | `perf` | patch | Yes |
 | Docs only | — | — | No |
 | Tests only | — | — | No |
@@ -88,11 +88,11 @@ The bare `pnpm changeset` CLI still works, but then you must follow the body con
 
 - The first body line is `[category] one-line user-facing summary (#PR)`.
 - The second line is the contributor handle(s): `@yourhandle` (space-separated for multiple).
-- If there's a breaking change, use the `[breaking]` category and mention the codemod:
+- If there's a breaking change, use the `[breaking]` category (which bumps the minor) and mention the codemod:
 
 ```md
 ---
-'@astryxdesign/core': patch
+'@astryxdesign/core': minor
 ---
 
 [breaking] Renamed `items` prop to `options` on Selector for clarity (#2717)
@@ -483,7 +483,7 @@ pnpm changeset:new
 # Check pending changesets
 ls .changeset/*.md
 
-# Validate changesets (category, contributor, patch-only) — also runs in CI
+# Validate changesets (category, contributor, category↔bump coupling) — also runs in CI
 pnpm check:changesets
 
 # Version bump (changeset version + CHANGELOG formatting)

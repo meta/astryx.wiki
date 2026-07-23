@@ -202,9 +202,9 @@ Key commands:
 
 All packages are versioned together on the same number. This keeps dependency alignment simple — if you're on `@astryxdesign/core@0.1.1`, you use `@astryxdesign/theme-neutral@0.1.1`.
 
-### Pre-1.0
+### 0.x versioning
 
-Current versions are `0.1.x`. Breaking changes can happen between patches during pre-1.0. The [[Release Process]] documents the full workflow: changesets, version bumps, build, publish, tag.
+Current versions are `0.1.x`. We follow standard semver for the `0.x.y` range: a **breaking** change bumps the **minor** (`0.x.y → 0.(x+1).0`, the breaking tier under caret ranges like `^0.1.8`), and everything else bumps the **patch**. The [[Release Process]] documents the full workflow: changesets, version bumps, build, publish, tag.
 
 ### Registry
 
