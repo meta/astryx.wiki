@@ -17,8 +17,8 @@
     "packages/cli": {
       "entry": [
         "bin/astryx.mjs",
-        "src/index.mjs",
-        "src/commands/**/*.mjs",
+        "cli/index.mjs",
+        "cli/commands/**/*.mjs",
         "docs/**/*.doc.{mjs,dense.mjs,zh.mjs}"
       ]
     },
