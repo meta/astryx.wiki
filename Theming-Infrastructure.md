@@ -355,6 +355,56 @@ declare module '@astryxdesign/core/Banner' {
 }
 ```
 
+#### Authoring extensible prop maps
+
+`astryx theme build` generates module augmentations from theme component keys. For a key like `button: { 'variant:primary-muted': ... }`, the generated type output targets the public component subpath:
+
+```ts
+declare module '@astryxdesign/core/Button' {
+  interface ButtonVariantMap {
+    'primary-muted': true;
+  }
+}
+```
+
+That public module must own the map interface. Do **not** declare the map only in the implementation file and re-export it from the barrel; augmenting a re-exporting module creates a separate interface and the component prop type will not widen for consumers.
+
+Correct pattern:
+
+```ts
+// packages/core/src/Button/index.ts
+export interface ButtonVariantMap {
+  primary: true;
+  secondary: true;
+  ghost: true;
+  destructive: true;
+}
+
+export {Button} from './Button';
+export type {ButtonProps, ButtonVariant} from './Button';
+
+// packages/core/src/Button/Button.tsx
+import type {ButtonVariantMap} from './index';
+
+export type ButtonVariant = keyof ButtonVariantMap;
+
+export interface ButtonProps {
+  variant?: ButtonVariant;
+}
+```
+
+Why this matters: consumers compile against `@astryxdesign/core/Button` (the package export). With `moduleResolution: "bundler"`, deep implementation files like `@astryxdesign/core/dist/Button/Button` are not public exports and cannot be used as augmentation targets. The map and the generated augmentation therefore need to meet at the public subpath.
+
+Subtargets follow the same rule, but the owner module may be the parent component. For example, a target such as `avatar-status-dot` is documented under the `Avatar` component family, so its generated augmentation targets `@astryxdesign/core/Avatar` and the `AvatarStatusDotVariantMap` must be exported there. If a subtarget has its own exact public subpath and docs, prefer that exact module.
+
+For every extensible visual prop:
+
+1. Declare the `*Map` interface in the public subpath barrel that theme build will augment.
+2. Import that map into the implementation with a normal `import type` and derive the prop type from it (`keyof FooVariantMap`). Avoid `import()` type annotations for this pattern.
+3. Keep `.doc.mjs` `theming.targets[].className` and `visualProps` in sync with `themeProps()`; theme build uses docs to resolve public augmentation targets and known built-in values.
+4. Add a regression that builds a theme with a custom value, imports the generated `.d.ts`, and type-checks consumer JSX through the public component subpath under `moduleResolution: "bundler"`.
+5. Run `pnpm -F @astryxdesign/core build` and `pnpm -F @astryxdesign/cli sync:api-types` after changing these maps or the theme build generator.
+
 **Pseudo-class overrides.** Component overrides support pseudo-class selectors for interaction states, eliminating the need for CSS custom property escape hatches:
 
 ```ts
