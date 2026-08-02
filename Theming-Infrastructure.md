@@ -166,6 +166,24 @@ Every component and its visually distinct sub-elements render stable CSS class n
 
 **Rule:** `themeProps` should only be applied on visible elements that have base styles. Do not apply it on structural wrappers (display: contents, layout containers) or elements that exist only for positioning/event handling.
 
+#### Principles for authoring theming targets
+
+A theming target is a public API commitment — a stable seam consumers build against and we can't easily remove. Adding one is a design decision, not a mechanical convenience. These principles keep targets coherent across the system; apply them before exposing a new target.
+
+1. **Target the element that carries the styling.** A target must sit on the element that actually paints the thing you're theming — never a wrapper that exists only for layout, positioning, or event handling. If a decorative glyph is wrapped in an inert/positioning div, the target belongs on the glyph, not the wrapper. If nothing at that spot paints, there is no target to add.
+
+2. **State and size are data on the target, not new targets.** Reflect variants and runtime state (`selected`, `disabled`, `checked`, `expanded`, `size`, …) through `themeProps({ ... })` on the one target, which emits both the class token and the kebab-cased `data-*` attribute together. Never mint a separate `-disabled` / `-selected` sub-target for a state, and never hand-author a `data-*` attribute on the element — it must flow through `themeProps` so state stays consistent with how every other component exposes it. An option that can be selected and sized must carry `selected` and `size` in its `themeProps`, or a theme cannot express "selected option at large."
+
+3. **One name and shape per concept, across components.** The same visual role uses the same target shape everywhere. An option row is `{component}-option` in every list-like component; a selection indicator, a radio dot, a caret, etc. share a consistent naming and state vocabulary across Selector, MultiSelector, DropdownMenu, RadioList, and so on. Independent components must not invent parallel names (`-item` vs `-option`, `-checkbox` vs `-marker`) for the same concept. When touching one, check the siblings and converge.
+
+4. **Prefer inheritance over child targets.** If a CSS property cascades (font, color), put it on the parent target and let it propagate — do not add a child target just to restyle inherited content. Styling the option row's font should reach both the default label and any `renderOption` output; a dedicated `-label` target that only wraps the fallback span is both redundant and inconsistent (it silently misses custom-rendered content).
+
+5. **Do not expose internal or non-guaranteed structure.** Dividers, decorative scaffolding, and layout wrappers are implementation details, not API. Do not add a target whose main purpose is to *remove* or *hide* an internal element — that is a signal the element's presence is itself a design question, not a theming one. Promote an internal element to a target only when there is a real consumer need and the element is a stable part of the contract.
+
+6. **A target needs a stated visual intent — ideally a real use case.** "Structural selectors are brittle, so here's a seam" is not sufficient justification. Each target should say what appearance it unlocks, driven by an actual consumer need rather than exposed speculatively. Speculative targets are hard to remove once shipped.
+
+7. **Consolidate at the design level first.** If components disagree on a visual (indicator glyph, checkbox size, separator treatment), resolve the design convergence before deciding it's themeable. Reach for a target only when the system genuinely needs per-theme variation — not to paper over an inconsistency that should be fixed once, in the design.
+
 ```ts
 defineTheme({
   name: 'meta',
