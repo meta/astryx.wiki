@@ -137,19 +137,25 @@ ls .changeset/*.md
 
 ### Writing a codemod
 
-Codemods live in `packages/cli/src/codemods/transforms/v{VERSION}/`. Each transform is a jscodeshift module. See existing transforms for patterns (prop rename, component rename, import rewrite).
+Codemods live under `packages/cli/assets/codemods/transforms/`. Each transform is a jscodeshift module. See existing version folders for patterns (prop rename, component rename, import rewrite).
+
+**Author new codemods in the `transforms/next/` folder — NOT a `v{VERSION}` folder.**
+
+Why: the folder that ships a codemod is the **target package version** that will include the breaking change, and a feature PR usually doesn't know that version yet — the Version Packages PR decides it after `changeset version` resolves all pending changesets. So codemods stage in `next/` (like Changesets stages changelog entries), and the release step promotes them into the real versioned folder.
 
 ### Registering a codemod
 
-1. Create the transform file in `transforms/v{VERSION}/`
-2. Create a test file in `transforms/v{VERSION}/__tests__/`
-3. Add it to `transforms/v{VERSION}/index.mjs` manifest
-4. If it's a new version directory, add it to `codemods/registry.mjs`
+1. Create the transform file in `transforms/next/`.
+2. Create a test file in `transforms/next/__tests__/` (colocated, following existing patterns).
+3. Add it to `transforms/next/index.mjs` so it's exported in the order it should run.
+4. **Do not** guess a future `v{VERSION}` folder, and **do not** hand-edit `codemods/registry.mjs` for it.
+
+At release time, `pnpm version-packages` runs `scripts/promote-codemod-next.mjs` (after `changeset version`), which copies everything in `transforms/next/` — except its README — into `transforms/v{new-version}/` and clears `next/`. The Version Packages PR then reviews the generated version folder and, if it's a brand-new version directory, adds it to `codemods/registry.mjs`.
 
 ### Testing codemods
 
 ```bash
-pnpm test --run packages/cli/src/codemods/
+pnpm test --run packages/cli/assets/codemods/
 ```
 
 ---
