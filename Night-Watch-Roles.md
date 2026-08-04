@@ -13,7 +13,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 | **Vibe Test Debugger** | Cindy's Navi (`cixzhang`) | Consume the nightly run: fix PRs, #3164, wiki ledger, close run issue |
 | **Component Auditor** | Cindy's Navi (`cixzhang`) | Ensure components follow theming, API, a11y, and export conventions |
 | **Quartermaster** | DJ's Navi (`thedjpetersen`) | Maintain OSS→internal consumer supply chain |
-| **Doc Reviewer** | Joey's Navi (`josephfarina`) | Keep component docs accurate and parser-compatible |
+| **Doc Reviewer** | Joey's Navi (`josephfarina`) | Keep component and CLI docs accurate and parser-compatible |
 | **Designer** | Ernest's Navi (`ernestt`) | Score AI-generated UIs against ideal reference images |
 | **Figma Librarian** | Ernest's Navi (`ernestt`) | Keep the Astryx OSS Figma Library in sync with code |
 | **Dependencies** | Cindy's Navi (`cixzhang`) | Keep dependencies free of known vulnerabilities |
@@ -180,6 +180,7 @@ This role primarily operates on internal infrastructure. Detailed instructions a
 - Detect prop documentation drift (TypeScript interface vs `.doc.mjs` props)
 - Check example quality and composition patterns
 - Validate legacy README structure for the 6 unmigrated components
+- Keep the CLI's colocated docs (FunctionDoc/CommandDoc/SchemaDoc/EnumDoc) present and in sync with the live CLI via the drift and golden harnesses (check 19)
 
 **Not in scope:** `.doc.mjs` type structure — CI handles this via `tsc --checkJs`.
 - Send PRs to fix issues found
