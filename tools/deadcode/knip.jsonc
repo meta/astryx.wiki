@@ -17,10 +17,11 @@
     },
     "packages/cli": {
       "entry": [
-        "bin/astryx.mjs",
-        "cli/index.mjs",
-        "cli/commands/**/*.mjs",
-        "docs/**/*.doc.{mjs,dense.mjs,zh.mjs}"
+        "clients/cli/bin/astryx.mjs",
+        "clients/cli/index.mjs",
+        "clients/cli/commands/**/*.mjs",
+        "clients/cli/lib/**/*.mjs",
+        "assets/docs/**/*.doc.{mjs,dense.mjs,zh.mjs}"
       ]
     },
     "packages/themes/*": {
