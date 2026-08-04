@@ -4,6 +4,7 @@
     "**/dist/**",
     "**/build/**",
     "packages/cli/templates/**",
+    "packages/cli/assets/templates/**",
     "internal/vibe-tests/.baseline/**"
   ],
   "workspaces": {
