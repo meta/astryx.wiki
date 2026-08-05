@@ -905,7 +905,7 @@ When it reports DRIFT, update the README field table to match the schema (add th
 
 #### 19. CLI Colocated Docs (FunctionDoc / CommandDoc / SchemaDoc / EnumDoc)
 
-The CLI documents its own surface with typed `.doc.mjs` files colocated next to what they describe, the same pattern as component docs. They are the source that feeds `astryx docs`, the doc site, and (via the `defineCommand` converter) `--help`. Their type structure is checked in CI by `tsc --checkJs` through `pnpm -F @astryxdesign/cli typecheck:strict`, which runs `checkJs` over `api/`, `clients/`, `foundation/`, and `authoring/`. So, as with component docs, this role does not re-check structure; it checks coverage and the content-level drift the type checker cannot see.
+The CLI documents its own surface with typed `.doc.mjs` files colocated next to what they describe, the same pattern as component docs. They are the source that feeds `--help` and the capability manifest today (via the `defineCommand` converter), and the source `astryx docs` and the doc site will read from as those surfaces land. Their type structure is checked in CI by `tsc --checkJs` through `pnpm -F @astryxdesign/cli typecheck:strict`, which runs `checkJs` over `api/`, `clients/`, `foundation/`, and `authoring/`. So, as with component docs, this role does not re-check structure; it checks coverage and the content-level drift the type checker cannot see.
 
 The doc kinds and where they live:
 
@@ -918,7 +918,7 @@ The doc kinds and where they live:
 
 **Coverage.** Every command in `astryx manifest --json` (including subcommands like `theme build`), every function exported from `@astryxdesign/cli/api`, and the config, integration, and codemod schemas should each have a colocated doc. A command or API function that ships without a `.doc.mjs` is a finding.
 
-**Drift and behavior.** Two committed harnesses enforce accuracy. Run both and flag any failure:
+**Drift and structure.** Two committed checks enforce accuracy. Run both and flag any failure:
 
 ```bash
 # Docs mirror the live CLI: every CommandDoc's fn/args/options resolve to a real
@@ -926,14 +926,15 @@ The doc kinds and where they live:
 # equal ERROR_CODES / the manifest response-type set exactly.
 node packages/cli/test/drift/docs-drift.mjs
 
-# The observable CLI surface (help, manifest, command output, error paths, exit
-# codes) is byte-stable against the committed baseline. A diff is a behavior
-# change: if it is intended, refresh the baseline (`pnpm -F @astryxdesign/cli
-# golden`) and review the diff; if not, it is a regression to fix.
-pnpm -F @astryxdesign/cli golden:check
+# Structure: every doc-type ships type.ts + parse.mjs + parse.d.mts +
+# <kind>.doc.mjs (and appears in the parseDoc return union), and every
+# api/<name>/ ships its typedefs, a FunctionDoc, and a test.
+pnpm check:cli-structure
 ```
 
-**Fix.** Author the missing `.doc.mjs`, copying the `search` docs as a template (`packages/cli/api/search/search.doc.mjs` for the function, `packages/cli/clients/cli/commands/search.doc.mjs` for the command), or update the doc until the drift harness passes. Do not edit a `.doc.mjs` to silence a golden diff that a real behavior change caused; that is a QA or feature concern, not a doc fix. PR category: `cli-docs` (branch `navi/docs/cli-<scope>`).
+Because `--help` is built from each `CommandDoc` via `defineCommand`, editing a command doc changes user-visible help. After any edit, run `astryx <command> --help` and confirm the rendered output still reads correctly.
+
+**Fix.** Author the missing `.doc.mjs`, copying the `search` docs as a template (`packages/cli/api/search/search.doc.mjs` for the function, `packages/cli/clients/cli/commands/search.doc.mjs` for the command), or update the doc until the drift harness passes. Do not edit a `.doc.mjs` to paper over a real behavior change in the command itself; that is a QA or feature concern, not a doc fix. PR category: `cli-docs` (branch `navi/docs/cli-<scope>`).
 
 ---
 
@@ -957,7 +958,7 @@ Group findings and create PRs. Each PR should be focused on one category of fix.
 | Translation coverage | `navi/docs/dense-coverage` | Add missing `docsDense` (and backfill drifted `docsZh`), fix count/prop/param/return parity, convert invalid short-key overlays, drop duplicate `(required)` markers |
 | Hooks docs | `navi/docs/hooks-{name}` | Fix hook param/return drift and add missing hook `docsDense` |
 | AI-slop prose | `navi/docs/slop-{nn}` | Remove AI-slop tells (em/en dashes, curly quotes, ellipsis chars, vocab filler, significance padding, structural tells, hollow intensifiers, redundancy) per check 17. One file per commit; prose strings only; meaning preserved. |
-| CLI colocated docs | `navi/docs/cli-{scope}` | Add a missing FunctionDoc/CommandDoc/SchemaDoc/EnumDoc, or update one so the drift harness passes (check 19). Never edit a doc to mask a real golden behavior change. |
+| CLI colocated docs | `navi/docs/cli-{scope}` | Add a missing FunctionDoc/CommandDoc/SchemaDoc/EnumDoc, or update one so the drift harness passes (check 19). Never edit a doc to mask a real behavior change in the command itself. |
 
 #### Creating Fix PRs
 

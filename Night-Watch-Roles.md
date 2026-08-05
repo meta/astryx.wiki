@@ -180,7 +180,7 @@ This role primarily operates on internal infrastructure. Detailed instructions a
 - Detect prop documentation drift (TypeScript interface vs `.doc.mjs` props)
 - Check example quality and composition patterns
 - Validate legacy README structure for the 6 unmigrated components
-- Keep the CLI's colocated docs (FunctionDoc/CommandDoc/SchemaDoc/EnumDoc) present and in sync with the live CLI via the drift and golden harnesses (check 19)
+- Keep the CLI's colocated docs (FunctionDoc/CommandDoc/SchemaDoc/EnumDoc) present and in sync with the live CLI via the drift harness and `check:cli-structure` (check 19)
 
 **Not in scope:** `.doc.mjs` type structure — CI handles this via `tsc --checkJs`.
 - Send PRs to fix issues found
