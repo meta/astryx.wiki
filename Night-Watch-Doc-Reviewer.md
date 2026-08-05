@@ -966,6 +966,15 @@ EOF
 
 A crash is always a finding. A non-zero exit is only a finding if the example was meant to succeed — some legitimately demonstrate an error path. Fix by correcting the example in the doc (the command is the source of truth), not by changing the command to match a stale doc.
 
+**Detect fake subjects by running them, never by matching names.** The failure `useToggle` represents is broader than examples: a doc names a *subject* that does not exist — a hook, component, topic, or template that was renamed or never existed — while the surrounding command is perfectly valid. It is tempting to catch these by extracting `astryx <cmd> <subject>` with a regex and checking the subject against `--list`. **Do not.** That approach was tried and was wrong 8 times out of 11:
+
+- **Aliases still resolve.** `astryx component XDSButton` is absent from `component --list` (components were unprefixed in the rebrand) yet exits 0 and prints the Button doc. Flagging it as fake is a false positive.
+- **Prose reads like invocations.** A sentence containing "…only contains astryx component strings." matches the same regex and is not an invocation at all.
+
+Running the invocation settles both: the alias exits 0, the prose is never executed, and a genuinely fake subject exits non-zero with `ERR_UNKNOWN_HOOK`/`ERR_UNKNOWN_COMPONENT`. Extend the runner above to the invocations inside reference-doc code blocks (`packages/cli/assets/docs/*.doc.mjs`) and the README, since those are copy-paste targets too — but keep execution, not pattern matching, as the test.
+
+A subject that resolves only through a legacy alias is worth a **separate, softer finding**: it works, so it is not broken, but it teaches the old name. Prefer the current one.
+
 **Never hand-write a `.d.mts`.** The declarations under `api/`, `authoring/`, and `foundation/` are generated from the `.mjs` JSDoc by `scripts/sync-api-types.mjs` (gitignored, regenerated at `prepack`, stamped `@generated`). If a type looks wrong, fix the JSDoc and run `pnpm -F @astryxdesign/cli sync:api-types` — never edit the emitted file, and never add one by hand to satisfy a missing-declaration error. The published surface is verified end to end by `.github/scripts/cli-api-types-verify.mjs`, which is the check to run when a type-level finding involves what consumers actually install.
 
 **Layering is linted, not reviewed.** ESLint pins the import directions (`authoring/` imports no other layer, `foundation/` never imports `api/` or `clients/`, `api/` never imports `clients/`) and requires commands to register through `defineCommand`. A finding here is an ESLint error, not something to eyeball — if a fix seems to need an upward import, the code being imported probably belongs one layer down.
