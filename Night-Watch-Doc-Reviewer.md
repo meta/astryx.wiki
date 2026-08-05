@@ -926,13 +926,49 @@ The doc kinds and where they live:
 # equal ERROR_CODES / the manifest response-type set exactly.
 node packages/cli/test/drift/docs-drift.mjs
 
-# Structure: every doc-type ships type.ts + parse.mjs + parse.d.mts +
-# <kind>.doc.mjs (and appears in the parseDoc return union), and every
-# api/<name>/ ships its typedefs, a FunctionDoc, and a test.
+# Structure: every doc-type ships type.ts + parse.mjs + <kind>.doc.mjs, re-exports
+# its parser from the authoring barrel, and appears in parseDoc's @returns union;
+# every api/<name>/ ships its typedefs, a FunctionDoc, and a test.
 pnpm check:cli-structure
 ```
 
 Because `--help` is built from each `CommandDoc` via `defineCommand`, editing a command doc changes user-visible help. After any edit, run `astryx <command> --help` and confirm the rendered output still reads correctly.
+
+**Documented examples must actually run.** Every `CommandDoc` carries `examples`, and nothing executes them — the drift harness compares flags and args, not whether the invocation works. A stale example is the most user-visible kind of doc rot, because it is the line someone copies.
+
+Run them all in a throwaway cwd, since several commands write files. That cwd must live **inside the repo**, not in `/tmp`: the CLI resolves `@astryxdesign/core` by walking up from the cwd, so a `/tmp` sandbox fails every example with `Could not find @astryxdesign/core package` and reports the whole set as broken.
+
+```bash
+node - <<'EOF'
+const {spawnSync} = require('node:child_process');
+const fs = require('node:fs'), path = require('node:path');
+const BIN = 'packages/cli/clients/cli/bin/astryx.mjs';
+// Inside the repo so `@astryxdesign/core` still resolves by walking up.
+const box = fs.mkdtempSync(path.join(process.cwd(), '.nw-examples-'));
+fs.writeFileSync(path.join(box, 'package.json'), '{"name":"nw","version":"0.0.0","private":true}');
+
+const manifest = JSON.parse(spawnSync('node', [BIN, 'manifest', '--json'], {encoding: 'utf8'}).stdout).data;
+const examples = [];
+const walk = c => { (c.examples ?? []).forEach(e => examples.push(e)); (c.subcommands ?? []).forEach(walk); };
+manifest.commands.forEach(walk);
+
+for (const ex of examples) {
+  const argv = (ex.match(/'[^']*'|"[^"]*"|\S+/g) ?? []).slice(1).map(s => s.replace(/^['"]|['"]$/g, ''));
+  if (argv.includes('--watch')) continue; // long-running
+  const r = spawnSync('node', [path.resolve(BIN), ...argv], {cwd: box, encoding: 'utf8', input: '', timeout: 90000});
+  const out = `${r.stdout ?? ''}${r.stderr ?? ''}`;
+  if (/\n\s+at .+:\d+:\d+|TypeError|Cannot read propert/.test(out)) console.log(`CRASH   ${ex}`);
+  else if (r.status !== 0) console.log(`exit ${r.status}  ${ex}`);
+}
+fs.rmSync(box, {recursive: true, force: true});
+EOF
+```
+
+A crash is always a finding. A non-zero exit is only a finding if the example was meant to succeed — some legitimately demonstrate an error path. Fix by correcting the example in the doc (the command is the source of truth), not by changing the command to match a stale doc.
+
+**Never hand-write a `.d.mts`.** The declarations under `api/`, `authoring/`, and `foundation/` are generated from the `.mjs` JSDoc by `scripts/sync-api-types.mjs` (gitignored, regenerated at `prepack`, stamped `@generated`). If a type looks wrong, fix the JSDoc and run `pnpm -F @astryxdesign/cli sync:api-types` — never edit the emitted file, and never add one by hand to satisfy a missing-declaration error. The published surface is verified end to end by `.github/scripts/cli-api-types-verify.mjs`, which is the check to run when a type-level finding involves what consumers actually install.
+
+**Layering is linted, not reviewed.** ESLint pins the import directions (`authoring/` imports no other layer, `foundation/` never imports `api/` or `clients/`, `api/` never imports `clients/`) and requires commands to register through `defineCommand`. A finding here is an ESLint error, not something to eyeball — if a fix seems to need an upward import, the code being imported probably belongs one layer down.
 
 **Fix.** Author the missing `.doc.mjs`, copying the `search` docs as a template (`packages/cli/api/search/search.doc.mjs` for the function, `packages/cli/clients/cli/commands/search.doc.mjs` for the command), or update the doc until the drift harness passes. Do not edit a `.doc.mjs` to paper over a real behavior change in the command itself; that is a QA or feature concern, not a doc fix. PR category: `cli-docs` (branch `navi/docs/cli-<scope>`).
 
