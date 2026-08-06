@@ -226,7 +226,7 @@ The [[Design Conventions]] "smells" that can be verified from source without vis
 - **Contrast + overlay tokens** — no `#000`/`#fff` literals (use tinted neutrals); interaction/selection tints use alpha overlay tokens (`--color-overlay-*`), not opaque fills; status never conveyed by color alone (must pair an icon)
 - **Type hierarchy** — role tokens over raw sizes; no body text below 12px; line-height ≥ 1.3 on multi-line body; no letter-spacing above 0.05em on body text
 - **Motion safety** — `:hover` guarded by `@media (hover: hover)`; `prefers-reduced-motion` honored; transitions/animations target `transform`/`opacity`, not layout properties (width/height/margin)
-- **Reorder state contract** — ordered collections start from a dedicated handle; pointer previews move freely while the collection stays stable; placement uses a tokenized insertion cue; the mutation commits once on drop; keyboard reordering exposes the same cue and announcements; reduced motion skips settling animation; ghost emphasis does not lower text/control contrast below AA; no raised-card shadow or magic z-index
+- **Reorder state contract** — ordered collections start from a dedicated handle; pointer previews move freely while the collection stays stable; placement uses a tokenized insertion cue; the mutation commits once on drop; keyboard reordering exposes the same cue and announcements; reduced motion skips settling animation; 50% opacity is allowed only during active dragging and clears on drop/cancel; no raised-card shadow or magic z-index
 - **Stacking** — no `overflow: hidden`/`clip` on an ancestor of a popover/menu/tooltip that must escape; z-index follows the semantic layer order, not magic numbers
 
 ---
