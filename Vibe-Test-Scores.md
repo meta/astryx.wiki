@@ -114,6 +114,7 @@ _Appended automatically by the Night Watch Vibe Test Runner. Each row links its 
 | 2026-08-04 | 96 | 97 | 95 | 79 | Astryx+TW | [results](https://github.com/facebook/astryx/tree/vibe-test/nightly-2026-08-04) |
 | 2026-08-05 | 90 | 92 | 95 | 81 | Baseline | [results](https://github.com/facebook/astryx/tree/vibe-test/nightly-2026-08-05) |
 | 2026-08-06 | 87 | 85 | 95 | 83 | Baseline | [results](https://github.com/facebook/astryx/tree/vibe-test/nightly-2026-08-06) |
+| 2026-08-07 | 96 | 97 | 97 | 82 | Tie | [results](https://github.com/facebook/astryx/tree/vibe-test/nightly-2026-08-07) |
 
 ## Astryx dimension breakdown
 
@@ -162,6 +163,7 @@ Astryx's own five dimensions over time (where a 0–100 breakdown was recorded).
 | 2026-08-04 | 96 | 96 | 100 | 99 | 88 | 97 | [results](https://github.com/facebook/astryx/tree/vibe-test/nightly-2026-08-04) |
 | 2026-08-05 | 90 | 74 | 95 | 99 | 91 | 92 | [results](https://github.com/facebook/astryx/tree/vibe-test/nightly-2026-08-05) |
 | 2026-08-06 | 87 | 66 | 100 | 99 | 72 | 100 | [results](https://github.com/facebook/astryx/tree/vibe-test/nightly-2026-08-06) |
+| 2026-08-07 | 96 | 97 | 98 | 100 | 91 | 95 | [results](https://github.com/facebook/astryx/tree/vibe-test/nightly-2026-08-07) |
 
 ## Notes
 
