@@ -159,8 +159,8 @@ Component examples have moved from `.doc.mjs` `examples` arrays to standalone bl
 python3 -c "
 import glob, os
 
-blocks_dir = 'packages/cli/templates/blocks'
-pages_dir = 'packages/cli/templates/pages'
+blocks_dir = 'packages/cli/assets/templates/blocks'
+pages_dir = 'packages/cli/assets/templates/pages'
 
 # Check block file pairing
 tsx_files = set(os.path.splitext(f)[0] for f in glob.glob(f'{blocks_dir}/**/*.tsx', recursive=True))
@@ -189,7 +189,7 @@ for f in glob.glob('packages/core/src/*/Astryx*.tsx'):
     comp = os.path.basename(os.path.dirname(f))
     components.add(comp)
 
-blocks_dir = 'packages/cli/templates/blocks/components'
+blocks_dir = 'packages/cli/assets/templates/blocks/components'
 covered = set(os.path.basename(d) for d in glob.glob(f'{blocks_dir}/*/') if glob.glob(f'{d}/*.tsx'))
 
 missing = components - covered
@@ -394,14 +394,14 @@ theming: {
 
 > **Updated (block-template model):** The old `showcase` field on component `.doc.mjs` was **removed** — it no longer exists in `ComponentDoc`. The canonical preview is now a **block template** flagged `isShowcase: true` in its `.doc.mjs` (`BlockTemplateDoc.isShowcase`, see `docs-types.ts`). Do NOT check for a `showcase` field on component docs — that produces ~107 false positives. Check that each component's block-template directory has exactly one hero block instead.
 
-Every component should have exactly one canonical hero block: a `.doc.mjs` under `packages/cli/templates/blocks/components/<Component>/` with `isShowcase: true`.
+Every component should have exactly one canonical hero block: a `.doc.mjs` under `packages/cli/assets/templates/blocks/components/<Component>/` with `isShowcase: true`.
 
 **Audit script:**
 ```bash
 python3 -c "
 import glob, os, re
 
-base = 'packages/cli/templates/blocks/components'
+base = 'packages/cli/assets/templates/blocks/components'
 for d in sorted(glob.glob(f'{base}/*/')):
     comp = os.path.basename(d.rstrip('/'))
     hero = 0
@@ -432,7 +432,7 @@ For each block `.tsx` file, parse the imports for `@astryxdesign/core/*` and com
 python3 -c "
 import glob, re, os
 
-blocks_dir = 'packages/cli/templates/blocks'
+blocks_dir = 'packages/cli/assets/templates/blocks'
 issues = []
 
 for doc_file in sorted(glob.glob(f'{blocks_dir}/**/*.doc.mjs', recursive=True)):
@@ -484,7 +484,7 @@ npx tsc --project packages/cli/tsconfig.template-docs.json --noEmit 2>&1 | head 
 
 Also scan for `@ts-expect-error` or `@ts-ignore` comments creeping back into block `.doc.mjs` files:
 ```bash
-grep -rn '@ts-expect-error\|@ts-ignore' packages/cli/templates/blocks/ --include="*.doc.mjs"
+grep -rn '@ts-expect-error\|@ts-ignore' packages/cli/assets/templates/blocks/ --include="*.doc.mjs"
 ```
 
 #### 8b. Playground Defaults and slotElements
@@ -577,13 +577,13 @@ python3 -c "
 import glob, re
 
 # Pages must have type: 'page'
-for f in sorted(glob.glob('packages/cli/templates/pages/*/template.doc.mjs')):
+for f in sorted(glob.glob('packages/cli/assets/templates/pages/*/template.doc.mjs')):
     with open(f) as fh: content = fh.read()
     if \"type: 'page'\" not in content and 'type: \"page\"' not in content:
         print(f'MISSING type: page in {f}')
 
 # Blocks must have type: 'block'
-for f in sorted(glob.glob('packages/cli/templates/blocks/**/*.doc.mjs', recursive=True)):
+for f in sorted(glob.glob('packages/cli/assets/templates/blocks/**/*.doc.mjs', recursive=True)):
     with open(f) as fh: content = fh.read()
     if \"type: 'block'\" not in content and 'type: \"block\"' not in content:
         print(f'MISSING type: block in {f}')
@@ -598,7 +598,7 @@ Flag blocks with `aspectRatio: 0`, negative values, or obviously wrong values:
 python3 -c "
 import glob, re
 
-for f in sorted(glob.glob('packages/cli/templates/blocks/**/*.doc.mjs', recursive=True)):
+for f in sorted(glob.glob('packages/cli/assets/templates/blocks/**/*.doc.mjs', recursive=True)):
     with open(f) as fh: content = fh.read()
     # Match a bare number OR a ratio like `16 / 9` (with optional spaces). The old
     # pattern [\d./-]+ stopped at the space in `16 / 9` and matched just `16`, which
@@ -651,14 +651,14 @@ python3 -c "
 import glob, re
 
 # Check page template imports
-for f in sorted(glob.glob('packages/cli/templates/pages/*/template.doc.mjs')):
+for f in sorted(glob.glob('packages/cli/assets/templates/pages/*/template.doc.mjs')):
     with open(f) as fh: content = fh.read()
     if 'docs-types' in content:
         if '../../../../core/src/docs-types' not in content:
             print(f'WRONG import path in page template: {f}')
 
 # Check block template imports
-for f in sorted(glob.glob('packages/cli/templates/blocks/**/*.doc.mjs', recursive=True)):
+for f in sorted(glob.glob('packages/cli/assets/templates/blocks/**/*.doc.mjs', recursive=True)):
     with open(f) as fh: content = fh.read()
     if 'docs-types' in content:
         if '../../../../../core/src/docs-types' not in content:
@@ -673,7 +673,7 @@ Astryx ships translated/compressed doc overlays alongside the English `docs` exp
 - **`docsZh`** — Chinese Simplified translation. Served by `astryx component <Name> --lang zh`.
 - **`docsDense`** — token-compressed English. Served by `astryx component <Name> --lang dense`.
 
-Both are typed as `TranslationDoc` (components) or `HookTranslationDoc` (hooks) in `docs-types.ts`. The CLI loader (`packages/cli/src/lib/component-loader.mjs`, `mergeTranslation`) merges the overlay onto the English `docs` at render time. **When an overlay is missing or incomplete, the CLI silently falls back to English** — the user sees uncompressed/untranslated output with no error. This check exists to catch that silent fidelity loss the type checker can't see.
+Both are typed as `TranslationDoc` (components) or `HookTranslationDoc` (hooks) in `docs-types.ts`. The CLI loader (`packages/cli/foundation/discovery/component-loader.mjs`, `mergeTranslation`) merges the overlay onto the English `docs` at render time. **When an overlay is missing or incomplete, the CLI silently falls back to English** — the user sees uncompressed/untranslated output with no error. This check exists to catch that silent fidelity loss the type checker can't see.
 
 > **Scope note:** This applies to **both components and hooks**, and to **theme docs** (`packages/core/src/theme/*.doc.mjs`, reached via `astryx component <ThemeName>`). Hooks live at `packages/core/src/hooks/*.doc.mjs` and co-located `packages/core/src/<Comp>/use*.doc.mjs`.
 
@@ -729,13 +729,13 @@ for(const[k,v]of Object.entries(I)){console.log(`## ${k}: ${v.length}`);v.forEac
 
 Also spot-check rendering after any fix — confirm the dense/zh output actually changed and the duplicate-`(required)` bug is absent:
 ```bash
-node packages/cli/bin/astryx.mjs component Card --lang dense | head -20
-node packages/cli/bin/astryx.mjs hook useFocusTrap --lang dense | sed -n '/Parameters/,/Returns/p'   # expect single **(required)**
+node packages/cli/clients/cli/bin/astryx.mjs component Card --lang dense | head -20
+node packages/cli/clients/cli/bin/astryx.mjs hook useFocusTrap --lang dense | sed -n '/Parameters/,/Returns/p'   # expect single **(required)**
 ```
 
 **Reference docs are a separate overlay system with a different shape.** Everything above covers component and hook docs (`TranslationDoc` / `HookTranslationDoc`, merged by `component-loader.mjs`). Reference docs are the topic docs served by `astryx docs <topic> --lang zh|dense` (`theme`, `tokens`, `principles`, `layout`, and friends), and they use their own contract:
 
-- Base files: `packages/cli/docs/<topic>.doc.mjs`. Overlays live in sibling files `<topic>.doc.dense.mjs` / `<topic>.doc.zh.mjs`, exporting `docsDense` / `docsZh` typed as `ReferenceTranslationDoc`. The loader is `packages/cli/src/api/docs.mjs`.
+- Base files: `packages/cli/assets/docs/<topic>.doc.mjs`. Overlays live in sibling files `<topic>.doc.dense.mjs` / `<topic>.doc.zh.mjs`, exporting `docsDense` / `docsZh` typed as `ReferenceTranslationDoc`. The loader is `packages/cli/api/docs/docs.mjs`.
 
 Reference overlays are anchored, prose-only, and fail-safe. Generate them in this shape only:
 
@@ -763,12 +763,12 @@ Hard rules:
 - Every `id` must resolve to a real block id in the anchored base section. `text` requires a `prose` base block; `items` requires a `list` base block.
 - Whatever the overlay does not name falls back to canonical English, so cover the blocks worth compressing or translating and leave the rest.
 
-Canonical block ids: `packages/cli/docs/tokens.doc.mjs` is generated, so its ids come from `scripts/generate-token-docs.mjs` (rerun after edits, then `--check` in CI). The hand-written reference docs (`theme`, `layout`, `principles`) carry an `id` on each block; a block with no id cannot be overlaid.
+Canonical block ids: `packages/cli/assets/docs/tokens.doc.mjs` is generated, so its ids come from `scripts/generate-token-docs.mjs` (rerun after edits, then `--check` in CI). The hand-written reference docs (`theme`, `layout`, `principles`) carry an `id` on each block; a block with no id cannot be overlaid.
 
-Gate: `packages/cli/src/api/docOverlays.test.mjs` enforces all of the above (id resolves, prose only, unique base ids, no legacy `content`). Run it after any reference-overlay change:
+Gate: `packages/cli/api/docs/docOverlays.test.mjs` enforces all of the above (id resolves, prose only, unique base ids, no legacy `content`). Run it after any reference-overlay change:
 
 ```bash
-node_modules/.bin/vitest run packages/cli/src/api/docOverlays.test.mjs
+node_modules/.bin/vitest run packages/cli/api/docs/docOverlays.test.mjs
 ```
 
 #### 14. Hooks Doc Quality
@@ -833,7 +833,7 @@ After fixing a `.doc.mjs`, **always parse-check it** (`node --input-type=module 
 
 #### 18. CLI Config & Integration Doc Drift
 
-The CLI README (`packages/cli/README.md`) documents two typed APIs in field tables: the consumer `astryx.config` surface (under `## Configuration`) and the author `astryx.integration` manifest (under `## Integrations`). Both are validated at runtime by Zod schemas in `packages/cli/src/lib/config-schema.mjs` (`AstryxConfigSchema` and `AstryxIntegrationSchema`), which are the source of truth. When a field is added, removed, or renamed in a schema, the README table drifts and consumers get docs that no longer match what the CLI accepts.
+The CLI README (`packages/cli/README.md`) documents two typed APIs in field tables: the consumer `astryx.config` surface (under `## Configuration`) and the author `astryx.integration` manifest (under `## Integrations`). Both are validated at runtime by Zod schemas that are the source of truth. After the CLI restructure the schemas are **module-private** (not exported) and live in two files: the config schema is `const configSchema` in `packages/cli/authoring/config/parse.mjs`, and the integration schema is `const integrationSchema` in `packages/cli/authoring/integration/parse.mjs`. When a field is added, removed, or renamed in a schema, the README table drifts and consumers get docs that no longer match what the CLI accepts.
 
 For each schema, compare the top-level field names against the README's field table (the table whose header is `Field | Type | Purpose`):
 
@@ -850,13 +850,19 @@ This is a **names-in-sync** check, not a prose check. Flag added/removed/renamed
 python3 - <<'PY'
 import re, sys, pathlib
 ROOT = pathlib.Path('.')
-SCHEMA = (ROOT/'packages/cli/src/lib/config-schema.mjs').read_text()
+# Schemas are module-private after the CLI restructure: `const configSchema` in
+# authoring/config/parse.mjs and `const integrationSchema` in
+# authoring/integration/parse.mjs (NOT the old exported AstryxConfigSchema /
+# AstryxIntegrationSchema in src/lib/config-schema.mjs, which no longer exists).
+CONFIG_SCHEMA = (ROOT/'packages/cli/authoring/config/parse.mjs').read_text()
+INTEG_SCHEMA = (ROOT/'packages/cli/authoring/integration/parse.mjs').read_text()
 README = (ROOT/'packages/cli/README.md').read_text()
 
-def zod_block(name):
-    m = re.search(rf'export const {name}\s*=\s*z', SCHEMA)
+def zod_block(src, name):
+    # match a private `const <name> = z` (also tolerates an `export const` form)
+    m = re.search(rf'(?:export\s+)?const {name}\s*=\s*z', src)
     if not m: return ''
-    tail = SCHEMA[m.start():]
+    tail = src[m.start():]
     end = re.search(r'\n\s*\.strict\(\);', tail)
     return tail[:end.end()] if end else tail
 
@@ -865,8 +871,8 @@ def top_keys(block):
     if not body: return set()
     return set(re.findall(r'^    ([A-Za-z_][\w-]*)\s*:', body.group(1), re.M))
 
-cfg = top_keys(zod_block('AstryxConfigSchema'))
-integ = top_keys(zod_block('AstryxIntegrationSchema'))
+cfg = top_keys(zod_block(CONFIG_SCHEMA, 'configSchema'))
+integ = top_keys(zod_block(INTEG_SCHEMA, 'integrationSchema'))
 if 'hooks' in cfg: cfg.discard('hooks'); cfg.add('hooks.postCodemod')
 if 'experimental' in cfg: cfg.discard('experimental'); cfg.add('experimental.xle.components')
 
@@ -1029,8 +1035,8 @@ Group findings and create PRs. Each PR should be focused on one category of fix.
    npx tsc --project packages/cli/tsconfig.template-docs.json --noEmit
 
    # Verify CLI renders correctly
-   node packages/cli/bin/astryx.mjs component {Name} --brief
-   node packages/cli/bin/astryx.mjs component {Name} --props
+   node packages/cli/clients/cli/bin/astryx.mjs component {Name} --brief
+   node packages/cli/clients/cli/bin/astryx.mjs component {Name} --props
 
    # Build to ensure no breakage
    pnpm build
