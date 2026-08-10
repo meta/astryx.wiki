@@ -134,20 +134,12 @@ If the designer reports issues across multiple sessions, Navi should **update th
 
 ## Evaluation Criteria
 
-Some components have been merged together, renamed, or have new props — the Changelogs column in the tracker notes these. Be mindful when comparing.
+Grade against [[Component Audit Rubric]] rather than an ad-hoc read. The three dimensions this guide used to enumerate map onto it directly:
 
-### 1. Visual Correctness
-- Does the component match the WWW equivalent? (accounting for intentional changes)
-- Are all states correct? (hover, focus, active, disabled, error)
-- Does it look right in both light and dark themes?
-- Is spacing/padding consistent with design system tokens?
+| Was | Now |
+|---|---|
+| Visual correctness | [[Component Audit Rubric]] §5 — §5a objective from source, §5b from screenshots (and §5b is `not measured`, never 0, without them) |
+| Storybook coverage | §8 X9–X12, plus §6 V10 |
+| Responsive behavior | §10 |
 
-### 2. Storybook Coverage
-- Does the component have stories for all key variants?
-- Are edge cases demonstrated? (empty state, long text, overflow)
-- Do interactive controls work correctly?
-
-### 3. Responsive Behavior
-- Does the component handle different container widths?
-- Does text truncate/wrap appropriately?
-- Are touch targets adequate on mobile viewports?
+The rubric's evidence gate applies here too: a design-quality audit that files visual findings without attaching the screenshots they came from is not gradeable.

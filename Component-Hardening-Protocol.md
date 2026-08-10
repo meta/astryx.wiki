@@ -78,15 +78,9 @@ The [[Night Watch Component Auditor]] runs these checks nightly. They can also b
 
 ### Checks
 
-1. **Token usage** — No hardcoded colors, shadows, spacing, radii, or typography. Semantic type scale tokens over raw text size tokens. Correct neutral gray token semantics.
-2. **themeProps** — Present on the correct element (the one with visual styles). Variant props included. Sub-elements targeted where visually distinct.
-3. **Component reuse** — Close buttons use `Button`, dividers use `Divider`, icons use registry.
-4. **Prop naming** — Boolean `is`/`has` prefix. Callbacks `on{Verb}`. Uncontrolled defaults `default` prefix.
-5. **Type naming** — `<Component>Props`, `<Component>Variant`, `<Component>Context`.
-6. **Structure** — `displayName` set. File header present. `'use client'` where needed. Extends `BaseProps`. Has `xstyle` escape hatch. Uses `mergeProps()`.
-7. **Input consistency** — `label`, `value`, `onChange`/`changeAction`. Status shape `{type, message?}`.
-8. **Accessibility contracts** — `label` on interactive components. ARIA wiring on inputs. `isDisabled` maps to `disabled`. Busy state uses `aria-busy`.
-9. **Export hygiene** — In `src/index.ts`. Types exported. `exports` map regenerated with `pnpm sync:exports` (never hand-edited) and `pnpm sync:exports:check` clean.
+Layer 1 is [[Component Audit Rubric]] **mode N** — its `auto` and `semi` items across §1 (accessibility), §2 (theming and tokens), §3 (public API contract), §5a (objective design conventions), and the automated rows of §6 and §8. The rubric owns the check list, the verification class, and the severity; this page owns what happens with the results.
+
+---
 
 ### Output
 
