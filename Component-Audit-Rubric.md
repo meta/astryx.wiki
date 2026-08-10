@@ -609,7 +609,11 @@ Every graded run emits this. Paste it into the audit issue or the PR comment —
 >
 > **What to record:** the overall score and grade; every section score with its state (`scored` / `limited` / `not_measured` / `na`); the open BLOCK list as rule id + one line; `distinct_defects` / `fixes` / `nits`; `lastAudited`; the `commit` audited; the `mode`; and the **`rubricVersion` you graded under** (see the version block at the top of this page).
 >
-> **The BLOCK list is the tracking.** Do not open a GitHub issue per finding — the ledger row carries them, attached to the component rather than to a queue nobody reads. Cross-cutting or system-level findings still get an issue, and the row links it.
+> **Every BLOCK gets an issue, and the row links it.** File one issue per open BLOCK (title `[audit] <Component>: <one-line finding>`, label `hardening`), and store its number on the BLOCK entry in the ledger so the table links straight to it. FIXes and NITs stay in the ledger row only — issues are for what blocks. Cross-cutting or system-level findings get their own issue and every affected row links it rather than duplicating it.
+>
+> **Each issue must carry its context**, because whoever picks it up will not have the audit in front of them: a link back to the [[Component Scores]] row, a link to this rubric with **the rule id and section** the finding violates, the rubric version it was graded under, the evidence (file:line, and the screenshot for a visual finding), and the concrete fix. An issue that just says "Button hover is broken" is not actionable.
+>
+> **Closing the loop.** A PR resolving an audit issue must: (1) **re-run the audit** for that component in mode O afterwards; (2) **update the PR description with the visual results** — before/after screenshots of the affected states, which is also what §5b needs; (3) **update the ledger** with the new score, closing out the resolved BLOCK; and (4) close the issue by linking that PR. The score must move — a resolved BLOCK that leaves the recorded score unchanged means either the fix or the audit is wrong. See [[Night Watch Component Auditor]] Step 4b for the write path.
 >
 > **Only record what you measured.** An unverified section is `not_measured` — never a guess, and never a zero. Mode N captures no screenshots, so `design_rendered` is always `not_measured` there.
 >

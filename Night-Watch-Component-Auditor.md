@@ -104,13 +104,28 @@ node scripts/score-ledger.mjs --record <Component> --from <scorecard.json>
 Record, per the [[Component Audit Rubric]]'s scorecard format:
 
 - the overall `score` and `grade`, and every **section** score with its state (`scored` / `limited` / `not_measured` / `na`);
-- the **open BLOCK list** — rule id plus one line each. This list *is* the tracking; do not open a GitHub issue per finding. Cross-cutting or system-level findings still get an issue, and the ledger row links it;
+- the **open BLOCK list** — rule id, one line, and the **issue number** you filed for it (see Step 4c). FIXes and NITs live in the row only;
 - `distinct_defects`, `fixes`, `nits`;
 - `lastAudited` (today), `mode` (`N`), the `commit` audited, and the **`rubricVersion` you graded under** — copy it from the rubric's version block. Scores under different versions are not comparable, and the ratchet relies on this field to say so.
 
 **Only ever record what you measured.** A section you could not verify is `not_measured`, never a guess and never a zero — the nightly pass captures no screenshots, so `design_rendered` is always `not_measured` in mode N.
 
 **The ledger is the ratchet's baseline.** A later PR that lowers a recorded score, or introduces a new BLOCK, fails the check. So a score you record too generously becomes a gate nobody can pass, and one recorded too harshly blocks the next honest PR. Record what you found.
+
+### Step 4c: File an issue per BLOCK, and link it both ways
+
+Every open BLOCK gets one GitHub issue — titled `[audit] <Component>: <one-line finding>`, labeled `hardening` — and its number goes on the BLOCK entry in the ledger, so the table links straight to it. FIXes and NITs are not issues; they live in the ledger row. A cross-cutting or system-level finding gets a single issue that every affected row links, never one per component.
+
+Each issue must stand on its own, because whoever picks it up will not have the audit open:
+
+- a link to the component's [[Component Scores]] row;
+- a link to the [[Component Audit Rubric]] **naming the rule id and section** violated (`A8`, §1), and the **rubric version** it was graded under;
+- the evidence — `file:line`, and the screenshot for a visual finding;
+- the concrete fix, in the rubric's terms (the token to use, the sibling API to match, the accessible path that must work).
+
+**And state the closing protocol in the issue body**, so the loop closes without you:
+
+> Resolving this requires: re-run the audit for this component (mode O) after the fix; put the **visual results in the PR description** — before/after screenshots of the affected states; update the [[Component Scores]] row with the new score and clear this BLOCK; then close this issue linking the PR. If the recorded score doesn't move, either the fix or the audit is wrong.
 
 ### Step 5: Fix Findings — Two PRs Per Night (max)
 
