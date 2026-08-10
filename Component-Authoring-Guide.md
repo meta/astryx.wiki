@@ -154,7 +154,7 @@ Every component file starts with a JSDoc block describing its role:
  * @output Styled <button> element with theme-aware variants
  * @position Inline within forms, toolbars, cards, dialogs
  *
- * SYNC: This component consumes ThemeContext for variant overrides.
+ * SYNC: When modified, update this header and Button.doc.mjs.
  */
 ```
 
@@ -194,7 +194,7 @@ import {forwardRef, useContext} from 'react';
 
 import {forwardRef, type HTMLAttributes, type ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
-import {colorTokens, spacingTokens, radiusTokens} from '../theme/tokens.stylex';
+import {colorVars} from '../theme/tokens.stylex';
 
 const styles = stylex.create({
   base: {
@@ -207,12 +207,12 @@ const styles = stylex.create({
 
 const variants = stylex.create({
   default: {
-    backgroundColor: colorTokens.surface,
-    color: colorTokens.textPrimary,
+    backgroundColor: colorVars['--color-background-surface'],
+    color: colorVars['--color-text-primary'],
   },
   primary: {
-    backgroundColor: colorTokens.accent,
-    color: 'white',
+    backgroundColor: colorVars['--color-accent'],
+    color: colorVars['--color-on-accent'],
   },
 });
 
@@ -271,9 +271,9 @@ The same pattern works for sizes or any other variant dimension:
 
 ```tsx
 const sizes = stylex.create({
-  sm: { padding: spacingTokens.space1, fontSize: '14px' },
-  md: { padding: spacingTokens.space2, fontSize: '16px' },
-  lg: { padding: spacingTokens.space3, fontSize: '18px' },
+  sm: {height: sizeVars['--size-element-sm']},
+  md: {height: sizeVars['--size-element-md']},
+  lg: {height: sizeVars['--size-element-lg']},
 });
 
 export type ButtonSize = keyof typeof sizes;
@@ -286,24 +286,28 @@ export type ButtonSize = keyof typeof sizes;
 
 Always use tokens from `tokens.stylex` instead of hardcoded values:
 
+Token objects are StyleX `defineVars` maps, so they are indexed by the CSS custom property name — `colorVars['--color-accent']`, not `colorVars['--color-accent']`:
+
 ```tsx
 import {
-  colorTokens,
-  spacingTokens,
-  radiusTokens,
-  transitionTokens,
-  typographyTokens,
-  elevationTokens,
+  colorVars,
+  spacingVars,
+  radiusVars,
+  durationVars,
+  easeVars,
+  typographyVars,
+  shadowVars,
 } from '../theme/tokens.stylex';
 
 const styles = stylex.create({
   base: {
-    backgroundColor: colorTokens.surface,
-    padding: spacingTokens.space3,
-    borderRadius: radiusTokens.element,
-    fontFamily: typographyTokens.fontFamilyBody,
-    transitionDuration: transitionTokens.fast,
-    boxShadow: elevationTokens.base,
+    backgroundColor: colorVars['--color-background-surface'],
+    padding: spacingVars['--spacing-3'],
+    borderRadius: radiusVars['--radius-element'],
+    fontFamily: typographyVars['--font-family-body'],
+    transitionDuration: durationVars['--duration-fast'],
+    transitionTimingFunction: easeVars['--ease-standard'],
+    boxShadow: shadowVars['--shadow-low'],
   },
 });
 ```
@@ -312,12 +316,16 @@ const styles = stylex.create({
 
 | Category | Tokens | Examples |
 |----------|--------|----------|
-| `colorTokens` | Semantic colors, text, icons, status, overlays, dividers | `accent`, `surface`, `textPrimary`, `textSecondary`, `hoverOverlay`, `pressedOverlay`, `focusOutline`, `negative`, `positive` |
-| `spacingTokens` | Consistent spacing scale | `space0` (0px), `space0_5` (2px), `space1` (4px), `space2` (8px), `space3` (12px), `space4` (16px), `space5` (20px), `space6` (24px), `space7` (28px) |
-| `radiusTokens` | Border radius for different contexts | `rounded`, `container`, `element`, `content` |
-| `elevationTokens` | Box shadows | `base`, `thumb`, `dialog`, `hover`, `menu` |
-| `transitionTokens` | Animation durations | `fast` (0.15s), `normal` (0.2s) |
-| `typographyTokens` | Font families | `fontFamilyBody`, `fontFamilyCode`, `fontFamilyHeading` |
+| `colorVars` | Semantic colors, text, icons, status, overlays, borders | `--color-accent`, `--color-background-surface`, `--color-text-primary`, `--color-text-secondary`, `--color-neutral`, `--color-overlay-hover`, `--color-overlay-pressed`, `--color-border`, `--color-error`, `--color-success` |
+| `spacingVars` | Consistent spacing scale | `--spacing-0` (0px), `--spacing-0-5` (2px), `--spacing-1` (4px), `--spacing-2` (8px), `--spacing-3` (12px) … `--spacing-12` (48px) |
+| `sizeVars` | Fixed control heights | `--size-element-sm` (28px), `--size-element-md` (32px), `--size-element-lg` (36px) |
+| `radiusVars` | Border radius by role | `--radius-none`, `--radius-inner` (4px), `--radius-element` (8px), `--radius-container` (12px), `--radius-page` (28px), `--radius-full` |
+| `shadowVars` | Box shadows | `--shadow-low`, `--shadow-med`, `--shadow-high`, `--shadow-inset-hover`, `--shadow-inset-selected` |
+| `durationVars` | Motion durations | `--duration-fast` (175ms), `--duration-medium` (410ms), `--duration-slow` (975ms) — each with a `-min` and `-max` variant |
+| `easeVars` | Easing curves | `--ease-standard` |
+| `typographyVars` | Font families | `--font-family-body`, `--font-family-code`, `--font-family-heading` |
+| `typeScaleVars` | Semantic type roles — prefer these over raw sizes | `--text-body-size`, `--text-label-size`, `--text-supporting-size`, `--text-large-size` (each with `-weight` and `-leading`) |
+| `textSizeVars` | Raw geometric size scale | `--font-size-2xs` … `--font-size-base` (14px) … `--font-size-5xl` |
 
 ---
 
@@ -362,12 +370,12 @@ export const MyComponent = forwardRef<HTMLDivElement, MyComponentProps>(
 
 ```tsx
 import * as stylex from '@stylexjs/stylex';
-import {colorTokens, radiusTokens} from '@astryxdesign/core';
+import {colorVars, radiusVars} from '@astryxdesign/core';
 
 const customStyles = stylex.create({
   highlight: {
-    backgroundColor: colorTokens.wash,
-    borderRadius: radiusTokens.element,
+    backgroundColor: colorVars['--color-background-muted'],
+    borderRadius: radiusVars['--radius-element'],
   },
 });
 
@@ -411,13 +419,13 @@ StyleX supports pseudo-selectors via nested objects with `default` for the base 
 const styles = stylex.create({
   interactive: {
     backgroundColor: {
-      default: colorTokens.surface,
-      ':hover': colorTokens.surfaceHover,
-      ':active': colorTokens.surfaceActive,
+      default: colorVars['--color-background-surface'],
+      ':hover': colorVars['--color-overlay-hover'],
+      ':active': colorVars['--color-overlay-pressed'],
     },
     outline: {
       default: 'none',
-      ':focus-visible': `2px solid ${colorTokens.focusOutline}`,
+      ':focus-visible': `2px solid ${colorVars['--color-accent']}`,
     },
     outlineOffset: {
       default: null,
@@ -437,9 +445,9 @@ const styles = stylex.create({
     backgroundColor: {
       default: null,
       ':hover': {
-        '@media (hover: hover)': colorTokens.hoverOverlay,
+        '@media (hover: hover)': colorVars['--color-overlay-hover'],
       },
-      ':active': colorTokens.pressedOverlay,  // No guard needed for :active
+      ':active': colorVars['--color-overlay-pressed'],  // No guard needed for :active
     },
   },
 });
@@ -458,13 +466,13 @@ For interactive elements where hover/active colors should layer on top of the ba
 ```tsx
 const variants = stylex.create({
   primary: {
-    backgroundColor: colorTokens.accent,
+    backgroundColor: colorVars['--color-accent'],
     backgroundImage: {
       default: null,
       ':hover': {
-        '@media (hover: hover)': `linear-gradient(${colorTokens.hoverOverlay}, ${colorTokens.hoverOverlay})`,
+        '@media (hover: hover)': `linear-gradient(${colorVars['--color-overlay-hover']}, ${colorVars['--color-overlay-hover']})`,
       },
-      ':active': `linear-gradient(${colorTokens.pressedOverlay}, ${colorTokens.pressedOverlay})`,
+      ':active': `linear-gradient(${colorVars['--color-overlay-pressed']}, ${colorVars['--color-overlay-pressed']})`,
     },
   },
 });
@@ -483,7 +491,7 @@ const variants = stylex.create({
   primary: {
     outline: {
       default: null,
-      ':focus-visible': `2px solid ${colorTokens.focusOutline}`,
+      ':focus-visible': `2px solid ${colorVars['--color-accent']}`,
     },
     outlineOffset: {
       default: null,
@@ -493,7 +501,7 @@ const variants = stylex.create({
   destructive: {
     outline: {
       default: null,
-      ':focus-visible': `2px solid ${colorTokens.negative}`,
+      ':focus-visible': `2px solid ${colorVars['--color-error']}`,
     },
     outlineOffset: {
       default: null,
@@ -526,7 +534,7 @@ const loadingStyles = stylex.create({
     animationName: stylex.keyframes({
       to: {transform: 'rotate(360deg)'},
     }),
-    animationDuration: '0.6s',
+    animationDuration: durationVars['--duration-slow-min'],
     animationTimingFunction: 'linear',
     animationIterationCount: 'infinite',
   },
@@ -565,7 +573,7 @@ const styles = stylex.create({
     animationName: stylex.keyframes({
       to: {transform: 'rotate(360deg)'},
     }),
-    animationDuration: '0.6s',
+    animationDuration: durationVars['--duration-slow-min'],
     animationTimingFunction: 'linear',
     animationIterationCount: 'infinite',
   },
@@ -574,8 +582,8 @@ const styles = stylex.create({
       from: {opacity: 0},
       to: {opacity: 1},
     }),
-    animationDuration: transitionTokens.normal,
-    animationTimingFunction: 'ease-out',
+    animationDuration: durationVars['--duration-medium'],
+    animationTimingFunction: easeVars['--ease-standard'],
   },
   slideDown: {
     animationName: stylex.keyframes({
@@ -588,13 +596,13 @@ const styles = stylex.create({
         transform: 'translateY(0)',
       },
     }),
-    animationDuration: transitionTokens.normal,
-    animationTimingFunction: 'ease-out',
+    animationDuration: durationVars['--duration-medium'],
+    animationTimingFunction: easeVars['--ease-standard'],
   },
 });
 ```
 
-Use transition tokens (`transitionTokens.fast`, `transitionTokens.normal`) for durations to stay consistent with the theme.
+Use transition tokens (`durationVars['--duration-fast']`, `durationVars['--duration-medium']`) for durations to stay consistent with the theme.
 
 ---
 
@@ -723,31 +731,29 @@ Render `data-variant={variant}` on the element with `themeProps` so theme CSS ca
 
 ### Consuming Theme Overrides
 
+Components do not read overrides in JavaScript. Theming happens in CSS: `themeProps()` puts a stable class and a `data-*` reflection on the styled element, and the theme's `components` entry targets that class. Merge it ahead of `stylex.props()` with `mergeProps` so both class names survive:
+
 ```tsx
-import {useContext} from 'react';
-import {ThemeContext} from '../theme/ThemeContext';
+import {themeProps, mergeProps} from '../utils';
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({variant = 'primary', children, ...props}, ref) => {
-    const themeContext = useContext(ThemeContext);
-    const themeVariantOverride =
-      themeContext?.theme.components?.button?.variants?.[variant];
-
-    return (
-      <button
-        ref={ref}
-        {...stylex.props(
-          styles.base,
-          variants[variant],
-          themeVariantOverride, // Theme override applied last
-        )}
-        {...props}>
-        {children}
-      </button>
-    );
-  },
+  ({variant = 'primary', size = 'md', children, ...props}, ref) => (
+    <button
+      ref={ref}
+      {...mergeProps(
+        themeProps('button', {variant, size}),
+        stylex.props(styles.base, variants[variant], sizes[size]),
+      )}
+      {...props}>
+      {children}
+    </button>
+  ),
 );
 ```
+
+`themeProps('button', {variant: 'primary', size: 'sm'})` emits
+`{className: 'astryx-button primary sm', 'data-variant': 'primary', 'data-size': 'sm'}`.
+Every prop that selects a style object must be passed to `themeProps` — otherwise a theme cannot target that variation. See [[Theming Infrastructure]].
 
 ---
 
@@ -775,26 +781,26 @@ Putting it all together — here's how the patterns combine in a real component:
  * @output Styled <button> element with theme-aware variants
  * @position Inline within forms, toolbars, cards, dialogs
  *
- * SYNC: Consumes ThemeContext for variant overrides.
+ * SYNC: When modified, update this header and Button.doc.mjs.
  */
 
-import {forwardRef, useContext, type ButtonHTMLAttributes, type ReactNode} from 'react';
+import {forwardRef, type ButtonHTMLAttributes, type ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
-import {colorTokens, spacingTokens, radiusTokens, transitionTokens} from '../theme/tokens.stylex';
-import {ThemeContext} from '../theme/ThemeContext';
-import type {StyleXStyles} from '../theme/types';
+import {colorVars, spacingVars, radiusVars, durationVars, easeVars, sizeVars} from '../theme/tokens.stylex';
+import {themeProps, mergeProps} from '../utils';
 
 const styles = stylex.create({
   base: {
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: spacingTokens.space2,
+    gap: spacingVars['--spacing-2'],
     borderWidth: 0,
-    borderRadius: radiusTokens.element,
+    borderRadius: radiusVars['--radius-element'],
     cursor: 'pointer',
     fontFamily: 'inherit',
-    transitionDuration: transitionTokens.fast,
+    transitionDuration: durationVars['--duration-fast'],
+    transitionTimingFunction: easeVars['--ease-standard'],
     transitionProperty: 'background-color, transform, outline',
     transform: {
       default: null,
@@ -809,18 +815,18 @@ const styles = stylex.create({
 
 const variants = stylex.create({
   primary: {
-    backgroundColor: colorTokens.accent,
+    backgroundColor: colorVars['--color-accent'],
     color: 'white',
     backgroundImage: {
       default: null,
       ':hover': {
-        '@media (hover: hover)': `linear-gradient(${colorTokens.hoverOverlay}, ${colorTokens.hoverOverlay})`,
+        '@media (hover: hover)': `linear-gradient(${colorVars['--color-overlay-hover']}, ${colorVars['--color-overlay-hover']})`,
       },
-      ':active': `linear-gradient(${colorTokens.pressedOverlay}, ${colorTokens.pressedOverlay})`,
+      ':active': `linear-gradient(${colorVars['--color-overlay-pressed']}, ${colorVars['--color-overlay-pressed']})`,
     },
     outline: {
       default: null,
-      ':focus-visible': `2px solid ${colorTokens.focusOutline}`,
+      ':focus-visible': `2px solid ${colorVars['--color-accent']}`,
     },
     outlineOffset: {
       default: null,
@@ -833,21 +839,13 @@ const variants = stylex.create({
 });
 
 const sizes = stylex.create({
-  sm: { padding: `${spacingTokens.space1} ${spacingTokens.space2}`, fontSize: '14px' },
-  md: { padding: `${spacingTokens.space2} ${spacingTokens.space4}`, fontSize: '16px' },
-  lg: { padding: `${spacingTokens.space3} ${spacingTokens.space5}`, fontSize: '18px' },
+  sm: {height: sizeVars['--size-element-sm']},
+  md: {height: sizeVars['--size-element-md']},
+  lg: {height: sizeVars['--size-element-lg']},
 });
 
-export type ButtonVariant = keyof typeof variants;
+export type ButtonVariant = keyof ButtonVariantMap;
 export type ButtonSize = keyof typeof sizes;
-
-declare module '../theme/types' {
-  interface ComponentStyles {
-    button?: {
-      variants?: Partial<Record<ButtonVariant, StyleXStyles>>;
-    };
-  }
-}
 
 export interface ButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'style' | 'className'> {
@@ -858,27 +856,24 @@ export interface ButtonProps
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({variant = 'primary', size = 'md', loading, disabled, children, ...props}, ref) => {
-    const themeContext = useContext(ThemeContext);
-    const themeVariantOverride =
-      themeContext?.theme.components?.button?.variants?.[variant];
-
-    return (
-      <button
-        ref={ref}
-        disabled={disabled || loading}
-        {...stylex.props(
+  ({variant = 'primary', size = 'md', loading, disabled, children, ...props}, ref) => (
+    <button
+      ref={ref}
+      disabled={disabled || loading}
+      aria-busy={loading || undefined}
+      {...mergeProps(
+        themeProps('button', {variant, size}),
+        stylex.props(
           styles.base,
           variants[variant],
           sizes[size],
           (disabled || loading) && styles.disabled,
-          themeVariantOverride,
-        )}
-        {...props}>
-        {children}
-      </button>
-    );
-  },
+        ),
+      )}
+      {...props}>
+      {children}
+    </button>
+  ),
 );
 
 Button.displayName = 'Button';
