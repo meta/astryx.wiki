@@ -59,6 +59,8 @@ Components must follow the standard file structure and conventions.
 
 ### 4. Composition Patterns
 
+> Folded into [[Night Watch Component Auditor]] §4 (Component Reuse) — these checks are live there, not retired.
+
 Components must follow slot, composition, and escape hatch conventions.
 
 **Check for:**

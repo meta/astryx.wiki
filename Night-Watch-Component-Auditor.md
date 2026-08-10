@@ -137,6 +137,12 @@ Components should compose from core primitives so theming cascades correctly and
 - Icons should use `Icon` with the registry — not inline SVGs
 - **Skip compositions that wrap other themed components** — adding themeProps to the wrapper creates specificity conflicts. Flag for human review instead.
 
+**Composition and escape hatches — the API-contract angle.** Reuse is also a contract question, not only a styling one:
+- Slot props that hoist child state onto the parent (e.g. a parent accepting `isMobileNavOpen` when the child owns that state). See [[API Conventions#slot-props]].
+- Raw HTML elements where an Astryx primitive exists — flag when the **prop interface** exposes raw-element-only APIs, so a consumer cannot be moved onto the primitive later without a breaking change.
+- Escape hatch props without a demonstrated use case (e.g. `trigger="hover"` on `Popover` when `HoverCard` already covers it). A second way to do the same thing is a maintenance cost; ask for the callsite that needs it.
+- Boolean-or-config props that should be individual props, or vice versa, per [[API Conventions#boolean-or-config-props]].
+
 ### 5. Prop Naming (API)
 
 All props must follow naming conventions.
