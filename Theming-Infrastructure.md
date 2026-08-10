@@ -79,12 +79,12 @@ Both paths produce the same CSS custom properties. Components don't know or care
 |-------|--------|---------|
 | **Color** | `--color-*` | `--color-accent`, `--color-text-primary`, `--color-border` |
 | **Spacing** | `--spacing-*` | `--spacing-1` through `--spacing-12` |
-| **Size** | `--size-*` | `--size-xs` through `--size-2xl` |
-| **Radius** | `--radius-*` | `--radius-0` through `--radius-4`, `--radius-rounded` |
-| **Shadow** | `--shadow-*` | `--shadow-sm`, `--shadow-md`, `--shadow-lg` |
-| **Duration** | `--duration-*` | `--duration-fast`, `--duration-medium` |
-| **Ease** | `--ease-*` | `--ease-default`, `--ease-emphasized` |
-| **Typography** | `--font-*`, `--text-*`, etc. | `--font-body`, `--text-base`, `--leading-normal` |
+| **Size** | `--size-*` | `--size-element-sm`, `--size-element-md`, `--size-element-lg` |
+| **Radius** | `--radius-*` | `--radius-none`, `--radius-inner`, `--radius-element`, `--radius-container`, `--radius-page`, `--radius-full` |
+| **Shadow** | `--shadow-*` | `--shadow-low`, `--shadow-med`, `--shadow-high`, `--shadow-inset-*` |
+| **Duration** | `--duration-*` | `--duration-fast`, `--duration-medium`, `--duration-slow` (each with `-min`/`-max`) |
+| **Ease** | `--ease-*` | `--ease-standard` |
+| **Typography** | `--font-*`, `--text-*` | `--font-family-body`, `--font-size-base`, `--text-body-size`, `--text-body-leading` |
 
 All color tokens use `light-dark()` for automatic dark mode:
 ```ts

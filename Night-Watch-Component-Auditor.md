@@ -27,7 +27,7 @@ All visual properties must use CSS variables (design tokens), not hardcoded valu
 
 **Check for:**
 - Colors: no hardcoded hex, rgb, hsl values in StyleX styles — must use `colorVars`
-- Shadows: no raw `boxShadow` strings — must use elevation token variables (e.g. `shadowVars['--shadow-menu']`), not partially-tokenized strings like `` `0 4px 12px ${colorVars['--color-shadow']}` ``
+- Shadows: no raw `boxShadow` strings — must use elevation token variables (e.g. `shadowVars['--shadow-med']`), not partially-tokenized strings like `` `0 4px 12px ${colorVars['--color-shadow']}` ``
 - Spacing: no raw px values for margins, paddings, gaps — must use `spacingVars`
 - Radii: no hardcoded border-radius — must use `radiusVars`
 - Typography: font sizes, weights, line heights should come from token variables
@@ -37,11 +37,11 @@ All visual properties must use CSS variables (design tokens), not hardcoded valu
 
 | Raw token (`textSizeVars`) | Semantic token (`typeScaleVars`) | Used for |
 |---|---|---|
-| `--text-base` | `--text-label-size` | Interactive controls: buttons, tabs, selectors, menu items, form labels, nav items |
-| `--text-base` | `--text-body-size` | Content: text inputs, links, descriptions, table cells |
-| `--text-sm`, `--text-xsm` | `--text-supporting-size` | Secondary: descriptions, breadcrumbs, captions, placeholders, badges, helper text |
-| `--text-lg` | `--text-large-size` | Emphasis: empty state titles, nav headings |
-| `--text-2xs` | `--text-supporting-size` | Micro: compact density descriptions |
+| `--font-size-base` | `--text-label-size` | Interactive controls: buttons, tabs, selectors, menu items, form labels, nav items |
+| `--font-size-base` | `--text-body-size` | Content: text inputs, links, descriptions, table cells |
+| `--font-size-sm` | `--text-supporting-size` | Secondary: descriptions, breadcrumbs, captions, placeholders, badges, helper text |
+| `--font-size-lg` | `--text-large-size` | Emphasis: empty state titles, nav headings |
+| `--font-size-2xs` | `--text-supporting-size` | Micro: compact density descriptions |
 
 **Neutral gray token semantics:** Several tokens serve "gray" backgrounds. Components must use the correct one based on what the element *is*:
 
