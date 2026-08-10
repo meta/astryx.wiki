@@ -209,7 +209,7 @@ heading, body, and supporting text are unmistakably different at a glance; sizes
 <td width="130"><strong>Principle</strong></td>
 <td>
 
-A color is only meaningful relative to what it sits on, so foreground and background are decided together. Every token ships a `light-dark()` pair; neutrals are chosen by *role* — `--color-overlay-hover` (states), `--color-track` (rails), `--color-muted` (containers with content), `--color-secondary` (self-contained elements). `--color-wash` is page-level only.
+A color is only meaningful relative to what it sits on, so foreground and background are decided together. Every token ships a `light-dark()` pair; neutrals are chosen by *role* — `--color-overlay-hover` (states), `--color-track` (rails), `--color-background-muted` (containers with content), `--color-neutral` (self-contained elements). `--color-background-body` is page-level only.
 
 </td>
 </tr>

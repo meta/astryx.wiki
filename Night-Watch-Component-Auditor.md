@@ -43,22 +43,23 @@ All visual properties must use CSS variables (design tokens), not hardcoded valu
 | `--text-lg` | `--text-large-size` | Emphasis: empty state titles, nav headings |
 | `--text-2xs` | `--text-supporting-size` | Micro: compact density descriptions |
 
-**Neutral gray token semantics:** Three tokens serve "gray" backgrounds. Components must use the correct one based on what the element *is*:
+**Neutral gray token semantics:** Several tokens serve "gray" backgrounds. Components must use the correct one based on what the element *is*:
 
 | Token | Role | Use for |
 |---|---|---|
-| `--color-secondary` | Neutral fill for self-contained elements | Buttons (default), badges, tokens, kbd, avatar fallback, pagination dots, status dots, selected nav items, icon containers |
-| `--color-muted` | Background for containers with content inside | Sections, code blocks, table zebra stripes, progress/slider tracks, disabled input fills, featured cards |
-| `--color-overlay-hover` | Translucent hover/active feedback | Hover on ghost/surface elements, list/menu item highlights, table row hover |
+| `--color-neutral` | Neutral fill for self-contained elements | Buttons (secondary), badges, tokens, kbd, avatar fallback, pagination items, segmented control, selected nav items |
+| `--color-background-muted` | Background for containers with content inside | Sections, cards, code blocks, table zebra stripes, progress/slider fill tracks, disabled input fills |
+| `--color-track` | Slim channel affordances read against body luminance | Slider rails, Spinner track |
+| `--color-overlay-hover` | Translucent hover/active feedback | Hover on ghost/surface elements, list/menu item highlights, table row hover (`--color-overlay-pressed` for active) |
 
-Detection: search for `--color-wash`, `--color-muted`, `--color-secondary`, and `--color-overlay-hover` in component StyleX styles and verify:
-- `--color-wash` should only appear in page-level backgrounds (AppShell). Flag if used on individual components.
-- `--color-muted` used on a small self-contained element (dot, badge, icon circle) → should be `--color-secondary`
-- `--color-secondary` used on a container with content inside → should be `--color-muted`
-- `--color-overlay-hover` used as a resting (non-hover) background → should be `--color-secondary` or `--color-muted`
-- `--color-muted` used for a hover/active state → should be `--color-overlay-hover`
+Detection: search for `--color-background-body`, `--color-background-muted`, `--color-neutral`, and `--color-overlay-hover` in component StyleX styles and verify:
+- `--color-background-body` should only appear in page-level backgrounds (AppShell). Flag if used on individual components.
+- `--color-background-muted` used on a small self-contained element (dot, badge, icon circle) → should be `--color-neutral`
+- `--color-neutral` used on a container with content inside → should be `--color-background-muted`
+- `--color-overlay-hover` used as a resting (non-hover) background → should be `--color-neutral` or `--color-background-muted`
+- `--color-background-muted` used for a hover/active state → should be `--color-overlay-hover`
 
-Decision tree: (1) hover/active state → overlay-hover, (2) container with content → muted, (3) self-contained element on surface → secondary.
+Decision tree: (1) hover/active state → overlay-hover, (2) slim rail → track, (3) container with content → background-muted, (4) self-contained element on surface → neutral.
 
 **Internal variable access in theme files (`packages/themes/*`):**
 - Theme files must not reference internal layout/container padding variables: `--layout-padding-inner-x`, `--layout-padding-inner-y`, `--layout-padding-outer-x`, `--layout-padding-outer-y`, `--container-padding-inline`, `--container-padding-block-start`, `--container-padding-block-end`

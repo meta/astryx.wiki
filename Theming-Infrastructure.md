@@ -97,20 +97,20 @@ Four tokens cover "gray" backgrounds. Choosing the right one depends on what the
 
 | Token | Role | Use for |
 |-------|------|---------|
-| `--color-secondary` | Neutral fill for self-contained elements | Buttons (default), badges, tokens, kbd, avatar fallback, pagination dots, status dots, selected nav items, icon containers in menus |
-| `--color-muted` | Background for containers with content inside | Sections, code blocks, table zebra stripes, disabled input fills, featured cards |
-| `--color-track` | Slim channel affordances read against body luminance | Slider/ProgressBar tracks, Switch off-state, Spinner/CircularProgress rails |
-| `--color-overlay-hover` | Translucent hover/active feedback | Hover on ghost buttons, list/menu item highlights, table row hover. Always applied via `@media (hover: hover)` or keyboard-highlight state |
+| `--color-neutral` | Neutral fill for self-contained elements | Buttons (secondary), badges, tokens, kbd, avatar fallback, pagination items, segmented control, selected nav items, chat bubbles, thumbnails |
+| `--color-background-muted` | Background for containers with content inside | Sections, cards, code blocks, table zebra stripes, disabled input fills, progress/slider fill tracks, list rows |
+| `--color-track` | Slim channel affordances read against body luminance | Slider rails, Spinner track |
+| `--color-overlay-hover` | Translucent hover/active feedback | Hover on ghost buttons, list/menu item highlights, table row hover. Always applied via `@media (hover: hover)` or keyboard-highlight state. `--color-overlay-pressed` is its active-state twin |
 
 **Decision tree:**
-1. Is it a **hover, active, or keyboard-highlighted state**? → `--color-overlay-hover`
-2. Is it a **slim track/rail** (slider, progress, switch)? → `--color-track`
-3. Is it a **container with other content inside** (text, icons, controls)? → `--color-muted`
-4. Is it a **self-contained element sitting on a surface**? → `--color-secondary`
+1. Is it a **hover, active, or keyboard-highlighted state**? → `--color-overlay-hover` (`--color-overlay-pressed` when active)
+2. Is it a **slim track/rail** (slider, spinner)? → `--color-track`
+3. Is it a **container with other content inside** (text, icons, controls)? → `--color-background-muted`
+4. Is it a **self-contained element sitting on a surface**? → `--color-neutral`
 
-> **`--color-wash`** is reserved for **page-level backgrounds** only (AppShell body, nav areas). It should never appear on individual components — use `--color-muted` or `--color-secondary` instead.
+> **`--color-background-body`** is reserved for **page-level backgrounds** only — `AppShell` is its one consumer. It should never appear on individual components; use `--color-background-muted` or `--color-neutral` instead.
 
-> **Note:** `--color-overlay-hover` and `--color-muted` may have similar hex values in some themes. They are **semantically different** — overlay-hover is translucent and composites on top of any background; muted is a resting fill for content areas. Themes can (and do) differentiate them independently.
+> **Note:** `--color-overlay-hover` and `--color-background-muted` share a hex value in the default light theme (`#0536590C`). They are **semantically different** — overlay-hover is translucent and composites on top of any background; background-muted is a resting fill for content areas. Themes can (and do) differentiate them independently.
 
 ## Higher-Order Transforms
 
@@ -241,11 +241,11 @@ defineTheme({
       // All destructive buttons
       'variant:destructive': { backgroundColor: 'var(--color-negative)' },
       // Destructive + disabled
-      'variant:destructive+disabled': { backgroundColor: 'var(--color-muted)', opacity: '0.5' },
+      'variant:destructive+disabled': { backgroundColor: 'var(--color-background-muted)', opacity: '0.5' },
     },
     radio: {
       // Checked + disabled
-      'checked+disabled': { borderColor: 'var(--color-border)', backgroundColor: 'var(--color-muted)' },
+      'checked+disabled': { borderColor: 'var(--color-border)', backgroundColor: 'var(--color-background-muted)' },
     },
   },
 });
@@ -347,7 +347,7 @@ defineTheme({
     banner: {
       // Add a new status (Banner's extensible axis is status, not variant)
       'status:neutral': {
-        backgroundColor: 'var(--color-muted)',
+        backgroundColor: 'var(--color-background-muted)',
         color: 'var(--color-text-secondary)',
       },
     },
@@ -433,7 +433,7 @@ components: {
     base: {
       borderColor: '#8F9296',
       ':hover': { borderColor: 'color-mix(in srgb, #8F9296, black 20%)' },
-      ':focus-visible': { outline: '2px solid var(--color-ring-focus)' },
+      ':focus-visible': { outline: '2px solid var(--color-accent)' },
     },
   },
 }
