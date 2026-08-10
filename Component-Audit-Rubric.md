@@ -25,7 +25,19 @@
 | **N — Nightly auditor** | Night Watch, 5 components/night | Only `auto` + `semi` items. `manual` items are skipped, not failed. §5 runs its 🟢 rows only and is reported as an objective subscore — the nightly pass does **not** produce a §5 grade, because it captures no screenshots. | Objective subscore + batched fix PR; judgment items go to the PR's **Needs Review** section |
 | **P — Promotion gate** (`lab` → `core`, or into a package) | The promotion diff | Everything, strictest. **Rendered screenshot evidence required** — every applicable state in light, dark, and ≥1 custom theme, plus 320px and coarse pointer. | Full grade + go/no-go |
 | **O — On-demand audit** | "Grade my component" | Everything, whole component (not a diff). **Screenshots required for §5** (see its evidence gate). | Full grade + scorecard + contact sheet |
-| **R — PR review** | Any PR touching a component | Everything in the diff's blast radius. Component-wide items (§2 target inventory, §8 prop coverage, §4 full state sweep) drop to advisory unless the diff touches them. **A visual change requires before/after screenshots.** | Review signal + delta grade |
+| **R — PR review** | Any PR touching a component | **Judge the diff, not the component.** Everything in the diff's blast radius; component-wide items (§2 target inventory, §8 prop coverage, §4 full state sweep) drop to advisory unless the diff touches them. **A visual change requires before/after screenshots.** | Review signal + delta grade |
+
+> ### Mode R never penalizes a contributor for pre-existing debt
+>
+> **Review the PR on its own merits.** A contributor is responsible for what their diff introduces — never for what they inherited by touching a file.
+>
+> - **No ledger entry for this component?** Judge the PR purely on its merits. Do not run a full audit, do not produce a grade, and do not block on anything the diff did not cause. An unaudited component is a gap in *our* coverage, not a defect in their contribution.
+> - **A ledger entry exists?** It is a **baseline, not a bar.** The ratchet asks one question: *did this diff make it worse?* A recorded BLOCK with an open issue is known debt and blocks nothing. Only a **new** BLOCK, or a **decrease** in score, fails the check.
+> - **A stale baseline never blocks a good PR.** Scores trail reality until the next audit; since the ratchet fails only on regressions, a low or outdated recorded score can only ever help a contributor.
+> - **Found pre-existing problems while reviewing?** Good — file them per the audit-issue protocol, or leave them for the nightly pass. Do **not** attach them to the contributor's PR, and do not ask them to fix the component to get their change in. Say plainly that the finding is pre-existing and not theirs to fix.
+> - The only things a PR must carry regardless are the ones it is itself responsible for: the quick checks (lint, test, build), a changeset for a consumer-visible change, and screenshots for a visual change.
+>
+> The point of the grade is to ratchet the system upward over time, not to tax whoever happens to touch a file next.
 
 **Mode column below:** blank = applies in all four modes. Letters = the modes where the item is *enforced* (e.g. `P` = promotion only, `PO` = promotion and on-demand).
 
