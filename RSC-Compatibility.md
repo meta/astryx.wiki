@@ -32,7 +32,7 @@ Files that do NOT need the directive:
 - Pure re-export barrels (`index.ts`)
 - Type-only files
 - Utility functions with no hooks
-- Static components that use only `forwardRef` (no hooks)
+- Static components that take `ref` as a prop and use no hooks
 - StyleX style definitions (`*.stylex.ts`)
 
 ### Placement
@@ -47,7 +47,7 @@ The directive goes after any file-level JSDoc comment, before imports:
 
 'use client';
 
-import {forwardRef, useContext} from 'react';
+import {useContext} from 'react';
 ```
 
 ---
@@ -83,4 +83,4 @@ Until then, the directive stays on everything that uses hooks.
 
 New components should include `'use client'` from the start if they use any hooks. The [[Component Authoring Guide]] template includes it.
 
-> **Rule of thumb:** If your component file imports anything from `'react'` other than types and `forwardRef`, it needs `'use client'`.
+> **Rule of thumb:** If your component file imports anything from `'react'` other than types, it needs `'use client'`. A component that only accepts `ref` as a prop imports nothing at runtime.

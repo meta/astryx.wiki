@@ -180,10 +180,10 @@ Astryx components consume theme via `useContext`, making them client components.
 
 'use client';
 
-import {forwardRef, useContext} from 'react';
+import {useContext} from 'react';
 ```
 
-> **Rule of thumb:** If your file imports anything from `'react'` other than types and `forwardRef`, it needs `'use client'`.
+> **Rule of thumb:** If your file imports anything from `'react'` other than types, it needs `'use client'`. A component that only accepts `ref` as a prop imports nothing at runtime.
 
 ---
 
@@ -192,7 +192,7 @@ import {forwardRef, useContext} from 'react';
 ```tsx
 'use client';
 
-import {forwardRef, type HTMLAttributes, type ReactNode} from 'react';
+import type {HTMLAttributes, ReactNode, Ref} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {colorVars} from '../theme/tokens.stylex';
 
@@ -221,29 +221,26 @@ export type MyComponentVariant = keyof typeof variants;
 
 export interface MyComponentProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'style' | 'className'> {
+  /** Ref forwarded to the root element. */
+  ref?: Ref<HTMLDivElement>;
   variant?: MyComponentVariant;
   children: ReactNode;
 }
 
-export const MyComponent = forwardRef<HTMLDivElement, MyComponentProps>(
-  ({variant = 'default', children, ...props}, ref) => {
-    return (
-      <div
-        ref={ref}
-        {...stylex.props(styles.base, variants[variant])}
-        {...props}>
-        {children}
-      </div>
-    );
-  },
-);
+export function MyComponent({variant = 'default', ref, children, ...props}: MyComponentProps) {
+  return (
+    <div ref={ref} {...stylex.props(styles.base, variants[variant])} {...props}>
+      {children}
+    </div>
+  );
+}
 
 MyComponent.displayName = 'MyComponent';
 ```
 
 ### Key elements:
 
-1. **`forwardRef`** — All components forward refs for parent access
+1. **`ref` as a prop** — React 19 passes `ref` like any other prop; declare it on the props interface and hand it to the root element. `forwardRef` is banned (`@eslint-react/no-forward-ref`)
 2. **`stylex.create`** — Styles are static objects, compiled at build time
 3. **Token imports** — Always use tokens, never hardcoded values
 4. **`displayName`** — Set explicitly for React DevTools
@@ -345,15 +342,13 @@ export interface MyComponentProps
   children?: ReactNode;
 }
 
-export const MyComponent = forwardRef<HTMLDivElement, MyComponentProps>(
-  function MyComponent({xstyle, children, ...props}, ref) {
-    return (
-      <div ref={ref} {...stylex.props(styles.base, xstyle)} {...props}>
-        {children}
-      </div>
-    );
-  },
-);
+export function MyComponent({xstyle, ref, children, ...props}: MyComponentProps) {
+  return (
+    <div ref={ref} {...stylex.props(styles.base, xstyle)} {...props}>
+      {children}
+    </div>
+  );
+}
 ```
 
 ### Key Points
@@ -736,8 +731,8 @@ Components do not read overrides in JavaScript. Theming happens in CSS: `themePr
 ```tsx
 import {themeProps, mergeProps} from '../utils';
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({variant = 'primary', size = 'md', children, ...props}, ref) => (
+export function Button({variant = 'primary', size = 'md', ref, children, ...props}: ButtonProps) {
+  return (
     <button
       ref={ref}
       {...mergeProps(
@@ -747,8 +742,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       {...props}>
       {children}
     </button>
-  ),
-);
+  );
+}
 ```
 
 `themeProps('button', {variant: 'primary', size: 'sm'})` emits
@@ -784,10 +779,11 @@ Putting it all together — here's how the patterns combine in a real component:
  * SYNC: When modified, update this header and Button.doc.mjs.
  */
 
-import {forwardRef, type ButtonHTMLAttributes, type ReactNode} from 'react';
+import type {ButtonHTMLAttributes, ReactNode, Ref} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {colorVars, spacingVars, radiusVars, durationVars, easeVars, sizeVars} from '../theme/tokens.stylex';
 import {themeProps, mergeProps} from '../utils';
+import type {ButtonVariantMap} from './index';
 
 const styles = stylex.create({
   base: {
@@ -849,14 +845,16 @@ export type ButtonSize = keyof typeof sizes;
 
 export interface ButtonProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'style' | 'className'> {
+  /** Ref forwarded to the root element. */
+  ref?: Ref<HTMLButtonElement>;
   variant?: ButtonVariant;
   size?: ButtonSize;
   loading?: boolean;
   children: ReactNode;
 }
 
-export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-  ({variant = 'primary', size = 'md', loading, disabled, children, ...props}, ref) => (
+export function Button({variant = 'primary', size = 'md', loading, disabled, ref, children, ...props}: ButtonProps) {
+  return (
     <button
       ref={ref}
       disabled={disabled || loading}
@@ -873,8 +871,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       {...props}>
       {children}
     </button>
-  ),
-);
+  );
+}
 
 Button.displayName = 'Button';
 ```

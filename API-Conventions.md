@@ -98,7 +98,7 @@ Every component file includes a structured header for traceability:
 ```tsx
 /**
  * @file Button.tsx
- * @input Uses React forwardRef, ButtonHTMLAttributes, ReactNode
+ * @input Uses ButtonHTMLAttributes, ReactNode, Ref
  * @output Exports Button component, ButtonProps, ButtonVariant types
  * @position Core implementation; consumed by index.ts, tested by Button.test.tsx
  *
@@ -989,7 +989,7 @@ Button.displayName = 'Button';
 
 **Always set `displayName`** — required for React DevTools and error messages.
 
-> **Note:** Some existing components still use `forwardRef`. New components should use the `ref` prop pattern. The remaining `forwardRef` usages will be cleaned up before v1.
+`forwardRef` is banned by `@eslint-react/no-forward-ref` (an error under strict lint, a warning otherwise). One usage survives, in `@astryxdesign/lab`'s `RichTextEditor`; everything else takes `ref` as a prop.
 
 ### Ref Types
 
@@ -1156,7 +1156,7 @@ All exported props and components should have JSDoc comments. These serve both h
  * <TextInput label="Name" value={name} onChange={setName} />
  * ```
  */
-export const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
+export function TextInput({label, value, ref, ...props}: TextInputProps) {
 ````
 
 For props, describe what it does, not how:
