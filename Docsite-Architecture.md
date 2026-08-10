@@ -13,7 +13,7 @@ The Astryx docsite lives at [astryx.atmeta.com](https://astryx.atmeta.com/) (the
 | Generated registries | `apps/docsite/src/generated/` (gitignored, built at dev/build time) |
 | Component docs source | `packages/core/src/<Component>/<Name>.doc.mjs` |
 | Reference docs source | `packages/cli/docs/<topic>.doc.mjs` |
-| Example blocks source | `packages/cli/templates/blocks/components/<Name>/` |
+| Example blocks source | `packages/cli/assets/templates/blocks/components/<Name>/` |
 | Page templates source | `packages/cli/templates/pages/<slug>/` |
 | Doc type definitions | `packages/core/src/docs-types.ts` |
 | Shell / sidebar nav | `apps/docsite/src/components/DocsShell.tsx` |
@@ -43,7 +43,7 @@ The Astryx docsite lives at [astryx.atmeta.com](https://astryx.atmeta.com/) (the
 
 **Data source:**
 - Component metadata → `componentRegistry` (from `packages/core/src/<Dir>/<Name>.doc.mjs`)
-- Showcase preview → `showcaseRegistry` (from `packages/cli/templates/blocks/components/<Name>/<Name>Showcase.tsx`)
+- Showcase preview → `showcaseRegistry` (from `packages/cli/assets/templates/blocks/components/<Name>/<Name>Showcase.tsx`)
 - Example blocks → `exampleRegistry` (from non-showcase `.doc.mjs` + `.tsx` pairs in the blocks directory)
 - Package info → `packageRegistry`
 
@@ -167,7 +167,7 @@ node scripts/generate-data.mjs
 | `packageRegistry` | `packageRegistry.ts` | `packages/*/package.json` + README + CHANGELOG | Package metadata, versions, descriptions |
 | `componentRegistry` | `componentRegistry.ts` | `packages/core/src/*/*.doc.mjs` | Full component docs: props, usage, theming, keywords |
 | `groupedComponentRegistry` | `groupedComponentRegistry.ts` | Derived from `componentRegistry` | Nav-ready grouped/sorted component lists |
-| `blockRegistry` | `blockRegistry.ts` | `packages/cli/templates/blocks/**/*.doc.mjs` | Example blocks with source code |
+| `blockRegistry` | `blockRegistry.ts` | `packages/cli/assets/templates/blocks/**/*.doc.mjs` | Example blocks with source code |
 | `showcaseRegistry` | `showcaseRegistry.ts` | Subset of blocks where `isShowcase: true` | Dynamic imports for showcase previews |
 | `exampleRegistry` | `exampleRegistry.ts` | Subset of blocks where `isShowcase: false` | Dynamic imports + source for example blocks |
 | `templateRegistry` | `templateRegistry.ts` | `packages/cli/templates/pages/*/template.doc.mjs` | Page template metadata |
@@ -292,13 +292,13 @@ To add a new doc topic category (beyond `guide` and `foundations`):
 
 ### Adding a showcase preview
 
-1. Create `packages/cli/templates/blocks/components/<Name>/<Name>Showcase.doc.mjs` with `isShowcase: true` and `exampleFor: '<Name>'`
+1. Create `packages/cli/assets/templates/blocks/components/<Name>/<Name>Showcase.doc.mjs` with `isShowcase: true` and `exampleFor: '<Name>'`
 2. Create the matching `<Name>Showcase.tsx` with a `default` export
 3. Regenerate data — the showcase appears on the component's Overview tab
 
 ### Adding an example block
 
-1. Create `packages/cli/templates/blocks/components/<Name>/<ExampleName>.doc.mjs` with `isShowcase: false` and `exampleFor: '<Name>'`
+1. Create `packages/cli/assets/templates/blocks/components/<Name>/<ExampleName>.doc.mjs` with `isShowcase: false` and `exampleFor: '<Name>'`
 2. Create the matching `.tsx` file with a `default` export
 3. Regenerate — the example appears in the component's "Examples" section
 
