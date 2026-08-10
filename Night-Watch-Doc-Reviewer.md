@@ -2,6 +2,8 @@
 
 **Assigned to:** Joey's Navi (`josephfarina`)
 **Goal:** Keep component documentation compatible with Storybook autodocs, validate block/page template metadata, keep translation overlays (`docsZh`/`docsDense`) complete and faithful for both components and hooks, keep the CLI's own colocated docs (FunctionDoc/CommandDoc/SchemaDoc/EnumDoc) present and in sync with the live CLI, and catch content-level issues the type checker can't see.
+
+> **Grading vs enforcement.** The graded doc criteria — what must exist, at what severity, and how it scores — live in [[Component Audit Rubric]] §8. This page is the **enforcement** layer the rubric cites by name: the per-check detail and the scripts that produce the findings. Keep both in step; when they disagree, the rubric states the bar and this page states how it is measured.
 **Frequency:** Once per night.
 
 ---
