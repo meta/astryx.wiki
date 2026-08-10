@@ -909,7 +909,7 @@ const handleClick = e => {
 };
 ```
 
-- `isBusy` disables the button and shows a spinner
+- `isBusy` shows a spinner and sets `aria-busy` — it does **not** set native `disabled` (see [Disabled vs Busy](#disabled-vs-busy)). Re-entry is blocked in the click handler, not by the attribute
 - When combined with `href`, navigation defers until action completes
 
 ### Naming
@@ -942,7 +942,9 @@ const handleClick = e => {
 | `isDisabled` | Blocked            | Lost  | ✓                | 50% opacity, `not-allowed` cursor               |
 | `isBusy`     | Guarded in handler | Kept  | ✗                | Reduced opacity, spinner (buttons), `aria-busy` |
 
-**Key rule:** Neither inputs nor buttons use native `disabled` for busy state. Busy is visual-only (`aria-busy`, `aria-disabled`, opacity). Buttons guard against re-triggering in the click handler. This prevents focus loss during async operations.
+**Key rule:** Neither inputs nor buttons use native `disabled` for busy state. Busy is visual-only (`aria-busy`, `aria-disabled`, opacity). Buttons guard against re-triggering in the click handler. This prevents focus loss during async operations — a natively disabled element cannot hold focus, so a keyboard user who activates "Save" is dropped to `<body>` for the duration of the action.
+
+> **Known deviation:** `Button` currently sets native `disabled` while a `clickAction` is pending (unless `isInterruptible` is set, or a `tooltip` forces the `aria-disabled` path), so it loses focus. The rule above is the intended contract; the Button behavior is tracked in [#4871](https://github.com/facebook/astryx/issues/4871). Do not copy it into new components.
 
 **Disabled with a reason:** When `disabledMessage` is set alongside `isDisabled`, the trigger drops the native `disabled` attribute and uses `aria-disabled="true"` with `tabIndex={0}` so keyboard and AT users can focus it and discover the reason (linked via `aria-describedby`). Activation stays blocked by the component's existing `isDisabled` guards — `aria-disabled` communicates the state without letting the interaction through. Without `disabledMessage`, disabled inputs use the native `disabled` attribute and are not focusable (the row above).
 
