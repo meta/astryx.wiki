@@ -108,11 +108,13 @@ Every component and visual variant must apply `themeProps` on the correct DOM el
 - The element receiving visual styles has the correct `themeProps` — **not always the root element.** The main visual styles (background, border-radius, shadow, typography) determine which element gets the className.
 - Visual variants that need distinct theming get variant-specific classNames (e.g. `astryx-button-ghost`, `astryx-button-secondary`)
 - **Props that drive visual styles must be included in `themeProps`.** If a prop selects between different StyleX style objects (e.g. `statusStyles[status]`), that prop must appear in the `themeProps` call. Look for `fooStyles[prop]` in `stylex.props()` and verify `prop` is in the corresponding `themeProps()` call.
-- **Visual variation props must use the variant map pattern for extensibility.** When a prop drives visual styles (e.g. `status`, `color`, `variant`), the style lookup should use a variant map registered via `defineTheme`'s `variants` field — not a hardcoded `Record<KnownValue, StyleXStyles>`. This lets theme packages add new values (e.g. a custom Banner status) without modifying the component. The pattern:
-  - Component declares a default variant map: `const statusStyles = { info: {...}, warning: {...}, error: {...} }`
-  - Theme extends it via `defineTheme({ variants: { bannerStatus: { custom: {...} } } })`
-  - Component reads the merged map at runtime, so unknown values from themes just work
-  - If a visual prop uses a hardcoded lookup that would break on unknown values, flag it for migration to the variant map pattern (#759)
+- **Visual variation props must use the `*Map` interface pattern for extensibility.** When a prop drives visual styles (e.g. `status`, `color`, `variant`), its type must be derived from an extensible map interface — not a closed union or a hardcoded `Record<KnownValue, StyleXStyles>`. This lets theme packages add new values (e.g. a custom Banner status) without modifying the component. `defineTheme` has no `variants` field; the map interface is the mechanism. The pattern (PR #4646):
+  - The `*Map` interface is declared in the component's **public subpath barrel** (`src/Button/index.ts`), which is the module `astryx theme build` augments — not in the implementation file and re-exported, which silently creates a second interface that never widens
+  - The implementation imports it with `import type` and derives the prop type: `export type ButtonVariant = keyof ButtonVariantMap`
+  - Unknown values fall through to base styles — `variantStyles[value]` is `undefined` for an unrecognized key and StyleX ignores it; the theme supplies the visuals through `components: { button: { 'variant:primary-muted': {...} } }`
+  - A type-level regression builds a theme with a custom value and type-checks consumer JSX through the public subpath under `moduleResolution: "bundler"`
+  - Reference implementations: `Button`, `Badge`, `StatusDot`, `Pagination`, `Section`, `Dialog`, `Breadcrumbs`
+  - If a visual prop uses a hardcoded lookup that would break on unknown values, flag it for migration to the map pattern (#759). See [[Theming Infrastructure]] for the full authoring rules.
 - Composed sub-components get their own component's className, not the parent's
 
 **Sub-element targeting:** Visually distinct sub-elements need their own `themeProps` when they have their own color, background, or border distinct from the parent (e.g. switch thumb, radio dot, progress bar fill). Structural-only wrappers do not.

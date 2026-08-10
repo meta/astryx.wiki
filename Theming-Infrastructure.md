@@ -415,6 +415,8 @@ Why this matters: consumers compile against `@astryxdesign/core/Button` (the pac
 
 Subtargets follow the same rule, but the owner module may be the parent component. For example, a target such as `avatar-status-dot` is documented under the `Avatar` component family, so its generated augmentation targets `@astryxdesign/core/Avatar` and the `AvatarStatusDotVariantMap` must be exported there. If a subtarget has its own exact public subpath and docs, prefer that exact module.
 
+**Runtime fall-through.** Unknown values need no component change to render: `variantStyles[value]` is `undefined` for a key the component does not know, StyleX drops it, and the element gets base styles only. The theme's `components` entry supplies the visual definition through the class that `themeProps` puts on the element.
+
 For every extensible visual prop:
 
 1. Declare the `*Map` interface in the public subpath barrel that theme build will augment.
