@@ -1066,17 +1066,36 @@ Pass through to the primary interactive element (the button, input, or trigger �
 
 ## Module Augmentation for Themes
 
-Components register their variant types with the theme system via module augmentation. This avoids circular dependencies between components and the theme type system:
+Every extensible visual prop (`variant`, `status`, `color`, …) is backed by a `*Map` **interface** rather than a closed union, so a theme can add values through TypeScript module augmentation. There is no `variants` field on `defineTheme` — the map interface is the whole mechanism.
 
-```tsx
-declare module '../theme/types' {
-  interface ComponentStyles {
-    button?: {
-      variants?: Partial<Record<ButtonVariant, StyleXStyles>>;
-    };
+Declare the map in the component's **public subpath barrel**, then derive the prop type from it:
+
+```ts
+// packages/core/src/Button/index.ts — the module consumers augment
+export interface ButtonVariantMap {
+  primary: true;
+  secondary: true;
+  ghost: true;
+  destructive: true;
+}
+
+// packages/core/src/Button/Button.tsx
+import type {ButtonVariantMap} from './index';
+
+export type ButtonVariant = keyof ButtonVariantMap;
+```
+
+A theme (or `astryx theme build`) widens it by augmenting the published subpath:
+
+```ts
+declare module '@astryxdesign/core/Button' {
+  interface ButtonVariantMap {
+    'primary-muted': true;
   }
 }
 ```
+
+Declaring the map in the implementation file and re-exporting it from the barrel does **not** work — augmenting a re-exporting module creates a separate interface and the prop type never widens for consumers. See [[Theming Infrastructure]] for the full authoring rules, including subtargets and the required type-level regression test.
 
 ---
 
