@@ -12,14 +12,19 @@ Every component lives in its own directory under `/packages/core/src/`:
 
 ```
 /packages/core/src/Button/
-├── Button.tsx              # Main component implementation
+├── Button.tsx                 # Main component implementation
 ├── index.ts                   # Exports
 ├── Button.doc.mjs             # Typed documentation (JSDoc + ComponentDoc type)
-├── Button.stories.tsx      # Storybook stories
-└── Button.test.tsx         # Tests
+└── Button.test.tsx            # Tests
 ```
 
-The naming convention is `Astryx{ComponentName}` — both for the directory contents and the exported component name:
+Stories are **not** colocated. They live in the Storybook app, one file per component:
+
+```
+/apps/storybook/stories/Button.stories.tsx
+```
+
+The directory, the file, and the exported component all share the component's name — no prefix:
 
 | Component | Directory | File | Export |
 |-----------|-----------|------|--------|
