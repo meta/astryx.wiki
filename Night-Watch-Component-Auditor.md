@@ -72,7 +72,7 @@ The auditor runs **two passes** per night with **separate PRs** to keep hardenin
 #### Pass 2 — Queue (regular rounds)
 
 1. Check `memory/xds-night-watch-state.json` for `componentAuditor.auditQueue`
-2. If the queue is empty, scan `packages/core/src/` for all component directories and build a fresh queue
+2. If the queue is empty, rebuild it from the ledger: `node scripts/score-ledger.mjs --queue --limit 5` orders unaudited components first, then oldest-audited, then lowest-scoring — so coverage grows before re-auditing, and the weakest components come back around soonest
 3. Pick the next **5 components** from the queue
 4. **Dedupe:** skip any that were already audited in Pass 1 this run
 5. Audit them (Step 3) and create a **separate PR** (branch: `navi/component-audit/YYYY-MM-DD`)
@@ -91,6 +91,26 @@ For each component, run **all** checks (sections 1-10 above) in a single pass:
 For each issue found, log to `memory/xds-night-watch/{date}.md` under a `## Component Audit` section:
 - Categorize as: `hardcoded-value`, `missing-classname`, `classname-wrong-element`, `naming-violation`, `missing-type-prefix`, `structure-issue`, `composition-violation`, `input-inconsistency`, `a11y-gap`, `export-gap`
 - Include file path, line number, current code, and what the fix should be
+
+### Step 4b: Record the score in the ledger — **required, every audit**
+
+An audit that isn't recorded didn't happen. After grading a component, **write its score to [[Component Scores]]** — the ledger is the wiki-side source of truth, so this is a wiki push, not a repo PR.
+
+```bash
+node scripts/score-ledger.mjs --record <Component> --from <scorecard.json>
+# then commit and push the wiki working copy
+```
+
+Record, per the [[Component Audit Rubric]]'s scorecard format:
+
+- the overall `score` and `grade`, and every **section** score with its state (`scored` / `limited` / `not_measured` / `na`);
+- the **open BLOCK list** — rule id plus one line each. This list *is* the tracking; do not open a GitHub issue per finding. Cross-cutting or system-level findings still get an issue, and the ledger row links it;
+- `distinct_defects`, `fixes`, `nits`;
+- `lastAudited` (today), `mode` (`N`), the `commit` audited, and the **`rubricVersion` you graded under** — copy it from the rubric's version block. Scores under different versions are not comparable, and the ratchet relies on this field to say so.
+
+**Only ever record what you measured.** A section you could not verify is `not_measured`, never a guess and never a zero — the nightly pass captures no screenshots, so `design_rendered` is always `not_measured` in mode N.
+
+**The ledger is the ratchet's baseline.** A later PR that lowers a recorded score, or introduces a new BLOCK, fails the check. So a score you record too generously becomes a gate nobody can pass, and one recorded too harshly blocks the next honest PR. Record what you found.
 
 ### Step 5: Fix Findings — Two PRs Per Night (max)
 
@@ -139,6 +159,8 @@ Update `memory/xds-night-watch-state.json`:
 ```
 
 When the queue is empty, clear `completedComponents` and rebuild from scratch.
+
+> The state file tracks *the run*; [[Component Scores]] tracks *the components*. Scores never live here — they belong in the ledger, where the ratchet, the sandbox view and the next auditor can all read them.
 
 ---
 

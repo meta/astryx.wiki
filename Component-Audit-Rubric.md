@@ -597,7 +597,23 @@ Within a promotion PR: **highlight when evidence is missing, don't block on it.*
 
 ## 3. The scorecard
 
-Every graded run emits this. Paste it into the audit issue or the PR comment.
+Every graded run emits this. Paste it into the audit issue or the PR comment — **and record it in [[Component Scores]]**.
+
+> ### Recording the result is part of the audit
+>
+> An audit that isn't recorded didn't happen. Every graded run — nightly, promotion, or on-demand — **writes its scorecard to the [[Component Scores]] ledger**. The ledger lives in the wiki, so recording is a wiki push: no repo PR, no review latency.
+>
+> ```bash
+> node scripts/score-ledger.mjs --record <Component> --from <scorecard.json>
+> ```
+>
+> **What to record:** the overall score and grade; every section score with its state (`scored` / `limited` / `not_measured` / `na`); the open BLOCK list as rule id + one line; `distinct_defects` / `fixes` / `nits`; `lastAudited`; the `commit` audited; the `mode`; and the **`rubricVersion` you graded under** (see the version block at the top of this page).
+>
+> **The BLOCK list is the tracking.** Do not open a GitHub issue per finding — the ledger row carries them, attached to the component rather than to a queue nobody reads. Cross-cutting or system-level findings still get an issue, and the row links it.
+>
+> **Only record what you measured.** An unverified section is `not_measured` — never a guess, and never a zero. Mode N captures no screenshots, so `design_rendered` is always `not_measured` there.
+>
+> **The recorded score is a gate.** The ratchet fails any later PR that lowers a component's score or introduces a new BLOCK. Score generously and you build a gate nobody can pass; score harshly and you block the next honest contributor. Record what you found.
 
 ```
 Component: <Name>            Package: core | lab | <pkg>
