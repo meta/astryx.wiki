@@ -22,7 +22,7 @@ All non-private packages are published together at the same version (a Changeset
 |---------|----------|
 | `@astryxdesign/core` | Components, hooks, utilities, tokens, CSS |
 | `@astryxdesign/cli` | CLI commands: init, swizzle, upgrade, component, docs, template |
-| `@astryxdesign/build` | Shared build tooling (tsup/StyleX config) |
+| `@astryxdesign/build` | Shared StyleX build plugins (Babel, PostCSS, Vite, Next) |
 | `@astryxdesign/theme-neutral` | Default theme (ships with core) |
 | `@astryxdesign/theme-butter` · `theme-chocolate` · `theme-gothic` · `theme-matcha` · `theme-stone` · `theme-y2k` | Additional published themes |
 

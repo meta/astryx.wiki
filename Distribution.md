@@ -12,7 +12,7 @@ Astryx is a pnpm workspaces monorepo. The published packages (all versioned toge
 |---------|---------|-----------------|
 | `@astryxdesign/core` | Components, hooks, utilities, tokens, CSS | 0.1.1 |
 | `@astryxdesign/cli` | CLI tooling (`npx astryx component`, `npx astryx theme build`, etc.) | 0.1.1 |
-| `@astryxdesign/build` | Shared build tooling (tsup/StyleX config) | 0.1.1 |
+| `@astryxdesign/build` | Shared StyleX build plugins (Babel, PostCSS, Vite, Next) | 0.1.1 |
 | `@astryxdesign/theme-neutral` | Default theme (ships with core) | 0.1.1 |
 | `@astryxdesign/theme-*` | Additional published themes (butter, chocolate, gothic, matcha, stone, y2k) | 0.1.1 |
 
@@ -37,21 +37,17 @@ packages/
 
 ### dist/ — Pre-compiled output
 
-The primary consumption path. Built by `pnpm build` (tsup + StyleX compilation):
+The primary consumption path. Built by `pnpm build` (Babel + `tsc` + StyleX compilation). The package is `"type": "module"` — the output is ESM only, so there is no `.mjs`/`.d.mts` pair:
 
 ```
 dist/
-├── index.js          # CJS bundle
-├── index.mjs         # ESM bundle  
-├── index.d.ts        # CJS type declarations
-├── index.d.mts       # ESM type declarations
+├── index.js          # ESM entry
+├── index.d.ts        # Type declarations
 ├── astryx.css        # Pre-compiled StyleX → atomic CSS (@layer astryx-base)
-├── index.css         # Component CSS (imported by JS)
+├── astryx.umd.js     # Single-file UMD bundle for the CDN path (window.Astryx)
 ├── Button/
-│   ├── index.js      # Per-component CJS entry
-│   ├── index.mjs     # Per-component ESM entry
-│   ├── index.d.ts
-│   └── index.d.mts
+│   ├── index.js      # Per-component ESM entry
+│   └── index.d.ts
 ├── ...               # One directory per component
 └── theme/
     └── ...           # Token definitions, theme utilities
@@ -214,12 +210,16 @@ Packages are published to the registry. CI publishes automatically when a versio
 
 ## Build Pipeline
 
-`pnpm build` runs tsup across all packages:
+`pnpm build` builds each package in dependency order. For `core`, `lab`, `charts` and `richtext` that is:
 
-1. **TypeScript compilation** — tsup compiles `.tsx` → `.js` + `.mjs` + `.d.ts` + `.d.mts`
-2. **StyleX extraction** — StyleX plugin extracts all `stylex.create()` calls → atomic CSS
-3. **CSS bundling** — Extracted CSS is concatenated into `astryx.css`, wrapped in `@layer astryx-base`
-4. **Per-component entries** — Each component directory gets its own entry point for tree-shaking
+1. **Transpilation** — Babel compiles `.ts`/`.tsx` → ESM `.js`, mirroring the source tree into `dist/`
+2. **Declarations** — `tsc --project tsconfig.build.json` emits `.d.ts`
+3. **StyleX extraction** — the StyleX Babel plugin extracts every `stylex.create()` call → atomic CSS
+4. **CSS bundling** — `scripts/build-css.mjs` concatenates the extracted CSS into `astryx.css`, wrapped in `@layer astryx-base`
+5. **UMD bundle** (core only) — `scripts/build-umd.mjs` rolls `dist/index.js` into `astryx.umd.js` for the CDN path
+6. **Per-component entries** — every component directory is its own subpath entry point for tree-shaking, via the generated `exports` map
+
+`@astryxdesign/vega` is the one package still built with `tsup`.
 
 The `sync-exports.js` script auto-generates `package.json` exports from the source directory structure. Manual export additions go in `STATIC_EXPORTS` in that script (otherwise they get clobbered on the next sync).
 
