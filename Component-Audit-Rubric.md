@@ -191,7 +191,22 @@ Enforced by two Vitest guards — `packages/core/src/theme/themingTargets.test.t
 
 | # | Check | How | Sev | Mode | Source |
 |---|---|---|---|---|---|
-| T1 | Every color is a token or derived from tokens via `color-mix()`/`light-dark()`/`calc()` on vars. **No raw hex/rgb/hsl anywhere** — including as an argument to `light-dark()`, behind a `const`, or under an `eslint-disable`. "No suitable token exists" is not an exception. *Carve-out: test fixtures and deliberate `*.test-violations.*` files are **FIX**, not BLOCK — but they must not ship in a published entry point.* | semi — `@astryx/no-hardcoded-styles` covers only literals inside `stylex.create()`; back it with a hex/rgb/hsl grep | BLOCK (FIX for fixtures) | | copilot-instructions, always-blocking |
+| T1 | Every color is a token or derived from tokens via `color-mix()`/`light-dark()`/`calc()` on vars. **No raw hex/rgb/hsl anywhere** in shipped component styling — including as an argument to `light-dark()`, behind a `const`, or under an `eslint-disable`. "No suitable token exists" is not an exception. **See the exceptions note below before flagging a literal outside `packages/*/src/<Component>/`.** | semi — `@astryx/no-hardcoded-styles` covers only literals inside `stylex.create()`; back it with a hex/rgb/hsl grep | BLOCK in component styling; FIX or clean in the excepted contexts | | copilot-instructions, always-blocking |
+
+> **T1 exceptions — where a colour literal is legitimate.** The rule protects *themeability of shipped component styling*. A literal that cannot affect a consumer's theme is not the defect the rule was written for; flagging it is a false positive, and one that trains people to ignore the rule.
+>
+> **Clean — not a finding:**
+> - **Theming demonstrations.** A story, sandbox page, docsite example or test that shows what a *custom theme* looks like must use literal colours — a theme author writes literals, and that is precisely the thing being demonstrated. `defineTheme({tokens: {'--color-accent': '#7c3aed'}})` in a theming story is the feature working, not a violation. Same for `MediaTheme` demos and swizzle examples.
+> - **Theme packages** (`packages/themes/*`) — defining token *values* is their entire job.
+> - **The token layer itself** (`theme/tokens.stylex.ts`), which defines the primitives everything else references.
+> - **On-media absolutes** used as documented (`--color-on-dark` / `--color-on-light`).
+>
+> **FIX, not BLOCK:** test fixtures and deliberate `*.test-violations.*` files — but they must not ship in a published entry point.
+>
+> **Still BLOCK, wherever it appears:** a literal in a component's own styling; a literal *presented as the recommended way to style a component* (an example that reaches for `xstyle={{color: '#7c3aed'}}` instead of a token teaches the wrong thing — that is a docs-quality finding under §8, and a BLOCK if it is the primary example); and any literal that a theme would be expected to reach.
+>
+> **The test to apply:** *would a theme author expect to be able to change this colour?* If yes, it must be a token. If the literal **is** the theme author's input, it is correct as written.
+
 | T2 | No themeable surface is removed: a token, a `themeProps` target, or a `MediaTheme`-flowed override replaced by a fixed value — including a value pinned on `xstyle`/`style`, which sits at the top of the cascade. Ask "is this still themeable?" before "is this lint-clean?". | manual | BLOCK | | copilot-instructions; [[Theming Infrastructure]] §Cascade Model |
 | T2b | **Sanctioned non-token values.** `0`, `'none'`, `'transparent'`, `'inherit'`, `'currentColor'`; layout values that are not semantically spacing (`width: '100%'`, `flex: 1`); and **large layout constraints** — `maxHeight`, `maxWidth`, `minWidth` — which are component-specific design decisions rather than theme values (a dropdown's `maxHeight: '300px'`, an empty state's `maxWidth: '360px'`). Flag a constraint only if the *value* looks wrong, never because it is hardcoded. | — | not a finding | | [[Night Watch Component Auditor]] §1 exceptions |
 | T3 | Same rule for spacing, radius, and shadow. Shadows use a whole `shadowVars['--shadow-*']`, never a template string with only the color tokenized. | semi — lint covers `stylex.create()` literals; `boxShadow` is **not** covered — grep it | BLOCK | | [[Night Watch Component Auditor]] §1 (#746, #670) |
