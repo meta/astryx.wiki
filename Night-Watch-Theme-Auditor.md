@@ -32,11 +32,11 @@ All visual properties must use CSS variables (design tokens), not hardcoded valu
 
 | Raw token (`textSizeVars`) | Semantic token (`typeScaleVars`) | Used for |
 |---|---|---|
-| `--text-base` | `--text-label-size` | Interactive controls: buttons, tabs, selectors, menu items, form labels, nav items |
-| `--text-base` | `--text-body-size` | Content: text inputs, links, descriptions, table cells |
-| `--text-sm`, `--text-xsm` | `--text-supporting-size` | Secondary: descriptions, breadcrumbs, captions, placeholders, badges, helper text |
-| `--text-lg` | `--text-large-size` | Emphasis: empty state titles, nav headings |
-| `--text-2xs` | `--text-supporting-size` | Micro: compact density descriptions |
+| `--font-size-base` | `--text-label-size` | Interactive controls: buttons, tabs, selectors, menu items, form labels, nav items |
+| `--font-size-base` | `--text-body-size` | Content: text inputs, links, descriptions, table cells |
+| `--font-size-sm` | `--text-supporting-size` | Secondary: descriptions, breadcrumbs, captions, placeholders, badges, helper text |
+| `--font-size-lg` | `--text-large-size` | Emphasis: empty state titles, nav headings |
+| `--font-size-2xs` | `--text-supporting-size` | Micro: compact density descriptions |
 
 When auditing, any `textSizeVars['--text-*']` usage for font sizes should be flagged and replaced with the appropriate `typeScaleVars` semantic token. Use the semantic meaning of the text (is it a label? body content? supporting info?) to pick the right token — don't just mechanically map based on the raw size.
 
@@ -74,7 +74,7 @@ Every component and visual variant must apply `themeProps` on the correct DOM el
 
 **Common mistakes from past audits:**
 - **Placing themeProps on the wrong element.** Layer-based components (Tooltip, HoverCard, Popover) have a positioning wrapper and a visual container — the className goes on the visual container where background/shadow/radius live, not the positioning wrapper ([#749](https://github.com/facebook/astryx/pull/749), [#744](https://github.com/facebook/astryx/pull/744)).
-- **Using hardcoded shadow strings with only the color tokenized.** A shadow like `` `0 4px 12px ${colorVars['--color-shadow']}` `` is only half-themed — the offsets and blur are hardcoded. Use the full shadow token (e.g. `shadowVars['--shadow-menu']`) so the entire shadow is themeable ([#746](https://github.com/facebook/astryx/pull/746), [#670](https://github.com/facebook/astryx/pull/670)).
+- **Using hardcoded shadow strings with only the color tokenized.** A shadow like `` `0 4px 12px ${colorVars['--color-shadow']}` `` is only half-themed — the offsets and blur are hardcoded. Use the full shadow token (e.g. `shadowVars['--shadow-med']`) so the entire shadow is themeable ([#746](https://github.com/facebook/astryx/pull/746), [#670](https://github.com/facebook/astryx/pull/670)).
 - **Adding themeProps to composition wrappers.** If a component wraps other themed Astryx components (e.g. Tokenizer wraps Token, MoreMenuToggle wraps Button), adding themeProps to the wrapper creates specificity conflicts with the inner component's theming. Skip it and flag for review ([#749](https://github.com/facebook/astryx/pull/749), [#672](https://github.com/facebook/astryx/pull/672)).
 - **Visual props missing from themeProps.** A prop that selects between different StyleX style objects must be in the `themeProps` call, or themes can't target those states. Example: Banner's `status` prop drove `statusStyles[status]` (per-status background colors) but wasn't included in `themeProps('banner', {variant})` — themes couldn't override per-status backgrounds without a CSS custom property escape hatch. Fixed in [#808](https://github.com/facebook/astryx/pull/808) by adding `status` to the call: `themeProps('banner', {variant, status})`. The detection pattern: find `fooStyles[prop]` in any `stylex.props()` call and check if `prop` appears in the nearest `themeProps()` call on the same element or a parent wrapper.
 

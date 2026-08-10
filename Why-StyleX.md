@@ -24,7 +24,7 @@ StyleX gives the Astryx team compile-time enforcement, atomic CSS output, and th
 ├──────────────────────────────────────────────────────────┤
 │  WHAT Astryx AUTHORS SEE                                     │
 │                                                           │
-│  stylex.create({ base: { color: colorTokens.textPrimary } })     │
+│  stylex.create({base: {color: colorVars['--color-text-primary']}})        │
 │                                                           │
 │  • Compile-time token enforcement                         │
 │  • Type-safe variants and themes                          │
@@ -43,9 +43,9 @@ StyleX uses TypeScript to enforce that only valid tokens are used. If a token do
 
 ```tsx
 // StyleX: invalid tokens are compile errors
-import { colorTokens } from './tokens.stylex';
+import {colorVars} from './tokens.stylex';
 const styles = stylex.create({
-  bad: { color: colorTokens.doesNotExist }, // ← TypeScript error
+  bad: {color: colorVars['--color-does-not-exist']}, // ← TypeScript error
 });
 ```
 
@@ -63,9 +63,9 @@ StyleX tokens are TypeScript values. Theme overrides are type-checked against to
 
 ```tsx
 // Token definition
-export const colorTokens = stylex.defineVars({
-  accent: 'blue',
-  textPrimary: 'black',
+export const colorVars = stylex.defineVars({
+  '--color-accent': 'light-dark(#0064E0, #2694FE)',
+  '--color-text-primary': 'light-dark(#0A1317, #DFE2E5)',
 });
 
 // ← TypeScript catches typos and stale references

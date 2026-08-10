@@ -190,7 +190,7 @@ defineTheme({
   components: {
     // Base styles for all buttons
     button: {
-      base: { fontWeight: '600', borderRadius: 'var(--radius-rounded)' },
+      base: { fontWeight: '600', borderRadius: 'var(--radius-full)' },
       // Variant-specific — targets .astryx-button.secondary
       'variant:secondary': { backgroundColor: 'rgba(0,0,0,0.06)' },
     },

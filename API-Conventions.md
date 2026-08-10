@@ -211,7 +211,7 @@ Enum values should align with CSS token names where applicable:
 
 | Prop      | Values                 | Matches Token                         |
 | --------- | ---------------------- | ------------------------------------- |
-| `size`    | `'sm' \| 'md' \| 'lg'` | `--size-sm`, `--size-md`, `--size-lg` |
+| `size`    | `'sm' \| 'md' \| 'lg'` | `--size-element-sm`, `--size-element-md`, `--size-element-lg` |
 | `padding` | `'sm' \| 'md' \| 'lg'` | `--spacing-*` tokens                  |
 | `margin`  | `'sm' \| 'md' \| 'lg'` | `--spacing-*` tokens                  |
 | `variant` | component-specific     | —                                     |

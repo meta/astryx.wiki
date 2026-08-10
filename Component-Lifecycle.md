@@ -256,7 +256,7 @@ Does it? Or should it use `Divider`, which already exists? The surface area audi
 
 > "I set the padding to 12px."
 
-Use `spacingTokens.space3`. Raw values bypass theming — when a consumer changes their spacing scale, your component won't respond. This applies to colors, radii, shadows, transitions — everything. See the Token Usage section in [[Component Authoring Guide]].
+Use `spacingVars['--spacing-3']`. Raw values bypass theming — when a consumer changes their spacing scale, your component won't respond. This applies to colors, radii, shadows, transitions — everything. See the Token Usage section in [[Component Authoring Guide]].
 
 ### Debating APIs in the abstract
 
