@@ -191,7 +191,7 @@ For input components only:
 - Missing required field props: `label`, `value`, `onChange`/`changeAction`
 - Missing standard optional props: `isLabelHidden`, `description`, `isOptional`, `isRequired`, `isDisabled`
 - `status` prop not following `{type, message?}` shape
-- `size` variants not using `'sm' | 'md'`
+- `size` variants not using `'sm' | 'md' | 'lg'` (`ElementSize`) — inputs use the same three sizes as every other fixed-height control
 - Missing `isLoading` / `isBusy` for async-capable components
 - **`hasAutoFocus` without `data-autofocus`:** Components that accept a `hasAutoFocus` prop and set `autoFocus={hasAutoFocus}` on a native element must also set `data-autofocus={hasAutoFocus || undefined}` on that same element. This allows `Dialog` to re-focus the element after `showModal()` (React's `autoFocus` fires before the dialog is visible, so it silently fails). Detection: find `autoFocus={hasAutoFocus}` without a corresponding `data-autofocus` on the same element. See PR #1044.
 

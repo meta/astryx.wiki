@@ -75,7 +75,7 @@ All input components must implement the standard field props.
 - Missing required field props: `label`, `value`, `onChange`/`changeAction`
 - Missing standard optional props where applicable: `isLabelHidden`, `description`, `isOptional`, `isRequired`, `isDisabled`
 - `status` prop not following `{type, message?}` shape
-- `size` variants not using `'sm' | 'md'` (or `'sm' | 'md' | 'lg'` for non-inputs)
+- `size` variants not using `'sm' | 'md' | 'lg'` (`ElementSize`) — inputs and non-inputs share the same three sizes
 - Missing `isLoading` / `isBusy` pattern for async-capable components
 - Using native `disabled` for busy state instead of visual-only `aria-busy`
 

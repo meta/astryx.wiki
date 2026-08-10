@@ -727,11 +727,15 @@ Reference implementation: `Selector` / `MultiSelector`.
 
 ### Size Variants
 
-| Size | Input Height | Use Case                         |
-| ---- | ------------ | -------------------------------- |
-| `sm` | 18px         | Compact UIs, tables, dense forms |
-| `md` | 26px         | Default, most forms              |
-| `lg` | 34px         | Prominent inputs, landing pages  |
+Inputs use the same three sizes as every other fixed-height control, and take their heights from the `--size-element-*` tokens:
+
+| Size | Height Token          | Height | Use Case                         |
+| ---- | --------------------- | ------ | -------------------------------- |
+| `sm` | `--size-element-sm`   | 28px   | Compact UIs, tables, dense forms |
+| `md` | `--size-element-md`   | 32px   | Default, most forms              |
+| `lg` | `--size-element-lg`   | 36px   | Prominent inputs, landing pages  |
+
+`md` is the default. An explicit `size` prop wins; otherwise the component inherits from `SizeContext` via `useSize`, so a container (Toolbar, TopNav) can cascade one size to its children.
 
 ### Mobile Font Size Floor
 
@@ -1016,11 +1020,13 @@ export type ButtonVariant = keyof typeof variants;
 
 ### Standard Sizes
 
-| Size | Height Token       | Use Case                  |
-| ---- | ------------------ | ------------------------- |
-| `sm` | `--size-sm` (18px) | Compact UIs, tables       |
-| `md` | `--size-md` (26px) | Default for most contexts |
-| `lg` | `--size-lg`        | Prominent actions         |
+| Size | Height Token                | Use Case                  |
+| ---- | --------------------------- | ------------------------- |
+| `sm` | `--size-element-sm` (28px)  | Compact UIs, tables       |
+| `md` | `--size-element-md` (32px)  | Default for most contexts |
+| `lg` | `--size-element-lg` (36px)  | Prominent actions         |
+
+The union is `'sm' | 'md' | 'lg'` (`ElementSize`) for inputs and non-inputs alike — there is no inputs-only two-value union.
 
 ---
 
