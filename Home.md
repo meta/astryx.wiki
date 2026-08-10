@@ -36,6 +36,7 @@ Astryx is a design system for building internal tools. This wiki documents archi
 
 ### Hardening
 
+- [[Component Audit Rubric]] — The graded checklist: eleven weighted sections, four run modes, and what counts as evidence
 - [[Component Hardening Protocol]] — Post-build quality pass: bugs, polish, and visual decisions
 - [[Hardening Audit Guide]] — Design quality audit: how to review components and file issues
 - [[Bug Bash]] — Reusable quality checklist from the Feb 2026 bug bash
