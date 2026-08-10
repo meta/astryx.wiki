@@ -213,7 +213,7 @@ Enforced by two Vitest guards — `packages/core/src/theme/themingTargets.test.t
 
 "Public API shape is hard to walk back — treat it as blocking, not a nit" (copilot-instructions). The enumerated conventions the wiki names, carried by value rather than by link:
 
-> **Naming** — component anatomy `<Namespace><Variant><Type><Postfixes>`, unprefixed; file names mirror exports; the 7-file directory; the `@file/@input/@output/@position` + `SYNC:` header; hooks `use<Name>`; contexts `<Component>Context`; types `<Component>Props` / `Variant` / `Status`. **Props** — booleans `is`/`has`; callbacks `on{Verb}{Scope?}`; `onOpenChange` for layer components only; the primary change callback is `onChange`; enum values camelCase; `size`/`padding`/`margin` = `sm|md|lg`; directional props `start`/`end`; `html`-prefix for native collisions. **Required vs optional** — behavioral and structural required, presentational optional. **Composition vs config** — slots are passthrough; no escape hatch without a demonstrated use case; behaviors are hooks, not wrapper components. **Use the system** — no raw HTML where a primitive exists; icons from the registry; match sibling prior art. **Prop surface** — everything extends `BaseProps`; capture and forward `...rest`; per-category precedence. **State** — inputs are controlled; uncontrolled defaults use `default` + preserved `Is`/`Has`; `boolean | config` rules. **Async** — `clickAction` + `useTransition`, `changeAction` + `useOptimistic` (no `on` prefix), busy never disables.
+The conventions themselves are **not restated here** — [[API Conventions]] owns them, and an audit finding must cite its section. The axes the items below grade: component and file naming and the file header; hook, context and type naming; boolean `is`/`has` and callback `on{Verb}{Scope?}`; `onOpenChange` for layer components only; enum casing and the shared vocabulary; `start`/`end` for direction; `html`-prefixed native collisions; required vs optional; slots as passthrough and behaviors as hooks; `BaseProps` plus `...rest` capture and per-category precedence; controlled inputs and `default`-prefixed uncontrolled state; and the async transition pair (`clickAction` + `useTransition`, `changeAction` + `useOptimistic`), where busy never disables.
 
 | # | Check | How | Sev | Mode | Source |
 |---|---|---|---|---|---|
@@ -326,30 +326,22 @@ From [[Design Conventions]]. That page marks each convention 🟢 objective (aud
 > |---|---|---|---|---|---|
 > | e.g. hover | `Button__secondary__hover__light.png` | Hovered (Overlay style) | `--color-overlay-hover` tint over base ✓ | yes | pass |
 >
-> **The approved representations** (reference images live in the wiki at `raw.githubusercontent.com/wiki/facebook/astryx/<name>.png`):
+> **The approved representations live in [[Design Conventions]] §Consistent State Representations** — that page owns the catalogue, its reference images, and the token description for each. Do not restate it here; cite the row you matched. What this rubric adds is the *verification*: for each captured state, name the row, then confirm from the screenshot (with `getComputedStyle` as corroboration) that the row's **token signature** actually resolved —
 >
-> | State | Approved representation | Token signature to verify in the screenshot | Reference |
-> |---|---|---|---|
-> | Rest | base tokens, no interaction | — | `dc-button--secondary` |
-> | Hovered — Overlay style | `--color-overlay-hover` tint layered over the base | an **alpha** tint, not an opaque fill | `dc-button--secondary__hover` |
-> | Hovered — Ring style (fields) | `--color-border-emphasized` border + `--shadow-inset-hover` ring | inset ring, not elevation | `dc-textinput--hover` |
-> | Pressed | `scale(0.98)` + `--color-overlay-pressed` | transform + overlay, not a color swap | `dc-button--secondary__active` |
-> | Focused — Outline style | 2px `--color-accent` outline at 3px offset | offset outline, visible in every theme | `dc-button--secondary__focus` |
-> | Focused — Ring style (fields) | `--color-accent` border + inset ring | | `dc-textinput--with-value__focus` |
-> | Selected — Filled (toggles) | `--color-accent` fills the control | `aria-checked` / `value` backs it | `dc-checkboxinput--checked`, `dc-radiolist--selected`, `dc-switch--on` |
-> | Selected — Surface (segmented) | active segment lifts on `--color-background-surface` + `--shadow-low` | | `dc-segmentedcontrol--default` |
-> | Selected — Edge (tabs/steps/entries) | `--color-accent` edge bar or underline | `aria-selected`/`aria-current` backs it | `dc-tablist--default`, `dc-outline--basic`, `dc-stepper--basic` |
-> | Selected — Border (cards) | `--color-accent` border + inset ring | | `dc-selectablecard--single-select` |
-> | Selected — Depressed (list/nav rows, toggle buttons) | `--color-neutral` / `--color-accent-muted` fill | `aria-current`/`-selected`/`-pressed` backs it | `dc-sidenav--selected`, `dc-treelist--selected`, `dc-togglebutton--selected` |
-> | Dragging — Ghost preview | source stays in place; source **and** duplicate preview at 50% opacity; preview follows the pointer on both axes; **no raised-card shadow** | 50% opacity allowed only while actively dragging | `dc-reorder--drag-ghost` |
-> | Drop target — Insertion line | 2px `--color-accent` line; surrounding items stationary until release | | `dc-reorder--drop-target` |
-> | Disabled | `--color-text-disabled`, muted, non-interactive; a `disabledMessage` explains why | native `disabled`, not just a visual | `dc-button--disabled`, `dc-selector--disabled-with-message` |
-> | Loading — Skeleton style | skeleton placeholder stands in; **dimensions stay stable** | `aria-busy` | `dc-skeleton--default` |
-> | Processing — Spinner style | in-place content hidden (`color: transparent`) with a spinner over it, or a spinner in the field's end slot; **dimensions stay stable** | `aria-busy`, never `disabled` | `dc-button--loading`, `dc-textinput--loading` |
-> | Status — Muted style (low prominence, persistent) | `--color-{status}-muted` background + colored text/border **+ icon** | icon present — never color alone | `dc-banner--warning`, `dc-button--destructive` |
-> | Status — Inverted style (high prominence) | solid `--color-{status}` fill with `--color-on-{status}` text | | `dc-badge--inverted`, `toast-error` |
-> | Temporal — Overlay style (brief, transient) | `--color-background-inverted` overlay that appears and dismisses | | `toast-info`, `dc-tooltip` |
-> | Agent states (thinking, reasoning, streaming, tool-executing, awaiting input, syncing, inspecting, rendering) | **undefined — no approved visual yet** | — | propose via the spec loop; keep it close to the User/System language |
+> | Row you matched | Signature that must be visibly present |
+> |---|---|
+> | Hovered — Overlay style | an **alpha** tint over the component's own base, not an opaque fill |
+> | Hovered / Focused — Ring style (fields) | an inset ring, not elevation |
+> | Pressed | `scale(0.98)` **and** the pressed overlay — not a color swap |
+> | Focused — Outline style | an offset outline, visible in every theme |
+> | Selected (any of the five styles) | the matching ARIA state (`aria-checked` / `-selected` / `-current` / `-pressed`) backs the visual |
+> | Dragging — Ghost preview | 50% opacity only while actively dragging; **no** raised-card shadow |
+> | Drop target — Insertion line | surrounding items stationary until release |
+> | Disabled | native `disabled`, not a visual alone |
+> | Loading / Processing | `aria-busy`, never `disabled`; **dimensions stay stable** |
+> | Status — Muted or Inverted | an icon is present — never color alone |
+>
+> **Agent states** (thinking, reasoning, streaming, tool-executing, awaiting input, syncing, inspecting, rendering) have **no approved visual yet**. They get no automatic failure: flag the state as an open design question, say which User/System representation it borrows from, and route it to the spec loop.
 >
 > **How to score the matrix.** Every captured state matched to a named representation whose token signature is visibly present, and consistent with the component's family ⇒ D13 passes. A state that implements an approved representation *badly* (opaque hover fill instead of an alpha tint, a raised shadow on a drag ghost, dimensions jumping on load) is a **BLOCK** via the relevant D-row. A state that invents a new representation where an approved one fits is a **FIX** — and if it is genuinely a new archetype, it routes to the spec loop, not to the PR. An **agent** state gets no automatic failure: flag it as an open design question and say which User/System representation it borrows from.
 
