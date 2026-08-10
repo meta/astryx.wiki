@@ -1,5 +1,17 @@
 # Component Audit Rubric — v1.2
 
+> **Version `1.2`** · last changed 2026-08-10 · [[Component Scores|scores ledger]]
+>
+> **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different versions are **not comparable** — the ratchet reports `incomparable` and asks for a re-audit rather than failing on a meaningless delta.
+>
+> **Versioning rule.** Bump the **minor** when scoring changes (weights, floors, severities, what counts as evidence) — that invalidates comparison with earlier scores. Bump the **patch** when only wording, citations, or a check's detection recipe change — comparison still holds. Record the change in the history below, and date it.
+>
+> | Version | Date | What changed |
+> |---|---|---|
+> | **1.2** | 2026-08-10 | Graded BLOCK ceilings (1 ⇒ ≤3 · 2 ⇒ ≤2.5 · 3 ⇒ ≤2 · 4+ ⇒ ≤1); "no BLOCKs" removed from the 3/5 anchors so the ceilings actually bind; §5 split into §5a objective (6) and §5b rendered judgment (4), with unmeasured §5b `not measured` rather than 0; `limited` re-keyed to vacuous passes; owner tiebreak and root-cause scoring for deduplication; check role tokens and resolved scales, not literal pixel values. |
+> | 1.1 | 2026-08-10 | First graded floors; one-defect-one-score; token-layer contrast and promotion-lifecycle checks excluded from existing core components; X5/A5/A6 splits; sanctioned external-system Effect exception; §5 visual-evidence gate and state-visual conformance matrix. |
+> | 1.0 | 2026-08-10 | Initial rubric: 11 sections, four run modes, weighted 0–100 grade. |
+
 **Purpose.** One checklist, run in four modes, that produces a *grade* per component — so we can compare components, track drift over time, and answer "is this ready?" with a number and a reason.
 
 **Sources.** Derived from and citing the wiki ([[API Conventions]], [[Theming Infrastructure]], [[Design Conventions]], [[Accessibility Checklist]], [[Component Lifecycle]], [[Component Hardening Protocol]], [[Night Watch Component Auditor]]), the repo (`.github/copilot-instructions.md`, `.github/instructions/*`, `CLAUDE.md`, `CONTRIBUTING.md`, `internal/eslint-plugin-astryx`, CI workflows), and 950 mined PR review comments. Where a check has a real enforcer, it is named. Where it doesn't, it says `manual` — no check here claims automation it does not have.
