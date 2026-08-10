@@ -79,7 +79,7 @@ Apply the spec review protocol (6 phases):
 | Accessible name | `label` | Button, Popover, MoreMenu |
 | Flexible end slot | `endContent` | ListItem, SideNavItem, TopNav |
 | Input validation | `status: {type, message}` | Field, TextInput |
-| Async action | `onChangeAction` | Selector, Switch |
+| Async action | `changeAction` | Selector, Switch |
 
 ### 7c. Competitive Analysis
 - Do prop names match industry conventions?

@@ -162,7 +162,9 @@ Scope is optional — use it when a component has multiple parts that could appl
 | -------------- | ----------------- | ------------------------------------------------ |
 | Sync handler   | `on{Verb}`        | `onClick`, `onChange`, `onBlur`                  |
 | Scoped handler | `on{Verb}{Scope}` | `onSidebarCollapsedChange`, `onVisibilityChange` |
-| Async action   | `on{Verb}Action`  | `onClickAction`, `onChangeAction`                |
+| Async action   | `{verb}Action`    | `clickAction`, `changeAction`                    |
+
+Async actions drop the `on` prefix: the sync handler is `onChange`, its async twin is `changeAction`. They are transitions the component runs, not events it reports.
 
 **When to add scope:** If a component has multiple things that could toggle, change, or collapse, add scope to clarify which one. For example, `AppShell` has `onSidebarCollapsedChange` because the shell could have multiple collapsible areas.
 
@@ -757,13 +759,13 @@ fontSize: {
 
 ### Controlled Components
 
-All input components are controlled — they require `value` and `onChange`/`onChangeAction`.
+All input components are controlled — they require `value` and `onChange`/`changeAction`.
 
 | Prop             | Type                         | Description                      |
 | ---------------- | ---------------------------- | -------------------------------- |
 | `value`          | varies                       | Current value (source of truth)  |
 | `onChange`       | `(value, event?) => void`    | Sync change handler              |
-| `onChangeAction` | `(value, event?) => Promise` | Async action (replaces onChange) |
+| `changeAction`   | `(value, event?) => Promise` | Async action (replaces onChange) |
 | `isLoading`      | `boolean`                    | External loading state           |
 
 ### Uncontrolled Defaults
@@ -862,12 +864,12 @@ The `onChange` signature varies by input type:
 
 ### Two Patterns
 
-| Pattern        | Prop             | Hook            | Used By    |
-| -------------- | ---------------- | --------------- | ---------- |
-| Button actions | `onClickAction`  | `useTransition` | Button  |
-| Input actions  | `onChangeAction` | `useOptimistic` | All inputs |
+| Pattern        | Prop            | Hook            | Used By                                                                                                                                                     |
+| -------------- | --------------- | --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Button actions | `clickAction`   | `useTransition` | `Button`                                                                                                                                                      |
+| Input actions  | `changeAction`  | `useOptimistic` | `CheckboxInput`, `CheckboxList`, `ComplexSelector`, `DateInput`, `DateRangeInput`, `DateTimeInput`, `FileInput`, `MultiSelector`, `Pagination`, `Selector`, `Switch`, `TextArea`, `TextInput`, `TimeInput` |
 
-### Input Pattern: `onChangeAction` + `useOptimistic`
+### Input Pattern: `changeAction` + `useOptimistic`
 
 ```tsx
 const [optimisticValue, setOptimisticValue] = useOptimistic(value);
@@ -875,10 +877,10 @@ const isBusy = isLoading || optimisticValue !== value;
 
 const handleChange = e => {
   const newValue = e.target.value;
-  if (onChangeAction) {
+  if (changeAction) {
     startTransition(() => {
       setOptimisticValue(newValue); // Immediate UI feedback
-      onChangeAction(newValue, e); // Async — auto-rollback on failure
+      changeAction(newValue, e); // Async — auto-rollback on failure
     });
   } else if (onChange) {
     onChange(newValue, e);
@@ -888,18 +890,18 @@ const handleChange = e => {
 
 - Render `optimisticValue`, not `value`
 - `isBusy` drives visual feedback (opacity, `aria-busy`) — **never** disables the input (prevents focus loss)
-- `onChangeAction` has the same signature as `onChange`
+- `changeAction` has the same signature as `onChange`
 
-### Button Pattern: `onClickAction` + `useTransition`
+### Button Pattern: `clickAction` + `useTransition`
 
 ```tsx
 const [isPending, startTransition] = useTransition();
 const isBusy = isLoading || isPending;
 
 const handleClick = e => {
-  if (onClickAction) {
+  if (clickAction) {
     startTransition(() => {
-      onClickAction(e);
+      clickAction(e);
     });
   } else if (onClick) {
     onClick(e);
@@ -913,7 +915,7 @@ const handleClick = e => {
 ### Naming
 
 - `onClick` / `onChange` — synchronous, immediate
-- `onClickAction` / `onChangeAction` — async, wrapped in transition
+- `clickAction` / `changeAction` — async, wrapped in transition. No `on` prefix
 - `isLoading` — external loading state
 
 ---

@@ -20,7 +20,7 @@ Reusable quality patterns distilled from the [Feb 26, 2026 Bug Bash](https://doc
 
 ## Prop API
 
-- Similar props use the same name across components (don't mix `onChange` / `onValueChange` / `onChangeAction`)
+- Similar props use the same name across components (don't mix `onChange` / `onValueChange` / `changeAction`)
 - Mutually exclusive booleans should be a single enum
 - All form elements using Field expose the same field-level props (description, status, statusMessage)
 - `isLabelHidden` hides all label-adjacent content, not just the label

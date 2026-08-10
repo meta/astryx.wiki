@@ -188,7 +188,7 @@ All props must follow naming conventions.
 For input components only:
 
 **Check for:**
-- Missing required field props: `label`, `value`, `onChange`/`onChangeAction`
+- Missing required field props: `label`, `value`, `onChange`/`changeAction`
 - Missing standard optional props: `isLabelHidden`, `description`, `isOptional`, `isRequired`, `isDisabled`
 - `status` prop not following `{type, message?}` shape
 - `size` variants not using `'sm' | 'md'`

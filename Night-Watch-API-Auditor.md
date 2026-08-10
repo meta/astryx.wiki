@@ -72,7 +72,7 @@ Components must follow slot, composition, and escape hatch conventions.
 All input components must implement the standard field props.
 
 **Check for:**
-- Missing required field props: `label`, `value`, `onChange`/`onChangeAction`
+- Missing required field props: `label`, `value`, `onChange`/`changeAction`
 - Missing standard optional props where applicable: `isLabelHidden`, `description`, `isOptional`, `isRequired`, `isDisabled`
 - `status` prop not following `{type, message?}` shape
 - `size` variants not using `'sm' | 'md'` (or `'sm' | 'md' | 'lg'` for non-inputs)
