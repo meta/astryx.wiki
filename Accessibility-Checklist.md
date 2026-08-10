@@ -4,7 +4,7 @@ The accessibility bar for Astryx components. Every new component — and any cha
 
 This page is the canonical, editable home of the checklist so accessibility experts can refine it without a code PR. It is referenced by [`CONTRIBUTING.md`](https://github.com/facebook/astryx/blob/main/CONTRIBUTING.md#accessibility-checklist) and consumed by the [[Night Watch Component Auditor]].
 
-> ⚠️ **Keep in sync.** The checklist items map to shared primitives and CI enforcement in the repo. If you add or reword an item, check whether the [[Night Watch Component Auditor]] checks and the CONTRIBUTING pointer need a matching update.
+> ⚠️ **Keep in sync.** The checklist items map to shared primitives and CI enforcement in the repo. If you add or reword an item, check whether [[Component Audit Rubric]] §1 (which expands this checklist into graded checks) and the CONTRIBUTING pointer need a matching update.
 
 ## Use the shared primitives
 

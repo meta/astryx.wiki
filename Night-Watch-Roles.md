@@ -128,16 +128,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 
 **Goal:** Ensure all components follow theming, API, accessibility, and export conventions.
 
-**Scope:**
-- Audit CSS variable usage (no hardcoded colors, shadows, spacing, radii, typography)
-- Verify themeProps placement, variant classNames, sub-element targeting
-- Check component reuse (Button for close buttons, Icon with registry, Divider)
-- Enforce prop naming (boolean `is`/`has`, callback `on{Verb}`, `start`/`end`)
-- Verify type/context naming (unprefixed `<Component>*`), component structure (displayName, file header, BaseProps)
-- Check input component consistency (field props, status shape, size variants)
-- Audit accessibility contracts (label, ARIA wiring, focus preservation)
-- Verify export hygiene (index.ts, type exports, generated `exports` map)
-- Fix findings via PRs, flag ambiguous cases for human review
+**Scope:** run [[Component Audit Rubric]] in **mode N** — its `auto` and `semi` items across §1 accessibility, §2 theming and tokens, §3 public API contract, §5a objective design conventions, and the automated rows of §6 and §8. Fix findings via PRs; `manual` items and all of §5b go to the PR's **Needs Review** section rather than being scored.
 
 **Does NOT do:**
 - Subjective design decisions

@@ -338,9 +338,9 @@ The conventions above split by how they're verified. This page owns the *what* a
 
 | Kind | Reader | Home |
 |---|---|---|
-| 🟢 **Objective** — tokens-only, 4px grid, concentric radius, AA contrast, alpha overlays, type hierarchy/leading/size, motion safety, elevation↔z-index | Agent / linter | Implemented by the [[Night Watch Component Auditor|Component Auditor]] — see its *Design Conventions* dimension for the check definitions, categories, and report format |
-| 🟡 **Assisted** — monotonous spacing, size/density rhythm, color-alone status | Agent flags, human confirms | Flagged by the Auditor as **Needs Review**; resolved in [[Component Hardening Protocol|Hardening]] L3 |
-| 🔴 **Human** — right representation for the archetype, proportion, density, composition, AI tells | Human | [[Component Hardening Protocol|Hardening]] Layer 3 |
+| 🟢 **Objective** — tokens-only, 4px grid, concentric radius, AA contrast, alpha overlays, type hierarchy/leading/size, motion safety, elevation↔z-index | Agent / linter | [[Component Audit Rubric]] §5a — check definitions, severity, and scoring; run nightly by the [[Night Watch Component Auditor|Component Auditor]] |
+| 🟡 **Assisted** — monotonous spacing, size/density rhythm, color-alone status | Agent flags, human confirms | [[Component Audit Rubric]] §5b — screenshot-gated; flagged by the Auditor as **Needs Review** and resolved in [[Component Hardening Protocol|Hardening]] L3 |
+| 🔴 **Human** — right representation for the archetype, proportion, density, composition, AI tells | Human | [[Component Audit Rubric]] §5b, judged from screenshots; [[Component Hardening Protocol|Hardening]] Layer 3 |
 
 > **One source of truth.** These conventions are the source; the Auditor's checks derive from them. When a convention changes here, update the corresponding Auditor check. When the Auditor finds a pattern not covered here, add it here first — see the Auditor's *keep in sync* rule.
 
@@ -407,6 +407,7 @@ Themes control what things look like; core controls what things are.
 - [[Astryx Philosophy]] — the principles these express
 - [[Theming Infrastructure]] — token layers, neutral-gray semantics, scales, concentric radius
 - [[Container Padding System]] — the layout / bleed contract
-- [[Night Watch Component Auditor]] — runs the 🟢 objective checks
+- [[Component Audit Rubric]] — the graded checks these conventions map to (§5a objective, §5b rendered judgment)
+- [[Night Watch Component Auditor]] — runs the 🟢 objective checks nightly
 - [[Component Hardening Protocol]] — where the 🟡/🔴 judgment calls apply as a review rubric
 - [[Contributing Templates]] · [[Contributing with AI Assistants]]

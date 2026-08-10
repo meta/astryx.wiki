@@ -8,7 +8,7 @@ For related decisions, see:
 - [[Theming Infrastructure]] — CSS tokens, themeProps, variant maps, sub-element targeting
 - [[Night Watch Component Auditor]] — Automated nightly enforcement of these conventions
 
-> ⚠️ **Keep in sync.** The [[Night Watch Component Auditor]] enforces these conventions automatically. When updating rules here, update the corresponding auditor check. When the auditor finds a gap not documented here, add it.
+> ⚠️ **Keep in sync.** This page owns *what the rule is*; [[Component Audit Rubric]] §3 owns *how it is checked and scored*, and the [[Night Watch Component Auditor]] runs it nightly. When updating a rule here, update the corresponding rubric item. When an audit finds a gap not documented here, add it here first.
 
 ---
 
