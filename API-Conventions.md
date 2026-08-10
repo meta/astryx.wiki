@@ -1094,17 +1094,23 @@ export * from './Button';
 export * from './TextInput';
 ```
 
-### `tsup.config.ts`
+### The package `exports` map
 
-Add each component directory as a separate entry point for tree-shaking:
+The `"exports"` map in `packages/core/package.json` gives each component its own subpath entry point for tree-shaking. It is **generated — never hand-edited.** `scripts/sync-exports.js` walks `src/` and writes one entry per component directory that has an `index.ts`, plus the utility subpaths (`hooks`, `theme`, `utils`):
 
-```ts
-entry: [
-  'src/index.ts',
-  'src/Button/index.ts',
-  'src/TextInput/index.ts',
-],
+```jsonc
+"./Button": {
+  "source": "./src/Button/index.ts",
+  "types": "./dist/Button/index.d.ts",
+  "default": "./dist/Button/index.js"
+}
 ```
+
+Condition order matters — Node resolves top to bottom, so `source` (for bundlers configured with that condition) comes before `types`, then `default`.
+
+After adding or renaming a component directory, run `pnpm sync:exports` and commit the regenerated `package.json`. Two checks guard it: `pnpm sync:exports:check` fails if the map is stale, and `scripts/verify-exports.mjs` runs after a build to confirm every entry resolves to a file that exists. A hand-edited `exports` map is a review reject — regenerate it instead.
+
+`@astryxdesign/vega` is the one package still built with `tsup`, and it does declare its entry points in `packages/vega/tsup.config.ts`. `core`, `lab`, `charts`, and `richtext` build with Babel + `tsc` and have no tsup config.
 
 ---
 

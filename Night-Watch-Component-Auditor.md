@@ -210,7 +210,7 @@ For input components only:
 **Check for:**
 - Components missing from `src/index.ts` re-exports
 - Missing type exports (props, variant, status types)
-- Component not registered as separate entry point in `tsup.config.ts`
+- Component missing a subpath entry in the generated `exports` map — run `pnpm sync:exports` and commit the result; `pnpm sync:exports:check` must be clean. Never hand-edit the map.
 - Public hooks missing from `src/hooks/index.ts` and `src/index.ts`
 
 ---

@@ -136,7 +136,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 - Verify type/context naming (unprefixed `<Component>*`), component structure (displayName, file header, BaseProps)
 - Check input component consistency (field props, status shape, size variants)
 - Audit accessibility contracts (label, ARIA wiring, focus preservation)
-- Verify export hygiene (index.ts, type exports, tsup entry points)
+- Verify export hygiene (index.ts, type exports, generated `exports` map)
 - Fix findings via PRs, flag ambiguous cases for human review
 
 **Does NOT do:**

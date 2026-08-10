@@ -86,7 +86,7 @@ The [[Night Watch Component Auditor]] runs these checks nightly. They can also b
 6. **Structure** — `displayName` set. File header present. `'use client'` where needed. Extends `BaseProps`. Has `xstyle` escape hatch. Uses `mergeProps()`.
 7. **Input consistency** — `label`, `value`, `onChange`/`onChangeAction`. Status shape `{type, message?}`.
 8. **Accessibility contracts** — `label` on interactive components. ARIA wiring on inputs. `isDisabled` maps to `disabled`. Busy state uses `aria-busy`.
-9. **Export hygiene** — In `src/index.ts`. Types exported. Entry point in `tsup.config.ts`.
+9. **Export hygiene** — In `src/index.ts`. Types exported. `exports` map regenerated with `pnpm sync:exports` (never hand-edited) and `pnpm sync:exports:check` clean.
 
 ### Output
 

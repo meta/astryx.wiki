@@ -55,7 +55,7 @@ Components must follow the standard file structure and conventions.
 - Components not extending `BaseProps` (or an appropriate Omit of it)
 - Missing `xstyle`, `className`, `style` escape hatches
 - Not using `mergeProps()` for style merging (e.g. separate spreads that overwrite)
-- **Missing `'use client'` directive on files that use React client APIs.** Run `node scripts/check-use-client.mjs` — it scans all non-test source files for React client API imports and fails if any are missing the directive. If it reports failures, add `'use client';` as the first line of each flagged file. Without it, tsup may bundle the file into a shared chunk that loses the directive, breaking Next.js builds.
+- **Missing `'use client'` directive on files that use React client APIs.** Run `node scripts/check-use-client.mjs` — it scans all non-test source files for React client API imports and fails if any are missing the directive. If it reports failures, add `'use client';` as the first line of each flagged file. Without it, a bundler can fold the file into a shared chunk that loses the directive, breaking Next.js builds.
 
 ### 4. Composition Patterns
 
@@ -99,7 +99,7 @@ Component exports must follow the standard patterns.
 **Check for:**
 - Components missing from package `src/index.ts` re-exports
 - Missing type exports (props, variant, status types)
-- Component not registered as a separate entry point in `tsup.config.ts`
+- Component missing a subpath entry in the generated `exports` map (`pnpm sync:exports`)
 
 ---
 
@@ -129,7 +129,7 @@ For each of the selected components:
 5. **Check composition patterns** — slot props, escape hatches, primitive reuse
 6. **Check input consistency** (if input component) — field props, status shape, size variants
 7. **Check accessibility** — label, ARIA attributes, focus management, event handling
-8. **Check exports** — index.ts, package index, tsup config
+8. **Check exports** — index.ts, package index, generated `exports` map
 
 ### Step 4: Report Findings
 
