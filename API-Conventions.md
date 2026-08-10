@@ -119,7 +119,7 @@ Public hooks use the `use` prefix and an unprefixed name:
 | Pattern | Scope | Examples |
 |--------|-------|---------|
 | `use<Name>` | Public API | `useCollapsible`, `usePopover`, `useTheme` |
-| `use<Name>` | Internal only | `useFocusTrap`, `useControllableState` |
+| `use<Name>` | Internal only | `useFocusTrap`, `useInputContainer` |
 
 Hook names are unprefixed — `usePopover`, not `useAstryxPopover`. Utility hooks that can be generally applied (e.g., `useGridFocus`, `useListFocus`) follow the same convention.
 
