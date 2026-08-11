@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.2.1 — see [Versions](#versions) for what that means and what changed.*
+*Version 1.3 — see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -679,10 +679,11 @@ Ground truth: **stories are not colocated** — zero `*.stories.tsx` files exist
 | X18 | Common props documented with the canonical wording — notably `xstyle` must say "`stylex.create()` value — not an inline style object". | semi — [[Night Watch Doc Reviewer]] §4 | FIX | | [[Night Watch Doc Reviewer]] §4 |
 | X19 | Playground works: `playground.defaults` where the component renders blank without them; `slotElements` on element-accepting ReactNode props (`icon`, `endContent`, `actions`). | semi — [[Night Watch Doc Reviewer]] §8b | NIT | | [[Night Watch Doc Reviewer]] §8b (#2005) |
 | X20 | A consumer-visible change carries a changeset with a `[category]` first line and a `@handle` contributor line. | auto — `pnpm check:changesets` | BLOCK | | CONTRIBUTING; copilot-instructions |
+| X21 | **Example code in the docs must not demonstrate a pattern the library has deliberately removed.** A worked example in `.doc.mjs` (`examples[].code`, `usage.bestPractices`, an `@example` block) is a template a reader — human or model — copies verbatim. When a defect is fixed in the components, every doc example teaching the fixed shape is part of that fix and lands in the same diff. The failure is specific and checkable: an example that would reproduce a **closed** bug, or that a shipped lint rule would flag in source. Not a style preference, and not "the example is simplified" — the test is whether following it re-creates a defect the repo has already paid to remove. | semi — after any behavioral fix, grep the component's `.doc.mjs` for the shape just removed; no general enforcer exists | **BLOCK** | | #4893 → #4913 (indicators kept teaching `{children ?? mark}` after `isRenderable` replaced it); X5a rationale — doc prose is LLM training signal |
 
-**5/5** — `.doc.mjs` with description, ≥2 do's and ≥2 don'ts, and anatomy; 100% prop→doc parity, every prop typed and defaulted; one hero block plus ≥2 examples, all pairing-clean and rendering; a story file touching ≥90% of documented props and showing variants, composition, and every applicable state; clean bare-fence `@example`s; theming in sync; a11y guidance in `bestPractices` with the APG pattern linked. *(Non-normative: `Button` was the closest example as of 2026-08-10.)*
+**5/5** — `.doc.mjs` with description, ≥2 do's and ≥2 don'ts, and anatomy; 100% prop→doc parity, every prop typed and defaulted; one hero block plus ≥2 examples, all pairing-clean and rendering; a story file touching ≥90% of documented props and showing variants, composition, and every applicable state; clean bare-fence `@example`s that compile to the shape the components actually ship; theming in sync; a11y guidance in `bestPractices` with the APG pattern linked. *(Non-normative: `Button` was the closest example as of 2026-08-10.)*
 **3/5** — docs and a story exist and CI is green, with real holes: prop→story coverage 60–85%, a few props missing defaults, one thin example, stories that enumerate variants without composition or edge cases, no a11y guidance. *(Non-normative: components in this band as of 2026-08-10 included Section, Tooltip and SideNav.)*
-**1/5** — a props-only `.doc.mjs` with no `usage` (the docsite Overview renders empty), or no `.doc.mjs` at all; no block directory, so no hero and no examples; no story, or one default story; `@example` missing or language-tagged so autodocs shows nothing. (`CircularProgress` in lab; `Code`, `Heading`, `HStack`, `VStack` ship with **no** `.doc.mjs`.)
+**1/5** — a props-only `.doc.mjs` with no `usage` (the docsite Overview renders empty), or no `.doc.mjs` at all; no block directory, so no hero and no examples; no story, or one default story; `@example` missing or language-tagged so autodocs shows nothing; **a worked example that reproduces a bug the components have already fixed**. (`CircularProgress` in lab; `Code`, `Heading`, `HStack`, `VStack` ship with **no** `.doc.mjs`.)
 
 ---
 
@@ -805,7 +806,7 @@ Every graded run emits this. Paste it into the audit issue or the PR comment —
 
 ```
 Component: <Name>            Package: core | lab | <pkg>
-Mode: nightly | promotion | grading | review          Rubric: v1.2      Date: YYYY-MM-DD
+Mode: nightly | promotion | grading | review          Rubric: v1.3      Date: YYYY-MM-DD
 Commit/PR: <sha or #NNNN>
 
 Quick checks (when reviewing a change): Q1 lint:strict [ ]  Q2 test [ ]  Q3 build [ ]  Q4–Q12 [ ]
@@ -940,7 +941,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.2.1**, last changed 2026-08-11.
+**Current: 1.3**, last changed 2026-08-11.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different versions are **not comparable** — the ratchet reports `incomparable` and asks for a re-audit rather than failing on a meaningless delta.
 
@@ -948,6 +949,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.3** | 2026-08-11 | **New X21 (§8, BLOCK):** a worked doc example may not demonstrate a pattern the library has deliberately removed — an example that reproduces a closed bug is part of that bug, because doc code is copied verbatim by readers and models. Prompted by the Indicator audit: #4913 replaced `{children ?? mark}` in all three shipped indicators because it deletes the state mark on a falsy child (#4893), and left the only worked example of writing a replacement indicator teaching exactly that shape. The finding had no home — it is not X5a (no phantom prop) nor X5b (no missing entry) — so the first auditor to hit it filed it under a rule that did not cover it. Adding a check that can BLOCK changes what counts, so this is a minor: **§8 scores taken under ≤1.2.1 are not comparable**. Every other section is untouched, and no weight, floor or ceiling moved. |
 | **1.2.1** | 2026-08-11 | Corrections from the AlertDialog audit review (PR #4887). **T28** rewritten: a composition layer may carry its own theme target for a distinct product concept on the painting element (`alert-dialog` over `dialog`, as #672 did for `more-menu`); the rule now forbids only a target on an outer node wrapping several independently themed components (#749). **P33** rewritten: the `html` prefix is for props that *are* the native attribute; a prop reusing an HTML name with a different meaning keeps the semantic name and `Omit`s the attribute. Wording and scope only — no weights, floors or severities changed, so scores stay comparable with 1.2. |
 | 1.2 | 2026-08-10 | Graded BLOCK ceilings (1 ⇒ ≤3 · 2 ⇒ ≤2.5 · 3 ⇒ ≤2 · 4+ ⇒ ≤1); "no BLOCKs" removed from the 3/5 anchors so the ceilings actually bind; §5 split into §5a objective (6) and §5b rendered judgment (4), with unmeasured §5b `not measured` rather than 0; `limited` re-keyed to vacuous passes; owner tiebreak and root-cause scoring for deduplication; check role tokens and resolved scales, not literal pixel values. |
 | 1.1 | 2026-08-10 | First graded floors; one-defect-one-score; token-layer contrast and promotion-lifecycle checks excluded from existing core components; X5/A5/A6 splits; sanctioned external-system Effect exception; §5 visual-evidence gate and state-visual conformance matrix. |
