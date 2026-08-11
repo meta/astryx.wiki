@@ -32,7 +32,7 @@ This checklist is *how we judge*; these pages are *what the rules are*. Every ch
 | [[Accessibility Checklist]] | The accessibility bar every component must clear |
 | [[Component Lifecycle]] | Specify → build → harden, and the gates between them |
 | [[Component Specification Protocol]] · [[API Arbitration]] | How a new component and its API get decided |
-| [[Component Hardening Protocol]] | The quality pass on a shipped component |
+| [[Component Audit Rubric]] | The quality pass on a shipped component |
 | [[Component Authoring Guide]] | File structure, StyleX patterns, token usage |
 | [[Night Watch Component Auditor]] | Who runs the nightly pass, and how |
 | [[Contributing with AI Assistants]] | Working on this repo with an agent |
@@ -427,19 +427,19 @@ Hardening Layer 2: issues with a clear right answer. Plus the adversarial pass �
 
 | # | Check | How | Sev | Mode | Source |
 |---|---|---|---|---|---|
-| B1 | **Rest** renders correctly with only required props. | semi — story | BLOCK | | [[Component Hardening Protocol]] Layer 2 |
-| B2 | **Hover** gives visual feedback, guarded by `@media (hover: hover)`. | semi — grep + render | BLOCK (unguarded `:hover` = sticky hover on touch) | | [[Component Hardening Protocol]] Layer 2; PR #299 |
-| B3 | **Focus** ring visible via keyboard (`:focus-visible`), in every theme. | manual | BLOCK | | [[Component Hardening Protocol]] Layer 2 |
-| B4 | **Active/pressed** feedback on click and tap. | manual | FIX | | [[Component Hardening Protocol]] Layer 2 |
-| B5 | **Disabled** is visually muted, non-interactive, and correctly ARIA'd; a `disabledMessage` explains why where the pattern applies. | manual | BLOCK if it renders identically to default (the API promises the state) | | [[Component Hardening Protocol]] Layer 2; Scope Test |
-| B6 | **Loading** (if `isLoading` exists): spinner or skeleton, interaction blocked, **dimensions stable**. | manual | FIX (BLOCK if it disables and drops focus) | | [[Component Hardening Protocol]] Layer 2 |
-| B7 | **Status** (if `status` exists): error/warning/success use the right tokens, pair color with an icon, and wire `aria-invalid`. | manual | BLOCK for color-alone | | [[Component Hardening Protocol]] Layer 2; [[Design Conventions]] |
+| B1 | **Rest** renders correctly with only required props. | semi — story | BLOCK | | [[Component Audit Rubric]] §4 |
+| B2 | **Hover** gives visual feedback, guarded by `@media (hover: hover)`. | semi — grep + render | BLOCK (unguarded `:hover` = sticky hover on touch) | | [[Component Audit Rubric]] §4; PR #299 |
+| B3 | **Focus** ring visible via keyboard (`:focus-visible`), in every theme. | manual | BLOCK | | [[Component Audit Rubric]] §4 |
+| B4 | **Active/pressed** feedback on click and tap. | manual | FIX | | [[Component Audit Rubric]] §4 |
+| B5 | **Disabled** is visually muted, non-interactive, and correctly ARIA'd; a `disabledMessage` explains why where the pattern applies. | manual | BLOCK if it renders identically to default (the API promises the state) | | [[Component Audit Rubric]] §4; Scope Test |
+| B6 | **Loading** (if `isLoading` exists): spinner or skeleton, interaction blocked, **dimensions stable**. | manual | FIX (BLOCK if it disables and drops focus) | | [[Component Audit Rubric]] §4 |
+| B7 | **Status** (if `status` exists): error/warning/success use the right tokens, pair color with an icon, and wire `aria-invalid`. | manual | BLOCK for color-alone | | [[Component Audit Rubric]] §4; [[Design Conventions]] |
 | B8 | **Selected/current** is distinct from rest and matches the family's selection style (filled / surface / edge / border / depressed). | manual | FIX | | [[Design Conventions]] §Consistent State Representations |
-| B9 | **Empty** renders gracefully — no blank hole, no layout collapse. | manual | FIX | | [[Component Hardening Protocol]] Layer 2 |
-| B10 | **Overflow** — long text truncates or wraps with no layout breakage; verify with a ~1.4× text-expansion pseudo-locale or a long-string story. | manual | FIX | | [[Component Hardening Protocol]] Layer 2; i18n expansion |
-| B11 | Family consistency — padding, sizes, and token usage match sibling components in the same family (a `md` Button and a default-density input land on the same height). | manual | FIX | NPO | [[Component Hardening Protocol]] §Scope Test |
-| B12 | **Adversarial pass:** deliberately try to construct a broken experience through the public API — contradictory props, controlled prop with no handler, absurd counts, deeply nested composition, rapid clicks and focus/blur cycling, a single item in a list/tab/breadcrumb, one very long child among short ones. Resolve what you find. *Aggregation: one finding per affected **state or code path**, not per symptom — four cosmetic glitches in the same overflow path are one FIX.* | manual | BLOCK for anything that breaks; FIX for anything ugly | POR | Source doc §10; [[Component Hardening Protocol]] Layer 2 Edge Cases |
-| B13 | Composition contexts behave: inside Dialog, Table, Card, AppShell, and within narrow/wide/constrained parents. | manual — stories | FIX | PO | [[Component Hardening Protocol]] Layer 2/L3 |
+| B9 | **Empty** renders gracefully — no blank hole, no layout collapse. | manual | FIX | | [[Component Audit Rubric]] §4 |
+| B10 | **Overflow** — long text truncates or wraps with no layout breakage; verify with a ~1.4× text-expansion pseudo-locale or a long-string story. | manual | FIX | | [[Component Audit Rubric]] §4; i18n expansion |
+| B11 | Family consistency — padding, sizes, and token usage match sibling components in the same family (a `md` Button and a default-density input land on the same height). | manual | FIX | NPO | [[Component Lifecycle#when-findings-route-back|Component Lifecycle]] |
+| B12 | **Adversarial pass:** deliberately try to construct a broken experience through the public API — contradictory props, controlled prop with no handler, absurd counts, deeply nested composition, rapid clicks and focus/blur cycling, a single item in a list/tab/breadcrumb, one very long child among short ones. Resolve what you find. *Aggregation: one finding per affected **state or code path**, not per symptom — four cosmetic glitches in the same overflow path are one FIX.* | manual | BLOCK for anything that breaks; FIX for anything ugly | POR | Source doc §10; [[Component Audit Rubric]] §4 |
+| B13 | Composition contexts behave: inside Dialog, Table, Card, AppShell, and within narrow/wide/constrained parents. | manual — stories | FIX | PO | [[Component Audit Rubric]] §4 |
 | B14 | Popovers/menus/tooltips escape their containers — no `overflow: hidden`/`clip` ancestor clipping them; z-index follows the semantic layer order, not magic numbers. | semi — measure the stacking order against [[Design Conventions]] §Predictable stacking (Elevation) | BLOCK — unreachable content | | [[Design Conventions]] §Predictable stacking (Elevation) |
 | B15 | No latent regression: a passthrough silently dropped, a feature that breaks when composed with another, or a behavior change in an existing path. | manual | BLOCK | | copilot-instructions |
 | B16 | A bug fix ships a regression test that was **red before, green after**, with that evidence in the PR description. | manual | BLOCK | R | packages.instructions |
@@ -458,7 +458,7 @@ Hardening Layer 2: issues with a clear right answer. Plus the adversarial pass �
 > **Check tokens, not numbers.** Spacing, radius, size and type scales are all **theme dials** — `defineTheme` derives them from a base and a multiplier, and a theme may legitimately ship a different resolved scale. Every check below asks *"is this value a role token, and is the relationship right in the resolved scale?"*, never *"is this value 8px?"*. A rendered number differing from the neutral default is not a finding; a raw literal, a token used for the wrong role, or a broken relationship is. The only numbers stated as absolutes here are external standards a theme may not tune away: WCAG contrast ratios, the 24×24 target-size minimum, and the 12px body-text legibility floor.
 
 
-From [[Design Conventions]]. That page marks each convention 🟢 objective (auditable) / 🟡 assisted / 🔴 judgment. The nightly auditor runs only the 🟢 rows; 🟡/🔴 belong to [[Component Hardening Protocol]] Layer 3 and to modes P/O/R with a human.
+From [[Design Conventions]]. That page marks each convention 🟢 objective (auditable) / 🟡 assisted / 🔴 judgment. The nightly auditor runs only the 🟢 rows; 🟡/🔴 belong to [[Component Audit Rubric]] §5b and to modes P/O/R with a human.
 
 > ### ⚠️ Visual evidence is mandatory for this section
 >
@@ -521,7 +521,7 @@ From [[Design Conventions]]. That page marks each convention 🟢 objective (aud
 | D12 | **Motion** — duration matches the change's weight (micro ~fast, entry/exit ~medium), `--ease-standard`, only `transform`/`opacity` animate, reduced-motion collapses to 0s; no bounce/elastic easing; no decorative motion. | semi | BLOCK for layout animation or missing reduced-motion; FIX for the rest | | [[Design Conventions]] §Motion |
 | D13 | **Reuse an approved state representation before inventing one** — pick the selection style that fits the component and stay consistent within its family. Minimize visuals per state. | manual (🔴) | FIX | POR | [[Design Conventions]] §Consistent State Representations |
 | D14 | **Reorder contract** (ordered collections only) — dedicated handle; pointer preview moves freely while the collection stays stable; tokenized insertion cue; one mutation on drop; keyboard reordering exposes the same cue and announcements; reduced motion skips settling; 50% opacity only while actively dragging; no raised-card shadow, no magic z-index. | semi | FIX | | [[Design Conventions]] §Consistent State Representations (Reorder contract) |
-| D15 | **Proportion, density, and composition** read as intentional — the squint test passes, states feel visually distinct, density fits the use case. Judged from a screenshot, not from source. | manual (🔴) | FIX | POR | [[Component Hardening Protocol]] Layer 3 review form |
+| D15 | **Proportion, density, and composition** read as intentional — the squint test passes, states feel visually distinct, density fits the use case. Judged from a screenshot, not from source. | manual (🔴) | FIX | POR | [[Component Audit Rubric]] §5b |
 | D16 | No AI tells — side-tab accent stripes on rounded cards, colored glow shadows, gradient text, everything-is-primary emphasis. | manual (🔴) | FIX | POR | [[Design Conventions]] |
 
 **§5a 5/5** — every objective row passes from source: on-grid spacing, concentric radius, on-scale heights, role-token typography with real hierarchy, alpha overlays, semantic stacking, cheap and reduced-motion-safe animation.
@@ -554,8 +554,8 @@ Harness ground truth: Vitest 4 + `@testing-library/react` 16 + `user-event`. **T
 | V11 | `pnpm rtl:audit -- --filter <Name>` produces no surprises. Note `pr-rtl` is `continue-on-error: true` — a soft gate today. | auto but soft | FIX (BLOCK for promotion) | | ci.yml `pr-rtl` |
 | V12 | Server-safe utilities have an actual SSR/RSC render test where they claim RSC callability. | manual — only 2 files repo-wide use `react-dom/server` today | FIX | | [[RSC Compatibility]] (#3466) |
 | V13 | Export/package surface verified: `sync:exports:check`, `verify-exports.mjs`, types exported. | auto | BLOCK | | ci.yml |
-| V14 | Story `play:` functions exercise the interactive flows (104/165 top-level story files have them). | semi | NIT | | [[Component Hardening Protocol]] §Automation Targets |
-| V15 | Visual evidence: before/after screenshots for a visual change, in the relevant states, variants, and themes. **State the VRT gap honestly — there is no visual regression suite.** | manual | FIX | POR | [[Component Hardening Protocol]] §Automation Targets |
+| V14 | Story `play:` functions exercise the interactive flows (104/165 top-level story files have them). | semi | NIT | | [[Component Audit Rubric]] §6 |
+| V15 | Visual evidence: before/after screenshots for a visual change, in the relevant states, variants, and themes. **State the VRT gap honestly — there is no visual regression suite.** | manual | FIX | POR | [[Component Audit Rubric]] §6 |
 | V16 | Coverage read as a signal, not a gate — name the untested branch; do not quote a threshold that does not exist. | semi — `pnpm test:coverage` | NIT | | `vitest.config.ts` (no thresholds) |
 
 **5/5** — tests read as a contract spec: controlled and uncontrolled, every callback's arguments, documented edge cases, full APG keyboard coverage via `user-event`, focus trap/restore assertions, role/name/ARIA state assertions; `pr-a11y` green with a shrinking baseline; RTL audit clean; `check-use-client` clean; SSR-callable utilities actually server-rendered in a test; before/after screenshots on any visual change. *(Non-normative: `Button.test.tsx`, 39 cases, was the closest example as of 2026-08-10.)*
@@ -635,8 +635,8 @@ Ground truth: **stories are not colocated** — zero `*.stories.tsx` files exist
 | X8 | The showcase/examples actually render — registries regenerate and the docsite data tests pass. | auto — `pnpm -F @astryxdesign/docsite generate && test` (CI `docsite-test`) | BLOCK | | ci.yml |
 | X9 | A story file exists at `apps/storybook/stories/<Name>.stories.tsx`. | auto — `hasStories()` in `analyze-pr.js` | BLOCK | | analyze-pr.js |
 | X10 | **Every documented prop is exercised by at least one story.** *Parse rule (pin it, don't re-litigate it per audit): a prop counts as exercised if it appears as an `args` key, an `argTypes` key (including `control: false`), or a JSX attribute in the component's story file. It does not count if it only appears in prose or a type import.* Target: 100% for a new or promoted component; no regression for an existing one. Repo baseline today is 80% under the loose match. | auto — ship the coverage script; do not hand-count | FIX (BLOCK for a new component or promotion) | | [[Component Build Protocol]] Phase 6 |
-| X11 | Stories demonstrate **differences**, not enumeration: variants side by side, composition (inside Dialog/Table/Card/AppShell), and edge cases (long text, empty, dense, narrow container). | manual | FIX | | [[Component Build Protocol]] Phase 6; [[Component Hardening Protocol]] Layer 2 |
-| X12 | Every applicable state has a story — rest/hover/focus/active/disabled/loading/status/selected/empty/overflow. | semi — story-name grep, then read | FIX | | [[Component Hardening Protocol]] Layer 2 |
+| X11 | Stories demonstrate **differences**, not enumeration: variants side by side, composition (inside Dialog/Table/Card/AppShell), and edge cases (long text, empty, dense, narrow container). | manual | FIX | | [[Component Build Protocol]] Phase 6; [[Component Audit Rubric]] §4 |
+| X12 | Every applicable state has a story — rest/hover/focus/active/disabled/loading/status/selected/empty/overflow. | semi — story-name grep, then read | FIX | | [[Component Audit Rubric]] §4 |
 | X13 | `tags: ['autodocs']` is set (143/165 top-level story files have it). | auto — grep | NIT | | CONTRIBUTING §5 |
 | X14 | JSDoc `@example` exists on every exported component/hook and uses a **bare** fence — no `tsx` tag, no blank lines, no `//` comments, no lone `>` inside the fence. A tagged fence silently breaks autodocs. | auto — [[Night Watch Doc Reviewer]] §1 | BLOCK | | [[Night Watch Doc Reviewer]] §1; `CLAUDE.md` |
 | X15 | File header JSDoc present (`@file`/`@input`/`@output`/`@position`) and `SYNC:` reminders honored. | semi | FIX | | `CLAUDE.md` |
@@ -675,7 +675,7 @@ The lint rule is **`@astryx/no-hardcoded-i18n-string`** (sibling: `@astryx/i18n-
 | I15 | Prev/next control order swaps and directional scroll/drag math inverts under RTL; add a `targets.json` entry for any new directional behavior. | semi — `rtl:audit` D2/D3 | BLOCK | | rtl-audit README §B |
 | I16 | Don't leak the layer's internal RTL positioning into a call site — express "don't flip this" as a named hook option. | manual | FIX | | PR #3486 |
 | I17 | Run `pnpm rtl:audit -- --filter <Name>` and paste the scorecard on any PR adding directional UI or a new component. | semi — CI runs it scoped; weekly full sweep | FIX (BLOCK for promotion) | | CONTRIBUTING §RTL audits |
-| I18 | Text expansion doesn't break layout — no fixed widths on translatable text; verify with ~1.4× pseudo-locale or a long-string story. | manual | FIX | | [[Component Hardening Protocol]] Layer 2 §Overflow |
+| I18 | Text expansion doesn't break layout — no fixed widths on translatable text; verify with ~1.4× pseudo-locale or a long-string story. | manual | FIX | | [[Component Audit Rubric]] §4 |
 
 > **Severity note.** §9 carries a lot of blocking weight for its 5 points. Blocking is reserved for **defects**: an untranslated string, a mis-shaped key, a physical property, a chevron that doesn't mirror, a wrong-side element. **Missing *evidence*** — no `rtl:audit` scorecard pasted (I17), no pseudo-locale check (I18) — is FIX, not BLOCK, outside a promotion.
 
@@ -691,7 +691,7 @@ Touch *reachability* is graded in §1 (A8–A10) because it is an accessibility 
 
 | # | Check | How | Sev | Mode | Source |
 |---|---|---|---|---|---|
-| R1 | Reflows at 320 px CSS width with no horizontal scroll and no clipped control (WCAG 1.4.10); a narrow-viewport story exists. | manual — **no automated reflow check exists** | BLOCK if a control becomes unreachable; FIX for cosmetic overflow | | [[Component Hardening Protocol]] Layer 2 §State Coverage |
+| R1 | Reflows at 320 px CSS width with no horizontal scroll and no clipped control (WCAG 1.4.10); a narrow-viewport story exists. | manual — **no automated reflow check exists** | BLOCK if a control becomes unreachable; FIX for cosmetic overflow | | [[Component Audit Rubric]] §4 |
 | R2 | Adapt to the **container**, not the viewport — `@container`, or `Grid` with `minChildWidth`; never a `ResizeObserver` doing a container query's job, never hardcoded column counts. | semi | FIX (BLOCK when an observer replaces a container query) | | `CLAUDE.md` STYLEX-CAPS; PR #1345 |
 | R3 | Reuse the system breakpoints (`AppShell` sm 640 / md 768 / lg 1024) with one source of truth shared by the JS check and the CSS `@media` — don't invent a one-off value. | manual | FIX | | `AppShell.tsx`; PR #2938 |
 | R4 | Prefer a CSS-only responsive swap; use `useMediaQuery` only when the value is needed in JS, and pass `serverDefault` to avoid an SSR flash. | manual | FIX (BLOCK for visible mobile jank on first paint) | | `hooks/useMediaQuery.ts`; PRs #3433, #2136 |
@@ -701,7 +701,7 @@ Touch *reachability* is graded in §1 (A8–A10) because it is an accessibility 
 | R8 | Don't render one responsive mode's structure twice — factor the shared header/content into one component composed by both. | manual | NIT | | PR #2615 |
 | R9 | Scope consumer style passthrough to one stable responsive surface when the component renders structurally different elements per view. | manual | FIX — API ambiguity | | PR #4528 |
 | R10 | Don't show a mobile affordance for an empty responsive slot (a nav toggle with nothing behind it). | manual | FIX | | PR #1377 |
-| R11 | Ship stories for narrow container, long text, and empty state — the a11y and RTL jobs can only see what a story renders. | semi | FIX (BLOCK for promotion) | | [[Component Hardening Protocol]] Layer 2 §Stories |
+| R11 | Ship stories for narrow container, long text, and empty state — the a11y and RTL jobs can only see what a story renders. | semi | FIX (BLOCK for promotion) | | [[Component Audit Rubric]] §8 |
 
 **5/5** — clean at 320 px with no horizontal scroll; adaptation via `@container`/`Grid minWidth`; system breakpoints reused with one source of truth; overlays scroll at mobile sizes; narrow/long-text/empty stories exist; screenshots at 320 px and under coarse-pointer emulation attached.
 **3/5** — reflows correctly, but uses `useMediaQuery` where CSS would do, or introduces a one-off breakpoint value; no narrow-viewport screenshot.
@@ -727,8 +727,8 @@ Within a promotion PR: **highlight when evidence is missing, don't block on it.*
 | L6 | Spec evidence visible: internal usage research + ≥3 external systems (Radix/shadcn/Ant/MUI/Chakra), the six use-case classes enumerated, API with per-decision rationale, surface-area audit (no export duplicating an existing component). | manual | highlight | | [[Component Specification Protocol]] Phases 2–6 |
 | L7 | **[[API Arbitration]]** ran for every contested shape or name, with recorded options, naive prompts, override rate, hallucinations, escape hatches, and the winner + why. | semi | highlight | | [[Component Specification Protocol]] Phase 8; [[API Arbitration]] |
 | L8 | Vibe-test evidence exists for the API and is methodologically sound (isolated sub-agent per prompt × option, naive prompts that never name components, a separate judge for comparisons). **Expect this to be missing** — there is no per-component vibe artifact anywhere; `Vibe-Test-Scores.md` is a system-level ledger and API concerns go to rolling issue #3164. | manual | highlight | | [[Component Lifecycle]] lab/core table; [[Vibe Evaluation]] |
-| L9 | Hardening ran: a `hardening`-labeled issue exists and either closed via a merged audit PR, or is open with the L3 review form archived in it — not auto-closed without work. | semi | highlight | | [[Component Hardening Protocol]]; [[Night Watch Component Auditor]] Step 2 |
-| L10 | The Layer-1 audit dimensions pass (they are §§2–3 and §5 of this rubric). | semi | see those sections | | [[Component Hardening Protocol]] Layer 1 |
+| L9 | Hardening ran: a `hardening`-labeled issue exists and either closed via a merged audit PR, or is open with the L3 review form archived in it — not auto-closed without work. | semi | highlight | | [[Night Watch Component Auditor]] |
+| L10 | The Layer-1 audit dimensions pass (they are §§2–3 and §5 of this rubric). | semi | see those sections | | [[Component Audit Rubric]] |
 | L11 | The 27-item self-review (or the 8-item Quick version for a refactor) was posted on the PR as a comment. **No PR template exists to prompt it** — expect it missing. | semi | highlight | | [[Component Build Protocol]] Phase 10 |
 | L12 | Findings raised during the pass are **routed**, not silently absorbed: new prop/variant/sub-component → spec issue; naming dispute → vibe-test queue; family or token inconsistency → fix here. | manual | highlight | | [[Component Lifecycle]] §When Findings Route Back |
 | L13 | Post-move surface is complete in core: `<Name>.tsx`, `<Name>.test.tsx`, `<Name>.doc.mjs`, a story in `apps/storybook/stories/`, `index.ts`, blocks (hero + ≥1 example). | auto — §6/§8 checks + `verify-exports.mjs` | BLOCK | P | packages.instructions |

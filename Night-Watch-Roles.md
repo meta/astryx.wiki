@@ -283,8 +283,6 @@ PM, Reviewer, Vibe Test Runner, Vibe Test Debugger, Component Auditor, and Depen
 
 ### Related Pages
 
-- [[Night Watch API Auditor]] — *(Deprecated, merged into Component Auditor)*
-- [[Night Watch Theme Auditor]] — *(Deprecated, merged into Component Auditor)*
 - [[Night Watch QA Journal]] — Operational log for QA role runs
 - [[Night Watch Retrospective]] — Measures whether Night Watch comments provide value and adapts behavior
 - [[Vibe Test Scores]] — Rolling nightly vibe-test score ledger

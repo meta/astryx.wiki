@@ -7,7 +7,7 @@
 **Source of truth documents:**
 - [[API Conventions]] — API rules (naming, structure, composition, a11y, exports)
 - [[Theming Infrastructure]] — Theming rules (tokens, themeProps, variant maps, sub-element targeting)
-- [[Design Conventions]] — Visual/interaction rules. Audit only the **objectively checkable** conventions (the 🟢 rows in its "What's checkable, and where it's checked" table); leave subjective visual judgment to [[Component Hardening Protocol|Hardening]] Layer 3.
+- [[Design Conventions]] — Visual/interaction rules. Audit only the **objectively checkable** conventions (the 🟢 rows in its "What's checkable, and where it's checked" table); leave subjective visual judgment to [[Component Audit Rubric]] §5b.
 
 > ⚠️ **Keep in sync.** The checks live in the [[Component Audit Rubric]], not here. When a convention changes on one of those pages, update the rubric check that cites it. When a pass finds a pattern no page covers, add it to the owning page first, then give the rubric a check for it.
 
@@ -96,6 +96,6 @@ Then drive CI to green yourself: run `pnpm test`, `pnpm build` and `pnpm lint:st
 
 - **File hardening issues.** Unfixed findings live in the ledger row, not in a ticket queue. Only a genuinely system-level problem gets an issue.
 - **Keep its own state.** The ledger is the record of progress — there is no state file to update.
-- **Settle judgement calls.** Naming, API shape, new capability, and visual taste route to the [[Component Specification Protocol]], a vibe test, or [[Component Hardening Protocol|Hardening]] — never resolved in a fix pass.
+- **Settle judgement calls.** Naming, API shape, new capability, and visual taste route to the [[Component Specification Protocol]], a vibe test, or [[Component Audit Rubric]] — never resolved in a fix pass.
 - **Batch components.** One a night, audited properly.
 - **Review other people's PRs** — that is [[Night Watch Reviewer]].

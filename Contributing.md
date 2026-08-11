@@ -12,7 +12,7 @@ Read [[Astryx Philosophy]] for the full picture. Understanding it will help you 
 
 Contributing to Astryx means contributing to the system, not to a component. Once something is in, it belongs to the system's coherence — not to the contributor's original intent. We will make adjustments as the system evolves, including breaking changes, without requiring contributor consent.
 
-API decisions are not a matter of taste. All disputes are resolved through [[vibe testing|API Arbitration]] and adherence to [[documented conventions|API Conventions]] — objective, reproducible, and documented.
+API decisions are not a matter of taste. All disputes are resolved through [[API Arbitration|vibe testing]] and adherence to [[API Conventions|documented conventions]] — objective, reproducible, and documented.
 
 **The Astryx team holds final decision authority on system changes.** A design system that serves many consumers needs someone accountable for the whole, not just the parts. The processes here — RFCs, vibe testing, documented conventions — exist so that every decision has clear reasoning you can engage with. We want contributors to bring strong arguments backed by evidence, and we take those arguments seriously. But the system has a long-term direction that any single contribution only sees part of, and sometimes the answer is "not yet" or "not this way" even when the evidence for a feature is real. When we decline or redirect, we'll explain why in terms you can challenge — and if your counter-argument is stronger, we'll change course. The process is how we stay accountable to the community while keeping the system coherent.
 
@@ -69,7 +69,7 @@ Lab is not a commitment to ship. Graduation happens when:
 - The component is dogfooded and battle-tested
 - The API has stabilized
 - Vibe tests confirm discoverability
-- [[Component Hardening Protocol|Hardening]] passes
+- audit passes against the [[Component Audit Rubric]]
 
 If a contribution stalls, we'll communicate clearly about its status.
 
@@ -104,7 +104,7 @@ Both must pass. The design brief we issue reflects both.
 
 ## Design Review
 
-Visual and interaction design is reviewed against [[Design Conventions]] — the intention behind our token choices, the standard state representations, and the checkable "smells" that indicate a component is off-system. Much of it is objectively verifiable (tokens, spacing grid, concentric radius, contrast, stacking order); the rest — proportions, state treatment, density, composition — is human visual judgment applied during [[Component Hardening Protocol|Hardening]] Layer 3 before graduation from lab to core.
+Visual and interaction design is reviewed against [[Design Conventions]] — the intention behind our token choices, the standard state representations, and the checkable "smells" that indicate a component is off-system. Much of it is objectively verifiable (tokens, spacing grid, concentric radius, contrast, stacking order); the rest — proportions, state treatment, density, composition — is human visual judgment applied during [[Component Audit Rubric]] §5b before graduation from lab to core.
 
 ---
 

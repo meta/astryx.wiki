@@ -111,7 +111,6 @@ Before diving in, familiarize yourself with:
 
 **Goal:** Verify the component is correct, complete, and polished. Fix bugs, tighten visual quality, surface design decisions.
 
-**Protocol:** [[Component Hardening Protocol]]
 
 Hardening operates in three layers:
 
@@ -142,7 +141,7 @@ New components are expected to develop and harden in `@astryxdesign/lab` first, 
 | `@astryxdesign/lab` | Canary-only staging. Works, has basic props, maybe stories. API might change. **Not** accessibility-hardened, **not** vibe-tested, **not** fully themed. | Compose with core, follow naming conventions. No stability promise. |
 | `@astryxdesign/core` | Stable, shipped to consumers on `latest`. | Full keyboard/a11y, hover guards, theming story, status states, spec compliance, vibe tested. |
 
-**The gate:** a component graduates only after thorough engineering review confirms it meets the core bar above. That review is the [[Component Hardening Protocol]] — a component is not core-ready until it clears hardening.
+**The gate:** a component graduates only after thorough engineering review confirms it meets the core bar above. That review is a full grading against the [[Component Audit Rubric]] — see [Promoting to core](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#promoting-to-core).
 
 **Publishing guarantee (do not break):** `packages/lab/package.json` keeps `"private": true` plus `"astryx": { "canaryOnly": true }`. Lab publishes *only* under the `@canary` dist-tag and never as a stable `latest` release. The committed `private: true` is npm's hard guarantee against an accidental stable publish — **it must never be removed.** Graduation is a real move into `core`, not a flag flip on lab.
 
@@ -280,7 +279,23 @@ Not everything found during hardening stays in hardening. The routing rule:
 | System-wide pattern (motion, edge compensation) | → Spec loop (system scope) |
 | "WWW does it differently" | Research input only. File issue if it reveals a real gap. |
 
-This routing keeps hardening focused on quality while ensuring feature work goes through proper specification.
+This routing keeps quality work focused while ensuring feature work goes through proper specification.
+
+**The test to apply:** *does the component's existing API already promise this behaviour?* If it does, the rendering is wrong and it is a fix. If it does not, it is new capability and it needs a spec.
+
+| Situation | Verdict | Why |
+|---|---|---|
+| `isDisabled` exists but disabled looks identical to default | **Fix it** | The API promises the state; the rendering is wrong |
+| The input family says "inputs have `startIcon`" and one is missing it | **Fix it** | Family consistency — the system already decided |
+| The token layer says `success`/`error` but a component says `positive`/`negative` | **Fix it** | The system contradicts itself |
+| TextArea padding doesn't match TextInput at the same size | **Fix it** | Sibling inconsistency inside one family |
+| ProgressBar has no `paused` state | **Spec it** | New capability — nothing promises it today |
+| An external system has a prop we don't | **Spec it** | Feature parity is research input, not a defect |
+| A menu needs submenus | **Spec it** | A new feature entirely |
+
+**API changes are allowed** when internal consistency motivates them — our API contradicting itself, a family contract gap, or the API disagreeing with its own tokens. They are **not** allowed to import a feature from elsewhere or add capability; that is the spec loop.
+
+**Naming is never settled by opinion** — not by engineering, not by design. Flag it, queue a [[Vibe Tests|vibe test]], and let the results decide: a clear winner becomes a spec issue with the data behind it, an inconclusive result keeps the current name.
 
 ---
 
@@ -290,7 +305,6 @@ This routing keeps hardening focused on quality while ensuring feature work goes
 |---|---|
 | Specification protocol (9 phases) | [[Component Specification Protocol]] |
 | Build protocol (11 phases + checklists) | [[Component Build Protocol]] |
-| Hardening protocol (3 layers + form) | [[Component Hardening Protocol]] |
 | Nightly automated enforcement | [[Night Watch Component Auditor]] |
 | API naming and structure rules | [[API Conventions]] |
 | File structure, StyleX, tokens, templates | [[Component Authoring Guide]] |

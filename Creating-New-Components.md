@@ -7,7 +7,7 @@ The component lifecycle covers:
 - **Before You Start** — Is this actually a new component, or can existing ones solve it?
 - **Phase 1: Specification** — Research, draft spec, review, vibe test → [[Component Specification Protocol]]
 - **Phase 2: Build** — Implement, test, document, PR → [[Component Build Protocol]]
-- **Phase 3: Hardening** — Audit, fix, design review → [[Component Hardening Protocol]]
+- **Phase 3: Hardening** — audit, fix, and prove it → [[Component Audit Rubric#grading-a-whole-component|a full grading]]
 - **Ongoing: Nightly Auditor** — Automated drift detection → [[Night Watch Component Auditor]]
 
 For implementation conventions (file structure, StyleX, tokens, templates), see [[Component Authoring Guide]].
