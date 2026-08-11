@@ -545,7 +545,7 @@ From [[Design Conventions]]. That page marks each convention 🟢 objective (aud
 >
 > The real fix is the **View Transitions API**, which snapshots the before and after states and animates the snapshots on their own layer — so the reveal is composited and the document does not re-lay-out per frame. That is a different animation model, which is why no CSS property was ever going to solve this.
 >
-> **Blocked on React.** `<ViewTransition>` is canary-only; Astryx ships against stable React, so this is not adoptable yet. **Revisit when it lands in a stable release** — at which point the disclosure exception should close and this becomes the expected pattern. Worth knowing before adopting: view transitions scale the old and new snapshots to fit, which distorts content whose aspect ratio changes, so the migration wants a look rather than a find-and-replace.
+> **Blocked on React, and being worked out in [#4882](https://github.com/facebook/astryx/issues/4882).** Browser support is no longer the issue — Chrome 111, Safari 18, Firefox 144 — but `<ViewTransition>` is canary-only and Astryx ships against stable React. Whether to drive `document.startViewTransition()` directly, when to adopt, and whether a component library should start a document-scoped transition at all are open questions on that issue. **When it resolves, this exception closes and view transitions become the expected pattern.** One caveat recorded there: view transitions scale the old and new snapshots to fit, which distorts content whose aspect ratio changes — precisely the axis a disclosure changes — so the migration wants a look, not a find-and-replace.
 >
 > Precedent for the exception today: `SideNavItem`'s collapsible group.
 >
