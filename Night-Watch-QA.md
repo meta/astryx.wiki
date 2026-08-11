@@ -116,7 +116,7 @@ gh api repos/facebook/astryx/pulls/{number}/reviews \
 **Comment quality bar:**
 - Every comment must teach something or prevent a bug
 - Reference specific project conventions, PRs, or patterns
-- Include the fix, not just the problem: "This needs `@media (hover: hover)` — like `Button` does [here](link)"
+- Include the fix, not just the problem: "This needs a `@media (hover: hover)` guard — cite the sibling component that already does it"
 - One clear point per comment. No walls of text.
 - Never approve. Leave as COMMENT, not APPROVE.
 
