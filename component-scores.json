@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2",
-  "updated": "2026-08-10",
+  "updated": "2026-08-11",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src by the canonical predicate in scripts/score-ledger.mjs, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. Its one view is the Component Scores page in the sandbox (https://facebook.github.io/astryx/sandbox/pages/component-scores/), which fetches this file at runtime. Write it with `node scripts/score-ledger.mjs --record <Component> --from <scorecard.json> --push`, which applies the ratchet, commits and pushes. Do not hand-edit.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -17,99 +17,82 @@
       "component": "Badge",
       "package": "core",
       "status": "audited",
-      "score": 74.2,
-      "grade": "C",
+      "score": 30,
+      "grade": "F",
       "sections": {
         "a11y": {
-          "score": null,
-          "weight": 16,
-          "state": "unpublished"
+          "score": 4,
+          "state": "scored",
+          "weight": 16
         },
         "theming": {
-          "score": null,
-          "weight": 14,
-          "state": "unpublished"
+          "score": 4,
+          "state": "scored",
+          "weight": 14
         },
         "api": {
-          "score": null,
-          "weight": 14,
-          "state": "unpublished"
+          "score": 4,
+          "state": "scored",
+          "weight": 14
         },
         "behavior": {
-          "score": null,
-          "weight": 12,
-          "state": "unpublished"
+          "score": 4,
+          "state": "scored",
+          "weight": 12
         },
         "design_objective": {
-          "score": 2,
-          "weight": 6,
+          "score": 3,
           "state": "scored",
-          "note": "The rendered-pixel pass produced one §5 grade; it predates the §5a/§5b split, so the same number sits on both halves."
+          "weight": 6
         },
         "design_rendered": {
-          "score": 2,
-          "weight": 4,
-          "state": "scored"
+          "score": null,
+          "state": "not_measured",
+          "weight": 4
         },
         "testing": {
-          "score": null,
-          "weight": 8,
-          "state": "unpublished"
+          "score": 4,
+          "state": "scored",
+          "weight": 8
         },
         "code_health": {
-          "score": null,
-          "weight": 8,
-          "state": "unpublished"
+          "score": 4,
+          "state": "scored",
+          "weight": 8
         },
         "docs": {
-          "score": null,
-          "weight": 8,
-          "state": "unpublished"
+          "score": 4,
+          "state": "scored",
+          "weight": 8
         },
         "i18n_rtl": {
-          "score": null,
-          "weight": 5,
-          "state": "unpublished"
+          "score": 3,
+          "state": "scored",
+          "weight": 5
         },
         "responsive": {
-          "score": null,
-          "weight": 5,
-          "state": "unpublished"
+          "score": 4,
+          "state": "scored",
+          "weight": 5
         }
       },
       "blocks": {
-        "count": 3,
+        "count": 1,
         "open": [
           {
-            "id": "A18",
-            "section": "§1 Accessibility & operable paths",
-            "summary": "axe is green because two entries in .github/a11y-baseline.json silence it, not because the component is clean",
-            "evidence": ".github/a11y-baseline.json",
-            "issue": null
-          },
-          {
-            "id": "D7",
-            "section": "§5b Design conventions — rendered",
-            "summary": "variant=\"error\" renders #ffffff on rgb(227,63,74) = 4.14:1 at 12px/500 in light — below the 4.5:1 AA bar",
-            "evidence": "Badge__error__rest__light.png (rendered-pixel pass)",
-            "issue": 4414
-          },
-          {
-            "id": "D10",
-            "section": "§5b Design conventions — rendered",
-            "summary": "semantic variants convey status by colour alone — `icon` is opt-in, and all 14 variants render as bare chips",
-            "evidence": "Badge__semantic__with-and-without-icon__light.png",
+            "id": "A8",
+            "summary": "focus ring missing",
             "issue": null
           }
         ]
       },
-      "distinct_defects": 14,
-      "fixes": null,
-      "nits": null,
+      "distinct_defects": 6,
+      "fixes": 4,
+      "nits": 2,
       "lastAudited": "2026-08-10",
-      "rubricVersion": "1.1",
+      "rubricVersion": "1.2",
       "mode": "O",
-      "commit": "dccdabea0b",
+      "commit": "8fe076bee6",
       "evidence": [
         {
           "label": "§5 rendered-pixel pass — 256 screenshots, real Chromium via Playwright, neutral light/dark + y2k/y2kdark",
