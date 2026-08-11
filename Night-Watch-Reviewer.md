@@ -24,7 +24,7 @@ Depth comes from the **kind of change**, per [[Component Audit Rubric#reviewing-
 
 The rubric's trigger table says **which** checks a diff earns (touches `themeProps` ⇒ the theming targets checks; touches `aria-*` ⇒ the a11y contract checks; and so on). Two rules override the depth: a **bright-line failure blocks on any path**, and **pre-existing findings are never attached to a contributor's PR** — file them or leave them for the nightly pass, and say plainly they aren't theirs to fix.
 
-Scores are context, not a gate: a component's row on the Component Scores page tells you where it stands, but no PR is gated on a score.
+Scores are context, not a gate: the component's entry in the score ledger (`component-scores.json` in this wiki) tells you where it stands, but no PR is gated on a score.
 
 ---
 
@@ -45,59 +45,22 @@ Focus on PRs that:
 
 ### 2. Review Checklist
 
-For each PR, check the diff against these criteria:
+**The checks are the rubric's, not this page's.** Work [[Component Audit Rubric#reviewing-a-change|Reviewing a change]]: its trigger table turns what the diff touches into the specific check ids to run, and each check names its verification, its severity, and the rule page behind it. Cite the id (`T1`, `A8`, `P2`) in every comment you leave, so the author can look up exactly what you applied.
 
-#### Design Tokens (no hardcoded values)
+The things that come up most often in a lightweight pass, with the rubric row that owns each:
 
-- Colors must use `colorVars` — no hex values, no `rgb()`, no CSS color names
-- Spacing must use `spacingVars` — no pixel values for margins/padding
-- Radii must use `radiusVars`
-- Fonts must use `fontVars`
+| What you are looking at | Rubric row |
+|---|---|
+| A raw hex/`rgb()`/`hsl()` colour, or a raw spacing, radius or shadow value | §2 T1, T3 |
+| An unguarded `:hover` (sticky hover on touch) | §4 B2 |
+| An interaction reachable only by hovering | §1 A8–A9 |
+| A missing accessible name, or state carried by colour alone | §1 A1, A3 |
+| Raw HTML where a primitive exists — `<button>`, `<a>`, a hand-drawn divider, an inline `<svg>` for an icon | §2 T17, T29 |
+| A boolean prop without `is`/`has`, or `...rest` not forwarded to the painting element | §3 P4, P2 |
+| A missing `displayName` or a hook in a presentational component | §3 P15, §7 C18 |
+| A consumer-visible change with no changeset | §8 X20 |
 
-```
-# Example violations:
-color: '#333'           → color: colorVars.textPrimary
-padding: '8px'          → padding: spacingVars.space200
-borderRadius: '4px'     → borderRadius: radiusVars.md
-```
-
-#### Accessibility
-
-- Interactive elements have appropriate ARIA roles
-- Icon-only buttons have `aria-label`
-- Keyboard navigation is supported (check for `onKeyDown` handlers where needed)
-- Focus management is correct (focus traps in dialogs/modals)
-
-#### Hover Guards
-
-All `:hover` styles MUST use `@media (hover: hover)` guards to prevent sticky hover on touch devices.
-
-```typescript
-// ✅ Correct
-':hover': { '@media (hover: hover)': { backgroundColor: colorVars.bgHover } }
-
-// ❌ Wrong — will stick on mobile
-':hover': { backgroundColor: colorVars.bgHover }
-```
-
-- `:active` stays unguarded (press feedback is good on touch)
-- `:focus-visible` stays unguarded (keyboard focus must always work)
-
-#### Primitive Reuse
-
-Components should use Astryx primitives instead of raw HTML:
-- `<button>` → `Button`
-- `<dialog>` → `Dialog`
-- Icons → `Icon` with the icon registry
-- Dividers → `Divider`
-- Loading states → `Spinner`
-
-#### Composition
-
-- Files should be under ~400 lines
-- Sub-components should be extracted when a file gets large
-- `displayName` should be set on all exported components
-- Theming should use `ComponentStyles` module augmentation
+Two things override depth on any path: a **bright-line failure blocks even on a fast-path PR**, and **pre-existing findings are never attached to the contributor's PR**.
 
 ### 3. Leave Review Comments
 
@@ -108,12 +71,12 @@ gh api repos/facebook/astryx/pulls/{number}/reviews \
   --method POST \
   --field event=COMMENT \
   --field body="Lightweight review — found a few guidelines items to address." \
-  --field comments='[{"path": "file.tsx", "line": 42, "body": "This hover style needs a `@media (hover: hover)` guard. See [hover guard docs](link)."}]'
+  --field comments='[{"path": "file.tsx", "line": 42, "body": "This hover style needs a `@media (hover: hover)` guard — see the Component Audit Rubric, B2."}]'
 ```
 
 **Tone guidelines:**
 - Be specific — point to the exact line and what needs to change
-- Reference the guideline — link to the relevant wiki page or convention
+- Reference the guideline — cite the rubric check id, and link the rule page behind it
 - Be brief — one sentence per comment, no essays
 - Be kind — these are suggestions, not demands
 
@@ -124,19 +87,6 @@ gh api repos/facebook/astryx/pulls/{number}/reviews \
 - ❌ Performance optimizations (unless obvious, like missing `useMemo` on expensive computations)
 - ❌ Test coverage (QA's domain)
 - ❌ PRs that already have "Changes Requested" from a human reviewer
-
----
-
-## Astryx Review Standards Reference
-
-Quick reference for the standards being checked:
-
-1. **Primitive reuse** — Dialog, Button, Icon, Divider, Spinner
-2. **StyleX tokens** — colorVars, spacingVars, radiusVars, fontVars (no hardcoded values)
-3. **Accessibility** — ARIA roles, keyboard navigation, aria-label on icon buttons
-4. **Theming** — ComponentStyles module augmentation, icon registry
-5. **Composition** — Files under ~400 lines, sub-components extracted, displayName set
-6. **Hover guards** — All `:hover` uses `@media (hover: hover)`
 
 ---
 
