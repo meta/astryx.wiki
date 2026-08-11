@@ -342,7 +342,7 @@ The conventions above split by how they're verified. This page owns the *what* a
 | 🟡 **Assisted** — monotonous spacing, size/density rhythm, color-alone status | Agent flags, human confirms | [[Component Audit Rubric]] §5b — screenshot-gated; flagged by the Auditor as **Needs Review** and resolved in [[Component Audit Rubric]] §5b |
 | 🔴 **Human** — right representation for the archetype, proportion, density, composition, AI tells | Human | [[Component Audit Rubric]] §5b, judged from screenshots; [[Component Audit Rubric]] §5b |
 
-> **One source of truth.** These conventions are the source; the Auditor's checks derive from them. When a convention changes here, update the corresponding Auditor check. When the Auditor finds a pattern not covered here, add it here first — see the Auditor's *keep in sync* rule.
+> **One source of truth.** These conventions are the source; the rubric's checks derive from them. When a convention changes here, update the [[Component Audit Rubric]] check that cites it. When a pass finds a pattern not covered here, add it here first, then give the rubric a check for it.
 
 ---
 
