@@ -367,7 +367,7 @@ Enforced by two Vitest guards — `packages/core/src/theme/themingTargets.test.t
 | T31 | Renders correctly in light, dark, **at least one non-default theme** (`packages/themes/*`), and inside `MediaTheme` — structural overrides survive, only color flips. Screenshots attached. | manual | BLOCK if a surface becomes unreachable by `onDark`/`onLight` | PO | [[Theming Infrastructure]] §On-Media |
 | T32 | A token or shared-style change is judged by where it **composites** — contrast, emphasis, layering, elevation order, light *and* dark, every surface it appears on. The classic trap: a color relied on to be translucent made opaque. | manual | BLOCK when a composite regression is real | | packages.instructions §Judgment |
 | T33 | Docs, targets, and vars stay in sync in the same diff (`theming.targets[]`/`vars[]`, `SYNC:` comments, `derivedVarRegistry.ts`). A removed target key needs a `[breaking]` changeset **and** an `astryx upgrade` codemod — runtime themes are not validated, so consumers otherwise get no error. | auto — `pnpm check:sync`, `pnpm check:changesets`, the two theming guards | BLOCK | | copilot-instructions; PR #4712 §Migration |
-| T34 | *(Pending #4712 — draft, not on main; inactive until it lands.)* Indicators (checkbox box, radio circle, selection mark) follow the indicator convention: the **owner** keeps the input, role, accessible name, focus ring, and keyboard behavior; the indicator is `aria-hidden`, owns no semantics, draws **no focus ring**, renders `children` when present, and tokenizes every color/radius/border-width. Marks render unconditionally with a `state` prop. Replacement is by name via `defineTheme({indicators})`. | manual | BLOCK once #4712 lands | | PR #4712 |
+| T34 | Indicators (checkbox box, radio circle, selection mark) follow the indicator convention: the **owner** keeps the input, role, accessible name, focus ring, and keyboard behavior; the indicator is `aria-hidden`, owns no semantics, draws **no focus ring**, renders `children` when present, and tokenizes every color/radius/border-width. Marks render unconditionally with a `state` prop. Replacement is by name via `defineTheme({indicators})`. | manual | BLOCK | | #4712, merged 2026-08-11 |
 
 **5/5** — every visual value is a token or token-derived, including shadows; semantic tokens chosen by *role*; `themeProps` on the painting element carrying every style-driving prop, with `targets[]`/`vars[]` updated in the same diff so both Vitest guards pass unmodified; new targets justified by a named consumer need and converging with siblings; no new DOM node — style rides on `xstyle`, state transforms on the targeted element; CSS-native mechanisms verified against `CAPABILITIES.md`; extensible variant maps with a type-level regression test; verified in light, dark, a custom theme and `MediaTheme` with screenshots. A theme author could restyle it without ever opening the source.
 **3/5** — at most one blocking defect in an otherwise sound theming surface, or one or two cosmetic FIXes (a raw `textSizeVars` size, an arguably-wrong neutral gray, a sub-target that should have been inheritance, a raw duration, an un-tokenized layout constraint). Guards and strict lint pass; every surface a theme could previously reach it still can. Light/dark checked; custom theme and on-media assumed rather than seen.
@@ -890,29 +890,28 @@ Where the data lives, and how to write to it.
 
 **Storage.** `component-scores.json` in the **wiki repo** (`github.com/facebook/astryx.wiki.git`). It holds *audited components only* — there is no row for an unaudited one, and no placeholder list to maintain.
 
-**Viewing.** Read the JSON. There is deliberately **no generated wiki table**: a second stored copy is a second thing to drift. A rendered view — a Component Scores page in the sandbox app that joins the ledger against the live component roster from `packages/core/src` and `packages/lab/src` and shows **TBD** for anything unaudited — is **planned, not built**. It is not on `main` and its URL does not resolve, so do not link it from an issue or a PR; name the component and its recorded score instead.
+**Viewing.** The **[Component Scores page in the sandbox](https://facebook.github.io/astryx/sandbox/pages/component-scores/)** — it joins the ledger against the live component roster read from `packages/core/src` and `packages/lab/src`, so a component nobody has audited shows as **TBD** and a newly added one appears by itself. It fetches the ledger at runtime, so a score recorded minutes ago shows without a rebuild. There is deliberately **no generated wiki table**: a second stored copy is a second thing to drift.
 
 **Who writes.** Whoever ran the audit — the nightly auditor, or a human or agent running an on-demand pass. CI never writes it: most of this rubric needs judgment, so a workflow cannot produce a score. Only maintainers can push the wiki, which is the point — the ledger's integrity depends on the *audit* being honest, not on restricting who may read it.
 
 ### The write path
 
-**The ledger is hand-edited.** There is no `score-ledger` tool on `main`; every rule below is yours to apply, not a program's to enforce.
+**Use the tool** — `scripts/score-ledger.mjs`, on `main` since #4875. It applies the rules below rather than trusting you to remember them.
 
 ```bash
-# 1. Get the ledger (once; reuse the clone afterwards)
+# Get the ledger once; reuse the clone afterwards
 git clone https://github.com/facebook/astryx.wiki.git /tmp/astryx-wiki
 
-# 2. Edit component-scores.json: add your entry, or replace the component's
-#    existing one. Key it `package/Component` and match the shape of the
-#    entries already in the file.
-
-# 3. Pull first — other auditors push here too — then commit and push
-cd /tmp/astryx-wiki && git pull --rebase
-git commit -am "Ledger: <Component> <score>/<grade>, mode <N|P|O|R>, rubric v1.2"
-git push
+# Record a scorecard and push it, in one command
+<your scorecard JSON> | node scripts/score-ledger.mjs --record <Component> \
+  --from - --ledger /tmp/astryx-wiki/component-scores.json --push
 ```
 
-Write the scorecard straight into the JSON rather than keeping a scorecard file beside it: the ledger is the only stored form, and a second copy goes stale.
+`--push` commits and pushes the wiki for you, rebasing first so concurrent auditors do not collide, and prints the commit URL. `--from -` reads the scorecard from stdin — **pipe it rather than writing a file**: the ledger is the only stored form, and a scorecard on disk goes stale within the hour. `--dry-run` prints the exact diff and commit message without writing anything; use it the first few times.
+
+Other subcommands: `--stats` (coverage, grade distribution, open BLOCKs), `--queue --limit N` (the work order — unaudited first, then oldest-audited, then lowest-scoring), `--check` (where a PR's touched components stand), and `--file-issues` (create the BLOCK issues from a scorecard, idempotently, and write their numbers back).
+
+Editing the JSON by hand still works and is not wrong — but the tool refuses the mistakes that matter, so prefer it.
 
 ### What a scorecard contains
 
@@ -920,16 +919,20 @@ The [scorecard](#the-scorecard) format, as JSON: the overall `score` and `grade`
 
 ### Rules that hold on every write
 
-These are requirements on the audit, not features of a tool. They apply exactly the same by hand.
+The tool enforces these; they bind just the same if you edit by hand.
 
-- **A decrease or a new BLOCK must be deliberate and explained** — put the reason in the commit message. The ledger is a ratchet; lowering a score is never a silent edit.
+- **A decrease or a new BLOCK must be deliberate and explained.** `--record` refuses it without `--allow-regression "<why>"`, and the reason lands in the commit message. The ledger is a ratchet; lowering a score is never a silent edit.
 - **Only record what you measured.** An unverified section is `not_measured` — never a guess, never a zero. A nightly pass captures no screenshots, so `design_rendered` is always `not_measured` there.
 - **Every BLOCK wants an issue number.** File the issue, then put its number on the BLOCK entry, so the finding and the row point at each other.
 - **Entries are keyed `package/Component`** — `Chat` exists in both `core` and `lab`, and they are different components.
 
 ### Checking and querying
 
-By hand, from the JSON: coverage and grade distribution, the open BLOCK list, and the nightly work order (unaudited first, then oldest-audited, then lowest-scoring).
+```bash
+node scripts/score-ledger.mjs --stats                   # coverage, grades, open BLOCKs
+node scripts/score-ledger.mjs --queue --limit 1         # what to audit tonight
+node scripts/score-ledger.mjs --check --analysis a.json # where a PR's components stand
+```
 
 **Nothing in CI reads the ledger, and no PR is gated on a score.** If a checker is ever wired up it will be a standing report, not a gate: a wiki-hosted ledger has no head-versus-base delta to ratchet, a component with no audit is judged on its merits, and an unreachable ledger would never block.
 
@@ -958,10 +961,9 @@ Checks that are written but not yet live. Flip them when the trigger lands; unti
 
 | Check | Currently | Activates when |
 |---|---|---|
-| T34 — indicator convention | inactive (PR #4712 is a draft; `packages/core/src/Indicator/` is not on main) | #4712 merges |
+| T34 — indicator convention | **ACTIVE** — #4712 merged 2026-08-11 | — |
 | I15 / V11 — RTL findings | FIX (the `pr-rtl` job is `continue-on-error: true`) | `continue-on-error` is dropped and `pr-rtl` becomes a required check |
 | X5b — missing doc prop entry | FIX (no enforcer exists for the source→doc direction) | a source→doc checker lands |
 | D7 / D8 — token-layer contrast | not scored against components (`known systemic — #4652`) | #4652 closes, or a semantic-pair contrast gate lands in `theme/contrast.ts` |
 | A10 / R1 — target size, 320px reflow | `semi` / `manual` | a Playwright pass measuring interactive bounding boxes at 320px and under `pointer: coarse` is added to the `rtl-audit` harness |
 | T14 — style-only wrapper | review-owned (rule is `warn` in both tiers, `off` in test files) | the ~25 in-flight core migrations land and the rule flips to `error` |
-| A `score-ledger` tool, and a rendered Component Scores page | neither exists on `main` — the ledger is hand-edited and read as JSON | the script and the sandbox page ship |

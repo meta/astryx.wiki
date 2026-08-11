@@ -37,7 +37,9 @@ The checks themselves are **not restated here.** The rubric is the single source
 
 Read the ledger — `component-scores.json` in this wiki — and pick against the live roster of components in `packages/core/src` and `packages/lab/src`. The order is **never-audited first**, then oldest-audited, then lowest-scoring, so coverage grows before anything gets re-audited and the weakest components come back around soonest. Take the first one.
 
-(There is no queue tool: a `score-ledger` script is planned but is not on `main`, so this is a read of the JSON.)
+```bash
+node scripts/score-ledger.mjs --queue --limit 1
+```
 
 Already audited today? The ledger's `lastAudited` says so. Stop; do not run twice.
 
@@ -69,11 +71,14 @@ Record the **post-fix** score, per [Recording an audit](https://github.com/faceb
 
 ```bash
 git clone https://github.com/facebook/astryx.wiki.git /tmp/astryx-wiki
-# edit /tmp/astryx-wiki/component-scores.json — add or replace this component's entry
-cd /tmp/astryx-wiki && git pull --rebase && git commit -am "Ledger: <Component> …" && git push
+
+<your scorecard JSON> | node scripts/score-ledger.mjs --record <Component> \
+  --from - --ledger /tmp/astryx-wiki/component-scores.json --push
 ```
 
-Write the scorecard straight into the JSON — **do not leave scorecard files lying around.** The ledger is the only stored form; a scorecard on disk is a second copy that will be stale within the hour.
+`--push` commits and pushes the wiki for you and prints the commit URL. **Pipe the scorecard in rather than writing it to a file** — the ledger is the only stored form, and a scorecard on disk is a second copy that goes stale within the hour. Use `--dry-run` first if you want to see the diff.
+
+Your result appears on the [Component Scores page](https://facebook.github.io/astryx/sandbox/pages/component-scores/) without a rebuild — it fetches the ledger at runtime.
 
 Only record what you actually measured. A section you could not verify is `not_measured` — never a guess, never a zero. Note the before score in the PR so the improvement is legible, but the ledger holds the current truth, which is the score after your fixes.
 
