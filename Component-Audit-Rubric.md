@@ -38,6 +38,43 @@
 > - The only things a PR must carry regardless are the ones it is itself responsible for: the quick checks (lint, test, build), a changeset for a consumer-visible change, and screenshots for a visual change.
 >
 > The point of the grade is to ratchet the system upward over time, not to tax whoever happens to touch a file next.
+>
+> ### Mode R is a derived check set, not the full rubric
+>
+> **Never run all ~200 checks on a PR.** Depth comes from the repo's existing triage in `.github/instructions/packages.instructions.md` Step 0 — category × risk → path — and the *specific checks* come from what the diff actually touches. State the triage line at the top of the review, as that page already requires:
+>
+> `Triage: bug fix · non-breaking · low blast radius → fast path · checks: §1 A4/A5, §7 C1`
+>
+> **Depth, from the existing paths:**
+>
+> | Path | When | Rubric scope |
+> |---|---|---|
+> | **Fast** | docs/chore, or a small behaviour-only fix with a regression test, non-breaking, low blast radius | **Quick checks only** (Q1–Q3 lint/test/build, plus Q11 changeset and Q12 screenshots if either applies) **+ the triggered checks below.** Nothing else. Don't manufacture findings on a clean small PR. |
+> | **Standard** | a normal bug fix or a contained prop/behaviour change | Quick checks + triggered checks + the **owning section's** anchor read (one section, not ten). |
+> | **Deep** | new component, new API surface, breaking change, or a high-blast-radius core change | The **full rubric**, as mode O — this is the case the whole checklist exists for. A new component also runs the 27-item self-review; a promotion runs mode P. |
+>
+> **Which checks, from what the diff touches.** Include a group only when its trigger fires:
+>
+> | If the diff touches… | Run |
+> |---|---|
+> | `stylex.create`, a `*.stylex.ts`, or any colour/spacing/radius/shadow value | §2 T1–T3, T12–T15 · §5a D1/D4/D5 |
+> | `themeProps`, a `*.doc.mjs` `theming` block, or a style-driving prop | §2 T4–T7, T19, T26 · X17 |
+> | `aria-*`, `role`, `tabIndex`, focus, keyboard handling, or a live region | §1 A1–A7, A11–A12 |
+> | a `:hover` rule, a reveal, or a hit target | §1 A8–A10 · §5a D12 |
+> | a `*Props` interface, an exported type, or `...rest`/`mergeProps` | §3 P1–P7, P15–P18 |
+> | `useEffect`, `useState`, a ref, or an observer | §7 C1–C8, C11 |
+> | a user-visible or AT-facing string | §9 I1–I5 |
+> | a physical CSS property, a directional icon, or RTL-sensitive layout | §9 I8–I13 |
+> | `.doc.mjs` props, stories, or a block | §8 X5, X9–X12 |
+> | rendered output in any way (the visual change test) | §5b — **before/after screenshots, required** |
+> | a published export, or anything consumer-visible | §3 P11–P12 · X20 changeset |
+>
+> **Two rules that override the triage:**
+>
+> 1. **A bright-line failure blocks on any path.** If a fast-path PR contains a hardcoded colour, a broken accessible path, or a dropped passthrough, it is still a BLOCK — the triage sets *how much you look*, never *what counts once you see it*.
+> 2. **Everything else about mode R still holds:** judge the diff, not the component; no ledger entry means judge on merits; pre-existing findings are never attached to the contributor's PR.
+>
+> **Why not run the whole thing.** A rubric that costs an hour on a two-line fix gets skipped, and a review that lists thirty findings the author didn't cause buries the one that matters. The full checklist earns its cost in modes N, O and P — where nobody is waiting on it.
 
 **Mode column below:** blank = applies in all four modes. Letters = the modes where the item is *enforced* (e.g. `P` = promotion only, `PO` = promotion and on-demand).
 
