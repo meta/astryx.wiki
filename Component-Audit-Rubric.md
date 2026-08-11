@@ -33,6 +33,7 @@ This checklist is *how we judge*; these pages are *what the rules are*. Every ch
 | [[Component Lifecycle]] | Specify → build → harden, and the gates between them |
 | [[Component Specification Protocol]] · [[API Arbitration]] | How a new component and its API get decided |
 | [[Component Audit Rubric]] | The quality pass on a shipped component |
+| [[Component Hardening Protocol]] | The Layer 3 human design review, and its form |
 | [[Component Authoring Guide]] | File structure, StyleX patterns, token usage |
 | [[Night Watch Component Auditor]] | Who runs the nightly pass, and how |
 | [[Contributing with AI Assistants]] | Working on this repo with an agent |
@@ -521,7 +522,7 @@ From [[Design Conventions]]. That page marks each convention 🟢 objective (aud
 | D12 | **Motion** — duration matches the change's weight (micro ~fast, entry/exit ~medium), `--ease-standard`, only `transform`/`opacity` animate, reduced-motion collapses to 0s; no bounce/elastic easing; no decorative motion. | semi | BLOCK for layout animation or missing reduced-motion; FIX for the rest | | [[Design Conventions]] §Motion |
 | D13 | **Reuse an approved state representation before inventing one** — pick the selection style that fits the component and stay consistent within its family. Minimize visuals per state. | manual (🔴) | FIX | POR | [[Design Conventions]] §Consistent State Representations |
 | D14 | **Reorder contract** (ordered collections only) — dedicated handle; pointer preview moves freely while the collection stays stable; tokenized insertion cue; one mutation on drop; keyboard reordering exposes the same cue and announcements; reduced motion skips settling; 50% opacity only while actively dragging; no raised-card shadow, no magic z-index. | semi | FIX | | [[Design Conventions]] §Consistent State Representations (Reorder contract) |
-| D15 | **Proportion, density, and composition** read as intentional — the squint test passes, states feel visually distinct, density fits the use case. Judged from a screenshot, not from source. | manual (🔴) | FIX | POR | [[Component Audit Rubric]] §5b |
+| D15 | **Proportion, density, and composition** read as intentional — the squint test passes, states feel visually distinct, density fits the use case. Judged from a screenshot, not from source. | manual (🔴) | FIX | POR | [[Design Conventions]]; [[Component Hardening Protocol]] §The Hardening Review Form |
 | D16 | No AI tells — side-tab accent stripes on rounded cards, colored glow shadows, gradient text, everything-is-primary emphasis. | manual (🔴) | FIX | POR | [[Design Conventions]] |
 
 **§5a 5/5** — every objective row passes from source: on-grid spacing, concentric radius, on-scale heights, role-token typography with real hierarchy, alpha overlays, semantic stacking, cheap and reduced-motion-safe animation.
@@ -727,7 +728,7 @@ Within a promotion PR: **highlight when evidence is missing, don't block on it.*
 | L6 | Spec evidence visible: internal usage research + ≥3 external systems (Radix/shadcn/Ant/MUI/Chakra), the six use-case classes enumerated, API with per-decision rationale, surface-area audit (no export duplicating an existing component). | manual | highlight | | [[Component Specification Protocol]] Phases 2–6 |
 | L7 | **[[API Arbitration]]** ran for every contested shape or name, with recorded options, naive prompts, override rate, hallucinations, escape hatches, and the winner + why. | semi | highlight | | [[Component Specification Protocol]] Phase 8; [[API Arbitration]] |
 | L8 | Vibe-test evidence exists for the API and is methodologically sound (isolated sub-agent per prompt × option, naive prompts that never name components, a separate judge for comparisons). **Expect this to be missing** — there is no per-component vibe artifact anywhere; `Vibe-Test-Scores.md` is a system-level ledger and API concerns go to rolling issue #3164. | manual | highlight | | [[Component Lifecycle]] lab/core table; [[Vibe Evaluation]] |
-| L9 | Hardening ran: a `hardening`-labeled issue exists and either closed via a merged audit PR, or is open with the L3 review form archived in it — not auto-closed without work. | semi | highlight | | [[Night Watch Component Auditor]] |
+| L9 | Hardening ran: a `hardening`-labeled issue exists and either closed via a merged audit PR, or is open with the L3 review form archived in it — not auto-closed without work. | semi | highlight | | [[Component Hardening Protocol]] §Layer 3: Design Review |
 | L10 | The Layer-1 audit dimensions pass (they are §§2–3 and §5 of this rubric). | semi | see those sections | | [[Component Audit Rubric]] |
 | L11 | The 27-item self-review (or the 8-item Quick version for a refactor) was posted on the PR as a comment. **No PR template exists to prompt it** — expect it missing. | semi | highlight | | [[Component Build Protocol]] Phase 10 |
 | L12 | Findings raised during the pass are **routed**, not silently absorbed: new prop/variant/sub-component → spec issue; naming dispute → vibe-test queue; family or token inconsistency → fix here. | manual | highlight | | [[Component Lifecycle]] §When Findings Route Back |
