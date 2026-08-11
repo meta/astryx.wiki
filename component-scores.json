@@ -561,121 +561,100 @@
       "component": "Stepper",
       "package": "lab",
       "status": "audited",
-      "score": 71.6,
-      "grade": "C",
+      "score": 88.3,
+      "grade": "B",
       "sections": {
         "a11y": {
           "score": 4,
           "weight": 16,
           "state": "scored",
-          "note": "Strong operable surface: rendered as <ol>/<li> with aria-current='step' (the APG progress-sequence pattern, named in the component JSDoc); decorative indicator glyphs are aria-hidden with a VisuallyHidden status mirror ('completed'/'warning'/'error') so status reaches AT as text (WCAG 1.3.1/1.4.1); clickable steps are native <button>, so Tab/Enter/Space work; accessible names are composed (goToStep/goToStepWithStatus) and every AT string is i18n'd (A16). Held at 4: (A18) a11y-baseline.json carries a 'serious' color-contrast entry for the disabled step — the disabled label resolves to rgb(163,163,163) on white = 2.52:1; WCAG 1.4.3 exempts disabled text so it isn't a hard failure, but a baseline entry was added rather than picking a non-failing disabled token. No screen-reader pass; keyboard/focus behaviour is asserted nowhere (scored in §6)."
+          "note": "Unchanged from the first pass (4.0). The keyboard behaviour is now asserted (moved the confidence, scored in §6). A18 (disabled-label 2.52:1 carried in a11y-baseline) is unchanged by request — WCAG 1.4.3-exempt disabled text. No screen-reader pass run. APG progress pattern named, decorative glyphs aria-hidden with VisuallyHidden status mirror, accessible names composed, all AT strings i18n'd."
         },
         "theming": {
-          "score": 3,
+          "score": 4.5,
           "weight": 14,
           "state": "scored",
-          "note": "No raw hex/rgb/hsl, no boxShadow, no defaultMarker; logical CSS only. All four rendered targets (astryx-stepper/step/step-bar/step-connector) are documented, so themingTargets would pass (T4/T5). Findings (3 FIX, no BLOCK → anchor 3): (T7) the 'astryx-step' target rides the structural <li> root, but the elements that actually paint — the hover/pressed overlay on the inner <button>, the number-badge background, the indicator colour — carry no target of their own, so the painting element and the theme target don't converge. (T17) two inline <svg> progress glyphs (completed check-circle, current ring) instead of registry icons; they don't shadow a registry name (status glyphs correctly use <Icon icon='success|warning|error'>), so FIX not BLOCK. (T21) the number-badge digit is a raw fontSize:'10px', below the smallest type token. Motion/reduced-motion is scored once under §5a/D12."
+          "note": "Up from 3.0. T7 resolved: the painting indicator (number badge / icon wrapper) now carries its own astryx-step-indicator target reflecting progress+status, documented and validated by themingTargets. T21 resolved: badge digit uses --text-supporting-size (12px) not raw 10px. T17 documented as a sanctioned exception (progress glyphs are local <svg>, distinct from the registry status glyphs, painted via currentColor + tokens). Held at 4.5 only because the bespoke progress glyphs remain (intentionally)."
         },
         "api": {
-          "score": 3,
+          "score": 4,
           "weight": 14,
           "state": "scored",
-          "note": "Clean shape: extends BaseProps, ...rest captured and spread on the primary element (<ol>/<li>), ref on the props interface + displayName, is/has booleans (isDisabled/isOptional), endContent uses the 'end' direction word, no isOpen/onOpenChange on a non-layer component, full index.ts exports; the closed enums (orientation/density/indicatorPosition) are system axes so a *VariantMap isn't required (P18/T19 n/a). Findings: (P14, BLOCK) Stepper calls Children.count(children) — banned child introspection, and brittle exactly as the rule warns: children wrapped in a Fragment collapse the count to 1, breaking the on-track last-connector logic (verified: stepCount=1 makes only step 0 'last'). The @astryx/no-react-introspection lint that catches this is scoped to packages/core, so lab doesn't fail CI, but the rubric treats introspection as a bright line. (P8/P38, FIX) `icon` and `indicator` are two props for one axis — the JSDoc calls `icon` 'equivalent to passing the node directly to indicator'. (P5, nit) activeStep is fully controlled with no paired change callback; onStepClick is a defensible navigation handler, not the onChange primary-change convention. 1 BLOCK → ceiling 3."
+          "note": "Up from 3.0 (P14 BLOCK removed). Children.count() is gone — the on-track connector hiding is now structural (StyleX marker + :first-child/:last-child), so it survives fragment grouping. New hasCollapsibleLabels prop follows the is/has boolean convention. Remaining: (P8/P38, FIX) icon and indicator still address one axis; (P5, nit) activeStep is controlled with no paired change callback."
         },
         "behavior": {
-          "score": 4.5,
+          "score": 5,
           "weight": 12,
           "state": "scored",
-          "note": "Every promised state renders correctly and distinctly in light and dark: rest, hover (guarded by @media (hover:hover)), focus-visible ring, pressed overlay, disabled (muted AND rendered as a non-interactive <div> so it's genuinely non-clickable), the four status colours each paired with an icon (never colour alone), current (ring + semibold label), optional, minimal, long-label overflow (wraps), content slot, 2/7-step counts. Adversarial pass clean on out-of-range/negative activeStep, single step, and rapid states — no crash. One downstream defect: Fragment-wrapped children make the on-track last-connector logic mis-fire; root-caused to §3/P14 and scored there, noted here as downstream. Held at 4.5 for that composition-fragility path."
+          "note": "Up from 4.5. The one downstream defect — fragment-wrapped children breaking the on-track last-connector — is fixed at the root (P14). Verified: the fragment case now renders the connector correctly (first step no leading stub, last step no trailing stub). Every promised state renders correctly in light+dark; adversarial pass clean."
         },
         "design_objective": {
-          "score": 3,
+          "score": 5,
           "weight": 6,
           "state": "scored",
-          "note": "Spacing/radius/height/type use role tokens (spacingVars, radiusVars --radius-full/-element, typeScaleVars); alpha overlays for interaction tints (overlay-hover/pressed). Findings: (D12, BLOCK) the clickable-step background-color transition (buttonReset and otInteractive) is NOT guarded by prefers-reduced-motion — it never collapses to 0s; D12/T25 make omitting reduced-motion a BLOCK (background-color isn't a layout property, so that half is fine). (D6/T21, FIX) the 20px number badge draws its digit at a raw fontSize:'10px', below the 12px legibility floor. 1 BLOCK → ceiling 3."
+          "note": "Up from 3.0 (D12 BLOCK removed). The clickable-step transition now collapses to 0s under prefers-reduced-motion. Badge digit tokenized (D6). Every objective row passes from source: spacing/radius/height/type role tokens, alpha overlays, cheap transform/opacity motion, reduced-motion honored."
         },
         "design_rendered": {
           "score": 4.5,
           "weight": 4,
           "state": "scored",
-          "note": "MEASURED — 84 real-Chromium screenshots (Playwright vs local Storybook, @astryxdesign/core+lab rebuilt to dist first): every applicable state × light + dark, y2k custom theme, driven hover/focus-visible/pressed, 320px reflow, coarse pointer. State-visual conformance corroborated with getComputedStyle: hover = alpha overlay over base (rgba 0,0,0,0 → 0.05), not an opaque fill; focus = 2px solid accent outline at 2px offset, visible in light and dark; pressed = overlay-pressed tint with NO scale (correct for the row/list archetype — scale(0.98) is the button treatment); status pairs colour + icon; current = ring + semibold. Squint test passes, hierarchy obvious, no AI tells (no gradient text, side stripes, or coloured glows). Text contrast AA in both modes (labels 7.8–17.9:1, status 6.3–7.8:1). Held at 4.5: the disabled label is visibly the faintest (2.52:1, cross-ref A18) and on-track-horizontal labels crowd slightly at 320px (cosmetic)."
+          "note": "Unchanged (4.5). Re-measured post-fix: the 12px badge digit is the only visual delta and reads cleanly in the 20px circle; every other state pixel-identical. Squint test passes, no AI tells, AA contrast in both modes. Held at 4.5 as the judgment rows were graded from decoded pixels + getComputedStyle rather than a human eye."
         },
         "testing": {
-          "score": 3,
+          "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "28 colocated tests, all green locally; they assert the public contract — aria-current on the active step, status data-attribute per semantic value, onStepClick args for completed/active/upcoming/disabled steps, indicator presets + custom node, and the VisuallyHidden status text queried via role/text (not DOM structure or computed style). ARIA is asserted (V5). Finding: (V6, BLOCK) no keyboard-interaction test — the clickable steps are <button>s exercised only with user.click(); Enter/Space and Tab order are never asserted with user-event, a BLOCK for an interactive component. (V7) focus behaviour is untested. 1 BLOCK → ceiling 3."
+          "note": "Up from 3.0 (V6 BLOCK removed). Added user-event keyboard tests (Enter/Space activation, Tab order skipping disabled steps, on-track activation) plus tests for the new prop and the fragment-safe connector. 28 -> 39 tests. Held at 4.5: no explicit focus-management test (the stepper traps no focus, so largely N/A)."
         },
         "code_health": {
-          "score": 4,
+          "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "Zero useEffect across all files — the cleanest read on the house 'all useEffects are smells' rule. State is a single useMemo'd context value; progress is derived during render from activeStep, never stored; no DOM held in state, no observers, no refs read in render. useTranslator/useStepperContext are legitimate. The one structural defect (Children.count) is scored in §3/P14. Held at 4 for a verbose per-branch density ternary fan-out in Step (not a correctness defect)."
+          "note": "Up from 4.0. Removing Children.count() eliminated the only introspection; zero useEffect across all files, state is a single memoized context value, progress derived during render. Structural CSS (marker + container query) rather than JS for layout decisions."
         },
         "docs": {
-          "score": 3,
+          "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "Solid .doc.mjs: usage.description present, bestPractices 4 do's / 2 don'ts (≥2 each), anatomy lists 4 parts, every documented prop exists in source (no phantom props, X5a passes docPropReferences), dense + zh translations, bare-fence @example (X14), typecheck:docs green. A 24-story file covers variants, composition (content slot), density, on-track, and edge cases. Findings: (X6/X7, BLOCK — one root) Stepper has NO block directory under templates/blocks/components/Stepper/, so it ships no canonical hero showcase (X6) and no example blocks (X7) — the docsite gallery has no Stepper hero. (Common across ~16 lab components, still the finding.) (X10, FIX) endContent, xstyle and the Stepper-level label prop aren't exercised by any story (~89% prop coverage). 1 distinct BLOCK → ceiling 3."
+          "note": "Up from 3.0 (X6/X7 addressed). Authored a Stepper block directory: a hero showcase (on-track checkout) + six examples (vertical onboarding, horizontal, indicator modes, multi-step form, on-track vertical, status) adapted from the stories; they pass the CLI template typechecks. X10 resolved (endContent/xstyle/label stories added). NOTE: the blocks don't render in the docsite yet — lab is deliberately not a docsite dependency, so the generator skips their live preview until the component reaches core. Source is version-controlled and shown as code. Held at 4.5 for that render gap, which is a lab-platform constraint, not a component defect."
         },
         "i18n_rtl": {
           "score": 4.5,
           "weight": 5,
           "state": "scored",
-          "note": "Every visible and AT-facing string routes through useTranslator(): the 'Optional' affordance, the VisuallyHidden status text, and the composed clickable-step accessible names. All six @astryx.step.* keys are 2+ camelCase segments and present in core/locales/en.json (verified). Interpolation is ICU ({stepNumber},{label},{status}), not concatenation (I6). CSS is logical throughout — paddingInlineStart, marginBlock, textAlign:'start' (I8/I9), no physical properties; no directional icons to mirror. Held at 4.5 only for missing evidence, not a defect: no rtl:audit scorecard was run this pass (I17, FIX-level). Long-label story covers text expansion (I18)."
+          "note": "Unchanged (4.5). All visible + AT strings via useTranslator, @astryx.step.* keys present in en.json, ICU interpolation, logical CSS throughout. The new container-query collapse uses logical properties. No rtl:audit scorecard run this pass (I17, evidence-only)."
         },
         "responsive": {
-          "score": 3.5,
+          "score": 4,
           "weight": 5,
           "state": "scored",
-          "note": "Measured at 320px in real Chromium. on-track-horizontal reflows to fit 320px (scrollW == clientW). Finding: (R1, FIX) the horizontal SEPARATED layout overflows at 320px — many-steps is 616px wide, default-horizontal 520px — producing horizontal scroll; labels don't clip and every step stays reachable, so it's cosmetic overflow (FIX, not the unreachable-control BLOCK), but there's no narrow-viewport story (R11). Coarse-pointer hit areas all clear 24px (default 394×60, numbered 149×36, on-track 134×64), so A10 is satisfied. Uses flex (flex:1) rather than @container, acceptable for a linear sequence. Held at 3.5 for the 320px overflow + missing narrow/empty story."
+          "note": "Up from 3.5. New opt-in hasCollapsibleLabels gives horizontal steppers a real narrow-width strategy (current-step-only labels via container query), and a narrow-viewport demo story now exists (R11). R1 (default horizontal separated overflows at 320px) remains a FIX for consumers who don't opt in; on-track-horizontal fits 320px. Coarse-pointer targets all >=24px."
         }
       },
       "blocks": {
-        "count": 4,
-        "open": [
-          {
-            "id": "P14",
-            "summary": "Stepper uses Children.count(children) (banned child introspection); a Fragment around the steps collapses the count to 1 and breaks the on-track last-connector logic.",
-            "issue": 4897
-          },
-          {
-            "id": "D12",
-            "summary": "Clickable-step background-color transition (buttonReset/otInteractive) omits prefers-reduced-motion, so it never collapses to 0s.",
-            "issue": 4898
-          },
-          {
-            "id": "V6",
-            "summary": "No keyboard-interaction test (Enter/Space/Tab) on the clickable <button> steps; only user.click() is exercised.",
-            "issue": 4899
-          },
-          {
-            "id": "X6",
-            "summary": "No block directory (templates/blocks/components/Stepper/): no canonical hero showcase (X6) and no example blocks (X7).",
-            "issue": 4900
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 10,
-      "fixes": 6,
+      "distinct_defects": 3,
+      "fixes": 3,
       "nits": 1,
       "lastAudited": "2026-08-11",
       "rubricVersion": "1.2.1",
       "mode": "O",
-      "commit": "9b5eaa05281",
+      "commit": "3a8243947fd",
       "evidence": [
         {
-          "label": "84 real-Chromium screenshots via Playwright against local Storybook (core+lab rebuilt to dist first): all 24 stories × light + dark (neutral), y2k custom theme for 5 stories × light+dark, driven hover/focus-visible/pressed on the clickable Default and Numbered-Horizontal stories × light+dark, 320px reflow on 4 horizontal stories × light+dark, and coarse-pointer hit-area measurement on 3 clickable stories.",
-          "note": "Contact sheets: core states, interaction states, on-track+custom-theme, responsive+edge. getComputedStyle corroboration captured for hover overlay alpha, focus outline, label weights/colours, bar fills, and disabled-label contrast."
+          "label": "Post-fix re-audit after PR #4917. All 4 open BLOCKs resolved: P14 (#4897) Children.count removed — connector hiding is now structural (StyleX marker + :first/:last-child), verified correct under fragment grouping; D12 (#4898) step transition honors prefers-reduced-motion; V6 (#4899) keyboard tests added (Enter/Space/Tab, 28->39 tests); X6 (#4900) Stepper block directory authored (1 hero showcase + 6 examples).",
+          "note": "PR: https://github.com/facebook/astryx/pull/4917"
         },
         {
-          "label": "Mechanical checks run: pnpm build (core+lab+build+charts+vega dist), vitest run Stepper.test.tsx (28 pass), eslint (strict) on the 4 Stepper source files (0 errors), typecheck:docs (0), i18n key presence in core/locales/en.json (6/6 present), grep sweeps for hex/rgb/hsl/boxShadow/defaultMarker/physical-props (all clean), adversarial unit tests (out-of-range/negative/single-step/Fragment-wrapped — no crash)."
+          "label": "Pixel verification: every state re-captured (real Chromium via Storybook) is IDENTICAL to the pre-fix baseline except the number-badge digit (raw 10px -> --text-supporting-size 12px, approved). The opt-in hasCollapsibleLabels prop has zero effect on existing usage (stories not using it are pixel-identical)."
         },
         {
-          "label": "Contrast measured (WCAG): light labels 7.8–17.9:1, status text 6.3–7.8:1, dark labels 6.8–16.5:1 — all AA; disabled label 2.52:1 (WCAG 1.4.3-exempt, but carried in a11y-baseline as 'serious')."
+          "label": "Tooling: pnpm build (core+lab), 39 Stepper tests pass, lint:strict clean, check:sync + check:changesets clean, themingTargets guard passes with the new astryx-step-indicator target, CLI typecheck:template-docs + typecheck:strict pass, docsite generate + 364 data-extraction tests pass (Stepper blocks correctly skipped from live-preview registries since lab is not a docsite dependency)."
         }
       ],
-      "notes": "On-demand grading of the whole component (lab), rubric v1.2.1. Total 71.6 → C, capped at C by 4 open BLOCKs (arithmetic B). SENSITIVITY: fix the 4 open BLOCKs and change nothing else → projected 82.2 (B): P14 (§3) clears the §4 Fragment downstream too (behavior →5.0, api →4.0); D12 (§5a →4.5); V6 (§6 keyboard+focus tests →4.5); X6/X7 (§8 block dir →4.5). §11 lifecycle rider NOT run — existing lab component, not a promotion (L-items n/a). This is the component's first ledger entry. Distinct defects 10 (4 BLOCK, 5 FIX-class incl. T7/T17/T21/P8/R1/X10, 1 nit P5); the Fragment/on-track path counted once under P14. §5b was measured (84 screenshots), not inferred from source."
+      "notes": "Post-fix re-audit, replacing the 71.6 (C) pre-fix row from the same day. Delta +16.7 and 4 BLOCKs -> 0. Most of the move is the BLOCK ceilings lifting (each capped its section at 3): §3 P14 removed (3->4), §5a D12 removed (3->5), §6 V6 removed (3->4.5), §8 X6/X7 addressed (3->4.5); plus §2 T7+T21 fixed (3->4.5) and §4 fragment downstream cleared (4.5->5). Remaining FIX-class: P8/P38 (icon vs indicator, one axis), R1 (default horizontal separated overflows at 320px for consumers who don't opt into hasCollapsibleLabels), and the nit P5 (activeStep controlled, no paired change callback). Acknowledged-not-changed: T17 (bespoke progress glyphs, documented) and A18 (WCAG-1.4.3-exempt disabled-label contrast, carried in a11y-baseline). §8 docs blocks are authored and typecheck-clean but do not yet render in the docsite: lab is deliberately not a docsite dependency, so the data generator skips their live preview until the component reaches core (the block source is version-controlled and shown as code). §5b measured (screenshots). §11 lifecycle rider not run — existing lab component, not a promotion."
     },
     {
       "component": "TextInput",
