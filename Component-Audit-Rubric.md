@@ -752,7 +752,14 @@ Every graded run emits this. Paste it into the audit issue or the PR comment —
 >
 > **What to record:** the overall score and grade; every section score with its state (`scored` / `limited` / `not_measured` / `na`); the open BLOCK list as rule id + one line; `distinct_defects` / `fixes` / `nits`; `lastAudited`; the `commit` audited; the `mode`; and the **`rubricVersion` you graded under** (see the version block at the top of this page).
 >
-> **Every BLOCK gets an issue, and the row links it.** File one issue per open BLOCK (title `[audit] <Component>: <one-line finding>`, label `hardening`), and store its number on the BLOCK entry in the ledger so the table links straight to it. FIXes and NITs stay in the ledger row only — issues are for what blocks. Cross-cutting or system-level findings get their own issue and every affected row links it rather than duplicating it.
+> **Whether a blocking finding gets an issue depends on who is going to fix it.**
+>
+> - **The nightly pass files nothing.** It fixes what it found and re-audits to prove it, so an issue for work already done is noise. What it could not fix stays in the ledger row against the component, where the next audit and the scores page both find it. A finding does not need a ticket to be tracked.
+> - **A grading or a promotion audit files one issue per open blocking finding** — title `[audit] <Component>: <one-line finding>`, label `hardening` — because nobody is fixing them in that pass, and unassigned work with no ticket is work nobody picks up. Store the issue number on the entry in the ledger so the scores page links straight to it.
+> - **Should-fix and nit findings never get an issue**, in any pass. They live in the ledger row.
+> - **A cross-cutting or system-level finding gets one issue**, whoever found it, and every affected row links it rather than duplicating it.
+>
+> The rule underneath: **an issue exists to hand work to someone.** If the work is already done, or it is recorded against the component where the next pass will see it, an issue adds a queue entry and nothing else.
 >
 > **Each issue must carry its context**, because whoever picks it up will not have the audit in front of them: the component's ledger entry — name, package and recorded score, so the row can be found — a link to this rubric with **the rule id and section** the finding violates, the rubric version it was graded under, the evidence (file:line, and the screenshot for a visual finding), and the concrete fix. An issue that just says "Button hover is broken" is not actionable.
 >
