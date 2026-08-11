@@ -41,7 +41,7 @@ Every component directory has a `{Name}.doc.mjs` file that exports typed documen
 ### Structure
 
 ```js
-/** @type {import('../docs-types').ComponentDoc} */
+/** @type {import('@astryxdesign/cli/authoring').ComponentDoc} */
 export const docs = {
   name: 'Button',
   description: 'Primary interactive element for user actions.',
@@ -103,7 +103,7 @@ export const docs = {
 
 ### Type Checking
 
-The `ComponentDoc` type is defined in `packages/core/src/docs-types.ts`. Run type checking with:
+The `ComponentDoc` type comes from `@astryxdesign/cli/authoring` — import it by package name, not by a relative path. Run type checking with:
 
 ```bash
 pnpm --filter @astryxdesign/core typecheck:docs

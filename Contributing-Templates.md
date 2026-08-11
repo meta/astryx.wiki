@@ -66,7 +66,7 @@ Discovery is recursive — the CLI and sandbox scan `templates/pages/` and `temp
 ### Page template doc
 
 ```js
-/** @type {import('../../../core/src/docs-types').TemplateDoc} */
+/** @type {import('@astryxdesign/cli/authoring').TemplateDoc} */
 export const doc = {
   type: 'page',
   name: 'Your Template Name',
@@ -85,7 +85,7 @@ export const doc = {
 ### Block template doc
 
 ```js
-/** @type {import('../../../../../../core/src/docs-types').TemplateDoc} */
+/** @type {import('@astryxdesign/cli/authoring').TemplateDoc} */
 export const doc = {
   type: 'block',
   name: 'Button — With Icon',
