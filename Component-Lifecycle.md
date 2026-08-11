@@ -111,6 +111,8 @@ Before diving in, familiarize yourself with:
 
 **Goal:** Verify the component is correct, complete, and polished. Fix bugs, tighten visual quality, surface design decisions.
 
+**Protocol:** grade it against the [[Component Audit Rubric]]; the human design review at the end is the [[Component Hardening Protocol]].
+
 
 Hardening operates in three layers:
 

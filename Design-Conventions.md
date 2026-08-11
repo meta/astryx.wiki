@@ -1,6 +1,6 @@
 The design-side sibling of [[API Conventions]]. Where API Conventions states what the *code* conventions are, this page states what *good design* looks like in Astryx — and **why** the defaults are what they are — so designers and engineers can build in compliance and reviewers can evaluate against a shared bar.
 
-This page is **content, not process**: it states the conventions and marks how each is verified. It gathers what already lives in the token system, component source, and review rubrics — it doesn't invent. The 🟢 checks are run by the [[Night Watch Component Auditor]]; the 🟡/🔴 calls are made in [[Component Audit Rubric]] §5b. New standards enter via the [[Component Specification Protocol]]; L3 decisions roll back *up* into this page so judgments compound.
+This page is **content, not process**: it states the conventions and marks how each is verified. It gathers what already lives in the token system, component source, and review rubrics — it doesn't invent. The 🟢 checks are run by the [[Night Watch Component Auditor]]; the 🟡/🔴 calls are made in [[Component Audit Rubric]] §5b. New standards enter via the [[Component Specification Protocol]]; decisions made in the [[Component Hardening Protocol]]'s human design review roll back *up* into this page so judgments compound.
 
 | Marker | Meaning | Verified by |
 |---|---|---|
@@ -363,7 +363,7 @@ Templates — **page templates** (full-page scaffolds) and **blocks** (drop-in p
 **Content & imagery** (🟡)
 - Realistic mock data — never "Lorem ipsum" / "Item 1". Images from the astryx CDN only. Accurate `.doc.mjs` (required fields, complete `componentsUsed`).
 
-**Visual quality (the design-judge axes)** (🔴) — beyond purity, a template is judged as a *design* on the same 5 axes the vision judge uses, the page-level analog of Hardening L3:
+**Visual quality (the design-judge axes)** (🔴) — beyond purity, a template is judged as a *design* on the same 5 axes the vision judge uses, the page-level analog of the [[Component Hardening Protocol]]'s human design review:
 
 | Axis | What it checks |
 |---|---|
@@ -397,7 +397,7 @@ Themes control what things look like; core controls what things are.
 
 **Designers:** you don't write specs. Highest-value contributions: **themes** (judged against the foundations' rationale), **gap reports**, **stories**, **templates**, and **hardening review**. See [[Contributing with AI Assistants]].
 
-**Reviewers (Hardening L3):** let the [[Night Watch Component Auditor]] run the 🟢 objective checks first, then judge the 🟡/🔴 calls — state representation, proportions, density, and composition. When a review resolves a new design question, **record the decision back into this page** so the conventions compound.
+**Reviewers, in the [[Component Hardening Protocol]]'s design review:** let the [[Night Watch Component Auditor]] run the 🟢 objective checks first, then judge the 🟡/🔴 calls — state representation, proportions, density, and composition. When a review resolves a new design question, **record the decision back into this page** so the conventions compound.
 
 ---
 
