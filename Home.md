@@ -21,8 +21,14 @@ Astryx is a design system for building internal tools. This wiki documents archi
 - [[Contributing Templates]] — How to build and register full-page templates for the sandbox and CLI.
 - [[Blog Review Rubric]] — How we review docsite blog posts: type-aware profiles, an accuracy gate, and a craft/voice check.
 - [[Component Lifecycle]] — End-to-end guide: specification → build → hardening → ongoing maintenance
+- [[Component Specification Protocol]] — How a new component is researched and specified before anyone builds it
+- [[Component Build Protocol]] — The phase-by-phase build, from scaffold to the self-review on the PR
 - [[Component Authoring Guide]] — File structure, StyleX patterns, token usage, and conventions
-- [[Vibe Tests]] — Evaluating API decisions with structured LLM testing
+- [[Accessibility Checklist]] — The ten-item accessibility bar; a hard requirement for graduating a component to core
+- [[Template Assets]] — Reusable demo media for templates and blocks, and when to add more
+- [[Vibe Tests]] — Start here for vibe testing: which of the three workflows you want
+- [[Designing Vibe Tests]] — The generic playbook for designing a vibe test for anything
+- [[Vibe Test Scores]] — The running scoreboard from the nightly evaluation
 - [[Testing Example Apps]] — How to test example apps as an external consumer
 
 ### Decisions
@@ -33,6 +39,7 @@ Astryx is a design system for building internal tools. This wiki documents archi
 - [[Vibe Evaluation]] — Nightly benchmarks measuring Astryx vs alternatives
 - [[RSC Compatibility]] — Why all components declare `'use client'` and what changes when pre-compiled CSS lands
 - [[Why StyleX]] — Why Astryx uses StyleX internally (and why consumers don't need it)
+- [[Required Props Pattern]] — Why some props are required, and what that does to AI-generated usage
 
 ### Hardening
 
