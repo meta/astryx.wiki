@@ -4,6 +4,8 @@ Operational log for the QA role. Each entry is a timestamped record of what was 
 
 This journal is append-only during a shift. At the start of each new calendar day (PST), a new day header is created.
 
+> **Archived.** The last entry is from February 2026. It is kept as a record of how the role ran, not as a live log — the QA role's current instructions are [[Night Watch QA]].
+
 ---
 
 ## 2026-02-26 (Thu) — Shift Start

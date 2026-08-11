@@ -1,6 +1,8 @@
 # Astryx Quality Checklist
 
-Reusable quality patterns distilled from the [Feb 26, 2026 Bug Bash](https://docs.google.com/document/d/1fUQSuVCmCKbWB079zf8Y3rCAEA8er2C8enx1AY4jG48/edit). Use when reviewing PRs or auditing components.
+Quality patterns distilled from the February 2026 bug bash — the things a room full of people actually found when they sat down and used the components.
+
+**This is not the review checklist.** For reviewing a PR or auditing a component, use [[Component Audit Rubric]]: it carries the same ground with a severity, an enforcement mechanism and a score per check. Read this page as *what tends to go wrong*, to sharpen your eye before you look.
 
 ---
 
@@ -53,11 +55,11 @@ Reusable quality patterns distilled from the [Feb 26, 2026 Bug Bash](https://doc
 
 ## Severity Guide
 
-| Severity | Criteria |
-|---|---|
-| P0 | Component doesn't render, crashes, or core feature is non-functional |
-| P1 | Significant visual or functional bug visible to most users |
-| P2 | Cosmetic issue, missing story, or confusing API |
+| Severity | Criteria | Rubric equivalent |
+|---|---|---|
+| P0 | Component doesn't render, crashes, or core feature is non-functional | BLOCK |
+| P1 | Significant visual or functional bug visible to most users | BLOCK |
+| P2 | Cosmetic issue, missing story, or confusing API | FIX or NIT |
 | P3 | Polish — naming, description cleanup, story organization |
 
 ## Priority Components
