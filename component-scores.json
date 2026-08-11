@@ -1,6 +1,6 @@
 {
   "ledgerVersion": 1,
-  "rubricVersion": "1.2",
+  "rubricVersion": "1.2.1",
   "updated": "2026-08-11",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
@@ -17,112 +17,100 @@
       "component": "AlertDialog",
       "package": "core",
       "status": "audited",
-      "score": 79.4,
-      "grade": "C",
+      "score": 89.6,
+      "grade": "B",
       "sections": {
         "a11y": {
-          "score": 4,
+          "score": 4.5,
           "weight": 16,
-          "state": "scored"
+          "state": "scored",
+          "note": "A2 closed: the APG Alert Dialog pattern is named and linked in the docs and the JSDoc. A5 closed: initial focus on cancel is pinned with data-autofocus rather than depending on cancel being first in the footer. Held at 4.5 rather than 5 deliberately — the remaining §1 findings (A11 busy-disables-the-button, A10 coarse-pointer target size, and the tab stop that lands on document.body) are root-caused to Button and Dialog and so are not scored here, but they still composite in this component and no screen-reader pass was run."
         },
         "theming": {
           "score": 4.5,
           "weight": 14,
-          "state": "scored"
+          "state": "scored",
+          "note": "Unchanged. The T28 finding from the first pass is withdrawn: alert-dialog beside Dialog's astryx-dialog target is the sanctioned shape for a composition layer naming its own concept on the painting element, and rubric T28 was rewritten in v1.2.1 to say so."
         },
         "api": {
-          "score": 4,
+          "score": 4.0,
           "weight": 14,
-          "state": "scored"
+          "state": "scored",
+          "note": "Unchanged. The P33 finding from the first pass is withdrawn as a false positive: BaseProps already omits title from React.HTMLAttributes, so nothing was shadowed. API Conventions and rubric P33 were corrected in v1.2.1. onAction / isActionLoading versus the clickAction convention is ruled a nit by the TL — these are callbacks, not transition actions — and is not carried as an open finding."
         },
         "behavior": {
-          "score": 4,
+          "score": 4.5,
           "weight": 12,
-          "state": "scored"
+          "state": "scored",
+          "note": "B10 evidence closed: long content is rendered by a story and the overflow measured (maxHeight 300px with overflowY auto at a 400px-tall viewport; the action button stays on screen). Adversarial pass clean: no double-fire on rapid clicks, Escape mid-flight, cancel mid-flight, hook show/hide/show, and scroll-lock release."
         },
         "design_objective": {
-          "score": 5,
+          "score": 5.0,
           "weight": 6,
           "state": "scored",
-          "note": "Six of the eleven objective rows are N/A by absence: the component ships no styling of its own, composing Dialog, Layout, Heading, Text and Button."
+          "note": "Unchanged. Six of the eleven objective rows are N/A by absence: the component ships no styling of its own, composing Dialog, Layout, Heading, Text and Button."
         },
         "design_rendered": {
-          "score": 3,
+          "score": 4.0,
           "weight": 4,
           "state": "scored",
-          "note": "Capped at 3 by partial state coverage: no story rendered long text, a custom cancel label, or the inline preview, so those states could not be captured. Judgment rows (D3, D15, D16) were assessed from decoded pixel data and computed styles, not by a human viewing the images."
+          "note": "Partial-coverage cap lifted: long content, the custom cancel label and the inline preview now have stories, so every documented state was captured. Held at 4 because the judgment rows (D3 spacing rhythm, D15 proportion and density, D16 AI tells) were graded from decoded pixel data, per-pixel diffs, resolved colors and contrast ratios rather than by a human viewing the images."
         },
         "testing": {
-          "score": 2.5,
+          "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "Ceiling 2.5 from two open BLOCKs."
+          "note": "Both BLOCKs cleared. V6/V7: keyboard and focus tests added — Escape-to-cancel, initial focus, focus restoration. V3: useImperativeAlertDialog covered by six tests. 13 cases to 31."
         },
         "code_health": {
-          "score": 5,
-          "weight": 8,
-          "state": "scored"
-        },
-        "docs": {
-          "score": 3,
+          "score": 5.0,
           "weight": 8,
           "state": "scored",
-          "note": "Ceiling 3 from one open BLOCK."
+          "note": "Unchanged. Zero Effects across both files."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "X16 BLOCK cleared (APG pattern named and linked). X3: bestPractices now 3 do's and 3 don'ts. X4: usage.anatomy documents five parts. X10/X12: cancelLabel and isInline are exercised by stories, taking prop coverage to 100%."
         },
         "i18n_rtl": {
-          "score": 4.5,
+          "score": 5.0,
           "weight": 5,
-          "state": "scored"
+          "state": "scored",
+          "note": "I18 closed by the long-string story; rtl:audit --filter AlertDialog reports 0 fail, 0 surprise."
         },
         "responsive": {
-          "score": 3.5,
+          "score": 4.0,
           "weight": 5,
-          "state": "scored"
+          "state": "scored",
+          "note": "R11 and R5 evidence closed: 288px wide with no horizontal scroll at a 320px viewport for both short and long content, and the dialog caps and scrolls at a 400px-tall viewport with the action button still reachable. A10 (32x32 footer buttons, no coarse-pointer expansion) is root-caused to Button and tracked on #4476."
         }
       },
       "blocks": {
-        "count": 3,
-        "open": [
-          {
-            "id": "X16",
-            "section": "§8 Docs, Storybook & docsite",
-            "summary": "The WAI-ARIA APG Alert Dialog pattern is implemented correctly but named nowhere in the docs. Cross-cuts §1 A2; owner is §8 per the tiebreak, since the file you edit is AlertDialog.doc.mjs.",
-            "evidence": "packages/core/src/AlertDialog/AlertDialog.doc.mjs",
-            "issue": null
-          },
-          {
-            "id": "V6/V7",
-            "section": "§6 Testing & verification evidence",
-            "summary": "No keyboard test and no focus test. Escape-to-cancel, initial focus and focus restoration are documented behaviors with no coverage. V6 is BLOCK for interactive components, V7 for overlays.",
-            "evidence": "packages/core/src/AlertDialog/AlertDialog.test.tsx",
-            "issue": null
-          },
-          {
-            "id": "V3",
-            "section": "§6 Testing & verification evidence",
-            "summary": "useImperativeAlertDialog is exported public API with zero tests. The sibling useImperativeDialog ships useImperativeDialog.test.tsx.",
-            "evidence": "packages/core/src/AlertDialog/useImperativeAlertDialog.tsx",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
       "distinct_defects": 10,
-      "fixes": 5,
-      "nits": 2,
+      "fixes": 7,
+      "nits": 0,
       "lastAudited": "2026-08-11",
-      "rubricVersion": "1.2",
+      "rubricVersion": "1.2.1",
       "mode": "N",
-      "commit": "ccb5ca9dc1",
+      "commit": "ec85ba0b6f",
       "evidence": [
         {
-          "label": "24 screenshots, real Chromium via Playwright against local Storybook: neutral light, neutral dark and y2k, plus 320px reflow and a coarse pointer",
-          "note": "https://github.com/facebook/astryx/tree/assets/pr-4887/pr-assets/before"
+          "label": "31 post-fix screenshots (24 before), real Chromium via Playwright against local Storybook with @astryxdesign/core rebuilt between passes: 7 stories at rest plus action hover, cancel hover, focus-visible, pressed, loading, custom cancel label, long content, inline, 320px, coarse pointer and a 400px-tall viewport, in neutral light, neutral dark and y2k",
+          "note": "https://github.com/facebook/astryx/tree/assets/pr-4887/pr-assets/after (before pass: .../pr-assets/before)"
         },
         {
-          "label": "Tooling actually run: pnpm test, pnpm build, pnpm lint:strict, a11y:audit --components AlertDialog (0 violations, no baseline entries), rtl:audit --filter AlertDialog (0 fail, 0 surprise), check:sync, check:changesets, check-use-client, verify-exports"
+          "label": "No visual regression: every state captured in both passes is identical at 0.00% of pixels changed, except two animation-timing artifacts (loading spinner 0.02%, pressed transform 0.09%)"
+        },
+        {
+          "label": "Tooling actually run: pnpm test, pnpm build, pnpm lint:strict (0 errors, 48 warnings — the main baseline), a11y:audit --components AlertDialog against a freshly built Storybook (0 violations across all 7 stories including Inline, no new baseline entries), rtl:audit --filter AlertDialog (0 fail, 0 surprise), check:sync, check:changesets, check-use-client, verify-exports"
         }
       ],
-      "notes": "Pre-fix score, recorded the night of the audit. First nightly pass under v1.2 and the first row not from the calibration exercise. Selected as never-audited, with the roughly 137-way tie broken alphabetically across the live roster in packages/core/src and packages/lab/src. PR #4887 fixes all three BLOCKs above and re-audits to 89.6 (B); that post-fix score replaces this row when the PR lands on main, so the commit recorded is a real main commit. Three findings are left open as decisions rather than corrections and carry no BLOCK: onAction plus isActionLoading diverging from the clickAction and useTransition convention (P25/P10, FIX), title shadowing the native HTML attribute (P33, NIT), and a second theme target on the node Dialog already themes (T28, NIT). Two advisory findings composite here but are rooted in Button and scored against it: isActionLoading disables the action button so focus drops to document.body mid-flight (Button A11, open BLOCK in its row), and 32x32 footer buttons with no coarse-pointer expansion (A10). One more is Dialog's: a tab stop lands on document.body before wrapping, reproduced on the plain Dialog story. Zero Effects across both files."
+      "notes": "Post-fix score, replacing the 79.4 (C) pre-fix row recorded the same night. Delta +10.2 and 3 BLOCKs to 0; most of the move is the §6 and §8 BLOCK ceilings lifting (2 BLOCKs cap a section at 2.5, 1 caps it at 3), the rest is evidence that did not exist before — three documented states no story rendered. Landed by PR #4887. Reviewed by the TL on the same PR, which settled four of the five open questions: T28 (second theme target on one node) and P33 (title shadowing the native attribute) were WITHDRAWN — both were rule defects, not component defects, and Component Audit Rubric v1.2.1 plus API Conventions §HTML Attribute Collisions were corrected accordingly; onAction / isActionLoading versus the async-action convention was ruled a nit and closed; and the isInline path, which rendered role=\"alertdialog\" on a non-modal always-present element, was FIXED to role=\"group\" in the same PR. Scored under v1.2.1, which is a patch over the v1.2 the pre-fix row used — wording and scope only, no weight, floor or severity moved — so the two scores are comparable and the delta is real. Still open, both root-caused elsewhere and scored against those components per the shared-module rule: isActionLoading reaches Button.isLoading, which sets native disabled, so focus drops to document.body mid-flight (Button A11, open BLOCK in its row); and 32x32 footer buttons with no coarse-pointer expansion (A10), now tracked on the Q3 responsive-web tracker #4476 with the measurement recorded there. One more is Dialog's: a tab stop lands on document.body before wrapping back into the modal, reproduced on the plain Dialog story. Zero Effects across both files."
     },
     {
       "component": "Badge",
