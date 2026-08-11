@@ -1,33 +1,51 @@
-# Component Audit Rubric — v1.2
+# Component Audit Rubric
 
-> **Version `1.2`** · last changed 2026-08-10 · [[Component Scores|scores ledger]]
->
-> **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different versions are **not comparable** — the ratchet reports `incomparable` and asks for a re-audit rather than failing on a meaningless delta.
->
-> **Versioning rule.** Bump the **minor** when scoring changes (weights, floors, severities, what counts as evidence) — that invalidates comparison with earlier scores. Bump the **patch** when only wording, citations, or a check's detection recipe change — comparison still holds. Record the change in the history below, and date it.
->
-> | Version | Date | What changed |
-> |---|---|---|
-> | **1.2** | 2026-08-10 | Graded BLOCK ceilings (1 ⇒ ≤3 · 2 ⇒ ≤2.5 · 3 ⇒ ≤2 · 4+ ⇒ ≤1); "no BLOCKs" removed from the 3/5 anchors so the ceilings actually bind; §5 split into §5a objective (6) and §5b rendered judgment (4), with unmeasured §5b `not measured` rather than 0; `limited` re-keyed to vacuous passes; owner tiebreak and root-cause scoring for deduplication; check role tokens and resolved scales, not literal pixel values. |
-> | 1.1 | 2026-08-10 | First graded floors; one-defect-one-score; token-layer contrast and promotion-lifecycle checks excluded from existing core components; X5/A5/A6 splits; sanctioned external-system Effect exception; §5 visual-evidence gate and state-visual conformance matrix. |
-> | 1.0 | 2026-08-10 | Initial rubric: 11 sections, four run modes, weighted 0–100 grade. |
+*Version 1.2 — see [Versions](#versions) for what that means and what changed.*
 
-**Purpose.** One checklist, run in four modes, that produces a *grade* per component — so we can compare components, track drift over time, and answer "is this ready?" with a number and a reason.
+## Start here — what are you doing?
 
-**Sources.** Derived from and citing the wiki ([[API Conventions]], [[Theming Infrastructure]], [[Design Conventions]], [[Accessibility Checklist]], [[Component Lifecycle]], [[Component Hardening Protocol]], [[Night Watch Component Auditor]]), the repo (`.github/copilot-instructions.md`, `.github/instructions/*`, `CLAUDE.md`, `CONTRIBUTING.md`, `internal/eslint-plugin-astryx`, CI workflows), and 950 mined PR review comments. Where a check has a real enforcer, it is named. Where it doesn't, it says `manual` — no check here claims automation it does not have.
+This page is a checklist for judging the quality of an Astryx component, and a way to turn that judgement into a score you can track. **You almost never run all of it.** Find your situation below and go where it sends you.
+
+| You are… | What to do | Where |
+|---|---|---|
+| **Reviewing a pull request** | Judge the change, not the component. How much to check depends on whether it is a bug fix, a new feature, or a new component — see the next section. | [Reviewing a change](#reviewing-a-change) |
+| **Grading a whole component** — someone asked "how good is this?", or you are hardening it | Work the whole checklist, capture screenshots, and record the result. | [Grading a whole component](#grading-a-whole-component) |
+| **Moving a component from `lab` into `core`** | The strictest pass. This is the gate the checklist exists for. | [Promoting to core](#promoting-to-core) |
+| **The nightly automated pass** | Only the checks a machine can settle; everything needing judgement is reported, not failed. | [The nightly pass](#the-nightly-pass) |
+| **Just looking up a rule** | The eleven sections below hold the checks, each with an id you can cite in a review. | [The checks](#the-checks) |
+
+**How the score works, in one paragraph.** Each section is scored out of 5 against written descriptions of what 5, 3 and 1 look like, then weighted into a total out of 100 and a letter A–F. Findings are **blocking** (ship this and something is broken), **should-fix** (real debt, shippable with a reason), or **nit**. Any open blocking finding caps the grade at C, however good the rest is. The number measures *distance from the bar*, not craft — so always read the blocking count next to it, and say what fixing them would get you. Details in [Scoring](#scoring).
+
+**Where scores live.** On the Component Scores page in the sandbox, which reads a ledger in this wiki. Recording your result is part of doing an audit — see [Recording an audit](#recording-an-audit). No pull request is gated on a score.
 
 ---
 
-## 1. The four modes
+## The rules this page applies
 
-| Mode | Trigger | Scope | Output |
-|---|---|---|---|
-| **N — Nightly auditor** | Night Watch, 5 components/night | Only `auto` + `semi` items. `manual` items are skipped, not failed. §5 runs its 🟢 rows only and is reported as an objective subscore — the nightly pass does **not** produce a §5 grade, because it captures no screenshots. | Objective subscore + batched fix PR; judgment items go to the PR's **Needs Review** section |
-| **P — Promotion gate** (`lab` → `core`, or into a package) | The promotion diff | Everything, strictest. **Rendered screenshot evidence required** — every applicable state in light, dark, and ≥1 custom theme, plus 320px and coarse pointer. | Full grade + go/no-go |
-| **O — On-demand audit** | "Grade my component" | Everything, whole component (not a diff). **Screenshots required for §5** (see its evidence gate). | Full grade + scorecard + contact sheet |
-| **R — PR review** | Any PR touching a component | **Judge the diff, not the component.** Everything in the diff's blast radius; component-wide items (§2 target inventory, §8 prop coverage, §4 full state sweep) drop to advisory unless the diff touches them. **A visual change requires before/after screenshots.** | Review signal + delta grade |
+This checklist is *how we judge*; these pages are *what the rules are*. Every check below cites one of them, so you can always get from a finding to the rule behind it. **Nothing outside this wiki needs to link them individually — link here.**
 
-> ### Mode R never penalizes a contributor for pre-existing debt
+| Page | What it settles |
+|---|---|
+| [[API Conventions]] | Prop and component naming, required vs optional, composition vs config, the prop surface contract |
+| [[Theming Infrastructure]] | Tokens, theme targets, the cascade, custom variants, on-media theming |
+| [[Design Conventions]] | Spacing, radius, size, type, colour, elevation, motion, and the approved state visuals |
+| [[Accessibility Checklist]] | The accessibility bar every component must clear |
+| [[Component Lifecycle]] | Specify → build → harden, and the gates between them |
+| [[Component Specification Protocol]] · [[API Arbitration]] | How a new component and its API get decided |
+| [[Component Hardening Protocol]] | The quality pass on a shipped component |
+| [[Component Authoring Guide]] | File structure, StyleX patterns, token usage |
+| [[Night Watch Component Auditor]] | Who runs the nightly pass, and how |
+| [[Contributing with AI Assistants]] | Working on this repo with an agent |
+
+When one of those pages and this one disagree, **they win on what the rule is** and this page wins on how it is checked and scored. If you find a contradiction, fix it there and tell us here.
+
+---
+
+## Reviewing a change
+
+**Never run the whole checklist on a pull request.** A review that costs an hour on a two-line fix gets skipped, and one that lists thirty findings the author did not cause buries the one that matters. Set the depth by what the change *is*:
+
+> ### Never penalize a contributor for problems they inherited
 >
 > **Review the PR on its own merits.** A contributor is responsible for what their diff introduces — never for what they inherited by touching a file.
 >
@@ -39,7 +57,7 @@
 >
 > The point of the grade is to ratchet the system upward over time, not to tax whoever happens to touch a file next.
 >
-> ### Mode R is a derived check set, not the full rubric
+> ### Which checks a change earns
 >
 > **Never run all ~200 checks on a PR.** Depth comes from the repo's existing triage in `.github/instructions/packages.instructions.md` Step 0 — category × risk → path — and the *specific checks* come from what the diff actually touches. State the triage line at the top of the review, as that page already requires:
 >
@@ -81,7 +99,7 @@
 
 **Mode column below:** blank = applies in all four modes. Letters = the modes where the item is *enforced* (e.g. `P` = promotion only, `PO` = promotion and on-demand).
 
-### Quick checks — the entry gate for mode R (updates to an existing component)
+### Before anything else: does it build?
 
 Before any of the graded sections are scored on a PR, these must be green. They are cheap, mechanical, and non-negotiable: a red one is a BLOCK on its own and the review stops there rather than spending judgment on a PR that doesn't build. This mirrors the wiki's 8-item Quick self-review and adds the two the author must have run locally.
 
@@ -104,7 +122,63 @@ Before any of the graded sections are scored on a PR, these must be green. They 
 
 ---
 
-## 2. Scoring model
+## Grading a whole component
+
+Someone asked how good a component is, or you are hardening it. **Work every section below**, on the whole component rather than a diff.
+
+What this pass owes you:
+
+- **Screenshots.** The design section is graded from rendered pixels, not from reading CSS — drive a real browser against Storybook and capture every state the component has, in light and dark. Skipping it is allowed; *pretending* you did it is not, so an uncaptured section is reported as `not measured` rather than scored.
+- **A score per section**, read against its 5/3/1 descriptions, then the weighted total and letter.
+- **A recorded result.** An audit nobody recorded didn't happen — see [Recording an audit](#recording-an-audit).
+- **An issue per blocking finding**, linked from the ledger row, so the work is tracked where the next person will look.
+
+Do **not** hold a shipped component to the promotion paperwork — no spec issue, no arbitration record, no vibe artifact is required of something that already lives in `core`. That is [promotion evidence](#11--lifecycle--process-evidence--promotion-prs-only-ungraded-rider), and demanding it retroactively grades history instead of the component.
+
+---
+
+## Promoting to core
+
+A component moving from `lab` into `core` becomes a public, stable commitment, so this is the strictest pass — everything in [Grading a whole component](#grading-a-whole-component), plus:
+
+- **Screenshots are mandatory**, not optional: every state, light and dark, at least one custom theme, plus a narrow viewport and a touch pointer.
+- **Every accessibility item verified in the promotion pull request** — that is a hard requirement, not a judgement call.
+- **The lifecycle evidence applies here** and only here: the spec issue, the API arbitration record, the hardening pass. Missing evidence is called out loudly but does not block on its own.
+- **The bar is a B or better, with nothing blocking open.**
+
+Lab itself is deliberately loose — it is canary-only and promises no stability, so a new component landing in `lab` gets the automated checks and whatever the change touches, and everything else is noted as *worth an audit before promotion*. The full pass is the gate out of lab, not the entry fee into it.
+
+---
+
+## The nightly pass
+
+An automated audit works through the components a few at a time, oldest and unaudited first. It runs **only the checks that can be settled mechanically** — a rule, a test, or a script that produces an answer. Anything needing judgement is reported for a human, never failed by the machine.
+
+It captures no screenshots, so the rendered-design half is always `not measured` on a nightly run, and it does not produce a letter grade from an automated pass alone. It records what it found, files an issue per blocking finding, and puts its fixes up as a pull request.
+
+---
+
+## The checks
+
+Eleven sections. Each check has an id (`A8`, `T6`, `P2`…) — **cite the id when you report a finding**, so the reader can look up exactly what you applied.
+
+| Section | What it covers | Weight |
+|---|---|---|
+| [§1 Accessibility](#1--accessibility--operable-paths--weight-16) | Can everyone actually operate it — mouse, keyboard, screen reader, touch | 16 |
+| [§2 Theming](#2--theming--token-integrity--weight-14) | Can a theme restyle it; are all values tokens | 14 |
+| [§3 Public API](#3--public-api-contract--weight-14) | Prop names, shapes, and the contract consumers depend on | 14 |
+| [§4 Behavior](#4--behavior-correctness--state-coverage--weight-12) | Does every state the API promises actually work | 12 |
+| [§5 Design](#5--design-conventions--5a-objective-weight-6--5b-rendered-judgment-weight-4) | Spacing, radius, type, colour, motion — half from source, half from pixels | 6 + 4 |
+| [§6 Testing](#6--testing--verification-evidence--weight-8) | Do the tests assert the contract, and did the audits run | 8 |
+| [§7 Code health](#7--code-health-react--dom--weight-8) | Effects, state, observers, reuse over reinvention | 8 |
+| [§8 Docs](#8--docs-storybook--docsite--weight-8) | Can someone learn it without reading the source | 8 |
+| [§9 i18n & RTL](#9--i18n--rtl--weight-5) | Translated strings, and correctness right-to-left | 5 |
+| [§10 Responsive & touch](#10--responsive--touch--weight-5) | Narrow screens and coarse pointers | 5 |
+| [§11 Lifecycle](#11--lifecycle--process-evidence--promotion-prs-only-ungraded-rider) | Promotion paperwork — promotions only, never graded | — |
+
+---
+
+## Scoring
 
 **Verification class per item.** `auto` = a rule, test, or script fails and names it. `semi` = a grep/script produces candidates, a human adjudicates. `manual` = judgment.
 
@@ -662,7 +736,7 @@ Within a promotion PR: **highlight when evidence is missing, don't block on it.*
 
 ---
 
-## 3. The scorecard
+## The scorecard
 
 Every graded run emits this. Paste it into the audit issue or the PR comment — **and record it in [[Component Scores]]**.
 
@@ -817,7 +891,24 @@ node scripts/score-ledger.mjs --check --analysis a.json # what a PR's touched co
 
 ---
 
-## 4. Pending activations
+## Versions
+
+**Current: 1.2**, last changed 2026-08-10.
+
+**Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different versions are **not comparable** — the ratchet reports `incomparable` and asks for a re-audit rather than failing on a meaningless delta.
+
+**Versioning rule.** Bump the **minor** when scoring changes (weights, floors, severities, what counts as evidence) — that invalidates comparison with earlier scores. Bump the **patch** when only wording, citations, or a check's detection recipe change — comparison still holds. Record the change in the history below, and date it.
+
+| Version | Date | What changed |
+|---|---|---|
+| **1.2** | 2026-08-10 | Graded BLOCK ceilings (1 ⇒ ≤3 · 2 ⇒ ≤2.5 · 3 ⇒ ≤2 · 4+ ⇒ ≤1); "no BLOCKs" removed from the 3/5 anchors so the ceilings actually bind; §5 split into §5a objective (6) and §5b rendered judgment (4), with unmeasured §5b `not measured` rather than 0; `limited` re-keyed to vacuous passes; owner tiebreak and root-cause scoring for deduplication; check role tokens and resolved scales, not literal pixel values. |
+| 1.1 | 2026-08-10 | First graded floors; one-defect-one-score; token-layer contrast and promotion-lifecycle checks excluded from existing core components; X5/A5/A6 splits; sanctioned external-system Effect exception; §5 visual-evidence gate and state-visual conformance matrix. |
+| 1.0 | 2026-08-10 | Initial rubric: 11 sections, four run modes, weighted 0–100 grade. |
+
+
+---
+
+## Not yet in force
 
 Checks that are written but not yet live. Flip them when the trigger lands; until then they are inactive and must not be cited.
 
