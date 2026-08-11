@@ -13,13 +13,13 @@ Review PRs for objective, easy-to-evaluate criteria only. Stick to things that c
 
 ### How much to check — set the bar by what the change is
 
-Depth comes from the **kind of change**, per [[Component Audit Rubric#mode-r-is-a-derived-check-set-not-the-full-rubric|the rubric's mode R]]. **Never run the full rubric on a PR** — a checklist that costs an hour on a two-line fix gets skipped, and a review listing thirty findings the author didn't cause buries the one that matters.
+Depth comes from the **kind of change**, per [[Component Audit Rubric#reviewing-a-change|the rubric's guidance on reviewing a change]]. **Never run the full rubric on a PR** — a checklist that costs an hour on a two-line fix gets skipped, and a review listing thirty findings the author didn't cause buries the one that matters.
 
 | Change | The bar |
 |---|---|
 | **Bug fix** | Evidence it was broken before and is fixed now — a red→green test, or before/after screenshots for a visual bug — stated in the PR description. Plus a code-smell pass. Evidence real and fix clean ⇒ **say so and move on.** Don't audit the component around it. |
 | **New feature** (prop, variant, behaviour) | Every automatable check, then judgment on the items the change actually touches. |
-| **New component → `core`** | Full audit (mode O), with visual evidence. Recorded as the component's first ledger score. |
+| **New component → `core`** | Full audit (a full component grading), with visual evidence. Recorded as the component's first ledger score. |
 | **New component → `lab`** | Deliberately lax — automatable + triggered checks; flag the rest as *worth an audit pass before promotion* rather than blocking. |
 
 The rubric's trigger table says **which** checks a diff earns (touches `themeProps` ⇒ the theming targets checks; touches `aria-*` ⇒ the a11y contract checks; and so on). Two rules override the depth: a **bright-line failure blocks on any path**, and **pre-existing findings are never attached to a contributor's PR** — file them or leave them for the nightly pass, and say plainly they aren't theirs to fix.

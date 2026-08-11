@@ -161,7 +161,7 @@ CLI templates and blocks under `packages/cli/templates/` start life **hidden** a
 
 ## Ongoing: The Nightly Auditor
 
-The [[Night Watch Component Auditor]] runs every night against all components. It runs [[Component Audit Rubric]] in mode N — the same checks Layer 1 of hardening runs, but continuously rather than only during a hardening pass.
+The [[Night Watch Component Auditor]] runs every night against all components. It runs [[Component Audit Rubric]] as [the nightly pass](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#the-nightly-pass) — the same checks Layer 1 of hardening runs, but continuously rather than only during a hardening pass.
 
 ### What It Does
 

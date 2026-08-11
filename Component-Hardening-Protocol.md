@@ -78,7 +78,7 @@ The [[Night Watch Component Auditor]] runs these checks nightly. They can also b
 
 ### Checks
 
-Layer 1 is [[Component Audit Rubric]] **mode N** — its `auto` and `semi` items across §1 (accessibility), §2 (theming and tokens), §3 (public API contract), §5a (objective design conventions), and the automated rows of §6 and §8. The rubric owns the check list, the verification class, and the severity; this page owns what happens with the results.
+Layer 1 is [[Component Audit Rubric]]'s [nightly pass](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#the-nightly-pass) — its `auto` and `semi` items across §1 (accessibility), §2 (theming and tokens), §3 (public API contract), §5a (objective design conventions), and the automated rows of §6 and §8. The rubric owns the check list, the verification class, and the severity; this page owns what happens with the results.
 
 ---
 

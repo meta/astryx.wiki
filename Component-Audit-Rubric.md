@@ -69,8 +69,8 @@ When one of those pages and this one disagree, **they win on what the rule is** 
 > |---|---|
 > | **Bug fix** | **Evidence that it was broken before and is fixed now** — a test that was red and is now green, or a before/after screenshot for a visual bug. State that evidence in the PR description. Then a **code-smell pass** (§7, plus whatever the trigger table below fires). If the evidence is real and the fix is clean, **the PR is fine — approve it.** Do not audit the component around it. |
 > | **New feature** (new prop, variant, behaviour on an existing component) | **Run every automatable check** — all `auto` and `semi` items across the rubric; they are cheap and they are the ones that catch drift. Then a judgment pass on **the audit items the change actually touches** (trigger table below). Not the whole rubric; not one section either. |
-> | **New component → `core`** | **Full audit** — every section, mode O, with visual evidence. A new component in `core` is a permanent public commitment, and this is the case the whole checklist exists for. Record the result in the ledger as the component's first score. |
-> | **New component → `lab`** | **Deliberately lax.** Run the automatable checks and the triggered items; flag the rest as *"worth an audit pass before promotion"* rather than blocking. Lab is explicitly the place where a component is allowed to be unfinished — it is canary-only and promises no stability. Blocking lab on the core bar defeats the point of having lab. The full audit is a **promotion gate** (mode P), not an entry fee. |
+> | **New component → `core`** | **Full audit** — every section, with visual evidence. A new component in `core` is a permanent public commitment, and this is the case the whole checklist exists for. Record the result in the ledger as the component's first score. |
+> | **New component → `lab`** | **Deliberately lax.** Run the automatable checks and the triggered items; flag the rest as *"worth an audit pass before promotion"* rather than blocking. Lab is explicitly the place where a component is allowed to be unfinished — it is canary-only and promises no stability. Blocking lab on the core bar defeats the point of having lab. The full audit is the **gate out of lab**, not the entry fee into it. |
 >
 > **Everything that goes to `core` gets the full audit eventually** — either as a new component here, or at promotion. Lab just moves *when*.
 >
@@ -93,7 +93,7 @@ When one of those pages and this one disagree, **they win on what the rule is** 
 > **Two rules that override the triage:**
 >
 > 1. **A bright-line failure blocks on any path.** If a fast-path PR contains a hardcoded colour, a broken accessible path, or a dropped passthrough, it is still a BLOCK — the triage sets *how much you look*, never *what counts once you see it*.
-> 2. **Everything else about mode R still holds:** judge the diff, not the component; no ledger entry means judge on merits; pre-existing findings are never attached to the contributor's PR.
+> 2. **Everything else above still holds:** judge the diff, not the component; no ledger entry means judge on merits; pre-existing findings are never attached to the contributor's PR.
 >
 > **Why not run the whole thing.** A rubric that costs an hour on a two-line fix gets skipped, and a review that lists thirty findings the author didn't cause buries the one that matters. The full checklist earns its cost in modes N, O and P — where nobody is waiting on it.
 
@@ -263,7 +263,7 @@ This replaces the earlier N/A-count trigger, which fired on *inapplicable* items
 
 **Redistribution is proportional — and a section that was not measured never receives it.** Freed weight is spread across the sections that actually applied, in proportion to their weights. A section scored 0 or reported `not measured` is excluded from receiving redistributed weight; otherwise marking sections `limited` *amplifies* an evidence penalty by growing the very section that cannot score.
 
-**§5 splits into objective and rendered-judgment halves.** §5a (objective visual conventions — grid, radius, heights, type hierarchy, overlays, stacking, motion) is statically gradeable and the nightly auditor runs it. §5b (rendered judgment — monotonous spacing, contrast in context, state-visual conformance, proportion/density/composition, AI tells) is **screenshot-gated**: without visual evidence it is reported `not measured`, excluded from the total, and its weight redistributed to the sections that were measured. **It is never scored 0.** A zero asserts "the visual design is maximally bad" in place of "nobody looked" — the trial run showed that artifact moving the letter by a full band on three of five components. The gate keeps its teeth where it matters: **mode P cannot pass with §5b unmeasured**, and any audit that skips it must say so in the headline.
+**§5 splits into objective and rendered-judgment halves.** §5a (objective visual conventions — grid, radius, heights, type hierarchy, overlays, stacking, motion) is statically gradeable and the nightly auditor runs it. §5b (rendered judgment — monotonous spacing, contrast in context, state-visual conformance, proportion/density/composition, AI tells) is **screenshot-gated**: without visual evidence it is reported `not measured`, excluded from the total, and its weight redistributed to the sections that were measured. **It is never scored 0.** A zero asserts "the visual design is maximally bad" in place of "nobody looked" — the trial run showed that artifact moving the letter by a full band on three of five components. The gate keeps its teeth where it matters: **a promotion cannot pass with §5b unmeasured**, and any audit that skips it must say so in the headline.
 
 ---
 
@@ -274,7 +274,7 @@ The wiki [[Accessibility Checklist]] is canonical; this expands it into gradeabl
 | # | Check | How | Sev | Mode | Source |
 |---|---|---|---|---|---|
 | A1 | Every interactive element has an accessible name, and the widget itself is labeled (visible label, `aria-label`, or `aria-labelledby`). | auto (partial) — `pr-a11y` axe; required `label` prop | BLOCK | | [[Accessibility Checklist]] §Name |
-| A2 | The correct WAI-ARIA APG pattern is implemented, and it is named — linked in the PR description (mode R/P) or named in the component's docs (mode O/N, where there is no PR to read). | manual | BLOCK | | [[Accessibility Checklist]] §Role |
+| A2 | The correct WAI-ARIA APG pattern is implemented, and it is named — linked in the PR description when reviewing or promoting, or named in the component's docs when grading or on a nightly pass, where there is no PR to read. | manual | BLOCK | | [[Accessibility Checklist]] §Role |
 | A3 | Every state (selected, expanded, disabled, invalid, busy, current) is exposed via ARIA — never by color or shape alone. | semi — grep `aria-` against the style-driving props | BLOCK | | [[Accessibility Checklist]] §State |
 | A4 | Full APG keyboard support, including RTL arrow-key flipping via the shared focus hooks (`useListFocus`/`useGridFocus`/`useTreeFocus`, which take `isRtl`). | manual + `user-event` tests | BLOCK | | [[Accessibility Checklist]] §Keyboard |
 | A5 | **Modal** overlays trap focus while open (`useFocusTrap`) and restore on close. Focus is never dropped to `<body>` on a state change, and a focusable element is never removed from the DOM to express state — **this half applies to every component**, including non-modal layers. *Non-modal layers (tooltip, hovercard, non-modal popover) are N/A for the trap: the APG forbids one. Say which half you scored.* | manual | BLOCK | | [[Accessibility Checklist]] §Focus; WAI-ARIA APG |
@@ -449,7 +449,7 @@ Hardening Layer 2: issues with a clear right answer. Plus the adversarial pass �
 ## §5 — Design conventions — §5a objective (weight 6) + §5b rendered judgment (weight 4)
 
 **§5a — objective (weight 6):** D1, D2, D4, D5, D6, D8, D9, D10, D11, D12, D14. Statically gradeable from source; the nightly auditor runs these.
-**§5b — rendered judgment (weight 4):** D3, D7, D13, D15, D16 **plus the state-visual conformance matrix**. Screenshot-gated. With no visual evidence, §5b is reported **`not measured`** — excluded from the total with its weight redistributed, **never scored 0** — and mode P cannot pass without it.
+**§5b — rendered judgment (weight 4):** D3, D7, D13, D15, D16 **plus the state-visual conformance matrix**. Screenshot-gated. With no visual evidence, §5b is reported **`not measured`** — excluded from the total with its weight redistributed, **never scored 0** — and a promotion cannot pass without it.
 
 > **Check tokens, not numbers.** Spacing, radius, size and type scales are all **theme dials** — `defineTheme` derives them from a base and a multiplier, and a theme may legitimately ship a different resolved scale. Every check below asks *"is this value a role token, and is the relationship right in the resolved scale?"*, never *"is this value 8px?"*. A rendered number differing from the neutral default is not a finding; a raw literal, a token used for the wrong role, or a broken relationship is. The only numbers stated as absolutes here are external standards a theme may not tune away: WCAG contrast ratios, the 24×24 target-size minimum, and the 12px body-text legibility floor.
 
@@ -466,7 +466,7 @@ From [[Design Conventions]]. That page marks each convention 🟢 objective (aud
 >
 > **Then look at the images.** The 🟡/🔴 rows below (D3, D13, D15, D16) are judged by eye from the screenshot. Do not infer appearance from CSS source or reason about what the code "should" render.
 >
-> **Scoring consequence.** No screenshots ⇒ **§5b is `not measured`**: excluded from the total, weight redistributed, and named in the headline. It is never scored 0 — a zero asserts the design is maximally bad in place of saying nobody looked. §5a is unaffected and still scored from source. Partial coverage (some states missing) caps §5b at **3/5**. A visual change with no before/after pair caps §5b at **3/5** in mode R. **Mode P cannot pass with §5b unmeasured.**
+> **Scoring consequence.** No screenshots ⇒ **§5b is `not measured`**: excluded from the total, weight redistributed, and named in the headline. It is never scored 0 — a zero asserts the design is maximally bad in place of saying nobody looked. §5a is unaffected and still scored from source. Partial coverage (some states missing) caps §5b at **3/5**. A visual change with no before/after pair caps §5b at **3/5** when reviewing. **A promotion cannot pass with §5b unmeasured.**
 >
 > **Deliverable format.** A labelled contact sheet — `<Component>__<variant>__<state>__<theme>.png` — attached to the audit issue, the PR comment, or the calibration tab, with the diff called out between before/after pairs.
 >
@@ -756,18 +756,18 @@ Every graded run emits this. Paste it into the audit issue or the PR comment —
 >
 > **Each issue must carry its context**, because whoever picks it up will not have the audit in front of them: a link back to the component's row on the [Component Scores page](https://facebook.github.io/astryx/sandbox/pages/component-scores/), a link to this rubric with **the rule id and section** the finding violates, the rubric version it was graded under, the evidence (file:line, and the screenshot for a visual finding), and the concrete fix. An issue that just says "Button hover is broken" is not actionable.
 >
-> **Closing the loop.** A PR resolving an audit issue must: (1) **re-run the audit** for that component in mode O afterwards; (2) **update the PR description with the visual results** — before/after screenshots of the affected states, which is also what §5b needs; (3) **update the ledger** with the new score, closing out the resolved BLOCK; and (4) close the issue by linking that PR. The score must move — a resolved BLOCK that leaves the recorded score unchanged means either the fix or the audit is wrong. See [[Night Watch Component Auditor]] Step 4b for the write path.
+> **Closing the loop.** A PR resolving an audit issue must: (1) **re-run the audit** for that component afterwards — a full grading, not just the diff; (2) **update the PR description with the visual results** — before/after screenshots of the affected states, which is also what §5b needs; (3) **update the ledger** with the new score, closing out the resolved BLOCK; and (4) close the issue by linking that PR. The score must move — a resolved BLOCK that leaves the recorded score unchanged means either the fix or the audit is wrong. See [[Night Watch Component Auditor]] Step 4b for the write path.
 >
-> **Only record what you measured.** An unverified section is `not_measured` — never a guess, and never a zero. Mode N captures no screenshots, so `design_rendered` is always `not_measured` there.
+> **Only record what you measured.** An unverified section is `not_measured` — never a guess, and never a zero. A nightly pass captures no screenshots, so `design_rendered` is always `not_measured` there.
 >
 > **The recorded score is a gate.** The ratchet fails any later PR that lowers a component's score or introduces a new BLOCK. Score generously and you build a gate nobody can pass; score harshly and you block the next honest contributor. Record what you found.
 
 ```
 Component: <Name>            Package: core | lab | <pkg>
-Mode: N | P | O | R          Rubric: v1.2      Date: YYYY-MM-DD
+Mode: nightly | promotion | grading | review          Rubric: v1.2      Date: YYYY-MM-DD
 Commit/PR: <sha or #NNNN>
 
-Quick checks (mode R): Q1 lint:strict [ ]  Q2 test [ ]  Q3 build [ ]  Q4–Q12 [ ]
+Quick checks (when reviewing a change): Q1 lint:strict [ ]  Q2 test [ ]  Q3 build [ ]  Q4–Q12 [ ]
 Visual evidence: <n> screenshots at <path/link> — states: <list>  themes: <list>
                  (empty ⇒ §5b is `not measured`: excluded, weight redistributed,
                   named in the headline — never scored 0)
@@ -804,11 +804,11 @@ Top 3 things to fix:
 
 **Per-mode run sheet**
 
-| | N — nightly | P — promotion | O — on-demand | R — PR review |
+| | Nightly pass | Promoting to core | Grading a component | Reviewing a change |
 |---|---|---|---|---|
 | Quick checks (Q1–Q12) | Q1–Q3 on the audit PR | all + full 27-item self-review | Q1–Q3 | **all — entry gate; a red one stops the review** |
 | Items run | `auto` + `semi` only | all | all | all, scoped to the diff |
-| **Visual evidence (§5b)** | none — §5a only; §5b `not measured` | **required** — every applicable state × light, dark, ≥1 custom theme, + 320 px and coarse pointer. **Mode P cannot pass without it.** | **required**; if skipped, §5b is `not measured` and the headline says so | **required for any visual change**: before/after pairs. Without them §5b caps at 3/5 |
+| **Visual evidence (§5b)** | none — §5a only; §5b `not measured` | **required** — every applicable state × light, dark, ≥1 custom theme, + 320 px and coarse pointer. **A promotion cannot pass without it.** | **required**; if skipped, §5b is `not measured` and the headline says so | **required for any visual change**: before/after pairs. Without them §5b caps at 3/5 |
 | Output | objective subscore + batched fix PR | full grade + go/no-go + contact sheet | full grade + scorecard + contact sheet | signal + delta grade |
 | Gate | none (drift report) | 0 BLOCKs **and** ≥ B | none | any BLOCK ⇒ request changes |
 | §11 evidence | **skip** (existing core component) | full | **skip** for an existing core component; full for a promotion | L4/L14/L15 only |
@@ -875,7 +875,7 @@ The [scorecard](#3-the-scorecard) format, as JSON: the overall `score` and `grad
 ### Rules the tool enforces, and why
 
 - **A decrease or a new BLOCK is refused** unless you pass `--allow-regression "<why>"`, and the reason goes into the commit message. The ledger is a ratchet; lowering a score should be a deliberate, explained act.
-- **Only record what you measured.** An unverified section is `not_measured` — never a guess, never a zero. Mode N captures no screenshots, so `design_rendered` is always `not_measured` there.
+- **Only record what you measured.** An unverified section is `not_measured` — never a guess, never a zero. A nightly pass captures no screenshots, so `design_rendered` is always `not_measured` there.
 - **Every BLOCK wants an issue number.** `--file-issues` creates them (idempotently) from the scorecard and writes the numbers back, so the sandbox page can link each one.
 - **Entries are keyed `package/Component`** — `Chat` exists in both `core` and `lab`, and they are different components.
 
