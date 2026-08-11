@@ -94,7 +94,7 @@ For each issue found, log to `memory/xds-night-watch/{date}.md` under a `## Comp
 
 ### Step 4b: Record the score in the ledger — **required, every audit**
 
-An audit that isn't recorded didn't happen. After grading a component, **write its score to [[Component Scores]]** — the ledger is the wiki-side source of truth, so this is a wiki push, not a repo PR.
+An audit that isn't recorded didn't happen. After grading a component, **write its score to the ledger** — `component-scores.json` in this wiki is the source of truth, so this is a wiki push, not a repo PR. It is readable on the [Component Scores page](https://facebook.github.io/astryx/sandbox/pages/component-scores/).
 
 ```bash
 node scripts/score-ledger.mjs --record <Component> \
@@ -118,18 +118,18 @@ Record, per the [[Component Audit Rubric]]'s scorecard format:
 
 ### Step 4c: File an issue per BLOCK, and link it both ways
 
-Every open BLOCK gets one GitHub issue — titled `[audit] <Component>: <one-line finding>`, labeled `hardening` — and its number goes on the BLOCK entry in the ledger, so the table links straight to it. FIXes and NITs are not issues; they live in the ledger row. A cross-cutting or system-level finding gets a single issue that every affected row links, never one per component.
+Every open BLOCK gets one GitHub issue — titled `[audit] <Component>: <one-line finding>`, labeled `hardening` — and its number goes on the BLOCK entry in the ledger, so the scores page links straight to it. FIXes and NITs are not issues; they live in the ledger row. A cross-cutting or system-level finding gets a single issue that every affected row links, never one per component.
 
 Each issue must stand on its own, because whoever picks it up will not have the audit open:
 
-- a link to the component's [[Component Scores]] row;
+- a link to the component's row on the [Component Scores page](https://facebook.github.io/astryx/sandbox/pages/component-scores/);
 - a link to the [[Component Audit Rubric]] **naming the rule id and section** violated (`A8`, §1), and the **rubric version** it was graded under;
 - the evidence — `file:line`, and the screenshot for a visual finding;
 - the concrete fix, in the rubric's terms (the token to use, the sibling API to match, the accessible path that must work).
 
 **And state the closing protocol in the issue body**, so the loop closes without you:
 
-> Resolving this requires: re-run the audit for this component (mode O) after the fix; put the **visual results in the PR description** — before/after screenshots of the affected states; update the [[Component Scores]] row with the new score and clear this BLOCK; then close this issue linking the PR. If the recorded score doesn't move, either the fix or the audit is wrong.
+> Resolving this requires: re-run the audit for this component (mode O) after the fix; put the **visual results in the PR description** — before/after screenshots of the affected states; update the ledger row with the new score and clear this BLOCK; then close this issue linking the PR. If the recorded score doesn't move, either the fix or the audit is wrong.
 
 ### Step 5: Fix Findings — Two PRs Per Night (max)
 
@@ -179,7 +179,7 @@ Update `memory/xds-night-watch-state.json`:
 
 When the queue is empty, clear `completedComponents` and rebuild from scratch.
 
-> The state file tracks *the run*; [[Component Scores]] tracks *the components*. Scores never live here — they belong in the ledger, where the ratchet, the sandbox view and the next auditor can all read them.
+> The state file tracks *the run*; the ledger tracks *the components*. Scores never live here — they belong in `component-scores.json`, where the ratchet, the sandbox view and the next auditor can all read them.
 
 ---
 

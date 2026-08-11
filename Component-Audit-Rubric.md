@@ -738,11 +738,11 @@ Within a promotion PR: **highlight when evidence is missing, don't block on it.*
 
 ## The scorecard
 
-Every graded run emits this. Paste it into the audit issue or the PR comment — **and record it in [[Component Scores]]**.
+Every graded run emits this. Paste it into the audit issue or the PR comment — **and record it in the ledger** ([what it looks like](https://facebook.github.io/astryx/sandbox/pages/component-scores/)).
 
 > ### Recording the result is part of the audit
 >
-> An audit that isn't recorded didn't happen. Every graded run — nightly, promotion, or on-demand — **writes its scorecard to the [[Component Scores]] ledger**. The ledger lives in the wiki, so recording is a wiki push: no repo PR, no review latency.
+> An audit that isn't recorded didn't happen. Every graded run — nightly, promotion, or on-demand — **writes its scorecard to the ledger**. The ledger is `component-scores.json` in this wiki, so recording is a wiki push: no repo PR, no review latency. Its one rendered view is the [Component Scores page in the sandbox](https://facebook.github.io/astryx/sandbox/pages/component-scores/), which fetches that file at runtime — there is no generated table to regenerate, and therefore none to go stale.
 >
 > ```bash
 > node scripts/score-ledger.mjs --record <Component> --from <scorecard.json> --push
@@ -754,7 +754,7 @@ Every graded run emits this. Paste it into the audit issue or the PR comment —
 >
 > **Every BLOCK gets an issue, and the row links it.** File one issue per open BLOCK (title `[audit] <Component>: <one-line finding>`, label `hardening`), and store its number on the BLOCK entry in the ledger so the table links straight to it. FIXes and NITs stay in the ledger row only — issues are for what blocks. Cross-cutting or system-level findings get their own issue and every affected row links it rather than duplicating it.
 >
-> **Each issue must carry its context**, because whoever picks it up will not have the audit in front of them: a link back to the [[Component Scores]] row, a link to this rubric with **the rule id and section** the finding violates, the rubric version it was graded under, the evidence (file:line, and the screenshot for a visual finding), and the concrete fix. An issue that just says "Button hover is broken" is not actionable.
+> **Each issue must carry its context**, because whoever picks it up will not have the audit in front of them: a link back to the component's row on the [Component Scores page](https://facebook.github.io/astryx/sandbox/pages/component-scores/), a link to this rubric with **the rule id and section** the finding violates, the rubric version it was graded under, the evidence (file:line, and the screenshot for a visual finding), and the concrete fix. An issue that just says "Button hover is broken" is not actionable.
 >
 > **Closing the loop.** A PR resolving an audit issue must: (1) **re-run the audit** for that component in mode O afterwards; (2) **update the PR description with the visual results** — before/after screenshots of the affected states, which is also what §5b needs; (3) **update the ledger** with the new score, closing out the resolved BLOCK; and (4) close the issue by linking that PR. The score must move — a resolved BLOCK that leaves the recorded score unchanged means either the fix or the audit is wrong. See [[Night Watch Component Auditor]] Step 4b for the write path.
 >
