@@ -487,6 +487,8 @@ From [[Design Conventions]]. That page marks each convention 🟢 objective (aud
 >
 > Capturing the states is only half the check. **Every captured state must be matched to one of the approved state representations in [[Design Conventions]]**, and the screenshot judged against that representation's reference image and token signature. Reuse before inventing is the rule; an unnamed, novel treatment is a finding, not a style choice.
 >
+> **Match the archetype first, then the mechanism — not the pixels.** A representation belongs to the kind of thing it was written for: `scale(0.98)` on press is a button depressing, and applying it to a nav row or a table row is a category error. Before scoring a state against a representation, ask whether the component is that *kind* of control; if it is not, the representation does not apply and its absence is not a finding.
+>
 > **Match the described mechanism, not the pixels.** Read each representation's *description* and check that the component implements **that mechanism** — the reference image is an illustration of the mechanism on one component, not a target to match 1:1. Hover is the clearest case: "`--color-overlay-hover` tint layered over the base" means the hover color is the component's **own** base color with an alpha overlay composited on top, so a hovered ghost button, a hovered menu row, and the reference secondary button are all correct while looking nothing alike. What you are verifying is *"is this the overlay mechanism over this component's base?"* — not *"is this the same shade as the screenshot in the wiki?"* The same holds for focus (an accent outline at the documented offset, whatever the control's shape), selection (which of the five selection styles the family uses), and status (muted vs inverted prominence tier). Judge the mechanism and the token role; use the reference image to recognize the pattern, and `getComputedStyle` to confirm the composite actually resolved from the right token.
 >
 > Emit this table alongside the contact sheet — one row per captured state:
@@ -501,7 +503,7 @@ From [[Design Conventions]]. That page marks each convention 🟢 objective (aud
 > |---|---|
 > | Hovered — Overlay style | an **alpha** tint over the component's own base, not an opaque fill |
 > | Hovered / Focused — Ring style (fields) | an inset ring, not elevation |
-> | Pressed | `scale(0.98)` **and** the pressed overlay — not a color swap |
+> | Pressed | the pressed overlay, not a color swap. **`scale(0.98)` is the *button* treatment** — a self-contained control that depresses. Do not require it of other archetypes: a nav row, list item, table row or menu item takes the overlay alone, and shrinking a full-width row on press is wrong, not missing. Match the archetype, then the representation. |
 > | Focused — Outline style | an offset outline, visible in every theme |
 > | Selected (any of the five styles) | the matching ARIA state (`aria-checked` / `-selected` / `-current` / `-pressed`) backs the visual |
 > | Dragging — Ghost preview | 50% opacity only while actively dragging; **no** raised-card shadow |
