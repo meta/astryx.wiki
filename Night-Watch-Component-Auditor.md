@@ -7,9 +7,9 @@
 **Source of truth documents:**
 - [[API Conventions]] — API rules (naming, structure, composition, a11y, exports)
 - [[Theming Infrastructure]] — Theming rules (tokens, themeProps, variant maps, sub-element targeting)
-- [[Design Conventions]] — Visual/interaction rules. Audit only the **objectively checkable** conventions (the 🟢 rows in its "Making Conventions Evaluatable" table); leave subjective visual judgment to [[Component Hardening Protocol|Hardening]] Layer 3.
+- [[Design Conventions]] — Visual/interaction rules. Audit only the **objectively checkable** conventions (the 🟢 rows in its "What's checkable, and where it's checked" table); leave subjective visual judgment to [[Component Hardening Protocol|Hardening]] Layer 3.
 
-> ⚠️ **Keep in sync.** When updating conventions in those pages, update the corresponding check in this auditor. When the auditor finds a pattern not covered by those pages, add it there first, then update the check here.
+> ⚠️ **Keep in sync.** The checks live in the [[Component Audit Rubric]], not here. When a convention changes on one of those pages, update the rubric check that cites it. When a pass finds a pattern no page covers, add it to the owning page first, then give the rubric a check for it.
 
 ---
 
@@ -27,7 +27,7 @@ One component done properly, rather than five skimmed. A pass that only runs the
 
 The checks themselves are **not restated here.** The rubric is the single source for what is checked, how it is verified, and how it is scored. This page owns only the nightly mechanics: how the component is chosen, how fixes are made and proven, and how the result is recorded.
 
-**The [Component Scores ledger] is the only record of progress.** There is no separate state file, no queue kept on the side, no list of completed components. What has been audited, when, under which rubric version, and what is still open — all of it lives in the ledger, and the ledger is what the next night reads. If it is not in the ledger, it did not happen.
+**The score ledger — `component-scores.json` in this wiki — is the only record of progress.** There is no separate state file, no queue kept on the side, no list of completed components. What has been audited, when, under which rubric version, and what is still open — all of it lives in the ledger, and the ledger is what the next night reads. If it is not in the ledger, it did not happen.
 
 ---
 
@@ -35,13 +35,9 @@ The checks themselves are **not restated here.** The rubric is the single source
 
 ### 1. Pick the component
 
-Ask the ledger:
+Read the ledger — `component-scores.json` in this wiki — and pick against the live roster of components in `packages/core/src` and `packages/lab/src`. The order is **never-audited first**, then oldest-audited, then lowest-scoring, so coverage grows before anything gets re-audited and the weakest components come back around soonest. Take the first one.
 
-```bash
-node scripts/score-ledger.mjs --queue --limit 1
-```
-
-It orders **never-audited first**, then oldest-audited, then lowest-scoring — so coverage grows before anything gets re-audited, and the weakest components come back around soonest. Take the one it names.
+(There is no queue tool: a `score-ledger` script is planned but is not on `main`, so this is a read of the JSON.)
 
 Already audited today? The ledger's `lastAudited` says so. Stop; do not run twice.
 
@@ -72,17 +68,16 @@ If a finding is real but you cannot fix it safely, that is fine. Leave it in the
 Record the **post-fix** score, per [Recording an audit](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#recording-an-audit):
 
 ```bash
-<your scorecard> | node scripts/score-ledger.mjs --record <Component> \
-  --from - \
-  --ledger /tmp/astryx-wiki/component-scores.json \
-  --push
+git clone https://github.com/facebook/astryx.wiki.git /tmp/astryx-wiki
+# edit /tmp/astryx-wiki/component-scores.json — add or replace this component's entry
+cd /tmp/astryx-wiki && git pull --rebase && git commit -am "Ledger: <Component> …" && git push
 ```
 
-Pipe the scorecard straight in — **do not leave JSON files lying around.** The ledger is the only stored form; a scorecard on disk is a second copy that will be stale within the hour.
+Write the scorecard straight into the JSON — **do not leave scorecard files lying around.** The ledger is the only stored form; a scorecard on disk is a second copy that will be stale within the hour.
 
 Only record what you actually measured. A section you could not verify is `not_measured` — never a guess, never a zero. Note the before score in the PR so the improvement is legible, but the ledger holds the current truth, which is the score after your fixes.
 
-**Do not file issues.** Findings you did not fix live in the ledger row against the component, where the next audit and the scores page will both find them. A finding does not need a ticket to be tracked, and a nightly pass that files a dozen issues a week buries the ones that matter. The only exception is a **system-level problem** — something affecting many components that no single component's PR can fix. That gets one issue, and every affected ledger row links it.
+**Do not file issues.** Findings you did not fix live in the ledger row against the component, where the next audit will find them. A finding does not need a ticket to be tracked, and a nightly pass that files a dozen issues a week buries the ones that matter. The only exception is a **system-level problem** — something affecting many components that no single component's PR can fix. That gets one issue, and every affected ledger row links it.
 
 ### 6. Open the PR, and drive it green
 
