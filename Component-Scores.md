@@ -9,7 +9,7 @@
 
 **This page is generated. Do not hand-edit it.** Scores live in `component-scores.json` in this wiki; the component list is read from `packages/core/src` and `packages/lab/src`. An audit writes both with `node scripts/score-ledger.mjs --record <Component> --from <scorecard.json>`.
 
-_Generated 2026-08-10 · ledger v1 · current rubric **v1.2** · roster read from the packages at generation time._
+_Generated 2026-08-11 · ledger v1 · current rubric **v1.2** · roster read from the packages at generation time._
 
 ## Summary
 
