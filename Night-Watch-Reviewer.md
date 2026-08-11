@@ -28,7 +28,7 @@ Scores are context, not a gate: the component's entry in the score ledger (`comp
 
 ---
 
-## Hourly Checklist
+## Nightly Checklist
 
 ### 1. Find PRs Ready for Review
 
