@@ -95,8 +95,8 @@ Include:
 
 Two gates:
 
-1. **[[Wiki adherence|API Conventions]]** — prop naming, event patterns, token usage, composition model
-2. **[[Vibe testing|API Arbitration]]** — does the API produce good LLM output? Is it discoverable? Does the model reach for the right component?
+1. **[[API Conventions|Wiki adherence]]** — prop naming, event patterns, token usage, composition model
+2. **[[API Arbitration|Vibe testing]]** — does the API produce good LLM output? Is it discoverable? Does the model reach for the right component?
 
 Both must pass. The design brief we issue reflects both.
 
