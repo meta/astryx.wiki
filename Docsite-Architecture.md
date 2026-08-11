@@ -15,7 +15,7 @@ The Astryx docsite lives at [astryx.atmeta.com](https://astryx.atmeta.com/) (the
 | Reference docs source | `packages/cli/docs/<topic>.doc.mjs` |
 | Example blocks source | `packages/cli/assets/templates/blocks/components/<Name>/` |
 | Page templates source | `packages/cli/templates/pages/<slug>/` |
-| Doc type definitions | `packages/core/src/docs-types.ts` |
+| Doc type definitions | `@astryxdesign/cli/authoring` (`packages/cli/authoring/`) |
 | Shell / sidebar nav | `apps/docsite/src/components/DocsShell.tsx` |
 | Deployment | Vercel (auto-deploy on push to `main`) |
 
@@ -286,7 +286,7 @@ To add a new doc topic category (beyond `guide` and `foundations`):
 ### Adding a new component doc
 
 1. Create `packages/core/src/<ComponentDir>/<Name>.doc.mjs`
-2. Export a `docs` object typed as `ComponentDoc` (see `packages/core/src/docs-types.ts`)
+2. Export a `docs` object typed as `ComponentDoc` (from `@astryxdesign/cli/authoring`)
 3. Run `node apps/docsite/scripts/generate-data.mjs` to regenerate registries
 4. The component automatically appears in nav and at `/components/<Name>`
 

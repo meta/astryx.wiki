@@ -23,7 +23,7 @@ The `.doc.mjs` files are type-checked by `tsc --checkJs` in CI — structural is
 
 ## Background: The Doc Format
 
-Component docs live in typed `.doc.mjs` files. Each component directory has a `{Name}.doc.mjs` that exports a `docs` constant typed as `ComponentDoc` (defined in `packages/core/src/docs-types.ts`).
+Component docs live in typed `.doc.mjs` files. Each component directory has a `{Name}.doc.mjs` that exports a `docs` constant typed as `ComponentDoc` (exported from `@astryxdesign/cli/authoring`).
 
 The CLI imports these directly with `import()` — no markdown parsing. Type checking runs via `tsc --checkJs` in CI (`pnpm --filter @astryxdesign/core typecheck:docs`), so structural validity is already enforced before merge.
 
@@ -367,7 +367,7 @@ if all(source_map.get(cn, set()) == doc_map.get(cn, set()) for cn in source_map)
 
 #### 5b. CSS Property Documentation
 
-Components that expose public CSS custom properties for theme overrides must document them in their `.doc.mjs` `theming.cssProperties` array. This field was added in PR #850 — see `CSSPropertyDoc` in `docs-types.ts`.
+Components that expose public CSS custom properties for theme overrides must document them in their `.doc.mjs` `theming.cssProperties` array. This field was added in PR #850 — see `CSSPropertyDoc` in `@astryxdesign/cli/authoring`.
 
 **Format:**
 ```javascript
@@ -395,7 +395,7 @@ theming: {
 
 #### 6. Hero Showcase Completeness
 
-> **Updated (block-template model):** The old `showcase` field on component `.doc.mjs` was **removed** — it no longer exists in `ComponentDoc`. The canonical preview is now a **block template** flagged `isShowcase: true` in its `.doc.mjs` (`BlockTemplateDoc.isShowcase`, see `docs-types.ts`). Do NOT check for a `showcase` field on component docs — that produces ~107 false positives. Check that each component's block-template directory has exactly one hero block instead.
+> **Updated (block-template model):** The old `showcase` field on component `.doc.mjs` was **removed** — it no longer exists in `ComponentDoc`. The canonical preview is now a **block template** flagged `isShowcase: true` in its `.doc.mjs` (`BlockTemplateDoc.isShowcase`, see `@astryxdesign/cli/authoring`). Do NOT check for a `showcase` field on component docs — that produces ~107 false positives. Check that each component's block-template directory has exactly one hero block instead.
 
 Every component should have exactly one canonical hero block: a `.doc.mjs` under `packages/cli/assets/templates/blocks/components/<Component>/` with `isShowcase: true`.
 
@@ -567,7 +567,7 @@ for f in sorted(glob.glob(f'{src}/*/*.doc.mjs')):
 ```
 
 **Reference:**
-- Type definitions: `packages/core/src/docs-types.ts` (ElementDescriptor, PlaygroundConfig, PropDoc.slotElements)
+- Type definitions: `@astryxdesign/cli/authoring` (ElementDescriptor, PlaygroundConfig, PropDoc.slotElements)
 - Issue tracking remaining work: #2008
 - Existing examples: Button.doc.mjs, Card.doc.mjs, Badge.doc.mjs, EmptyState.doc.mjs
 
@@ -642,30 +642,19 @@ for f in sorted(glob.glob('packages/core/src/*/*.doc.mjs')):
 
 #### 12. Import Path Consistency
 
-Watch for wrong relative import paths in `.doc.mjs` files. Page templates and blocks have different depths:
+Every `.doc.mjs` types itself from the package, not from a relative path: `import('@astryxdesign/cli/authoring')`. The old `core/src/docs-types` path no longer exists, and depth-specific `../../../..` chains are gone with it — a relative import is now the defect, whatever its depth.
 
-- **Page templates:** `../../../../core/src/docs-types`
-- **Block templates:** `../../../../../core/src/docs-types`
-
-Flag any that use incorrect relative paths:
+Flag any doc file that types itself some other way:
 
 ```bash
 python3 -c "
-import glob, re
+import glob
 
-# Check page template imports
-for f in sorted(glob.glob('packages/cli/assets/templates/pages/*/template.doc.mjs')):
+for f in sorted(glob.glob('packages/**/*.doc.mjs', recursive=True) +
+                glob.glob('apps/**/*.doc.mjs', recursive=True)):
     with open(f) as fh: content = fh.read()
-    if 'docs-types' in content:
-        if '../../../../core/src/docs-types' not in content:
-            print(f'WRONG import path in page template: {f}')
-
-# Check block template imports
-for f in sorted(glob.glob('packages/cli/assets/templates/blocks/**/*.doc.mjs', recursive=True)):
-    with open(f) as fh: content = fh.read()
-    if 'docs-types' in content:
-        if '../../../../../core/src/docs-types' not in content:
-            print(f'WRONG import path in block template: {f}')
+    if 'docs-types' in content or \"import('../\" in content:
+        print(f'STALE doc type import: {f}')
 "
 ```
 
