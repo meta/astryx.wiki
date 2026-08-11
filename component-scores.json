@@ -637,22 +637,22 @@
           {
             "id": "P14",
             "summary": "Stepper uses Children.count(children) (banned child introspection); a Fragment around the steps collapses the count to 1 and breaks the on-track last-connector logic.",
-            "issue": null
+            "issue": 4897
           },
           {
             "id": "D12",
             "summary": "Clickable-step background-color transition (buttonReset/otInteractive) omits prefers-reduced-motion, so it never collapses to 0s.",
-            "issue": null
+            "issue": 4898
           },
           {
             "id": "V6",
             "summary": "No keyboard-interaction test (Enter/Space/Tab) on the clickable <button> steps; only user.click() is exercised.",
-            "issue": null
+            "issue": 4899
           },
           {
             "id": "X6",
             "summary": "No block directory (templates/blocks/components/Stepper/): no canonical hero showcase (X6) and no example blocks (X7).",
-            "issue": null
+            "issue": 4900
           }
         ]
       },
