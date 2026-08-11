@@ -16,7 +16,7 @@ This page is a checklist for judging the quality of an Astryx component, and a w
 
 **How the score works, in one paragraph.** Each section is scored out of 5 against written descriptions of what 5, 3 and 1 look like, then weighted into a total out of 100 and a letter A–F. Findings are **blocking** (ship this and something is broken), **should-fix** (real debt, shippable with a reason), or **nit**. Any open blocking finding caps the grade at C, however good the rest is. The number measures *distance from the bar*, not craft — so always read the blocking count next to it, and say what fixing them would get you. Details in [Scoring](#scoring).
 
-**Where scores live.** On the Component Scores page in the sandbox, which reads a ledger in this wiki. Recording your result is part of doing an audit — see [Recording an audit](#recording-an-audit). No pull request is gated on a score.
+**Where scores live.** In `component-scores.json` in this wiki — the ledger is a file you edit and push, not a service. Recording your result is part of doing an audit — see [Recording an audit](#recording-an-audit). No pull request is gated on a score.
 
 ---
 
@@ -742,23 +742,19 @@ Within a promotion PR: **highlight when evidence is missing, don't block on it.*
 
 ## The scorecard
 
-Every graded run emits this. Paste it into the audit issue or the PR comment — **and record it in the ledger** ([what it looks like](https://facebook.github.io/astryx/sandbox/pages/component-scores/)).
+Every graded run emits this. Paste it into the audit issue or the PR comment — **and record it in the ledger** (`component-scores.json` in this wiki).
 
 > ### Recording the result is part of the audit
 >
-> An audit that isn't recorded didn't happen. Every graded run — nightly, promotion, or on-demand — **writes its scorecard to the ledger**. The ledger is `component-scores.json` in this wiki, so recording is a wiki push: no repo PR, no review latency. Its one rendered view is the [Component Scores page in the sandbox](https://facebook.github.io/astryx/sandbox/pages/component-scores/), which fetches that file at runtime — there is no generated table to regenerate, and therefore none to go stale.
+> An audit that isn't recorded didn't happen. Every graded run — nightly, promotion, or on-demand — **writes its scorecard to the ledger**. The ledger is `component-scores.json` in this wiki, so recording is a wiki push: no repo PR, no review latency. It is the only stored form — there is no generated table to regenerate, and therefore none to go stale.
 >
-> ```bash
-> <your scorecard> | node scripts/score-ledger.mjs --record <Component> --from - --push
-> ```
->
-> Full procedure in [Recording an audit](#recording-an-audit) below.
+> You record by editing that file: clone the wiki, add or replace the component's entry, pull, commit, push. Full procedure in [Recording an audit](#recording-an-audit) below.
 >
 > **What to record:** the overall score and grade; every section score with its state (`scored` / `limited` / `not_measured` / `na`); the open BLOCK list as rule id + one line; `distinct_defects` / `fixes` / `nits`; `lastAudited`; the `commit` audited; the `mode`; and the **`rubricVersion` you graded under** (see the version block at the top of this page).
 >
 > **Every BLOCK gets an issue, and the row links it.** File one issue per open BLOCK (title `[audit] <Component>: <one-line finding>`, label `hardening`), and store its number on the BLOCK entry in the ledger so the table links straight to it. FIXes and NITs stay in the ledger row only — issues are for what blocks. Cross-cutting or system-level findings get their own issue and every affected row links it rather than duplicating it.
 >
-> **Each issue must carry its context**, because whoever picks it up will not have the audit in front of them: a link back to the component's row on the [Component Scores page](https://facebook.github.io/astryx/sandbox/pages/component-scores/), a link to this rubric with **the rule id and section** the finding violates, the rubric version it was graded under, the evidence (file:line, and the screenshot for a visual finding), and the concrete fix. An issue that just says "Button hover is broken" is not actionable.
+> **Each issue must carry its context**, because whoever picks it up will not have the audit in front of them: the component's ledger entry — name, package and recorded score, so the row can be found — a link to this rubric with **the rule id and section** the finding violates, the rubric version it was graded under, the evidence (file:line, and the screenshot for a visual finding), and the concrete fix. An issue that just says "Button hover is broken" is not actionable.
 >
 > **Closing the loop.** A PR resolving an audit issue must: (1) **re-run the audit** for that component afterwards — a full grading, not just the diff; (2) **update the PR description with the visual results** — before/after screenshots of the affected states, which is also what §5b needs; (3) **update the ledger** with the new score, closing out the resolved BLOCK; and (4) close the issue by linking that PR. The score must move — a resolved BLOCK that leaves the recorded score unchanged means either the fix or the audit is wrong. See [[Night Watch Component Auditor]] Step 4b for the write path.
 >
@@ -853,45 +849,48 @@ Where the data lives, and how to write to it.
 
 **Storage.** `component-scores.json` in the **wiki repo** (`github.com/facebook/astryx.wiki.git`). It holds *audited components only* — there is no row for an unaudited one, and no placeholder list to maintain.
 
-**Viewing.** The **Component Scores page in the sandbox** is the only rendered view. It derives the component roster live from `packages/core/src` and `packages/lab/src`, joins it against the ledger, and shows **TBD** for anything unaudited — so a newly added component appears by itself. It fetches the JSON at runtime, so a score recorded minutes ago shows without a rebuild. There is deliberately **no generated wiki table**: a second stored copy is a second thing to drift.
+**Viewing.** Read the JSON. There is deliberately **no generated wiki table**: a second stored copy is a second thing to drift. A rendered view — a Component Scores page in the sandbox app that joins the ledger against the live component roster from `packages/core/src` and `packages/lab/src` and shows **TBD** for anything unaudited — is **planned, not built**. It is not on `main` and its URL does not resolve, so do not link it from an issue or a PR; name the component and its recorded score instead.
 
 **Who writes.** Whoever ran the audit — the nightly auditor, or a human or agent running an on-demand pass. CI never writes it: most of this rubric needs judgment, so a workflow cannot produce a score. Only maintainers can push the wiki, which is the point — the ledger's integrity depends on the *audit* being honest, not on restricting who may read it.
 
 ### The write path
 
+**The ledger is hand-edited.** There is no `score-ledger` tool on `main`; every rule below is yours to apply, not a program's to enforce.
+
 ```bash
 # 1. Get the ledger (once; reuse the clone afterwards)
 git clone https://github.com/facebook/astryx.wiki.git /tmp/astryx-wiki
 
-# 2. Record the scorecard, and push it
-<your scorecard> | node scripts/score-ledger.mjs --record <Component> \
-  --from - \
-  --ledger /tmp/astryx-wiki/component-scores.json \
-  --push
+# 2. Edit component-scores.json: add your entry, or replace the component's
+#    existing one. Key it `package/Component` and match the shape of the
+#    entries already in the file.
+
+# 3. Pull first — other auditors push here too — then commit and push
+cd /tmp/astryx-wiki && git pull --rebase
+git commit -am "Ledger: <Component> <score>/<grade>, mode <N|P|O|R>, rubric v1.2"
+git push
 ```
 
-Pipe the scorecard in rather than writing it to disk: the ledger is the only stored form, and a scorecard file is a second copy that goes stale. `--push` commits and pushes the wiki for you, rebasing first so concurrent auditors don't collide. Without it, the file is written locally and you commit and push the wiki yourself. `--from -` reads the scorecard from stdin. `--dry-run` prints the diff and the commit message without writing anything — use it the first few times.
+Write the scorecard straight into the JSON rather than keeping a scorecard file beside it: the ledger is the only stored form, and a second copy goes stale.
 
 ### What a scorecard contains
 
 The [scorecard](#the-scorecard) format, as JSON: the overall `score` and `grade`; every **section** with its score and state (`scored` / `limited` / `not_measured` / `na`); the open **BLOCK list** as `{id, summary, issue}`; `distinct_defects`, `fixes`, `nits`; `lastAudited`; the `commit` audited; the `mode`; and the **`rubricVersion`** you graded under (from the version block at the top of this page).
 
-### Rules the tool enforces, and why
+### Rules that hold on every write
 
-- **A decrease or a new BLOCK is refused** unless you pass `--allow-regression "<why>"`, and the reason goes into the commit message. The ledger is a ratchet; lowering a score should be a deliberate, explained act.
+These are requirements on the audit, not features of a tool. They apply exactly the same by hand.
+
+- **A decrease or a new BLOCK must be deliberate and explained** — put the reason in the commit message. The ledger is a ratchet; lowering a score is never a silent edit.
 - **Only record what you measured.** An unverified section is `not_measured` — never a guess, never a zero. A nightly pass captures no screenshots, so `design_rendered` is always `not_measured` there.
-- **Every BLOCK wants an issue number.** `--file-issues` creates them (idempotently) from the scorecard and writes the numbers back, so the sandbox page can link each one.
+- **Every BLOCK wants an issue number.** File the issue, then put its number on the BLOCK entry, so the finding and the row point at each other.
 - **Entries are keyed `package/Component`** — `Chat` exists in both `core` and `lab`, and they are different components.
 
 ### Checking and querying
 
-```bash
-node scripts/score-ledger.mjs --stats                  # coverage, grade distribution, open BLOCKs
-node scripts/score-ledger.mjs --queue --limit 5        # the nightly work order
-node scripts/score-ledger.mjs --check --analysis a.json # what a PR's touched components score today
-```
+By hand, from the JSON: coverage and grade distribution, the open BLOCK list, and the nightly work order (unaudited first, then oldest-audited, then lowest-scoring).
 
-**Nothing in CI reads the ledger.** `--check` is a command-line convenience — run it while reviewing to see where the touched components stand. It is not wired into any workflow while the rubric is still being calibrated, and **no PR is gated on a score**. If it is wired up later it will be a standing report, not a gate: a wiki-hosted ledger has no head-versus-base delta to ratchet, a component with no audit is judged on its merits, and an unreachable ledger would never block.
+**Nothing in CI reads the ledger, and no PR is gated on a score.** If a checker is ever wired up it will be a standing report, not a gate: a wiki-hosted ledger has no head-versus-base delta to ratchet, a component with no audit is judged on its merits, and an unreachable ledger would never block.
 
 ---
 
@@ -924,3 +923,4 @@ Checks that are written but not yet live. Flip them when the trigger lands; unti
 | D7 / D8 — token-layer contrast | not scored against components (`known systemic — #4652`) | #4652 closes, or a semantic-pair contrast gate lands in `theme/contrast.ts` |
 | A10 / R1 — target size, 320px reflow | `semi` / `manual` | a Playwright pass measuring interactive bounding boxes at 320px and under `pointer: coarse` is added to the `rtl-audit` harness |
 | T14 — style-only wrapper | review-owned (rule is `warn` in both tiers, `off` in test files) | the ~25 in-flight core migrations land and the rule flips to `error` |
+| A `score-ledger` tool, and a rendered Component Scores page | neither exists on `main` — the ledger is hand-edited and read as JSON | the script and the sandbox page ship |
