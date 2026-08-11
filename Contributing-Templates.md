@@ -461,11 +461,15 @@ npx astryx component Button
 
 ## How to Use Images in Templates
 
-All templates that need images must use the images in Asset Manager. No exceptions.
+Templates that need images use the **checked-in demo assets** under `apps/docsite/public/template-assets/`, referenced by a root-relative path.
 
-- ✅ Use CDN URLs from the `astryx` asset set
-- ❌ Do NOT check image files into the codebase
-- ❌ Do NOT link to external URLs
+- ✅ Reference `/template-assets/<name>.png` — 101 assets ship in the repo today
+- ❌ Do NOT link to external URLs (unsplash, placehold.co, picsum, …)
+- ❌ Do NOT paste a signed CDN URL (`https://scontent.xx.fbcdn.net/…?oh=…&oe=…`) — those carry time-limited tokens and expire within days
+
+**Why checked-in, not a CDN.** A template's images have to survive being scaffolded into someone else's project, offline, on a fork, with no network. The CLI handles that: `stripTemplateAssetRefs` (`packages/cli/foundation/discovery/template-adapter.mjs`) rewrites every `/template-assets/…` reference to a self-contained placeholder data URI when a template is scaffolded, so the page renders with zero setup and the builder drops in their own images. That rewrite keys on the root-relative path — **a CDN URL would slip straight through it** and leave the scaffolded project pointing at an asset it does not own.
+
+Naming follows `{style}-{category}-{orientation}-{number}`, e.g. `/template-assets/light-home-square-1.png`.
 
 ### What's available
 
@@ -483,45 +487,27 @@ Some assets have unique names outside this pattern (e.g., `building`, theme-exam
 
 ### How to find and use an image
 
-Follow these steps whether you're adding images to a new template or replacing local paths in an existing one.
+**Step 1: Find the asset.** Browse `apps/docsite/public/template-assets/` in the repo, or the [Template Assets](Template-Assets) page for a categorized list with previews.
 
-**Step 1: Find the asset name.**
-
-- See the **[Template Assets](Template-Assets)** page for the full, categorized list of every image and video in the set, with direct preview links.
-- Or browse individual images by URL: `https://lookaside.facebook.com/assets/astryx/{IMAGE_NAME}.png`.
-- **Replacing a local path?** The local filename usually matches the asset name (e.g., `/templates/light-working-vertical-1.png` → `light-working-vertical-1`). If it doesn't match (e.g., `login-sso-bg.jpg`), view the local image and browse the set to find the equivalent.
-
-**Step 2: Get the image URL.**
-
-Use the **permanent lookaside URL** — it never expires and requires no authentication:
-
-```
-https://lookaside.facebook.com/assets/{set}/{asset}.{ext}
+```bash
+ls apps/docsite/public/template-assets/ | grep light-working
 ```
 
-For `astryx` images, the extension is `.png`. Examples:
-
-```
-https://lookaside.facebook.com/assets/astryx/light-working-vertical-1.png
-https://lookaside.facebook.com/assets/astryx/colorful-product-3.png
-```
-
-> **⚠️ Do NOT use signed CDN URLs** (the `https://scontent.xx.fbcdn.net/...?oh=...&oe=...` form that some tooling emits). Those contain time-limited tokens that expire after a few days. The lookaside URLs above are permanent.
-
-**Step 3: Add it to your template with a comment.**
-
-Always add a comment with the astryx asset name above the URL so the next person knows which image it is:
+**Step 2: Reference it root-relative.** The path is `/template-assets/` plus the filename — no host, no origin:
 
 ```tsx
-// light-working-vertical-1 from astryx asset set
-const COVER_IMAGE_URL =
-  'https://lookaside.facebook.com/assets/astryx/light-working-vertical-1.jpg';
+<img src="/template-assets/light-working-vertical-1.png" alt="…" />
 ```
 
-**Step 4: Verify the image is correct.**
+`@2x` variants exist for some assets (`DATA-Ami-Pena@2x.png`). If the image you need is not in the set, add the file under `apps/docsite/public/template-assets/` in the same PR, following the `{style}-{category}-{orientation}-{number}` naming.
 
-- **Humans** — open the lookaside URL in a browser and compare it to the original.
-- **AI agents** — download the image and check dimensions (`curl -sI <url>` for content-type/size) to confirm it matches what the template needs (e.g., a vertical photo for a side panel, a horizontal photo for a background).
+**Step 3: Verify it renders.** Run the sandbox or docsite and look at the template — a path typo produces a broken image, not a build error.
+
+```bash
+pnpm -F @astryxdesign/sandbox dev
+```
+
+Check the scaffolded form too, since that is what a consumer gets: `stripTemplateAssetRefs` swaps every `/template-assets/…` reference for a placeholder data URI, so the template must still read sensibly with placeholder images in place of yours.
 
 ---
 
@@ -580,14 +566,14 @@ Use this to judge "necessary" vs "unnecessary":
 | `<textarea>` | `TextArea` |
 | `<select>` | `Selector` |
 | `<table>`, `<tr>`, `<td>` | `Table` (data-driven API) |
-| `<img>` | Acceptable IF using astryx CDN URLs |
+| `<img>` | Acceptable IF `src` is a `/template-assets/…` path |
 | `<form>` | `FormLayout` |
 | `<hr>` | `Divider` |
 | `<dialog>` | `Dialog` |
 | `<details>`, `<summary>` | `Collapsible` |
 
 **Necessary exceptions** (don't penalize):
-- `<img>` with astryx CDN src (Astryx doesn't have a general Image component)
+- `<img>` with a `/template-assets/…` src (Astryx doesn't have a general Image component)
 - `<form>` wrapping `FormLayout` for native submission semantics
 - `<input type="hidden">` for form state
 
@@ -704,14 +690,15 @@ Read the `.doc.mjs` file and check for required fields.
 
 Search the .tsx for image URLs or `<img>` tags.
 
-- **Correct**: CDN URLs from `astryx` asset set (`https://scontent.xx.fbcdn.net/...`). Names follow `{style}-{category}-{orientation}-{number}`.
-- **Incorrect**: External URLs (unsplash, placehold.co, picsum, placeholder.com, any non-CDN URL), checked-in image files, data URIs for real images.
+- **Correct**: root-relative `/template-assets/<name>.png` paths, resolving to a file under `apps/docsite/public/template-assets/`. Names follow `{style}-{category}-{orientation}-{number}`.
+- **Incorrect**: any absolute URL — a CDN or lookaside link bypasses `stripTemplateAssetRefs` — plus external URLs (unsplash, placehold.co, picsum), and data URIs standing in for real images.
 
 | Condition | Points |
 |-----------|--------|
-| No images needed, or all from astryx CDN | 5 |
-| Placeholder services (placehold.co, picsum, etc.) | 2 |
-| External URLs (unsplash, etc.) or checked-in files | 0 |
+| No images needed, or every `src` is a `/template-assets/…` path that exists | 5 |
+| A `/template-assets/…` path that does not resolve to a checked-in file | 2 |
+| Placeholder services (placehold.co, picsum, …) | 2 |
+| Any absolute URL — CDN, lookaside, or external | 0 |
 
 #### 7. Code Quality (10 pts)
 
