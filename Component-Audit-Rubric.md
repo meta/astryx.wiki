@@ -45,13 +45,16 @@
 >
 > `Triage: bug fix · non-breaking · low blast radius → fast path · checks: §1 A4/A5, §7 C1`
 >
-> **Depth, from the existing paths:**
+> **The bar, by what the change is.** Depth is set by the kind of change, and each kind has its own bar rather than a fraction of the same one:
 >
-> | Path | When | Rubric scope |
-> |---|---|---|
-> | **Fast** | docs/chore, or a small behaviour-only fix with a regression test, non-breaking, low blast radius | **Quick checks only** (Q1–Q3 lint/test/build, plus Q11 changeset and Q12 screenshots if either applies) **+ the triggered checks below.** Nothing else. Don't manufacture findings on a clean small PR. |
-> | **Standard** | a normal bug fix or a contained prop/behaviour change | Quick checks + triggered checks + the **owning section's** anchor read (one section, not ten). |
-> | **Deep** | new component, new API surface, breaking change, or a high-blast-radius core change | The **full rubric**, as mode O — this is the case the whole checklist exists for. A new component also runs the 27-item self-review; a promotion runs mode P. |
+> | Change | The bar |
+> |---|---|
+> | **Bug fix** | **Evidence that it was broken before and is fixed now** — a test that was red and is now green, or a before/after screenshot for a visual bug. State that evidence in the PR description. Then a **code-smell pass** (§7, plus whatever the trigger table below fires). If the evidence is real and the fix is clean, **the PR is fine — approve it.** Do not audit the component around it. |
+> | **New feature** (new prop, variant, behaviour on an existing component) | **Run every automatable check** — all `auto` and `semi` items across the rubric; they are cheap and they are the ones that catch drift. Then a judgment pass on **the audit items the change actually touches** (trigger table below). Not the whole rubric; not one section either. |
+> | **New component → `core`** | **Full audit** — every section, mode O, with visual evidence. A new component in `core` is a permanent public commitment, and this is the case the whole checklist exists for. Record the result in the ledger as the component's first score. |
+> | **New component → `lab`** | **Deliberately lax.** Run the automatable checks and the triggered items; flag the rest as *"worth an audit pass before promotion"* rather than blocking. Lab is explicitly the place where a component is allowed to be unfinished — it is canary-only and promises no stability. Blocking lab on the core bar defeats the point of having lab. The full audit is a **promotion gate** (mode P), not an entry fee. |
+>
+> **Everything that goes to `core` gets the full audit eventually** — either as a new component here, or at promotion. Lab just moves *when*.
 >
 > **Which checks, from what the diff touches.** Include a group only when its trigger fires:
 >
