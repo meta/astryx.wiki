@@ -541,7 +541,13 @@ From [[Design Conventions]]. That page marks each convention 🟢 objective (aud
 >
 > Those constraints are what keep the layout cost bounded, since you are paying it deliberately.
 >
-> **This exception does not expire.** `interpolate-size: allow-keywords` / `calc-size()` (Chromium-only today) let you animate `height: auto` directly — but `height` is *also* a layout property, so it is the same reflow with nicer syntax. No CSS feature on any roadmap makes an auto-height reveal composited. Adopt `interpolate-size` behind `@supports` if you want the simpler authoring; it does not change this ruling. Precedent: `SideNavItem`'s collapsible group.
+> **The exception is temporary, and the way out is view transitions — not a CSS property.** `interpolate-size: allow-keywords` / `calc-size()` are *not* the fix: they let you animate `height: auto` directly, but `height` is still a layout property, so it is the same reflow with nicer syntax. Adopt them behind `@supports` if you want simpler authoring; it does not change this ruling.
+>
+> The real fix is the **View Transitions API**, which snapshots the before and after states and animates the snapshots on their own layer — so the reveal is composited and the document does not re-lay-out per frame. That is a different animation model, which is why no CSS property was ever going to solve this.
+>
+> **Blocked on React.** `<ViewTransition>` is canary-only; Astryx ships against stable React, so this is not adoptable yet. **Revisit when it lands in a stable release** — at which point the disclosure exception should close and this becomes the expected pattern. Worth knowing before adopting: view transitions scale the old and new snapshots to fit, which distorts content whose aspect ratio changes, so the migration wants a look rather than a find-and-replace.
+>
+> Precedent for the exception today: `SideNavItem`'s collapsible group.
 >
 > **Everything else stays blocking, on any render path.** Animating `width`, `height`, `margin`, `padding` or `top` where a `transform` would have done the same job is jank bought for nothing — and jank on a secondary path is still jank. Unlike the DOM-shape rules, this one is about what the browser does per frame, not about which element owns the styling.
 
