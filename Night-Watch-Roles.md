@@ -128,7 +128,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 
 **Goal:** Ensure all components follow theming, API, accessibility, and export conventions.
 
-**Scope:** run [[Component Audit Rubric]] as [the nightly pass](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#the-nightly-pass) — its `auto` and `semi` items across §1 accessibility, §2 theming and tokens, §3 public API contract, §5a objective design conventions, and the automated rows of §6 and §8. Fix findings via PRs; `manual` items and all of §5b go to the PR's **Needs Review** section rather than being scored.
+**Scope:** each night, take **one** component from the [[Component Audit Rubric#recording-an-audit|scores ledger]] queue, run a **full** audit of it (screenshots included), fix what has a clear right answer, **re-audit to prove the fixes worked**, and record the post-fix score. Findings it does not fix stay in the ledger row — it files no issues. The ledger is its only record of progress.
 
 **Does NOT do:**
 - Subjective design decisions

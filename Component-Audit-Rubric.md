@@ -152,9 +152,13 @@ Lab itself is deliberately loose — it is canary-only and promises no stability
 
 ## The nightly pass
 
-An automated audit works through the components a few at a time, oldest and unaudited first. It runs **only the checks that can be settled mechanically** — a rule, a test, or a script that produces an answer. Anything needing judgement is reported for a human, never failed by the machine.
+An automated audit takes **one component a night** and gives it the full treatment: a complete grading, screenshots included, then fixes for everything with a clear right answer, then **a second audit to prove the fixes worked**. One component done properly beats five skimmed — the cheap mechanical checks find what a linter would have found, and the expensive half is where the real defects live.
 
-It captures no screenshots, so the rendered-design half is always `not measured` on a nightly run, and it does not produce a letter grade from an automated pass alone. It records what it found, files an issue per blocking finding, and puts its fixes up as a pull request.
+It picks its component from the ledger — never-audited first, then oldest-audited, then lowest-scoring — so coverage grows before anything is re-audited. It records the **post-fix** score, and the before/after pair goes in the pull request.
+
+Anything needing a decision rather than a correction — a naming dispute, a new prop, a visual judgement call — it does not touch; those go to the PR's **Needs Review** section. Findings it could not fix stay in the ledger row against the component. **It files no issues**, except for a genuinely system-level problem that no single component's PR could fix.
+
+The ledger is its only record of progress: what has been audited, when, under which version, and what is still open. Full mechanics in [[Night Watch Component Auditor]].
 
 ---
 
@@ -745,7 +749,7 @@ Every graded run emits this. Paste it into the audit issue or the PR comment —
 > An audit that isn't recorded didn't happen. Every graded run — nightly, promotion, or on-demand — **writes its scorecard to the ledger**. The ledger is `component-scores.json` in this wiki, so recording is a wiki push: no repo PR, no review latency. Its one rendered view is the [Component Scores page in the sandbox](https://facebook.github.io/astryx/sandbox/pages/component-scores/), which fetches that file at runtime — there is no generated table to regenerate, and therefore none to go stale.
 >
 > ```bash
-> node scripts/score-ledger.mjs --record <Component> --from <scorecard.json> --push
+> <your scorecard> | node scripts/score-ledger.mjs --record <Component> --from - --push
 > ```
 >
 > Full procedure in [Recording an audit](#recording-an-audit) below.
@@ -808,7 +812,7 @@ Top 3 things to fix:
 |---|---|---|---|---|
 | Quick checks (Q1–Q12) | Q1–Q3 on the audit PR | all + full 27-item self-review | Q1–Q3 | **all — entry gate; a red one stops the review** |
 | Items run | `auto` + `semi` only | all | all | all, scoped to the diff |
-| **Visual evidence (§5b)** | none — §5a only; §5b `not measured` | **required** — every applicable state × light, dark, ≥1 custom theme, + 320 px and coarse pointer. **A promotion cannot pass without it.** | **required**; if skipped, §5b is `not measured` and the headline says so | **required for any visual change**: before/after pairs. Without them §5b caps at 3/5 |
+| **Visual evidence (§5b)** | **required** — the nightly pass captures screenshots and re-captures them after its fixes | **required** — every applicable state × light, dark, ≥1 custom theme, + 320 px and coarse pointer. **A promotion cannot pass without it.** | **required**; if skipped, §5b is `not measured` and the headline says so | **required for any visual change**: before/after pairs. Without them §5b caps at 3/5 |
 | Output | objective subscore + batched fix PR | full grade + go/no-go + contact sheet | full grade + scorecard + contact sheet | signal + delta grade |
 | Gate | none (drift report) | 0 BLOCKs **and** ≥ B | none | any BLOCK ⇒ request changes |
 | §11 evidence | **skip** (existing core component) | full | **skip** for an existing core component; full for a promotion | L4/L14/L15 only |
@@ -860,13 +864,13 @@ Where the data lives, and how to write to it.
 git clone https://github.com/facebook/astryx.wiki.git /tmp/astryx-wiki
 
 # 2. Record the scorecard, and push it
-node scripts/score-ledger.mjs --record <Component> \
-  --from <scorecard.json> \
+<your scorecard> | node scripts/score-ledger.mjs --record <Component> \
+  --from - \
   --ledger /tmp/astryx-wiki/component-scores.json \
   --push
 ```
 
-`--push` commits and pushes the wiki for you, rebasing first so concurrent auditors don't collide. Without it, the file is written locally and you commit and push the wiki yourself. `--from -` reads the scorecard from stdin. `--dry-run` prints the diff and the commit message without writing anything — use it the first few times.
+Pipe the scorecard in rather than writing it to disk: the ledger is the only stored form, and a scorecard file is a second copy that goes stale. `--push` commits and pushes the wiki for you, rebasing first so concurrent auditors don't collide. Without it, the file is written locally and you commit and push the wiki yourself. `--from -` reads the scorecard from stdin. `--dry-run` prints the diff and the commit message without writing anything — use it the first few times.
 
 ### What a scorecard contains
 
