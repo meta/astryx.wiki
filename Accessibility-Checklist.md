@@ -4,7 +4,9 @@ The accessibility bar for Astryx components. Every new component — and any cha
 
 This page is the canonical, editable home of the checklist so accessibility experts can refine it without a code PR. It is referenced by [`CONTRIBUTING.md`](https://github.com/facebook/astryx/blob/main/CONTRIBUTING.md#accessibility-checklist) and consumed by the [[Night Watch Component Auditor]].
 
-> ⚠️ **Keep in sync.** The checklist items map to shared primitives and CI enforcement in the repo. If you add or reword an item, check whether [[Component Audit Rubric]] §1 (which expands this checklist into graded checks) and the CONTRIBUTING pointer need a matching update.
+**This page owns *what the bar is*. [[Component Audit Rubric]] §1 owns *how each item is verified, how severe a failure is, and how it scores*** — it expands the ten items below into the graded checks A1–A19 and cites this page as their source. Change the bar here; change how it is checked there.
+
+> ⚠️ **Keep in sync.** The checklist items map to shared primitives and CI enforcement in the repo. If you add or reword an item, check whether [[Component Audit Rubric]] §1 and the CONTRIBUTING pointer need a matching update.
 
 ## Use the shared primitives
 
@@ -12,16 +14,47 @@ Compose the shared primitives — `VisuallyHidden`, `useAnnounce`, `useFocusTrap
 
 ## The checklist
 
-- [ ] **Name** — every interactive element has an accessible name, and the widget itself is labeled (visible label, `aria-label`, or `aria-labelledby`).
-- [ ] **Role** — the correct ARIA pattern from the [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/); link the pattern you implemented in the PR description.
-- [ ] **State** — every state (selected, expanded, disabled, invalid, busy, …) is exposed via ARIA, never by color or shape alone.
-- [ ] **Keyboard** — full APG keyboard support for the pattern, including RTL arrow-key flipping via the shared focus hooks (they take `isRtl`).
-- [ ] **Focus** — overlays trap focus while open and restore it on close via `useFocusTrap`; focus is never dropped to `<body>` on a state change; the focus ring is visible in every theme.
-- [ ] **Announcements** — async state changes (loading, results, errors) announce via `useAnnounce`. Never render a live region that is born with content — assistive tech only announces _changes_ to a live region, so it will be silent.
-- [ ] **Reduced motion** — entry/exit animation goes through `useEntryAnimation` or is guarded by `prefers-reduced-motion`.
-- [ ] **Forced colors** — painted state (selection fills, custom checkmarks, focus indicators) has system-color fallbacks so it survives `forced-colors: active`.
-- [ ] **i18n** — every AT-facing string (labels, announcements, hints) goes through `useTranslator()` / the i18n key system, same as visible text.
-- [ ] **Target size** — interactive targets are at least 24×24 px ([WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
+Ten items. Each has its own section below so a review or an audit can cite it precisely — the rubric's §1 rows cite them as *§Name*, *§Role*, and so on. For a promotion PR, copy all ten and tick each one in the PR body.
+
+### Name
+
+- [ ] Every interactive element has an accessible name, and the widget itself is labeled (visible label, `aria-label`, or `aria-labelledby`).
+
+### Role
+
+- [ ] The correct ARIA pattern from the [WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/patterns/) is implemented; link the pattern you implemented in the PR description.
+
+### State
+
+- [ ] Every state (selected, expanded, disabled, invalid, busy, …) is exposed via ARIA, never by color or shape alone.
+
+### Keyboard
+
+- [ ] Full APG keyboard support for the pattern, including RTL arrow-key flipping via the shared focus hooks (they take `isRtl`).
+
+### Focus
+
+- [ ] Overlays trap focus while open and restore it on close via `useFocusTrap`; focus is never dropped to `<body>` on a state change; the focus ring is visible in every theme.
+
+### Announcements
+
+- [ ] Async state changes (loading, results, errors) announce via `useAnnounce`. Never render a live region that is born with content — assistive tech only announces _changes_ to a live region, so it will be silent.
+
+### Reduced motion
+
+- [ ] Entry/exit animation goes through `useEntryAnimation` or is guarded by `prefers-reduced-motion`.
+
+### Forced colors
+
+- [ ] Painted state (selection fills, custom checkmarks, focus indicators) has system-color fallbacks so it survives `forced-colors: active`.
+
+### i18n
+
+- [ ] Every AT-facing string (labels, announcements, hints) goes through `useTranslator()` / the i18n key system, same as visible text.
+
+### Target size
+
+- [ ] Interactive targets are at least 24×24 px ([WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
 
 ## What CI enforces (and what it can't)
 
