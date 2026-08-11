@@ -813,7 +813,7 @@ node scripts/score-ledger.mjs --queue --limit 5        # the nightly work order
 node scripts/score-ledger.mjs --check --analysis a.json # what a PR's touched components score today
 ```
 
-`--check` runs in CI as a **standing report, never a gate**: a component with no audit is judged on merits, and an unreachable ledger never blocks. See [mode R](#1-the-four-modes).
+**Nothing in CI reads the ledger.** `--check` is a command-line convenience — run it while reviewing to see where the touched components stand. It is not wired into any workflow while the rubric is still being calibrated, and **no PR is gated on a score**. If it is wired up later it will be a standing report, not a gate: a wiki-hosted ledger has no head-versus-base delta to ratchet, a component with no audit is judged on its merits, and an unreachable ledger would never block.
 
 ---
 
