@@ -44,7 +44,7 @@ Astryx is a design system for building internal tools. This wiki documents archi
 ### Hardening
 
 - [[Component Audit Rubric]] — The graded checklist: eleven weighted sections, four ways to use it, and what counts as evidence. **Reviewing a PR?** Its guidance on reviewing a change sets the bar by change type — bug fix, feature, new component — and never runs the whole checklist on a diff.
-- **Component scores** — The ledger: every component's audit grade, open BLOCKs, and when it was last graded. It lives as [`component-scores.json`](https://github.com/facebook/astryx/wiki/component-scores.json) in this wiki and is the only stored form; there is deliberately no generated table. See [[Component Audit Rubric#recording-an-audit|Recording an audit]] for how to read and write it.
+- **Component scores** — The ledger: every component's audit grade, open BLOCKs, and when it was last graded. It lives as [`component-scores.json`](https://github.com/facebook/astryx/wiki/component-scores.json) in this wiki and is the only stored form; there is deliberately no generated table. See [Recording an audit](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#recording-an-audit) for how to read and write it.
 - [[Component Hardening Protocol]] — The Layer 3 human design review of a shipped component, and its form
 - [[Hardening Audit Guide]] — Design quality audit: how to review components and file issues
 - [[Bug Bash]] — Reusable quality checklist from the Feb 2026 bug bash

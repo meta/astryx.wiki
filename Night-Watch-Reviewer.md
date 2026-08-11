@@ -13,7 +13,7 @@ Review PRs for objective, easy-to-evaluate criteria only. Stick to things that c
 
 ### How much to check — set the bar by what the change is
 
-Depth comes from the **kind of change**, per [[Component Audit Rubric#reviewing-a-change|the rubric's guidance on reviewing a change]]. **Never run the full rubric on a PR** — a checklist that costs an hour on a two-line fix gets skipped, and a review listing thirty findings the author didn't cause buries the one that matters.
+Depth comes from the **kind of change**, per [the rubric's guidance on reviewing a change](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#reviewing-a-change). **Never run the full rubric on a PR** — a checklist that costs an hour on a two-line fix gets skipped, and a review listing thirty findings the author didn't cause buries the one that matters.
 
 | Change | The bar |
 |---|---|
@@ -45,7 +45,7 @@ Focus on PRs that:
 
 ### 2. Review Checklist
 
-**The checks are the rubric's, not this page's.** Work [[Component Audit Rubric#reviewing-a-change|Reviewing a change]]: its trigger table turns what the diff touches into the specific check ids to run, and each check names its verification, its severity, and the rule page behind it. Cite the id (`T1`, `A8`, `P2`) in every comment you leave, so the author can look up exactly what you applied.
+**The checks are the rubric's, not this page's.** Work [Reviewing a change](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#reviewing-a-change): its trigger table turns what the diff touches into the specific check ids to run, and each check names its verification, its severity, and the rule page behind it. Cite the id (`T1`, `A8`, `P2`) in every comment you leave, so the author can look up exactly what you applied.
 
 The things that come up most often in a lightweight pass, with the rubric row that owns each:
 

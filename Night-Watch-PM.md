@@ -117,7 +117,7 @@ cd /tmp/xds-wiki
 | **Night Watch roles linked from Roles page** | All `Night-Watch-*.md` files must be linked from [[Night Watch Roles]], NOT from Home directly | Add missing role links to Night-Watch-Roles.md. |
 | **Historical pages in archive** | Pages marked as explorations, not-implemented, or historical belong in [[Research Archive]], not Home | Move the Home link to Research-Archive.md. |
 | **Stale pages flagged** | Pages not updated in 30+ days get reviewed | If still accurate, leave. If outdated, update or flag with a note. If irrelevant, move to Research Archive. |
-| **No pipe-syntax links** | `[[display text\|slug]]` breaks — use `[[Page Name]]` only | Convert to simple `[[Page Name]]` format. |
+| **No pipe-syntax links** | `[[display text\|slug]]` does not do what it looks like: GitHub treats the text **after** the pipe as the page name, so `[[Component Audit Rubric\|the rubric]]` links to a non-existent page called "the rubric". | Use `[[Page Name]]`, or a normal markdown link to the full wiki URL when you need custom text or an anchor. |
 
 #### Link Validation Script
 
@@ -127,6 +127,7 @@ cd /tmp/xds-wiki
 for f in *.md; do
   grep -oP '\[\[([^\]]+)\]\]' "$f" | sed 's/\[\[//;s/\]\]//' | while read title; do
     [[ "$title" == \#* ]] && continue  # skip anchor links
+    [[ "$title" == *"|"* ]] && { echo "PIPE-SYNTAX (links to the wrong page): $f -> [[$title]]"; continue; }
     file=$(echo "$title" | tr ' ' '-').md
     if [ ! -f "$file" ]; then
       echo "BROKEN: $f -> [[$title]]"

@@ -295,7 +295,7 @@ This routing keeps quality work focused while ensuring feature work goes through
 
 **API changes are allowed** when internal consistency motivates them — our API contradicting itself, a family contract gap, or the API disagreeing with its own tokens. They are **not** allowed to import a feature from elsewhere or add capability; that is the spec loop.
 
-**Naming is never settled by opinion** — not by engineering, not by design. Flag it, queue a [[Vibe Tests|vibe test]], and let the results decide: a clear winner becomes a spec issue with the data behind it, an inconclusive result keeps the current name.
+**Naming is never settled by opinion** — not by engineering, not by design. Flag it, queue a [vibe test](https://github.com/facebook/astryx/wiki/Vibe-Tests), and let the results decide: a clear winner becomes a spec issue with the data behind it, an inconclusive result keeps the current name.
 
 ---
 

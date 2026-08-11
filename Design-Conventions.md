@@ -1,10 +1,10 @@
 The design-side sibling of [[API Conventions]]. Where API Conventions states what the *code* conventions are, this page states what *good design* looks like in Astryx — and **why** the defaults are what they are — so designers and engineers can build in compliance and reviewers can evaluate against a shared bar.
 
-This page is **content, not process**: it states the conventions and marks how each is verified. It gathers what already lives in the token system, component source, and review rubrics — it doesn't invent. The 🟢 checks are run by the [[Night Watch Component Auditor|Component Auditor]]; the 🟡/🔴 calls are made in [[Component Audit Rubric]] §5b. New standards enter via the [[Component Specification Protocol]]; L3 decisions roll back *up* into this page so judgments compound.
+This page is **content, not process**: it states the conventions and marks how each is verified. It gathers what already lives in the token system, component source, and review rubrics — it doesn't invent. The 🟢 checks are run by the [[Night Watch Component Auditor]]; the 🟡/🔴 calls are made in [[Component Audit Rubric]] §5b. New standards enter via the [[Component Specification Protocol]]; L3 decisions roll back *up* into this page so judgments compound.
 
 | Marker | Meaning | Verified by |
 |---|---|---|
-| 🟢 | **Objective** — clear pass/fail, no taste | [[Night Watch Component Auditor|Component Auditor]] |
+| 🟢 | **Objective** — clear pass/fail, no taste | [[Night Watch Component Auditor]] |
 | 🟡 | **Assisted** — tool flags, human confirms | Auditor → [[Component Audit Rubric]] §5b |
 | 🔴 | **Judgment** — proportion, composition, fit | [[Component Audit Rubric]] §5b |
 
@@ -317,7 +317,7 @@ States the system drives: disabling, waiting, validating, and reporting outcome.
 
 ### Agent Interaction States Visuals
 
-**Mostly undefined.** The intentions are named but the visuals aren't settled — the highest-value open design questions for an AI-native system. Propose treatments via the [[Component Specification Protocol|spec loop]]; keep new visuals close to the User / System language.
+**Mostly undefined.** The intentions are named but the visuals aren't settled — the highest-value open design questions for an AI-native system. Propose treatments via the [spec loop](https://github.com/facebook/astryx/wiki/Component-Specification-Protocol); keep new visuals close to the User / System language.
 
 | State | Visuals | Representation |
 |---|---|---|
@@ -338,7 +338,7 @@ The conventions above split by how they're verified. This page owns the *what* a
 
 | Kind | Reader | Home |
 |---|---|---|
-| 🟢 **Objective** — tokens-only, 4px grid, concentric radius, AA contrast, alpha overlays, type hierarchy/leading/size, motion safety, elevation↔z-index | Agent / linter | [[Component Audit Rubric]] §5a — check definitions, severity, and scoring; run nightly by the [[Night Watch Component Auditor|Component Auditor]] |
+| 🟢 **Objective** — tokens-only, 4px grid, concentric radius, AA contrast, alpha overlays, type hierarchy/leading/size, motion safety, elevation↔z-index | Agent / linter | [[Component Audit Rubric]] §5a — check definitions, severity, and scoring; run nightly by the [[Night Watch Component Auditor]] |
 | 🟡 **Assisted** — monotonous spacing, size/density rhythm, color-alone status | Agent flags, human confirms | [[Component Audit Rubric]] §5b — screenshot-gated; flagged by the Auditor as **Needs Review** and resolved in [[Component Audit Rubric]] §5b |
 | 🔴 **Human** — right representation for the archetype, proportion, density, composition, AI tells | Human | [[Component Audit Rubric]] §5b, judged from screenshots; [[Component Audit Rubric]] §5b |
 
@@ -348,7 +348,7 @@ The conventions above split by how they're verified. This page owns the *what* a
 
 ## Design Conventions for Templates
 
-Templates — **page templates** (full-page scaffolds) and **blocks** (drop-in patterns) — carry design responsibility beyond any single component. These consolidate the existing [[Contributing Templates]] rubric, the [[Night Watch Designer|design-judge]] axes, and [[Component Audit Rubric]] §5b — a checklist, not a new invention.
+Templates — **page templates** (full-page scaffolds) and **blocks** (drop-in patterns) — carry design responsibility beyond any single component. These consolidate the existing [[Contributing Templates]] rubric, the [design-judge](https://github.com/facebook/astryx/wiki/Night-Watch-Designer) axes, and [[Component Audit Rubric]] §5b — a checklist, not a new invention.
 
 **Component & token purity** (🟢)
 - Compose from Astryx, not raw HTML (`VStack`/`Grid`/`Card` over `<div>`, `Text`/`Heading`, `Button`, `Link`, `Table`, `FormLayout`). Necessary exceptions: `<img>` with a CDN src, `<form>` for native submit.
@@ -397,7 +397,7 @@ Themes control what things look like; core controls what things are.
 
 **Designers:** you don't write specs. Highest-value contributions: **themes** (judged against the foundations' rationale), **gap reports**, **stories**, **templates**, and **hardening review**. See [[Contributing with AI Assistants]].
 
-**Reviewers (Hardening L3):** let the [[Night Watch Component Auditor|Component Auditor]] run the 🟢 objective checks first, then judge the 🟡/🔴 calls — state representation, proportions, density, and composition. When a review resolves a new design question, **record the decision back into this page** so the conventions compound.
+**Reviewers (Hardening L3):** let the [[Night Watch Component Auditor]] run the 🟢 objective checks first, then judge the 🟡/🔴 calls — state representation, proportions, density, and composition. When a review resolves a new design question, **record the decision back into this page** so the conventions compound.
 
 ---
 
