@@ -99,21 +99,21 @@ The Astryx docsite lives at [astryx.atmeta.com](https://astryx.atmeta.com/) (the
 
 ---
 
-### 6. Craft (Template Gallery)
+### 6. Templates (Gallery)
 
-**URL:** [`/craft`](https://astryx.atmeta.com/craft)
+**URL:** `/templates`
 
 **What it shows:** Tabbed gallery of templates, themes, and component showcases with hover-overlay cards.
 
 **Data source:** `templateRegistry`, `blockRegistry` (showcases), `themeRegistry`, `packageRegistry`
 
-**Code:** `apps/docsite/src/app/craft/page.tsx`
+**Code:** `apps/docsite/src/app/(site)/templates/page.tsx`
 
 ---
 
 ### 7. Template Viewer
 
-**URL pattern:** `/craft/templates/[slug]`
+**URL pattern:** `/templates/[slug]`
 
 **What it shows:** Individual template preview (WIP — currently shows title + description).
 

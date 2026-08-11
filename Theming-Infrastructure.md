@@ -132,7 +132,7 @@ Generates `--text-*` and heading sizes using a geometric progression. Typography
 ```ts
 radius: { base: 4, multiplier: 1 }
 ```
-Generates `--radius-1` through `--radius-4`. Setting `multiplier: 0` gives a sharp/brutalist look.
+Generates `--radius-inner` through `--radius-page` as `base × step × multiplier`. `--radius-none` and `--radius-full` are fixed and never scale. Setting `multiplier: 0` gives a sharp/brutalist look.
 
 ### motion
 ```ts

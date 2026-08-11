@@ -834,7 +834,7 @@ For each schema, compare the top-level field names against the README's field ta
 
 Nested config fields are surfaced in the README with dotted names: `hooks` → `hooks.postCodemod`, `experimental` → `experimental.xle.components`. Treat those dotted names as the schema keys when comparing the `## Configuration` table. The manifest fields (`components`, `templates`, `codemods`, `issuesUrl`) map one-to-one.
 
-This is a **names-in-sync** check, not a prose check. Flag added/removed/renamed fields. Do not rewrite descriptions to taste (that is a subjective style change and out of scope per "Does NOT Do"); only add a row for a genuinely new field, or remove one for a genuinely deleted field. When the config source of truth in `packages/core/src/config.ts` (the `AstryxConfig` TypeScript interface) and the Zod schema disagree, trust the Zod schema. It is what the CLI enforces at load time. Note the interface drift in the report for human follow-up.
+This is a **names-in-sync** check, not a prose check. Flag added/removed/renamed fields. Do not rewrite descriptions to taste (that is a subjective style change and out of scope per "Does NOT Do"); only add a row for a genuinely new field, or remove one for a genuinely deleted field. When the config source of truth in `packages/cli/authoring/config/type.ts` (the `AstryxConfig` TypeScript interface) and the Zod schema disagree, trust the Zod schema. It is what the CLI enforces at load time. Note the interface drift in the report for human follow-up.
 
 **Audit script** (detection only; exits 1 on drift, 0 in sync; run from the repo root):
 
@@ -973,7 +973,7 @@ Running the invocation settles both: the alias exits 0, the prose is never execu
 
 A subject that resolves only through a legacy alias is worth a **separate, softer finding**: it works, so it is not broken, but it teaches the old name. Prefer the current one.
 
-**Never hand-write a `.d.mts`.** The declarations under `api/`, `authoring/`, and `foundation/` are generated from the `.mjs` JSDoc by `scripts/sync-api-types.mjs` (gitignored, regenerated at `prepack`, stamped `@generated`). If a type looks wrong, fix the JSDoc and run `pnpm -F @astryxdesign/cli sync:api-types` — never edit the emitted file, and never add one by hand to satisfy a missing-declaration error. The published surface is verified end to end by `.github/scripts/cli-api-types-verify.mjs`, which is the check to run when a type-level finding involves what consumers actually install.
+**Never hand-write a `.d.mts`.** The declarations under `api/`, `authoring/`, and `foundation/` are generated from the `.mjs` JSDoc by `packages/cli/scripts/sync-api-types.mjs` (the emitted declarations are gitignored, regenerated at `prepack`, stamped `@generated`). If a type looks wrong, fix the JSDoc and run `pnpm -F @astryxdesign/cli sync:api-types` — never edit the emitted file, and never add one by hand to satisfy a missing-declaration error. The published surface is verified end to end by `.github/scripts/cli-api-types-verify.mjs`, which is the check to run when a type-level finding involves what consumers actually install.
 
 **Layering is linted, not reviewed.** ESLint pins the import directions (`authoring/` imports no other layer, `foundation/` never imports `api/` or `clients/`, `api/` never imports `clients/`) and requires commands to register through `defineCommand`. A finding here is an ESLint error, not something to eyeball — if a fix seems to need an upward import, the code being imported probably belongs one layer down.
 

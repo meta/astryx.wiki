@@ -25,7 +25,7 @@ Stories are how people learn the system. Design contributors are uniquely positi
 
 Stories use existing component APIs. No package changes needed, no spec protocol required.
 
-### Sandbox Pages (`apps/sandbox/src/app/pages/`)
+### Sandbox Pages (`apps/sandbox/src/app/(sandbox)/pages/`)
 
 The sandbox is a Next.js app for testing components in realistic page layouts. It's the best place to:
 
@@ -80,7 +80,7 @@ Core components should have the least amount of visual opinion possible. Every v
 |---|---|---|
 | "This grey should be darker" | Theme — adjust the token value in `defineTheme()` | The component already references the right token; the value just needs tuning |
 | "Badge line height feels too tall" | Theme — adjust the line height token | The component should reference a token like `--leading-normal`, not a raw value. If it does, tune the token. If it doesn't, that's a core fix to *add* token adherence |
-| "Buttons should have rounder corners" | Theme — adjust `--radius-md` in `defineTheme()` | The component already says `borderRadius: --radius-md`; what that means is a theme decision |
+| "Buttons should have rounder corners" | Theme — adjust the `radius` scale in `defineTheme()` | The component already says `borderRadius: --radius-element`; what that resolves to is a theme decision |
 | "Buttons should be pill-shaped in my app" | Theme — use `components: { button: { base: { borderRadius: '999px' } } }` | Component-level visual overrides belong in the theme |
 | "Badge should use a different grey than body text" | Core — change which token the component references | Token *selection* is a structural decision — it changes the theming contract |
 | "Add a `compact` variant to Card" | Core — new variant requires a new prop | Variants are structural. The theme defines what `compact` *looks like*, but core defines that it *exists* |
@@ -328,7 +328,7 @@ If you're helping someone contribute and you have access to internal codebases f
 | What you want to do | Where it goes | Protocol needed? |
 |---|---|---|
 | Show a component in a realistic layout | `apps/storybook/stories/` | No |
-| Build a page template prototype | `apps/sandbox/src/app/pages/` | No |
+| Build a page template prototype | `apps/sandbox/src/app/(sandbox)/pages/` | No |
 | Experiment with a new component idea | `packages/lab/src/` | No — lab is a safe exploration zone |
 | Adjust a token value (color, radius, spacing) | `defineTheme()` in your app or `packages/themes/` | No |
 | Create a new theme | `defineTheme()` in your app or `packages/themes/` | No |

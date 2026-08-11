@@ -44,7 +44,7 @@ Build the component following these principles:
 - All `:hover` styles MUST use `@media (hover: hover)` guards. `:active` stays unguarded.
 - Use elevation token variables for shadows — never raw `boxShadow` strings
 - Use spacing tokens (`spacingVars`) — never raw px values
-- Interactive states use `--radius-content` for rounded corners
+- Interactive controls use the `--radius-element` role token for rounded corners — never a literal, and never a size-named radius (there is no `--radius-md`)
 - Think about the theming story for every CSS custom property
 
 ### State & Behavior

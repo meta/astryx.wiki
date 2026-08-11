@@ -45,7 +45,7 @@ For each correctness failure, classify as:
 
 **A) CLI Docs Issue** — agent used wrong import paths/prop names because the CLI gave misleading info.
 - Verify: run `npx astryx component <name>` in the project dir; would the output mislead an agent?
-- Fix: edit the CLI doc source (`packages/core/src/<Component>/<Component>.doc.mjs` or `packages/cli/src/`).
+- Fix: edit the CLI doc source (`packages/core/src/<Component>/<Component>.doc.mjs`, or the CLI's own docs under `packages/cli/api/` and `packages/cli/assets/docs/`).
 
 **B) Setup Fairness Issue** — the test environment disadvantages one target.
 - Verify: compare `internal/vibe-tests/environments/project-*/README.md` across targets.
