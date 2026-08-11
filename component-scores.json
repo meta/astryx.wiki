@@ -2,7 +2,7 @@
   "ledgerVersion": 1,
   "rubricVersion": "1.2",
   "updated": "2026-08-10",
-  "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src by the canonical predicate in scripts/score-ledger.mjs, never from a list. Written by `node scripts/score-ledger.mjs --record <Component> --from <scorecard.json>`; the Component-Scores page is generated from it. Do not hand-edit the page.",
+  "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src by the canonical predicate in scripts/score-ledger.mjs, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. Its one view is the Component Scores page in the sandbox (https://facebook.github.io/astryx/sandbox/pages/component-scores/), which fetches this file at runtime. Write it with `node scripts/score-ledger.mjs --record <Component> --from <scorecard.json> --push`, which applies the ratchet, commits and pushes. Do not hand-edit.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
     "`score` is the round-2 total under rubric **v1.1** with §5 excluded and its weight redistributed — the figure the calibration record itself publishes. It was produced from **static evidence only**: no lint, test, build, axe or RTL run.",
@@ -20,22 +20,62 @@
       "score": 74.2,
       "grade": "C",
       "sections": {
-        "a11y": {"score": null, "weight": 16, "state": "unpublished"},
-        "theming": {"score": null, "weight": 14, "state": "unpublished"},
-        "api": {"score": null, "weight": 14, "state": "unpublished"},
-        "behavior": {"score": null, "weight": 12, "state": "unpublished"},
+        "a11y": {
+          "score": null,
+          "weight": 16,
+          "state": "unpublished"
+        },
+        "theming": {
+          "score": null,
+          "weight": 14,
+          "state": "unpublished"
+        },
+        "api": {
+          "score": null,
+          "weight": 14,
+          "state": "unpublished"
+        },
+        "behavior": {
+          "score": null,
+          "weight": 12,
+          "state": "unpublished"
+        },
         "design_objective": {
           "score": 2,
           "weight": 6,
           "state": "scored",
           "note": "The rendered-pixel pass produced one §5 grade; it predates the §5a/§5b split, so the same number sits on both halves."
         },
-        "design_rendered": {"score": 2, "weight": 4, "state": "scored"},
-        "testing": {"score": null, "weight": 8, "state": "unpublished"},
-        "code_health": {"score": null, "weight": 8, "state": "unpublished"},
-        "docs": {"score": null, "weight": 8, "state": "unpublished"},
-        "i18n_rtl": {"score": null, "weight": 5, "state": "unpublished"},
-        "responsive": {"score": null, "weight": 5, "state": "unpublished"}
+        "design_rendered": {
+          "score": 2,
+          "weight": 4,
+          "state": "scored"
+        },
+        "testing": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "code_health": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "docs": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "i18n_rtl": {
+          "score": null,
+          "weight": 5,
+          "state": "unpublished"
+        },
+        "responsive": {
+          "score": null,
+          "weight": 5,
+          "state": "unpublished"
+        }
       },
       "blocks": {
         "count": 3,
@@ -85,22 +125,62 @@
       "score": 62.6,
       "grade": "D",
       "sections": {
-        "a11y": {"score": null, "weight": 16, "state": "unpublished"},
-        "theming": {"score": null, "weight": 14, "state": "unpublished"},
-        "api": {"score": null, "weight": 14, "state": "unpublished"},
-        "behavior": {"score": null, "weight": 12, "state": "unpublished"},
+        "a11y": {
+          "score": null,
+          "weight": 16,
+          "state": "unpublished"
+        },
+        "theming": {
+          "score": null,
+          "weight": 14,
+          "state": "unpublished"
+        },
+        "api": {
+          "score": null,
+          "weight": 14,
+          "state": "unpublished"
+        },
+        "behavior": {
+          "score": null,
+          "weight": 12,
+          "state": "unpublished"
+        },
         "design_objective": {
           "score": 2,
           "weight": 6,
           "state": "scored",
           "note": "The rendered-pixel pass produced one §5 grade; it predates the §5a/§5b split, so the same number sits on both halves."
         },
-        "design_rendered": {"score": 2, "weight": 4, "state": "scored"},
-        "testing": {"score": null, "weight": 8, "state": "unpublished"},
-        "code_health": {"score": null, "weight": 8, "state": "unpublished"},
-        "docs": {"score": null, "weight": 8, "state": "unpublished"},
-        "i18n_rtl": {"score": null, "weight": 5, "state": "unpublished"},
-        "responsive": {"score": null, "weight": 5, "state": "unpublished"}
+        "design_rendered": {
+          "score": 2,
+          "weight": 4,
+          "state": "scored"
+        },
+        "testing": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "code_health": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "docs": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "i18n_rtl": {
+          "score": null,
+          "weight": 5,
+          "state": "unpublished"
+        },
+        "responsive": {
+          "score": null,
+          "weight": 5,
+          "state": "unpublished"
+        }
       },
       "blocks": {
         "count": 6,
@@ -157,22 +237,62 @@
       "score": 48.0,
       "grade": "F",
       "sections": {
-        "a11y": {"score": null, "weight": 16, "state": "unpublished"},
-        "theming": {"score": null, "weight": 14, "state": "unpublished"},
-        "api": {"score": null, "weight": 14, "state": "unpublished"},
-        "behavior": {"score": null, "weight": 12, "state": "unpublished"},
+        "a11y": {
+          "score": null,
+          "weight": 16,
+          "state": "unpublished"
+        },
+        "theming": {
+          "score": null,
+          "weight": 14,
+          "state": "unpublished"
+        },
+        "api": {
+          "score": null,
+          "weight": 14,
+          "state": "unpublished"
+        },
+        "behavior": {
+          "score": null,
+          "weight": 12,
+          "state": "unpublished"
+        },
         "design_objective": {
           "score": 2,
           "weight": 6,
           "state": "scored",
           "note": "The rendered-pixel pass produced one §5 grade; it predates the §5a/§5b split, so the same number sits on both halves."
         },
-        "design_rendered": {"score": 2, "weight": 4, "state": "scored"},
-        "testing": {"score": null, "weight": 8, "state": "unpublished"},
-        "code_health": {"score": null, "weight": 8, "state": "unpublished"},
-        "docs": {"score": null, "weight": 8, "state": "unpublished"},
-        "i18n_rtl": {"score": null, "weight": 5, "state": "unpublished"},
-        "responsive": {"score": null, "weight": 5, "state": "unpublished"}
+        "design_rendered": {
+          "score": 2,
+          "weight": 4,
+          "state": "scored"
+        },
+        "testing": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "code_health": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "docs": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "i18n_rtl": {
+          "score": null,
+          "weight": 5,
+          "state": "unpublished"
+        },
+        "responsive": {
+          "score": null,
+          "weight": 5,
+          "state": "unpublished"
+        }
       },
       "blocks": {
         "count": 12,
@@ -222,22 +342,62 @@
       "score": 70.7,
       "grade": "C",
       "sections": {
-        "a11y": {"score": null, "weight": 16, "state": "unpublished"},
-        "theming": {"score": null, "weight": 14, "state": "unpublished"},
-        "api": {"score": null, "weight": 14, "state": "unpublished"},
-        "behavior": {"score": null, "weight": 12, "state": "unpublished"},
+        "a11y": {
+          "score": null,
+          "weight": 16,
+          "state": "unpublished"
+        },
+        "theming": {
+          "score": null,
+          "weight": 14,
+          "state": "unpublished"
+        },
+        "api": {
+          "score": null,
+          "weight": 14,
+          "state": "unpublished"
+        },
+        "behavior": {
+          "score": null,
+          "weight": 12,
+          "state": "unpublished"
+        },
         "design_objective": {
           "score": 2,
           "weight": 6,
           "state": "scored",
           "note": "The rendered-pixel pass produced one §5 grade; it predates the §5a/§5b split, so the same number sits on both halves."
         },
-        "design_rendered": {"score": 2, "weight": 4, "state": "scored"},
-        "testing": {"score": null, "weight": 8, "state": "unpublished"},
-        "code_health": {"score": null, "weight": 8, "state": "unpublished"},
-        "docs": {"score": null, "weight": 8, "state": "unpublished"},
-        "i18n_rtl": {"score": null, "weight": 5, "state": "unpublished"},
-        "responsive": {"score": null, "weight": 5, "state": "unpublished"}
+        "design_rendered": {
+          "score": 2,
+          "weight": 4,
+          "state": "scored"
+        },
+        "testing": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "code_health": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "docs": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "i18n_rtl": {
+          "score": null,
+          "weight": 5,
+          "state": "unpublished"
+        },
+        "responsive": {
+          "score": null,
+          "weight": 5,
+          "state": "unpublished"
+        }
       },
       "blocks": {
         "count": 4,
@@ -280,22 +440,62 @@
       "score": 51.3,
       "grade": "F",
       "sections": {
-        "a11y": {"score": null, "weight": 16, "state": "unpublished"},
-        "theming": {"score": null, "weight": 14, "state": "unpublished"},
-        "api": {"score": null, "weight": 14, "state": "unpublished"},
-        "behavior": {"score": null, "weight": 12, "state": "unpublished"},
+        "a11y": {
+          "score": null,
+          "weight": 16,
+          "state": "unpublished"
+        },
+        "theming": {
+          "score": null,
+          "weight": 14,
+          "state": "unpublished"
+        },
+        "api": {
+          "score": null,
+          "weight": 14,
+          "state": "unpublished"
+        },
+        "behavior": {
+          "score": null,
+          "weight": 12,
+          "state": "unpublished"
+        },
         "design_objective": {
           "score": 4,
           "weight": 6,
           "state": "scored",
           "note": "The rendered-pixel pass produced one §5 grade; it predates the §5a/§5b split, so the same number sits on both halves."
         },
-        "design_rendered": {"score": 4, "weight": 4, "state": "scored"},
-        "testing": {"score": null, "weight": 8, "state": "unpublished"},
-        "code_health": {"score": null, "weight": 8, "state": "unpublished"},
-        "docs": {"score": null, "weight": 8, "state": "unpublished"},
-        "i18n_rtl": {"score": null, "weight": 5, "state": "unpublished"},
-        "responsive": {"score": null, "weight": 5, "state": "unpublished"}
+        "design_rendered": {
+          "score": 4,
+          "weight": 4,
+          "state": "scored"
+        },
+        "testing": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "code_health": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "docs": {
+          "score": null,
+          "weight": 8,
+          "state": "unpublished"
+        },
+        "i18n_rtl": {
+          "score": null,
+          "weight": 5,
+          "state": "unpublished"
+        },
+        "responsive": {
+          "score": null,
+          "weight": 5,
+          "state": "unpublished"
+        }
       },
       "blocks": {
         "count": 4,
