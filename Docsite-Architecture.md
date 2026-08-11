@@ -12,7 +12,7 @@ The Astryx docsite lives at [astryx.atmeta.com](https://astryx.atmeta.com/) (the
 | Data generation script | `apps/docsite/scripts/generate-data.mjs` |
 | Generated registries | `apps/docsite/src/generated/` (gitignored, built at dev/build time) |
 | Component docs source | `packages/core/src/<Component>/<Name>.doc.mjs` |
-| Reference docs source | `packages/cli/docs/<topic>.doc.mjs` |
+| Reference docs source | `packages/cli/assets/docs/<topic>.doc.mjs` |
 | Example blocks source | `packages/cli/assets/templates/blocks/components/<Name>/` |
 | Page templates source | `packages/cli/templates/pages/<slug>/` |
 | Doc type definitions | `@astryxdesign/cli/authoring` (`packages/cli/authoring/`) |
@@ -77,7 +77,7 @@ The Astryx docsite lives at [astryx.atmeta.com](https://astryx.atmeta.com/) (the
 - **Token topics** (color, elevation, motion, shape, spacing, typography, tokens): rendered via `TokensDocView` with live token tables
 - **Other docs** (principles, styling, theme, getting-started): rendered via `ReferenceDocView` with prose/code/table/list blocks
 
-**Data source:** `docsRegistry` (from `packages/cli/docs/<topic>.doc.mjs`)
+**Data source:** `docsRegistry` (from `packages/cli/assets/docs/<topic>.doc.mjs`)
 
 **Code:**
 - Route: `apps/docsite/src/app/(docs)/docs/[topic]/page.tsx`
@@ -157,7 +157,7 @@ The script runs automatically before `dev` and `build` (via `predev` / `prebuild
 
 ```bash
 cd apps/docsite
-node scripts/generate-data.mjs
+node apps/docsite/scripts/generate-data.mjs
 ```
 
 ### Generated Registries
@@ -171,7 +171,7 @@ node scripts/generate-data.mjs
 | `showcaseRegistry` | `showcaseRegistry.ts` | Subset of blocks where `isShowcase: true` | Dynamic imports for showcase previews |
 | `exampleRegistry` | `exampleRegistry.ts` | Subset of blocks where `isShowcase: false` | Dynamic imports + source for example blocks |
 | `templateRegistry` | `templateRegistry.ts` | `packages/cli/templates/pages/*/template.doc.mjs` | Page template metadata |
-| `docsRegistry` | `docsRegistry.ts` | `packages/cli/docs/*.doc.mjs` | Full doc topics with sections and content blocks |
+| `docsRegistry` | `docsRegistry.ts` | `packages/cli/assets/docs/*.doc.mjs` | Full doc topics with sections and content blocks |
 | `themeRegistry` | `themeRegistry.ts` | Theme packages installed in docsite | Live theme objects for preview rendering |
 
 ### Package discovery
@@ -274,7 +274,7 @@ Groups with a single item render as a plain entry. Groups with multiple items re
 
 To add a new doc topic category (beyond `guide` and `foundations`):
 
-1. Add `category: 'your-category'` to the `.doc.mjs` file in `packages/cli/docs/`
+1. Add `category: 'your-category'` to the `.doc.mjs` file in `packages/cli/assets/docs/`
 2. In `DocsShell.tsx`, add filtering logic: `const yourTopics = docTopics.filter(d => d.category === 'your-category')`
 3. Add a new `<SideNavSection>` or nested `<SideNavItem>` for the section
 4. Add active-state detection for the new category
@@ -326,7 +326,7 @@ pnpm dev          # Runs generate + next dev
 The `predev` script auto-regenerates data. After changing any `.doc.mjs` file, restart the dev server or manually run:
 
 ```bash
-node scripts/generate-data.mjs
+node apps/docsite/scripts/generate-data.mjs
 ```
 
 ### Testing

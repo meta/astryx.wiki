@@ -5,20 +5,20 @@ Templates are reusable UI examples built with Astryx. There are two types:
 - **Page templates** — Full-page application layouts you copy to scaffold a route. Displayed full-width.
 - **Block templates** — Smaller UI patterns (a form card, a stats row, a hero section) you drop into an existing page. Displayed centered in a contained preview.
 
-Both live in `packages/cli/templates/` and are automatically discovered by the sandbox and CLI.
+Both live in `packages/cli/assets/templates/` and are automatically discovered by the sandbox and CLI.
 
 ## Quick Start
 
 ### Page templates
 
-1. Create a folder in `packages/cli/templates/pages/` with your template name
+1. Create a folder in `packages/cli/assets/templates/pages/` with your template name
 2. Add a `page.tsx` (your template) and a `template.doc.mjs` (metadata)
 3. Run `pnpm --filter @astryxdesign/sandbox dev`
 4. Visit `http://localhost:3000/templates/<your-folder-name>/`
 
 ### Block templates
 
-1. Create files in `packages/cli/templates/blocks/` — for component-specific blocks, use `blocks/components/<Component>/`
+1. Create files in `packages/cli/assets/templates/blocks/` — for component-specific blocks, use `blocks/components/<Component>/`
 2. Add a `<Name>.tsx` file (the block) and a matching `<Name>.doc.mjs` file (metadata)
 3. Run `pnpm --filter @astryxdesign/sandbox dev`
 4. Visit `http://localhost:3000/templates/<Name>/`

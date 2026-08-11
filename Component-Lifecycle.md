@@ -147,7 +147,7 @@ New components are expected to develop and harden in `@astryxdesign/lab` first, 
 
 ### `hidden` → `visible` (template & block reveal)
 
-CLI templates and blocks under `packages/cli/templates/` start life **hidden** and are revealed only after they've been hardened to the template design bar. This lets a template land, iterate, and get polished without users discovering a half-finished experience.
+CLI templates and blocks under `packages/cli/assets/templates/` start life **hidden** and are revealed only after they've been hardened to the template design bar. This lets a template land, iterate, and get polished without users discovering a half-finished experience.
 
 **The mechanism:** the CLI's discovery reads two fields from a template's `.doc.mjs` file (see `packages/cli/src/lib/component-discovery.mjs`):
 
