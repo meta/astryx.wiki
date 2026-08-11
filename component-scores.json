@@ -342,6 +342,150 @@
       "notes": "Zero Effects in an 832-line component. The dark-mode primary label contrast (3.11:1) is token-inherited and deliberately not scored against the component while the system-wide fix is open."
     },
     {
+      "component": "Indicator",
+      "package": "core",
+      "status": "audited",
+      "score": 68,
+      "grade": "D",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Decorative contract verified in the DOM (aria-hidden on all three, owner keeps role/name/focus); hover gated @media (hover: hover); transitions collapse to 0s under prefers-reduced-motion (measured); forced-colors: active keeps checked/unchecked/indeterminate and the radio dot distinguishable (measured); the owner-drawn ring paints on the indicator's own element in neutral light, neutral dark and y2k, including on a theme replacement that forwards nothing. axe (pr-a11y harness) 0 new, no baseline entries added."
+        },
+        "theming": {
+          "score": 3,
+          "weight": 14,
+          "state": "scored",
+          "note": "Ceiling 3 from one BLOCK (T33). Otherwise strong: zero raw colour, tokens throughout, themeProps on the painting element, legacy aliases on the SAME element (test-pinned both ways), component-scoped defineMarker (not defaultMarker), both theming guards green, 'use client' correct with a deliberately server-safe registry. T34 is now active: its tokenize-every-radius clause is violated in letter by the raw `borderRadius: '50%'` on the radio circle and dot (RadioIndicator.tsx:31,85) — recorded as a FIX rather than a BLOCK because the surface stays theme-reachable through the radio-indicator / radio-indicator-dot targets and '50%' is the shipped house form in ~10 other core files."
+        },
+        "api": {
+          "score": 3,
+          "weight": 14,
+          "state": "scored",
+          "note": "Ceiling 3 from one BLOCK (P2). Shape is otherwise sibling-aligned: BaseProps, is-prefixed booleans, family-typed generics, derived types, displayName, complete barrel."
+        },
+        "behavior": {
+          "score": 2.5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Ceiling 2.5 from two BLOCKs. Verified working: hover is a real 34.5% pixel change (not a no-op), disabled is inert on hover (0.00% delta), indeterminate/checked/unchecked distinct in light, dark and y2k."
+        },
+        "design_objective": {
+          "score": 4,
+          "weight": 6,
+          "state": "scored",
+          "note": "Role tokens for colour, border width, motion; radius mixed (--radius-inner and --radius-full used, but the radio circle/dot use a raw '50%' — ~10 precedents on main). Control-glyph dimensions are raw px, inherited verbatim from CheckboxInput; no --size-* token covers 20/24."
+        },
+        "design_rendered": {
+          "score": 3,
+          "weight": 4,
+          "state": "scored",
+          "note": "Capped at 3 for partial state coverage: 45 story captures + 48 element crops in neutral light/dark, y2k light/dark and forced-colors, but the busy/loading state (host passes a Spinner through children) has no story anywhere and was not captured, and 320px / coarse-pointer / RTL were not. Judged from quantitative analysis of the real captures (per-state pixel diffs, dominant-colour extraction, contrast ratios) plus getComputedStyle — not by an unaided human eye; the contact sheet is the artifact for a human pass."
+        },
+        "testing": {
+          "score": 3,
+          "weight": 8,
+          "state": "scored",
+          "note": "Ceiling 3 from one BLOCK (V3). 588 tests green across the subject and all consumers; the legacy-target promise is pinned from both ends, and CheckboxInput carries an explicit 'focus ring ownership (WCAG 2.4.7) — paints it on a replacement that forwards nothing' case."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Zero Effects, zero state, no observers, presentational components hook-free, interaction state in CSS via a scoped ancestor marker. The imperative focus-ring painter was checked against STYLEX-CAPS rather than assumed: no StyleX mechanism can author a rule for an element a third-party component renders, so it is not a hand-rolled workaround for a supported feature."
+        },
+        "docs": {
+          "score": 3,
+          "weight": 8,
+          "state": "scored",
+          "note": "Ceiling 3 from one BLOCK (X5a). The doc surface is otherwise rich (description, 3 examples, 7 bestPractices, anatomy, full props, targets carrying deprecatedFor)."
+        },
+        "i18n_rtl": {
+          "score": 4,
+          "weight": 5,
+          "state": "limited",
+          "note": "Fewer than a third of §9's items produce a non-vacuous verdict: the component renders no text and no AT-facing string, has no directional icon and no physical property. I8/I9 pass genuinely. `pnpm rtl:audit -- --filter Indicator` returns 0 stories / 0 checks — the sweep cannot see it, because it has no story file. Reported for information; weight redistributed."
+        },
+        "responsive": {
+          "score": 4,
+          "weight": 5,
+          "state": "limited",
+          "note": "A 20/24px decorative span with no responsive behaviour, no container adaptation, no breakpoint and no hit target of its own (the owner's input overlays it and takes the pointer). Only R1/R11 are non-vacuous. Reported for information; weight redistributed."
+        }
+      },
+      "blocks": {
+        "count": 6,
+        "open": [
+          {
+            "id": "T33",
+            "section": "§2 Theming & token integrity",
+            "summary": "the public theme target `astryx-dropdown-menu-radio-dot` was deleted with a `patch` / `[feature]` changeset and no `astryx upgrade` codemod — runtime themes are not validated, so a theme styling it silently stops matching with no error",
+            "evidence": "DropdownMenuRadioItem.tsx (target present at 505ccaa327^:217, gone at 505ccaa327); DropdownMenu.doc.mjs -5 lines; .changeset/themeable-indicators.md (patch, '[feature]'); no transform under packages/cli/assets/codemods/transforms",
+            "issue": null
+          },
+          {
+            "id": "P2",
+            "section": "§3 Public API contract",
+            "summary": "CheckIndicator's children branch renders a bare span that drops `...rest` and `xstyle` — a consumer's data-testid, id, handlers and styling vanish whenever children are passed",
+            "evidence": "CheckIndicator.tsx:84-90; measured: rendering <CheckIndicator state=\"checked\" data-testid=\"mark\"><b/></CheckIndicator> produces no [data-testid=\"mark\"]",
+            "issue": null
+          },
+          {
+            "id": "B15 / T34",
+            "section": "§4 Behavior correctness & state coverage (cross-ref §2 T34)",
+            "summary": "CheckIndicator drops `children` entirely when state=\"unchecked\" — the early return precedes the children branch, so the busy Spinner the docs require a host to pass through is silently lost in the state a listbox row is usually in. T34 (active since #4712 merged) states an indicator \"renders `children` when present\"; scored in §4 because the file you edit is CheckIndicator.tsx",
+            "evidence": "CheckIndicator.tsx:77-79 before :84-90; measured: <CheckIndicator state=\"unchecked\"><span data-testid=\"busy\"/></CheckIndicator> renders nothing. Contradicts Indicator.doc.mjs:86-89 ('Rendered INSTEAD of the mark') and bestPractices:233-236",
+            "issue": null
+          },
+          {
+            "id": "B12",
+            "section": "§4 Behavior correctness & state coverage",
+            "summary": "the documented module-augmentation extension path is unsound: after augmenting IndicatorMap, `getIndicator(name)` returns undefined while its type promises a component, so rendering it throws",
+            "evidence": "types.ts:121-129 documents the path; indicatorRegistry.ts:31-37 declares defaultIndicators as a TOTAL map over the open IndicatorName; indicatorRegistry.ts:71 falls back to defaultIndicators[name]; measured: getIndicator('brand-star') === undefined",
+            "issue": null
+          },
+          {
+            "id": "V3",
+            "section": "§6 Testing & verification evidence",
+            "summary": "Indicator.test.tsx has no test for CheckIndicator at all — the default single-selection mark, and the one component carrying three of this audit's defects; nothing pins the registry's behaviour for an unmapped/augmented name either",
+            "evidence": "Indicator.test.tsx (145 lines: CheckboxIndicator, RadioIndicator, useIndicator, legacy targets — zero CheckIndicator cases)",
+            "issue": null
+          },
+          {
+            "id": "X5a",
+            "section": "§8 Docs, Storybook & docsite",
+            "summary": "the docs instruct theme authors to spread `indicatorFocusRingProps()`, a function that exists nowhere in the repo, and describe a marker mechanism ('tells the owning control to stand down') that was never built — doc prose is LLM training signal",
+            "evidence": "Indicator.doc.mjs:250; grep for indicatorFocusRingProps across packages/ and apps/ returns only that line. What shipped is useIndicatorFocusRing, which paints the ring imperatively and unconditionally",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 21,
+      "fixes": 10,
+      "nits": 5,
+      "lastAudited": "2026-08-11",
+      "rubricVersion": "1.2",
+      "mode": "O",
+      "commit": "505ccaa327",
+      "evidence": [
+        {
+          "label": "§5b rendered evidence — 45 story captures + 48 element crops, real Chromium via Playwright against Storybook :6020, neutral light/dark + y2k light/dark + forced-colors: active",
+          "note": "/tmp/indicator-audit-v2/ with contact-sheet.html, pixel-analysis.json, pixel-analysis-round2.json, computed-styles.json; local only, not published to a durable location"
+        },
+        {
+          "label": "Harness positive control — 6 capture pairs that MUST differ (rest/hover, rest/focus, light/dark, neutral/y2k, replacement rest/focus, default/replaced indicator) all differed",
+          "note": "/tmp/indicator-audit-v2/positive-control.json. Round 1 also produced a false negative — a 'checked' radio measured from a story with nothing selected — which was re-measured after selecting through the input"
+        },
+        {
+          "label": "Tooling actually run: vitest 588 pass (subject + all consumers + both theming guards), CI=true eslint 0 errors / 3 warnings, check-use-client clean, typecheck:docs clean, check:sync clean, check:changesets valid, axe via .github/scripts/accessibility-audit.js 0 new / 3 baselined / 0 added, rtl:audit clean for consumers and 0-story for Indicator itself",
+          "note": "verify-exports.mjs reports 309 broken paths repo-wide because dist/ was unbuilt — environmental, not scored"
+        }
+      ],
+      "notes": "First audit of the indicator layer introduced by #4712. The system-level design holds up under measurement: replacement by name works, families type-check, hover reaches the visual through the ancestor marker with no props, and the load-bearing claim — the owner draws the focus ring onto whatever the indicator renders, so a theme cannot ship a control with no visible focus — is verified in three themes AND on a replacement that forwards nothing. The defects are at the edges: one shipped indicator (CheckIndicator) honours the props contract only on its primary path, the documented extension path returns undefined, the docs prescribe an API that was never built, and a public theme target was removed as a patch with no codemod. Not scored against the component: the unchecked box/circle boundary is 1.48:1 in light and 1.94:1 in dark against WCAG 1.4.11's 3:1, but the pair is --color-border-emphasized on --color-background-surface (the strongest border token available) — token-layer, known systemic, #4652. Also inherited verbatim from CheckboxInput/RadioListItem, not introduced here: the color-mix(--color-tint-hover) hover mechanism, the raw glyph dimensions, and Selector's mark rendering only when selected. T34 went ACTIVE in the rubric (wiki aea78be) while this audit was running, so it is applied here. Two of its clauses do not survive contact with the merged design: \"marks render unconditionally\" is exactly what CheckIndicator deliberately does not do (the host renders it unconditionally; the mark draws nothing when unchosen, which is the documented reason a listbox shows no empty box per row), and the tokenize-every-radius clause makes ten existing core components' circles BLOCKs too. Reported to the rubric owner rather than scored as written."
+    },
+    {
       "component": "SideNav",
       "package": "core",
       "status": "audited",
