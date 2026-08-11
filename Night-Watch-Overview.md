@@ -29,7 +29,9 @@ Each role has a dedicated wiki page with a full checklist:
 | Doc Reviewer | [[Night Watch Doc Reviewer]] | Once per night |
 | Designer | [[Night Watch Designer]] | Reference — not a scheduled role |
 | Figma Librarian | [[Night Watch Figma Librarian]] | Once per day (business hours, Mon–Fri) |
+| Vibe Test Debugger | [[Night Watch Vibe Test Debugger]] | Once per night, after the Runner |
 | Dependencies | [[Night Watch Dependencies]] | Weekly (Sundays 6am PST) |
+| Dead Code | [[Night Watch Dead Code]] | Weekly |
 | Retrospective | [[Night Watch Retrospective]] | End of shift (QA runs it) |
 
 Read your role page(s) to understand what you're responsible for.
