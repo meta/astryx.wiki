@@ -529,15 +529,21 @@ From [[Design Conventions]]. That page marks each convention 🟢 objective (aud
 | D11 | **Elevation matches stacking** — shadow tier matches the semantic order (base < dropdown < sticky < overlay/modal < toast < tooltip); no magic z-index; no hairline border + wide diffuse shadow together; no colored glow. | semi | FIX (BLOCK when something renders underneath a higher layer) | | [[Design Conventions]] §Elevation |
 | D12 | **Motion** — duration matches the change's weight (micro ~fast, entry/exit ~medium), `--ease-standard`, only `transform`/`opacity` animate, reduced-motion collapses to 0s; no bounce/elastic easing; no decorative motion. **The layout-animation rule applies to the component's main render path** — the surfaces a consumer sees on every use. A disclosure animating open to an unknown height is the one sanctioned exception; see the note below. | semi | BLOCK for layout animation on the main render path, or missing reduced-motion; FIX for the rest | | [[Design Conventions]] §Motion |
 
-> **D12's sanctioned exception: animating open to an unknown height.** CSS cannot transition to `height: auto`, and the alternatives are worse than the rule they would satisfy — `scaleY` squashes the content and leaves siblings unmoved, opacity alone gives no reveal, and a JS-measured `max-height` costs the same layout plus script. So **animating `grid-template-rows` between `1fr` and `0fr`** (with `overflow: hidden` on the inner element) is the accepted way to open a disclosure, provided:
+> **What D12 is guarding against.** `transform` and `opacity` are composited — the browser hands them to the GPU and skips layout and paint entirely. Everything else (`width`, `height`, `margin`, `top`, `grid-template-rows`) makes the browser **recompute layout on every frame**, for the animated element and usually its siblings. The rule's normal case is a free win: someone animates `margin-left` where `transform: translateX()` would look identical and cost nothing. **The finding is "you paid layout cost for an animation a transform could have done."**
+>
+> **The exception: animating open to an unknown height.** There is no transform that expresses *"grow from nothing to however tall the content happens to be."* `scaleY` distorts the content and leaves siblings unmoved; opacity alone gives no reveal; a JS-measured `max-height` costs the same layout plus script. This is the one case where obeying the guard means **not having the animation at all**, rather than implementing it more cheaply.
+>
+> So **animating `grid-template-rows` between `1fr` and `0fr`** (with `overflow: hidden` on the inner element) is accepted for a disclosure, provided:
 >
 > - **reduced motion is honoured** — the duration collapses to `0s`, no exception;
 > - **the animated subtree is small** — a nav group or a details panel, not a page region or a virtualised list;
-> - **it is user-initiated and brief** — a click or a keypress, in the fast or medium band, not a continuous or looping animation.
+> - **it is user-initiated and brief** — a click or a keypress, in the fast or medium band, never continuous or looping.
 >
-> Revisit when `interpolate-size` / `calc-size()` ship beyond Chromium; until then a fallback is required anyway, so this *is* the cross-browser answer. Precedent: `SideNavItem`'s collapsible group.
+> Those constraints are what keep the layout cost bounded, since you are paying it deliberately.
 >
-> **Everything else stays blocking.** The rule exists for animating `width`, `height`, `margin`, `padding` or `top` where a `transform` would have done the same job — that is jank bought for nothing, and it is still a blocking finding wherever it appears.
+> **This exception does not expire.** `interpolate-size: allow-keywords` / `calc-size()` (Chromium-only today) let you animate `height: auto` directly — but `height` is *also* a layout property, so it is the same reflow with nicer syntax. No CSS feature on any roadmap makes an auto-height reveal composited. Adopt `interpolate-size` behind `@supports` if you want the simpler authoring; it does not change this ruling. Precedent: `SideNavItem`'s collapsible group.
+>
+> **Everything else stays blocking**, on the main render path: animating `width`, `height`, `margin`, `padding` or `top` where a `transform` would have done the same job is jank bought for nothing.
 
 | D13 | **Reuse an approved state representation before inventing one** — pick the selection style that fits the component and stay consistent within its family. Minimize visuals per state. | manual (🔴) | FIX | POR | [[Design Conventions]] §Consistent State Representations |
 | D14 | **Reorder contract** (ordered collections only) — dedicated handle; pointer preview moves freely while the collection stays stable; tokenized insertion cue; one mutation on drop; keyboard reordering exposes the same cue and announcements; reduced motion skips settling; 50% opacity only while actively dragging; no raised-card shadow, no magic z-index. | semi | FIX | | [[Design Conventions]] §Consistent State Representations (Reorder contract) |
