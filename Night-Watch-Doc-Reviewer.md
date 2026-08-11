@@ -665,7 +665,7 @@ Astryx ships translated/compressed doc overlays alongside the English `docs` exp
 - **`docsZh`** — Chinese Simplified translation. Served by `astryx component <Name> --lang zh`.
 - **`docsDense`** — token-compressed English. Served by `astryx component <Name> --lang dense`.
 
-Both are typed as `TranslationDoc` (components) or `HookTranslationDoc` (hooks) in `docs-types.ts`. The CLI loader (`packages/cli/foundation/discovery/component-loader.mjs`, `mergeTranslation`) merges the overlay onto the English `docs` at render time. **When an overlay is missing or incomplete, the CLI silently falls back to English** — the user sees uncompressed/untranslated output with no error. This check exists to catch that silent fidelity loss the type checker can't see.
+Both are typed as `TranslationDoc` (components) or `HookTranslationDoc` (hooks) from `@astryxdesign/cli/authoring`. The CLI loader (`packages/cli/foundation/discovery/component-loader.mjs`, `mergeTranslation`) merges the overlay onto the English `docs` at render time. **When an overlay is missing or incomplete, the CLI silently falls back to English** — the user sees uncompressed/untranslated output with no error. This check exists to catch that silent fidelity loss the type checker can't see.
 
 > **Scope note:** This applies to **both components and hooks**, and to **theme docs** (`packages/core/src/theme/*.doc.mjs`, reached via `astryx component <ThemeName>`). Hooks live at `packages/core/src/hooks/*.doc.mjs` and co-located `packages/core/src/<Comp>/use*.doc.mjs`.
 
@@ -732,7 +732,7 @@ node packages/cli/clients/cli/bin/astryx.mjs hook useFocusTrap --lang dense | se
 Reference overlays are anchored, prose-only, and fail-safe. Generate them in this shape only:
 
 ```js
-/** @type {import('../../core/src/docs-types').ReferenceTranslationDoc} */
+/** @type {import('@astryxdesign/cli/authoring').ReferenceTranslationDoc} */
 export const docsDense = {
   description: 'compressed doc description',
   sections: [
