@@ -172,7 +172,7 @@ Components must use tokens — never hardcoded values. This is enforced at compi
 
 Beyond design tokens, containers (Card, Section, Layout areas) set CSS custom properties that communicate their padding to children. This enables automatic edge-to-edge bleed — Table, Divider, and Section read these variables and apply negative margins to escape container padding.
 
-Two directional variables: `--container-padding-inline` (horizontal) and `--container-padding-block` (vertical). See [[Container Padding System]] for the full reference.
+Three directional variables: `--container-padding-inline` (horizontal), `--container-padding-block-start` and `--container-padding-block-end` (vertical, split so the two edges can differ). See [[Container Padding System]] for the full reference.
 
 ---
 

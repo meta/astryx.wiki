@@ -605,7 +605,7 @@ Use transition tokens (`durationVars['--duration-fast']`, `durationVars['--durat
 
 ### Container Padding (Bleed Components)
 
-If your component needs to escape container padding (like Table or Divider), read `--container-padding-inline` and/or `--container-padding-block` and apply negative margins. If your component creates a new container context, reset both variables for descendants. See [[Container Padding System]] for the full reference and patterns.
+If your component needs to escape container padding (like Table or Divider), read `--container-padding-inline`, `--container-padding-block-start` and/or `--container-padding-block-end` and apply negative margins. There is no isotropic `--container-padding` and no `--container-padding-block` — block padding is split so `:first-child` and `:last-child` can bleed independently. If your component creates a new container context, reset all three for descendants. See [[Container Padding System]] for the full reference and patterns.
 
 ### themeProps — Theme Targeting
 
