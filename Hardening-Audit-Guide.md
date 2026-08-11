@@ -1,10 +1,10 @@
 # Hardening Audit Guide
 
-Design quality audit of all Astryx OSS components before external release. We want to catch visual bugs, inconsistencies, and gaps now — first impressions matter.
+How a designer reviews a component by eye and turns what they find into issues someone can act on.
 
-**Tracker:** [Astryx Component Review Tracker](https://docs.google.com/document/d/1TSqm77j2woT97CyG5VBniS066IqCHhkJn2Vw5oElmMY/edit?tab=t.vd1xxfm8jrbi)
+This page owns the **designer's workflow and the issue format**. It does not own the criteria — what "correct" means is [[Design Conventions]], and how a finding is graded and scored is [[Component Audit Rubric]].
 
-**Target Date:** Mar 24
+> **The March 2026 pre-release sweep this page was written for is over.** The workflow below is still the one to use for a design-quality pass on a component; the tracker document and target date it originally carried are gone.
 
 ---
 
@@ -18,10 +18,11 @@ Before you start your audit, paste this to your Navi:
 
 ## How to Review
 
-1. Open both links in the tracker — the OSS Storybook link and the WWW component link
-2. Compare side by side — check visual correctness, states, and Storybook coverage
-3. File issues for anything that doesn't match or looks wrong
-4. Update your status in the tracker as you go
+1. Open the component in Storybook and walk every state it ships — rest, hover, focus, pressed, disabled, loading, each status, selected, empty, and long text — in both light and dark.
+2. Judge what you see against [[Design Conventions]], especially §Consistent State Representations: a state should use one of the approved representations, not a new invention.
+3. File an issue for anything that looks wrong, with a screenshot.
+
+**Attach the screenshots.** A visual finding without the image it came from is not reviewable, and the same screenshots are what [[Component Audit Rubric]] §5b needs to be gradeable at all.
 
 **Time estimate:** ~20-30 min per component, ~3-4 hours for your assigned group.
 
@@ -73,6 +74,8 @@ Findings are listed under each component with a severity tag:
 - **P1** = visual mismatch, quality gap, a11y violation
 - **P2** = polish, cosmetic, missing story
 
+These map onto the rubric's severities: P0 and P1 are **BLOCK**, P2 is **FIX** or **NIT**. Use whichever vocabulary the reader expects — a designer's issue and an audit scorecard are describing the same defect.
+
 **When you fix something:** create a PR, link it next to the finding, check off the finding. When all findings for a component are done, check the component box.
 
 ---
@@ -109,7 +112,7 @@ Findings are listed under each component with a severity tag:
   - [ ] P0: Using inline style={{width: 16}} instead of width={16} prop
   - [ ] P0: Title should have same interactive area as nav items (8px from edge, not 4px)
   - [ ] P2: Needs visual adjustment when icon is not provided in header
-  - [ ] P3: 2px gap needed between page nav items
+  - [ ] P2: 2px gap needed between page nav items
 - [ ] Breadcrumbs
   - [ ] P1: Leaf node appears offset, not vertically centered
   - [ ] P1: Missing chevron variant
@@ -126,7 +129,7 @@ Navi should infer from the designer's description:
 
 - **Component** — from the component name mentioned
 - **Severity** — crash/broken = P0, visual mismatch or quality gap = P1, cosmetic or missing story = P2
-- **Links** — look up from the [Component Review Tracker](https://docs.google.com/document/d/1TSqm77j2woT97CyG5VBniS066IqCHhkJn2Vw5oElmMY/edit?tab=t.vd1xxfm8jrbi). The OS Component column has the Storybook link and the WWW Component column has the internal link.
+- **Links** — the component's Storybook story, and a screenshot of what you saw.
 
 If the designer reports issues across multiple sessions, Navi should **update the existing issue** rather than creating a new one.
 
