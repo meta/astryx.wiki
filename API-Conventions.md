@@ -230,12 +230,37 @@ Use `start`/`end` instead of `left`/`right` for RTL support:
 
 ### HTML Attribute Collisions
 
-Prefix with `html` when wrapping native attributes to avoid collisions:
+Prefix with `html` **only when the prop is the native attribute** — same meaning, passed straight through to the DOM:
 
 ```ts
 htmlName?: string;   // maps to <input name="...">
 htmlFor?: string;    // maps to <label htmlFor="...">
 ```
+
+**Do not rename a semantic prop to `html*`.** When the component's prop means something of its own and merely collides with a native attribute name, the component keeps the good name and the native attribute steps aside. `AlertDialog`'s `title` is the dialog's heading, not the native tooltip attribute; `htmlTitle` would misdescribe the prop consumers actually use and hand the clear name to the one nobody sets.
+
+`BaseProps` already does this for the common cases — it omits `title`, `contentEditable`, `autoFocus`, `defaultValue` and others from `React.HTMLAttributes` — so a component declaring its own `title: string` is not colliding with anything:
+
+```ts
+// BaseProps omits the native `title`, so the heading owns the name.
+interface AlertDialogProps extends BaseProps<HTMLDialogElement> {
+  /** Dialog title. Linked to the dialog via `aria-labelledby`. */
+  title: string;
+}
+```
+
+For an attribute `BaseProps` still passes through, `Omit` it where you extend:
+
+```ts
+// `draggable` here means "the user can reorder these rows", not the native
+// drag-and-drop attribute on the root element.
+interface SortableListProps
+  extends Omit<BaseProps<HTMLUListElement>, 'draggable'> {
+  draggable?: boolean;
+}
+```
+
+Reach for `htmlTitle` only if a component genuinely needs to expose the native `title` attribute as well.
 
 ---
 

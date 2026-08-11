@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.2 — see [Versions](#versions) for what that means and what changed.*
+*Version 1.2.1 — see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -344,7 +344,7 @@ Enforced by two Vitest guards — `packages/core/src/theme/themingTargets.test.t
 >
 > **On a secondary path, a wrapper is allowed** when it carries something the fragment cannot — consumer `xstyle`/`className`/`style`/`...rest`, a `ref`, or semantics. Say which, and say why the host cannot carry it instead.
 >
-> **What still applies everywhere:** the wrapper may not silently change the host's layout contract (if the host lays its children out directly, a wrapper that breaks that relationship is a bug wherever it appears), and it must not duplicate a theme target the host already carries — that is **T28**.
+> **What still applies everywhere:** the wrapper may not silently change the host's layout contract (if the host lays its children out directly, a wrapper that breaks that relationship is a bug wherever it appears), and it must not duplicate a theme target the host already carries — a second name for a concept the host already exposes. A *distinct* target for the layer's own concept is allowed; **T28** says where the line is.
 >
 > **This scoping is specific to rules about which element owns the styling.** It does not generalise. Correctness rules — a11y, i18n, tokens, passthrough — hold on every path a consumer can reach, and so does **D12**: a layout animation costs the same reflow wherever it runs.
 
@@ -361,7 +361,7 @@ Enforced by two Vitest guards — `packages/core/src/theme/themingTargets.test.t
 | T25 | Motion uses `durationVars`/`easeVars`; only `transform`/`opacity` animate; reduced-motion honored. Real tokens on main: `--duration-{fast,medium,slow}` (+`-min`/`-max`) and a single `--ease-standard`. | semi — grep literal `ms` / `cubic-bezier(` | FIX for a raw value; BLOCK for animating layout properties or omitting reduced-motion | | `theme/tokens.stylex.ts`; [[Design Conventions]] |
 | T26 | State and size ride as `themeProps` data on **one** target — no `-selected`/`-disabled` sub-target, no hand-authored `data-*` on a styled element. | semi — grep | FIX (BLOCK if it shadows an existing target) | | [[Theming Infrastructure]] |
 | T27 | One name and shape per visual concept across siblings (an option row is `{component}-option` everywhere); prefer inheritance over child targets; never add a target to expose or hide internal structure. Target count: 0–1 typical, 3–5 compound, >5 ⇒ decompose. *Scope the comparison: the components named in this component's `componentsUsed` plus its shared style module — not the whole library.* | manual | FIX (BLOCK when it forks a shipped target name) | | [[Theming Infrastructure]] principles 3–7 |
-| T28 | No `themeProps` on a composition wrapper that wraps other themed Astryx components — it creates specificity conflicts. Skip and flag. | manual | FIX | | [[Theming Infrastructure]] (#749, #672) |
+| T28 | A composition layer **may** carry its own target — `alert-dialog` over `dialog`, `more-menu` over `dropdown-menu` (#672) — when it names a distinct product concept a theme should be able to style apart from the thing it composes, and it rides the element that **paints** (principle 1). What T28 forbids is a target on an **outer wrapper node that contains several independently themed components**, where a rule written for the wrapper cascades into the inner targets and fights them (#749, Tokenizer). Co-locating the layer's target on the same painting node as the inner component's target is the sanctioned shape, not a conflict: both selectors carry the same specificity, so the theme's own source order settles them. | manual | FIX for a target on a multi-component wrapper node | | [[Theming Infrastructure]] (#749, #672) |
 | T29 | Reuse the primitive so theming cascades: `Button` (ghost) for close buttons; `Divider` for standalone separators (repeated siblings use `borderBlockEnd` + `:last-child` suppression); `useLinkComponent()` for navigation; `VisuallyHidden` for SR-only text. *The test for "should this be the primitive?" is whether a theme author would expect restyling that primitive to affect this element — nav items, tab items, and toolbar buttons have distinct theming needs and should not become ghost `Button`s just because they look alike.* | semi — `@astryx/no-hardcoded-anchor` covers `<a>` | BLOCK for raw HTML where a primitive exists | | copilot-instructions; [[Theming Infrastructure]] |
 | T30 | `'use client'` is the first statement in any file using a React client API. | auto — `node scripts/check-use-client.mjs` (**not wired into any npm script or workflow — run it explicitly**) | BLOCK | | [[RSC Compatibility]] |
 | T31 | Renders correctly in light, dark, **at least one non-default theme** (`packages/themes/*`), and inside `MediaTheme` — structural overrides survive, only color flips. Screenshots attached. | manual | BLOCK if a surface becomes unreachable by `onDark`/`onLight` | PO | [[Theming Infrastructure]] §On-Media |
@@ -415,7 +415,7 @@ The conventions themselves are **not restated here** — [[API Conventions]] own
 | P30 | `label` is required on interactive components and optional on display components where the content *is* the label; `children` required where the component has no meaningful output without it; presentational props optional with documented defaults. | semi | FIX | | [[API Conventions]] §Required vs Optional; [[Required Props Pattern]] |
 | P31 | Every default is declared once, visibly, and the same default holds in source, `.doc.mjs`, and JSDoc. | semi | FIX | | [[API Conventions]] §JSDoc; [[Component Specification Protocol]] ("override rate 0% = right default") |
 | P32 | Enum values are camelCase and reuse the system vocabulary; a visual enum drives styles through the extensible variant map, not a hardcoded `Record`. | semi | NIT (casing) / FIX (hardcoded map) | | [[API Conventions]] §Enums (#759) |
-| P33 | Props colliding with native HTML attributes are `html`-prefixed (`htmlName`, `htmlFor`); a prop reusing an HTML name with a different type `Omit`s it from `BaseProps`. | auto — small grep set | NIT | | [[API Conventions]] §HTML Attribute Collisions |
+| P33 | A prop that reuses a native HTML attribute name **with a different meaning** keeps the semantic name and `Omit`s the attribute from what it extends. The `html` prefix is only for props that **are** the native attribute, passed straight through (`htmlName`, `htmlFor`) — do not recommend renaming a semantic prop to `html*`. **Read `BaseProps` before flagging**: it already omits `title`, `contentEditable`, `autoFocus`, `defaultValue` and a long tail of others from `React.HTMLAttributes`, so a component's own `title` prop is not a collision. | auto — small grep set, cross-checked against `BaseProps.ts` | NIT | | [[API Conventions]] §HTML Attribute Collisions |
 | P34 | Every exported prop and component has JSDoc saying what it does, with `@default` on optional props and `@example` in a **bare** ``` fence — never language-tagged (a tagged fence silently breaks Storybook autodocs). | auto — `@astryx/docblock-example-format` | NIT (the tagged fence is FIX) | | API Conventions §JSDoc; `CLAUDE.md` |
 | P35 | Deprecated props/values carry `@deprecated` naming the replacement, stay functional for at least one release, and are dropped from docs. | semi — `docPropLiterals.test.ts` handles the docs half | NIT to add; BLOCK to remove (see P11) | | `docPropLiterals.test.ts`; codemod transforms |
 | P36 | The file header (`@file`, `@input`, `@output`, `@position`, `SYNC:`) is present and its `SYNC:` targets exist. | auto — `pnpm check:sync` | NIT | | [[API Conventions]] §File Header |
@@ -940,7 +940,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.2**, last changed 2026-08-10.
+**Current: 1.2.1**, last changed 2026-08-11.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different versions are **not comparable** — the ratchet reports `incomparable` and asks for a re-audit rather than failing on a meaningless delta.
 
@@ -948,7 +948,8 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
-| **1.2** | 2026-08-10 | Graded BLOCK ceilings (1 ⇒ ≤3 · 2 ⇒ ≤2.5 · 3 ⇒ ≤2 · 4+ ⇒ ≤1); "no BLOCKs" removed from the 3/5 anchors so the ceilings actually bind; §5 split into §5a objective (6) and §5b rendered judgment (4), with unmeasured §5b `not measured` rather than 0; `limited` re-keyed to vacuous passes; owner tiebreak and root-cause scoring for deduplication; check role tokens and resolved scales, not literal pixel values. |
+| **1.2.1** | 2026-08-11 | Corrections from the AlertDialog audit review (PR #4887). **T28** rewritten: a composition layer may carry its own theme target for a distinct product concept on the painting element (`alert-dialog` over `dialog`, as #672 did for `more-menu`); the rule now forbids only a target on an outer node wrapping several independently themed components (#749). **P33** rewritten: the `html` prefix is for props that *are* the native attribute; a prop reusing an HTML name with a different meaning keeps the semantic name and `Omit`s the attribute. Wording and scope only — no weights, floors or severities changed, so scores stay comparable with 1.2. |
+| 1.2 | 2026-08-10 | Graded BLOCK ceilings (1 ⇒ ≤3 · 2 ⇒ ≤2.5 · 3 ⇒ ≤2 · 4+ ⇒ ≤1); "no BLOCKs" removed from the 3/5 anchors so the ceilings actually bind; §5 split into §5a objective (6) and §5b rendered judgment (4), with unmeasured §5b `not measured` rather than 0; `limited` re-keyed to vacuous passes; owner tiebreak and root-cause scoring for deduplication; check role tokens and resolved scales, not literal pixel values. |
 | 1.1 | 2026-08-10 | First graded floors; one-defect-one-score; token-layer contrast and promotion-lifecycle checks excluded from existing core components; X5/A5/A6 splits; sanctioned external-system Effect exception; §5 visual-evidence gate and state-visual conformance matrix. |
 | 1.0 | 2026-08-10 | Initial rubric: 11 sections, four run modes, weighted 0–100 grade. |
 
