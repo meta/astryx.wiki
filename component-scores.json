@@ -234,7 +234,7 @@
       "component": "SideNav",
       "package": "core",
       "status": "audited",
-      "score": 48.0,
+      "score": 48,
       "grade": "F",
       "sections": {
         "a11y": {
