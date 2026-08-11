@@ -671,8 +671,10 @@ Every graded run emits this. Paste it into the audit issue or the PR comment —
 > An audit that isn't recorded didn't happen. Every graded run — nightly, promotion, or on-demand — **writes its scorecard to the [[Component Scores]] ledger**. The ledger lives in the wiki, so recording is a wiki push: no repo PR, no review latency.
 >
 > ```bash
-> node scripts/score-ledger.mjs --record <Component> --from <scorecard.json>
+> node scripts/score-ledger.mjs --record <Component> --from <scorecard.json> --push
 > ```
+>
+> Full procedure in [Recording an audit](#recording-an-audit) below.
 >
 > **What to record:** the overall score and grade; every section score with its state (`scored` / `limited` / `not_measured` / `na`); the open BLOCK list as rule id + one line; `distinct_defects` / `fixes` / `nits`; `lastAudited`; the `commit` audited; the `mode`; and the **`rubricVersion` you graded under** (see the version block at the top of this page).
 >
@@ -764,6 +766,54 @@ npx playwright install chromium
 # textSizeVars, defaultMarker, style={{, ':hover' without a guard,
 # and fooStyles[prop] vs the sibling themeProps() call
 ```
+
+---
+
+## Recording an audit
+
+Where the data lives, and how to write to it.
+
+**Storage.** `component-scores.json` in the **wiki repo** (`github.com/facebook/astryx.wiki.git`). It holds *audited components only* — there is no row for an unaudited one, and no placeholder list to maintain.
+
+**Viewing.** The **Component Scores page in the sandbox** is the only rendered view. It derives the component roster live from `packages/core/src` and `packages/lab/src`, joins it against the ledger, and shows **TBD** for anything unaudited — so a newly added component appears by itself. It fetches the JSON at runtime, so a score recorded minutes ago shows without a rebuild. There is deliberately **no generated wiki table**: a second stored copy is a second thing to drift.
+
+**Who writes.** Whoever ran the audit — the nightly auditor, or a human or agent running an on-demand pass. CI never writes it: most of this rubric needs judgment, so a workflow cannot produce a score. Only maintainers can push the wiki, which is the point — the ledger's integrity depends on the *audit* being honest, not on restricting who may read it.
+
+### The write path
+
+```bash
+# 1. Get the ledger (once; reuse the clone afterwards)
+git clone https://github.com/facebook/astryx.wiki.git /tmp/astryx-wiki
+
+# 2. Record the scorecard, and push it
+node scripts/score-ledger.mjs --record <Component> \
+  --from <scorecard.json> \
+  --ledger /tmp/astryx-wiki/component-scores.json \
+  --push
+```
+
+`--push` commits and pushes the wiki for you, rebasing first so concurrent auditors don't collide. Without it, the file is written locally and you commit and push the wiki yourself. `--from -` reads the scorecard from stdin. `--dry-run` prints the diff and the commit message without writing anything — use it the first few times.
+
+### What a scorecard contains
+
+The [scorecard](#3-the-scorecard) format, as JSON: the overall `score` and `grade`; every **section** with its score and state (`scored` / `limited` / `not_measured` / `na`); the open **BLOCK list** as `{id, summary, issue}`; `distinct_defects`, `fixes`, `nits`; `lastAudited`; the `commit` audited; the `mode`; and the **`rubricVersion`** you graded under (from the version block at the top of this page).
+
+### Rules the tool enforces, and why
+
+- **A decrease or a new BLOCK is refused** unless you pass `--allow-regression "<why>"`, and the reason goes into the commit message. The ledger is a ratchet; lowering a score should be a deliberate, explained act.
+- **Only record what you measured.** An unverified section is `not_measured` — never a guess, never a zero. Mode N captures no screenshots, so `design_rendered` is always `not_measured` there.
+- **Every BLOCK wants an issue number.** `--file-issues` creates them (idempotently) from the scorecard and writes the numbers back, so the sandbox page can link each one.
+- **Entries are keyed `package/Component`** — `Chat` exists in both `core` and `lab`, and they are different components.
+
+### Checking and querying
+
+```bash
+node scripts/score-ledger.mjs --stats                  # coverage, grade distribution, open BLOCKs
+node scripts/score-ledger.mjs --queue --limit 5        # the nightly work order
+node scripts/score-ledger.mjs --check --analysis a.json # what a PR's touched components score today
+```
+
+`--check` runs in CI as a **standing report, never a gate**: a component with no audit is judged on merits, and an unreachable ledger never blocks. See [mode R](#1-the-four-modes).
 
 ---
 

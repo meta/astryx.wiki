@@ -97,9 +97,13 @@ For each issue found, log to `memory/xds-night-watch/{date}.md` under a `## Comp
 An audit that isn't recorded didn't happen. After grading a component, **write its score to [[Component Scores]]** — the ledger is the wiki-side source of truth, so this is a wiki push, not a repo PR.
 
 ```bash
-node scripts/score-ledger.mjs --record <Component> --from <scorecard.json>
-# then commit and push the wiki working copy
+node scripts/score-ledger.mjs --record <Component> \
+  --from <scorecard.json> \
+  --ledger /tmp/astryx-wiki/component-scores.json \
+  --push
 ```
+
+Full procedure — where the ledger lives, the scorecard shape, and what the tool refuses — is in [[Component Audit Rubric#recording-an-audit|Recording an audit]]. The rendered view is the **Component Scores page in the sandbox**; there is no wiki table.
 
 Record, per the [[Component Audit Rubric]]'s scorecard format:
 
