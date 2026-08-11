@@ -33,7 +33,7 @@
           "note": "Unchanged. The T28 finding from the first pass is withdrawn: alert-dialog beside Dialog's astryx-dialog target is the sanctioned shape for a composition layer naming its own concept on the painting element, and rubric T28 was rewritten in v1.2.1 to say so."
         },
         "api": {
-          "score": 4.0,
+          "score": 4,
           "weight": 14,
           "state": "scored",
           "note": "Unchanged. The P33 finding from the first pass is withdrawn as a false positive: BaseProps already omits title from React.HTMLAttributes, so nothing was shadowed. API Conventions and rubric P33 were corrected in v1.2.1. onAction / isActionLoading versus the clickAction convention is ruled a nit by the TL — these are callbacks, not transition actions — and is not carried as an open finding."
@@ -45,13 +45,13 @@
           "note": "B10 evidence closed: long content is rendered by a story and the overflow measured (maxHeight 300px with overflowY auto at a 400px-tall viewport; the action button stays on screen). Adversarial pass clean: no double-fire on rapid clicks, Escape mid-flight, cancel mid-flight, hook show/hide/show, and scroll-lock release."
         },
         "design_objective": {
-          "score": 5.0,
+          "score": 5,
           "weight": 6,
           "state": "scored",
           "note": "Unchanged. Six of the eleven objective rows are N/A by absence: the component ships no styling of its own, composing Dialog, Layout, Heading, Text and Button."
         },
         "design_rendered": {
-          "score": 4.0,
+          "score": 4,
           "weight": 4,
           "state": "scored",
           "note": "Partial-coverage cap lifted: long content, the custom cancel label and the inline preview now have stories, so every documented state was captured. Held at 4 because the judgment rows (D3 spacing rhythm, D15 proportion and density, D16 AI tells) were graded from decoded pixel data, per-pixel diffs, resolved colors and contrast ratios rather than by a human viewing the images."
@@ -63,7 +63,7 @@
           "note": "Both BLOCKs cleared. V6/V7: keyboard and focus tests added — Escape-to-cancel, initial focus, focus restoration. V3: useImperativeAlertDialog covered by six tests. 13 cases to 31."
         },
         "code_health": {
-          "score": 5.0,
+          "score": 5,
           "weight": 8,
           "state": "scored",
           "note": "Unchanged. Zero Effects across both files."
@@ -75,13 +75,13 @@
           "note": "X16 BLOCK cleared (APG pattern named and linked). X3: bestPractices now 3 do's and 3 don'ts. X4: usage.anatomy documents five parts. X10/X12: cancelLabel and isInline are exercised by stories, taking prop coverage to 100%."
         },
         "i18n_rtl": {
-          "score": 5.0,
+          "score": 5,
           "weight": 5,
           "state": "scored",
           "note": "I18 closed by the long-string story; rtl:audit --filter AlertDialog reports 0 fail, 0 surprise."
         },
         "responsive": {
-          "score": 4.0,
+          "score": 4,
           "weight": 5,
           "state": "scored",
           "note": "R11 and R5 evidence closed: 288px wide with no horizontal scroll at a 320px viewport for both short and long content, and the dialog caps and scrolls at a 400px-tall viewport with the action button still reachable. A10 (32x32 footer buttons, no coarse-pointer expansion) is root-caused to Button and tracked on #4476."
@@ -333,145 +333,124 @@
       "component": "Indicator",
       "package": "core",
       "status": "audited",
-      "score": 68,
-      "grade": "D",
+      "score": 79.1,
+      "grade": "C",
       "sections": {
         "a11y": {
           "score": 4.5,
           "weight": 16,
           "state": "scored",
-          "note": "Decorative contract verified in the DOM (aria-hidden on all three, owner keeps role/name/focus); hover gated @media (hover: hover); transitions collapse to 0s under prefers-reduced-motion (measured); forced-colors: active keeps checked/unchecked/indeterminate and the radio dot distinguishable (measured); the owner-drawn ring paints on the indicator's own element in neutral light, neutral dark and y2k, including on a theme replacement that forwards nothing. axe (pr-a11y harness) 0 new, no baseline entries added."
+          "note": "Unchanged and not regressed by #4890. Decorative contract re-verified in the DOM on BOTH CheckIndicator render paths (aria-hidden=\"true\" on the Icon span and on the new children span). axe via .github/scripts/accessibility-audit.js scoped to CheckboxInput/RadioList/Selector/DropdownMenu: 0 new, 3 baselined, 0 resolved, 0 added, gate passed. The focus ring is unaffected by the ref defect below: useIndicatorFocusRing takes a wrapper ref and paints firstElementChild (hooks/useIndicatorFocusRing.tsx:96-107), so it never needed the indicator's own ref. Held at 4.5, not raised: forced-colors, reduced-motion and a screen-reader pass were NOT re-measured this round (unchanged code, measured by the prior audit)."
         },
         "theming": {
-          "score": 3,
+          "score": 4.5,
           "weight": 14,
           "state": "scored",
-          "note": "Ceiling 3 from one BLOCK (T33). Otherwise strong: zero raw colour, tokens throughout, themeProps on the painting element, legacy aliases on the SAME element (test-pinned both ways), component-scoped defineMarker (not defaultMarker), both theming guards green, 'use client' correct with a deliberately server-safe registry. T34 is now active: its tokenize-every-radius clause is violated in letter by the raw `borderRadius: '50%'` on the radio circle and dot (RadioIndicator.tsx:31,85) — recorded as a FIX rather than a BLOCK because the surface stays theme-reachable through the radio-indicator / radio-indicator-dot targets and '50%' is the shipped house form in ~10 other core files."
+          "note": "T33 BLOCK CLOSED, ceiling lifted. Verified: [breaking]+minor is what check:changesets requires at 0.3.0 (53 changesets valid); the codemod exists, is registered in transforms/next/index.mjs, and promote-codemod-next.mjs merges next/ into the released version folder; nothing in packages/ or apps/ still references the removed target (only the historical CHANGELOG line). The T34 raw-'50%' FIX is CLOSED — RadioIndicator.tsx:36,90 now use radiusVars['--radius-full'], measured 9999px in neutral light/dark. Both theming guards green (themingTargets 279 + derivedVarRegistry 11). One FIX open: CheckIndicator's children branch emits NO astryx-icon and no theme target, which contradicts the file's own stated reason for carrying no target of its own (CheckIndicator.tsx:27-29 vs :87). Advisory, routed out: y2k's --radius-full: 0px."
         },
         "api": {
-          "score": 3,
+          "score": 4,
           "weight": 14,
           "state": "scored",
-          "note": "Ceiling 3 from one BLOCK (P2). Shape is otherwise sibling-aligned: BaseProps, is-prefixed booleans, family-typed generics, derived types, displayName, complete barrel."
+          "note": "P2 BLOCK CLOSED for what it named — rendering <CheckIndicator state=\"checked\" data-testid=\"mark\" id=\"pinned\" className=\"host-target\"><b/></CheckIndicator> now produces all three on the span (measured). But the PR's parity claim is FALSE and two new FIXes are open. P15: ref is dropped on the PRIMARY glyph path — measured ref.current = NULL there vs SPAN on the children path, and SPAN on both CheckboxIndicator and RadioIndicator. P28: size and isDisabled are dropped on the children path — measured output for size=\"sm\" isDisabled is the bare <span aria-hidden=\"true\"><b></b></span>, with no dimensions, so the doc's \"keeps the indicator's place\" does not hold."
         },
         "behavior": {
-          "score": 2.5,
+          "score": 3,
           "weight": 12,
           "state": "scored",
-          "note": "Ceiling 2.5 from two BLOCKs. Verified working: hover is a real 34.5% pixel change (not a no-op), disabled is inert on hover (0.00% delta), indeterminate/checked/unchecked distinct in light, dark and y2k."
+          "note": "Ceiling 3 from one NEW BLOCK (B15). B15's ORIGINAL finding is closed — children now render when state=\"unchecked\" (measured, and revert-proven red). B12 is CLOSED and survived adversarial probing: registering a singleSelection indicator under a multiSelection core name, the reverse, and an undeclared name are all rejected by tsc; an augmented name types as IndicatorComponent<'singleSelection'> | undefined; and the documented consumer augmentation (declare module '@astryxdesign/core/Indicator') was proven to work against the published .d.ts with a negative control. State distinctness re-measured on element crops: checkbox rest vs indeterminate 92-100%, rest vs disabled-checked 90-95%, radio rest vs disabled 77-83%."
         },
         "design_objective": {
-          "score": 4,
+          "score": 4.5,
           "weight": 6,
           "state": "scored",
-          "note": "Role tokens for colour, border width, motion; radius mixed (--radius-inner and --radius-full used, but the radio circle/dot use a raw '50%' — ~10 precedents on main). Control-glyph dimensions are raw px, inherited verbatim from CheckboxInput; no --size-* token covers 20/24."
+          "note": "D4 improved: every radius on the radio is now a role token (--radius-full on circle and dot), closing the prior FIX. Colour, border width and motion were already role tokens. One FIX remains, inherited verbatim from CheckboxInput and not introduced here: the 20/24px control-glyph dimensions are raw px with no --size-* token covering them."
         },
         "design_rendered": {
-          "score": 3,
+          "score": 3.5,
           "weight": 4,
           "state": "scored",
-          "note": "Capped at 3 for partial state coverage: 45 story captures + 48 element crops in neutral light/dark, y2k light/dark and forced-colors, but the busy/loading state (host passes a Spinner through children) has no story anywhere and was not captured, and 320px / coarse-pointer / RTL were not. Judged from quantitative analysis of the real captures (per-state pixel diffs, dominant-colour extraction, contrast ratios) plus getComputedStyle — not by an unaided human eye; the contact sheet is the artifact for a human pass."
+          "note": "Raised from 3.0 (both prior passes) because the busy/children state DOES have a story and was captured this round: core-checkboxlist--loading renders a Spinner through the indicator's children slot — measured in the DOM as <span role=\"status\" aria-label=\"Loading\" class=\"astryx-spinner\"> INSIDE .astryx-checkbox-indicator, with the checkmark svg suppressed on that row and present on the other two. Both earlier audits asserted no such story existed. Also newly captured and measured clean this round: 320px reflow (scrollWidth 320 = clientWidth 320, 13 indicators, 0 clipped or shrunk, all 24x24), coarse pointer ((hover: hover) false, (pointer: coarse) true, so the hover-tint media guard correctly does not apply on touch), and RTL (the indicator mirrors x 16 -> 860, same size, same radius). Plus a 51-pair before/after diff against 505ccaa327 across neutral light, neutral dark and y2k light with a light-vs-dark positive control at 5,670,000 differing px. Held at 3.5, not 4: the busy capture is of CheckboxIndicator's children path — CheckIndicator's children path still has no story in any theme, which is precisely how the B15 falsy-children bug shipped unseen; and y2k dark plus forced-colors were not re-measured. Judged from decoded pixel data and computed styles alongside the images rather than by an unaided human pass."
         },
         "testing": {
-          "score": 3,
+          "score": 4,
           "weight": 8,
           "state": "scored",
-          "note": "Ceiling 3 from one BLOCK (V3). 588 tests green across the subject and all consumers; the legacy-target promise is pinned from both ends, and CheckboxInput carries an explicit 'focus ring ownership (WCAG 2.4.7) — paints it on a replacement that forwards nothing' case."
+          "note": "V3 BLOCK CLOSED and revert-proven. Reverting CheckIndicator.tsx + indicatorRegistry.ts + useIndicator.ts to 505ccaa327 in a scratch copy turns 2 of the 3 new CheckIndicator tests red. The registry tests do NOT go red at runtime (all 17 pass against reverted source) because that guard is type-level; tsc on the reverted tree fails with 4 errors including TS2578 'Unused @ts-expect-error', and pnpm -F @astryxdesign/core typecheck is a real CI job (ci.yml:218), so the guard does bite. Three FIXes open: (a) the test file's `declare module './types'` LEAKS into the whole packages/core typecheck — proven with a scratch src file that fails TS2741 'Property \"brand-star\" is missing' (it does NOT leak into the published .d.ts; tsconfig.build.json excludes tests, verified); (b) no story renders the indicator layer, so rtl:audit --filter Indicator returns 0 stories / 0 checks and the a11y sweep cannot reach the replacement or busy paths; (c) the new tests never exercise a falsy child, which is why the B15 defect below shipped."
         },
         "code_health": {
           "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "Zero Effects, zero state, no observers, presentational components hook-free, interaction state in CSS via a scoped ancestor marker. The imperative focus-ring painter was checked against STYLEX-CAPS rather than assumed: no StyleX mechanism can author a rule for an element a third-party component renders, so it is not a hand-rolled workaround for a supported feature."
+          "note": "Unchanged. Zero Effects, zero state, no observers, presentational components hook-free, interaction state in CSS via a scoped ancestor marker. The nullish-vs-renderable guard at CheckIndicator.tsx:85 is the house rule @astryx/no-nullish-jsx-guard points at (helper: utils/isRenderable.ts:29) but it is scored once, in §4, and only cross-referenced here."
         },
         "docs": {
-          "score": 3,
+          "score": 2.5,
           "weight": 8,
           "state": "scored",
-          "note": "Ceiling 3 from one BLOCK (X5a). The doc surface is otherwise rich (description, 3 examples, 7 bestPractices, anatomy, full props, targets carrying deprecatedFor)."
+          "note": "Ceiling 2.5 from two BLOCKs the two prior passes both missed (X9, X14) — this is a RE-SCORING of an unchanged surface, not a regression from #4890. X5a is genuinely CLOSED and was verified twice independently: indicatorFocusRingProps is gone, the replacement bestPractice names useIndicatorFocusRing (hooks/useIndicatorFocusRing.tsx:84, exported from hooks/index.ts:98), a grep of every identifier the doc names found zero phantoms, and docPropReferences.test.ts is green. X14 (BLOCK): every one of the 7 @example fences in the Indicator sources is tagged ```tsx — CheckIndicator.tsx:51,58; CheckboxIndicator.tsx:169; RadioIndicator.tsx:137; indicatorRegistry.ts:88,98; useIndicator.ts:24 — against CLAUDE.md:82-83 ('@example code fences must use plain ```, not ```tsx ... the code block won't render'). Repo-wide only 16 of 278 files with an @example use a tagged fence, so this is the minority form, and Indicator uses it universally. X9 (BLOCK): no apps/storybook/stories/Indicator.stories.tsx. Not academic — it is the measured root cause of two other findings: rtl:audit returns 0 stories / 0 checks (§9 limited) and CheckIndicator's children path has no rendered coverage anywhere (§5b), which is exactly the path the new B15 bug shipped through. X6/X7 (hero + example blocks): none exist under packages/cli/assets/templates/blocks/components/. Recorded as FIX, not BLOCK: the doc sets isHiddenFromOverview: true, so there is no gallery card for a hero block to fill. Noting against that waiver, and for the next pass: FieldStatus and Item are also isHiddenFromOverview and both ship block directories, so the repo's own precedent does not support it. FIX: the consumer theming doc (packages/cli/assets/docs/theme.doc.mjs) documents `icons` and mentions `indicators` zero times, so the headline consumer API of this whole layer — defineTheme({indicators}) — has no entry in the theming guide. The TL independently reported the docsite gap before this audit ran, which is corroboration that X6/X7/X9 are a real discoverability failure and not rubric pedantry. The per-component doc surface itself remains rich (description, 3 examples, 7 bestPractices, anatomy, full props, targets carrying deprecatedFor)."
         },
         "i18n_rtl": {
           "score": 4,
           "weight": 5,
           "state": "limited",
-          "note": "Fewer than a third of §9's items produce a non-vacuous verdict: the component renders no text and no AT-facing string, has no directional icon and no physical property. I8/I9 pass genuinely. `pnpm rtl:audit -- --filter Indicator` returns 0 stories / 0 checks — the sweep cannot see it, because it has no story file. Reported for information; weight redistributed."
+          "note": "Unchanged and re-measured. Fewer than a third of §9's items produce a non-vacuous verdict: no text, no AT-facing string, no directional icon, no physical property. rtl:audit --filter Indicator against a freshly built Storybook returns 0 pass / 0 fail / 0 N-A — the sweep still cannot see it, because it still has no story file. Consumers are clean: RadioList 0 fail / 0 surprise / 1 N-A, CheckboxInput 0 fail / 0 surprise / 1 N-A. Reported for information; weight redistributed."
         },
         "responsive": {
           "score": 4,
           "weight": 5,
           "state": "limited",
-          "note": "A 20/24px decorative span with no responsive behaviour, no container adaptation, no breakpoint and no hit target of its own (the owner's input overlays it and takes the pointer). Only R1/R11 are non-vacuous. Reported for information; weight redistributed."
+          "note": "Unchanged, and now measured rather than argued. At a 320px viewport with hasTouch and any-pointer: coarse matching, document scrollWidth 320 = clientWidth 320 (no horizontal scroll) for both RadioList and CheckboxInput, and the indicator renders 24x24. The owner's label hit areas measure 35x17 (RadioList) and 74x20 (CheckboxInput), both under the 44px coarse expansion — root-caused to RadioListItem/CheckboxInput, not to the indicator, which has no hit target of its own. Only R1/R11 are non-vacuous. Reported for information; weight redistributed."
         }
       },
       "blocks": {
-        "count": 6,
+        "count": 3,
         "open": [
           {
-            "id": "T33",
-            "section": "§2 Theming & token integrity",
-            "summary": "the public theme target `astryx-dropdown-menu-radio-dot` was deleted with a `patch` / `[feature]` changeset and no `astryx upgrade` codemod — runtime themes are not validated, so a theme styling it silently stops matching with no error",
-            "evidence": "DropdownMenuRadioItem.tsx (target present at 505ccaa327^:217, gone at 505ccaa327); DropdownMenu.doc.mjs -5 lines; .changeset/themeable-indicators.md (patch, '[feature]'); no transform under packages/cli/assets/codemods/transforms",
-            "issue": null
-          },
-          {
-            "id": "P2",
-            "section": "§3 Public API contract",
-            "summary": "CheckIndicator's children branch renders a bare span that drops `...rest` and `xstyle` — a consumer's data-testid, id, handlers and styling vanish whenever children are passed",
-            "evidence": "CheckIndicator.tsx:84-90; measured: rendering <CheckIndicator state=\"checked\" data-testid=\"mark\"><b/></CheckIndicator> produces no [data-testid=\"mark\"]",
-            "issue": null
-          },
-          {
-            "id": "B15 / T34",
-            "section": "§4 Behavior correctness & state coverage (cross-ref §2 T34)",
-            "summary": "CheckIndicator drops `children` entirely when state=\"unchecked\" — the early return precedes the children branch, so the busy Spinner the docs require a host to pass through is silently lost in the state a listbox row is usually in. T34 (active since #4712 merged) states an indicator \"renders `children` when present\"; scored in §4 because the file you edit is CheckIndicator.tsx",
-            "evidence": "CheckIndicator.tsx:77-79 before :84-90; measured: <CheckIndicator state=\"unchecked\"><span data-testid=\"busy\"/></CheckIndicator> renders nothing. Contradicts Indicator.doc.mjs:86-89 ('Rendered INSTEAD of the mark') and bestPractices:233-236",
-            "issue": null
-          },
-          {
-            "id": "B12",
+            "id": "B15",
             "section": "§4 Behavior correctness & state coverage",
-            "summary": "the documented module-augmentation extension path is unsound: after augmenting IndicatorMap, `getIndicator(name)` returns undefined while its type promises a component, so rendering it throws",
-            "evidence": "types.ts:121-129 documents the path; indicatorRegistry.ts:31-37 declares defaultIndicators as a TOTAL map over the open IndicatorName; indicatorRegistry.ts:71 falls back to defaultIndicators[name]; measured: getIndicator('brand-star') === undefined",
-            "issue": null
+            "summary": "NEW, introduced by #4890: CheckIndicator guards its children branch with `children != null`, so a falsy child renders an empty <span aria-hidden=\"true\"> AND suppresses the check mark. The documented busy idiom written the obvious way — children={isBusy && <Spinner/>} — silently deletes the selection mark on every chosen row and leaks an empty span onto every other row",
+            "evidence": "CheckIndicator.tsx:85 (`if (children != null)`), moved AHEAD of the `if (!isChecked) return null` early return at :102. Measured at b4ec116843: child=false -> <span aria-hidden=\"true\"></span>; child=\"\" -> <span aria-hidden=\"true\"></span>; child=null/undefined -> nothing; child=0 -> <span aria-hidden=\"true\">0</span>. Behavior change in an existing path: at 505ccaa327 the unchecked early return ran first, so a falsy child rendered nothing. The repo ships the fix as utils/isRenderable.ts:29 and a lint rule (@astryx/no-nullish-jsx-guard) that fired on RadioListItem.tsx:209,244 in this same run but cannot see an early-return `if`. The two sibling indicators use `{children ?? mark}` instead, so all three now have different falsy-child behavior — the parity the PR comment at CheckIndicator.tsx:78 claims does not exist",
+            "issue": 4893
           },
           {
-            "id": "V3",
-            "section": "§6 Testing & verification evidence",
-            "summary": "Indicator.test.tsx has no test for CheckIndicator at all — the default single-selection mark, and the one component carrying three of this audit's defects; nothing pins the registry's behaviour for an unmapped/augmented name either",
-            "evidence": "Indicator.test.tsx (145 lines: CheckboxIndicator, RadioIndicator, useIndicator, legacy targets — zero CheckIndicator cases)",
-            "issue": null
-          },
-          {
-            "id": "X5a",
+            "id": "X9",
             "section": "§8 Docs, Storybook & docsite",
-            "summary": "the docs instruct theme authors to spread `indicatorFocusRingProps()`, a function that exists nowhere in the repo, and describe a marker mechanism ('tells the owning control to stand down') that was never built — doc prose is LLM training signal",
-            "evidence": "Indicator.doc.mjs:250; grep for indicatorFocusRingProps across packages/ and apps/ returns only that line. What shipped is useIndicatorFocusRing, which paints the ring imperatively and unconditionally",
-            "issue": null
+            "summary": "no story file at apps/storybook/stories/Indicator.stories.tsx, so the three shipped indicators have no story of their own — the measured root cause of the §9 `limited` state (rtl:audit sees 0 stories / 0 checks) and of CheckIndicator's children path having no rendered coverage, which is the path B15 shipped through",
+            "evidence": "ls apps/storybook/stories/ | grep -i '^Indicator' -> empty at b4ec116843. Rubric X9 severity BLOCK, enforcer hasStories() in analyze-pr.js. Missed by the 505ccaa327 audit, which recorded the consequence ('the sweep cannot see it, because it has no story file') without raising the rule; missed again by the independent re-audit, which recorded it as a FIX.",
+            "issue": 4894
+          },
+          {
+            "id": "X14",
+            "section": "§8 Docs, Storybook & docsite",
+            "summary": "every @example JSDoc fence in the Indicator sources is language-tagged ```tsx, which the repo documents as silently breaking Storybook autodocs rendering — 7 occurrences across 5 files, introduced by #4712 and missed by both prior audits",
+            "evidence": "CheckIndicator.tsx:51,58; CheckboxIndicator.tsx:169; RadioIndicator.tsx:137; indicatorRegistry.ts:88,98; useIndicator.ts:24. Rule text at CLAUDE.md:82-83. Measured repo-wide baseline: 16 of 278 files carrying an @example use a tagged fence, so the bare fence is the house form. Rubric X14 severity BLOCK.",
+            "issue": 4895
           }
         ]
       },
-      "distinct_defects": 21,
-      "fixes": 10,
-      "nits": 5,
+      "distinct_defects": 15,
+      "fixes": 9,
+      "nits": 4,
       "lastAudited": "2026-08-11",
-      "rubricVersion": "1.2",
+      "rubricVersion": "1.2.1",
       "mode": "O",
-      "commit": "505ccaa327",
+      "commit": "b4ec116843",
       "evidence": [
         {
-          "label": "§5b rendered evidence — 45 story captures + 48 element crops, real Chromium via Playwright against Storybook :6020, neutral light/dark + y2k light/dark + forced-colors: active",
-          "note": "/tmp/indicator-audit-v2/ with contact-sheet.html, pixel-analysis.json, pixel-analysis-round2.json, computed-styles.json; local only, not published to a durable location"
+          "label": "§5b rendered evidence — 79 captures from the independent pass (/tmp/ind-audit3/{shots,shots2}/ + contact-sheet.html: rest, hover, focus-visible, checked, unchecked, indeterminate, disabled, 320px, coarse pointer, RTL × neutral light/dark + y2k light) plus 51 before/after pairs vs 505ccaa327 and the coverage-gap set (/tmp/ind-capture/, /tmp/ind-audit-post/: busy/loading, 320px reflow, coarse pointer, RTL)",
+          "note": "local only, not published to a durable location. Positive control on the diff harness: light-vs-dark on the same story = 5,670,000 differing px, so a reported 0 is a real 0."
         },
         {
-          "label": "Harness positive control — 6 capture pairs that MUST differ (rest/hover, rest/focus, light/dark, neutral/y2k, replacement rest/focus, default/replaced indicator) all differed",
-          "note": "/tmp/indicator-audit-v2/positive-control.json. Round 1 also produced a false negative — a 'checked' radio measured from a story with nothing selected — which was re-measured after selecting through the input"
+          "label": "Two independent audits, reconciled. An adversarial re-audit was run by a separate agent that had not written the fix, on its own worktree at b4ec116843; it found the B15 regression that the fix's own author had missed.",
+          "note": "Disagreements resolved on evidence, both ways: the independent pass's §8 (4.5, X6/X7 waived N/A, X9 a FIX, X14 not run) was overridden down to 2.5 on measured rule violations; its §5b cap (3.0, 'busy state has no story anywhere') was overridden up to 3.5 on a measured capture of core-checkboxlist--loading. Its §3/§4/§6 findings — the dropped ref, the dropped size/isDisabled, the vacuous assertion — were adopted as found."
         },
         {
-          "label": "Tooling actually run: vitest 588 pass (subject + all consumers + both theming guards), CI=true eslint 0 errors / 3 warnings, check-use-client clean, typecheck:docs clean, check:sync clean, check:changesets valid, axe via .github/scripts/accessibility-audit.js 0 new / 3 baselined / 0 added, rtl:audit clean for consumers and 0-story for Indicator itself",
-          "note": "verify-exports.mjs reports 309 broken paths repo-wide because dist/ was unbuilt — environmental, not scored"
+          "label": "Tooling run at b4ec116843: vitest 1713 pass / 1 flake (DropdownMenuSubMenu.test.tsx:690 'roves to the first item once a loading flyout resolves' — failed once under full-suite parallel load, passed 3/3 in isolation, untouched by #4890 and green in that PR's CI); core tsc clean; typecheck:docs clean; CI=true eslint --no-cache 0 errors 0 warnings on Indicator + the new codemod; check-use-client 222 files clean; check:sync, check:changesets (50 valid), sync-exports --check all clean; docsite generate clean; axe 0 new / 3 baselined / 0 added",
+          "note": "rtl:audit needs a built storybook (apps/storybook/dist/index.json); the independent pass ran it — 0 stories / 0 checks for Indicator, unchanged, and the direct consequence of X9."
         }
       ],
-      "notes": "First audit of the indicator layer introduced by #4712. The system-level design holds up under measurement: replacement by name works, families type-check, hover reaches the visual through the ancestor marker with no props, and the load-bearing claim — the owner draws the focus ring onto whatever the indicator renders, so a theme cannot ship a control with no visible focus — is verified in three themes AND on a replacement that forwards nothing. The defects are at the edges: one shipped indicator (CheckIndicator) honours the props contract only on its primary path, the documented extension path returns undefined, the docs prescribe an API that was never built, and a public theme target was removed as a patch with no codemod. Not scored against the component: the unchecked box/circle boundary is 1.48:1 in light and 1.94:1 in dark against WCAG 1.4.11's 3:1, but the pair is --color-border-emphasized on --color-background-surface (the strongest border token available) — token-layer, known systemic, #4652. Also inherited verbatim from CheckboxInput/RadioListItem, not introduced here: the color-mix(--color-tint-hover) hover mechanism, the raw glyph dimensions, and Selector's mark rendering only when selected. T34 went ACTIVE in the rubric (wiki aea78be) while this audit was running, so it is applied here. Two of its clauses do not survive contact with the merged design: \"marks render unconditionally\" is exactly what CheckIndicator deliberately does not do (the host renders it unconditionally; the mark draws nothing when unchosen, which is the documented reason a listbox shows no empty box per row), and the tokenize-every-radius clause makes ten existing core components' circles BLOCKs too. Reported to the rubric owner rather than scored as written."
+      "notes": "Re-audit after #4890, the PR that closed this row's six recorded BLOCKs. 68.0/D -> 79.1/C. All six ARE closed, five of them cleanly and verified independently rather than on the PR's word: T33 by running the new codemod on realistic consumer theme code; B12 by adversarially probing the family-checked overloads (wrong-family registration, the reverse, and an undeclared name are all rejected by tsc, and the documented augmentation path works against the published .d.ts); V3 by reverting the source in a scratch tree and watching 2 of 3 new tests go red; X5a by grepping every identifier the docs name. The recorded raw-radius FIX is also resolved. TWO THINGS KEEP THE GRADE AT C. First, #4890 introduced a NEW BLOCK: moving the children branch ahead of the unchecked early return widened a falsy-child bug from one state to every state, so the documented busy idiom written the obvious way — children={isBusy && <Spinner/>} — deletes the selection mark on every chosen row and leaks an empty span onto the others. Reproduced twice, independently. The repo already ships the fix (utils/isRenderable.ts) and a lint rule for the pattern that cannot see an early-return `if`. Second, a closer §8 pass found two BLOCKs that both earlier audits missed on an unchanged surface (X14 tagged @example fences, X9 no story file) — a re-scoring, not a regression, and the TL had independently reported the docsite gap before this audit ran. P2 is closed for what it named but its parity claim is not true: ref is dropped on the glyph path and size/isDisabled on the children path, so the three indicators now have three different children contracts. NOT SCORED AGAINST THIS COMPONENT: the y2k theme sets --radius-full: 0px, which defineTheme.ts:219 and neutralTheme.ts:326-328 both document as fixed and never to be scaled by a theme; #4890 tokenizing the radio's radius is what T34 mandates, so the defect is one layer down in packages/themes/y2k. Its measured consequence is worth acting on: under y2k the unchecked radio and unchecked checkbox are pixel-identical (0.000% of 20,736 px differ, versus 8.787% under neutral), so shape stops distinguishing single from multiple selection. Also not scored here: the 8 other core files using a raw borderRadius '50%' (one cross-cutting finding), and the unchecked-boundary contrast at 1.48:1 light / 1.94:1 dark, which is token-layer and known systemic (#4652)."
     },
     {
       "component": "SideNav",
