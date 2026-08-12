@@ -60,7 +60,7 @@ Quality patterns distilled from the February 2026 bug bash — the things a room
 | P0 | Component doesn't render, crashes, or core feature is non-functional | BLOCK |
 | P1 | Significant visual or functional bug visible to most users | BLOCK |
 | P2 | Cosmetic issue, missing story, or confusing API | FIX or NIT |
-| P3 | Polish — naming, description cleanup, story organization |
+| P3 | Polish — naming, description cleanup, story organization | NIT |
 
 ## Priority Components
 
