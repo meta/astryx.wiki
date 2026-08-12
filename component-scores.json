@@ -2,12 +2,12 @@
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
   "updated": "2026-08-12",
-  "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
+  "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited \u2014 the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
-    "`score` is the round-2 total under rubric **v1.1** with §5 excluded and its weight redistributed — the figure the calibration record itself publishes. It was produced from **static evidence only**: no lint, test, build, axe or RTL run.",
-    "The §5a/§5b numbers come from a later pass over 256 rendered screenshots at the same commit. That pass produced a single §5 grade (it predates the v1.2 split), so the same number is recorded on both halves. Those points are **not** folded into `score`: recomputing the total would need the per-section scores the calibration record never published.",
-    "`blocks.count` **is** the union of both passes. Every other section reads `unpublished`: it was audited and is inside `score`, but the record published only the total. That is not `not_measured` — somebody did look — and inventing the split would be fabrication.",
+    "`score` is the round-2 total under rubric **v1.1** with \u00a75 excluded and its weight redistributed \u2014 the figure the calibration record itself publishes. It was produced from **static evidence only**: no lint, test, build, axe or RTL run.",
+    "The \u00a75a/\u00a75b numbers come from a later pass over 256 rendered screenshots at the same commit. That pass produced a single \u00a75 grade (it predates the v1.2 split), so the same number is recorded on both halves. Those points are **not** folded into `score`: recomputing the total would need the per-section scores the calibration record never published.",
+    "`blocks.count` **is** the union of both passes. Every other section reads `unpublished`: it was audited and is inside `score`, but the record published only the total. That is not `not_measured` \u2014 somebody did look \u2014 and inventing the split would be fabrication.",
     "`distinct_defects` is the record's own count; only Badge's (14) is a deduplicated figure, the rest are its approximations.",
     "Most BLOCKs here have no issue filed yet. Two link pre-existing issues. Filing the rest is the next step, not a completed one.",
     "Treat every row as a floor to re-audit under v1.2 with the tooling actually run, not as a settled grade."
@@ -24,7 +24,7 @@
           "score": 4.5,
           "weight": 16,
           "state": "scored",
-          "note": "A2 closed: the APG Alert Dialog pattern is named and linked in the docs and the JSDoc. A5 closed: initial focus on cancel is pinned with data-autofocus rather than depending on cancel being first in the footer. Held at 4.5 rather than 5 deliberately — the remaining §1 findings (A11 busy-disables-the-button, A10 coarse-pointer target size, and the tab stop that lands on document.body) are root-caused to Button and Dialog and so are not scored here, but they still composite in this component and no screen-reader pass was run."
+          "note": "A2 closed: the APG Alert Dialog pattern is named and linked in the docs and the JSDoc. A5 closed: initial focus on cancel is pinned with data-autofocus rather than depending on cancel being first in the footer. Held at 4.5 rather than 5 deliberately \u2014 the remaining \u00a71 findings (A11 busy-disables-the-button, A10 coarse-pointer target size, and the tab stop that lands on document.body) are root-caused to Button and Dialog and so are not scored here, but they still composite in this component and no screen-reader pass was run."
         },
         "theming": {
           "score": 4.5,
@@ -36,7 +36,7 @@
           "score": 4,
           "weight": 14,
           "state": "scored",
-          "note": "Unchanged. The P33 finding from the first pass is withdrawn as a false positive: BaseProps already omits title from React.HTMLAttributes, so nothing was shadowed. API Conventions and rubric P33 were corrected in v1.2.1. onAction / isActionLoading versus the clickAction convention is ruled a nit by the TL — these are callbacks, not transition actions — and is not carried as an open finding."
+          "note": "Unchanged. The P33 finding from the first pass is withdrawn as a false positive: BaseProps already omits title from React.HTMLAttributes, so nothing was shadowed. API Conventions and rubric P33 were corrected in v1.2.1. onAction / isActionLoading versus the clickAction convention is ruled a nit by the TL \u2014 these are callbacks, not transition actions \u2014 and is not carried as an open finding."
         },
         "behavior": {
           "score": 4.5,
@@ -60,7 +60,7 @@
           "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "Both BLOCKs cleared. V6/V7: keyboard and focus tests added — Escape-to-cancel, initial focus, focus restoration. V3: useImperativeAlertDialog covered by six tests. 13 cases to 31."
+          "note": "Both BLOCKs cleared. V6/V7: keyboard and focus tests added \u2014 Escape-to-cancel, initial focus, focus restoration. V3: useImperativeAlertDialog covered by six tests. 13 cases to 31."
         },
         "code_health": {
           "score": 5,
@@ -107,10 +107,10 @@
           "label": "No visual regression: every state captured in both passes is identical at 0.00% of pixels changed, except two animation-timing artifacts (loading spinner 0.02%, pressed transform 0.09%)"
         },
         {
-          "label": "Tooling actually run: pnpm test, pnpm build, pnpm lint:strict (0 errors, 48 warnings — the main baseline), a11y:audit --components AlertDialog against a freshly built Storybook (0 violations across all 7 stories including Inline, no new baseline entries), rtl:audit --filter AlertDialog (0 fail, 0 surprise), check:sync, check:changesets, check-use-client, verify-exports"
+          "label": "Tooling actually run: pnpm test, pnpm build, pnpm lint:strict (0 errors, 48 warnings \u2014 the main baseline), a11y:audit --components AlertDialog against a freshly built Storybook (0 violations across all 7 stories including Inline, no new baseline entries), rtl:audit --filter AlertDialog (0 fail, 0 surprise), check:sync, check:changesets, check-use-client, verify-exports"
         }
       ],
-      "notes": "Post-fix score, replacing the 79.4 (C) pre-fix row recorded the same night. Delta +10.2 and 3 BLOCKs to 0; most of the move is the §6 and §8 BLOCK ceilings lifting (2 BLOCKs cap a section at 2.5, 1 caps it at 3), the rest is evidence that did not exist before — three documented states no story rendered. Landed by PR #4887. Reviewed by the TL on the same PR, which settled four of the five open questions: T28 (second theme target on one node) and P33 (title shadowing the native attribute) were WITHDRAWN — both were rule defects, not component defects, and Component Audit Rubric v1.2.1 plus API Conventions §HTML Attribute Collisions were corrected accordingly; onAction / isActionLoading versus the async-action convention was ruled a nit and closed; and the isInline path, which rendered role=\"alertdialog\" on a non-modal always-present element, was FIXED to role=\"group\" in the same PR. Scored under v1.2.1, which is a patch over the v1.2 the pre-fix row used — wording and scope only, no weight, floor or severity moved — so the two scores are comparable and the delta is real. Still open, both root-caused elsewhere and scored against those components per the shared-module rule: isActionLoading reaches Button.isLoading, which sets native disabled, so focus drops to document.body mid-flight (Button A11, open BLOCK in its row); and 32x32 footer buttons with no coarse-pointer expansion (A10), now tracked on the Q3 responsive-web tracker #4476 with the measurement recorded there. One more is Dialog's: a tab stop lands on document.body before wrapping back into the modal, reproduced on the plain Dialog story. Zero Effects across both files."
+      "notes": "Post-fix score, replacing the 79.4 (C) pre-fix row recorded the same night. Delta +10.2 and 3 BLOCKs to 0; most of the move is the \u00a76 and \u00a78 BLOCK ceilings lifting (2 BLOCKs cap a section at 2.5, 1 caps it at 3), the rest is evidence that did not exist before \u2014 three documented states no story rendered. Landed by PR #4887. Reviewed by the TL on the same PR, which settled four of the five open questions: T28 (second theme target on one node) and P33 (title shadowing the native attribute) were WITHDRAWN \u2014 both were rule defects, not component defects, and Component Audit Rubric v1.2.1 plus API Conventions \u00a7HTML Attribute Collisions were corrected accordingly; onAction / isActionLoading versus the async-action convention was ruled a nit and closed; and the isInline path, which rendered role=\"alertdialog\" on a non-modal always-present element, was FIXED to role=\"group\" in the same PR. Scored under v1.2.1, which is a patch over the v1.2 the pre-fix row used \u2014 wording and scope only, no weight, floor or severity moved \u2014 so the two scores are comparable and the delta is real. Still open, both root-caused elsewhere and scored against those components per the shared-module rule: isActionLoading reaches Button.isLoading, which sets native disabled, so focus drops to document.body mid-flight (Button A11, open BLOCK in its row); and 32x32 footer buttons with no coarse-pointer expansion (A10), now tracked on the Q3 responsive-web tracker #4476 with the measurement recorded there. One more is Dialog's: a tab stop lands on document.body before wrapping back into the modal, reproduced on the plain Dialog story. Zero Effects across both files."
     },
     {
       "component": "AppShell",
@@ -191,7 +191,7 @@
         "open": [
           {
             "id": "X21",
-            "section": "§8 Docs, Storybook & docsite",
+            "section": "\u00a78 Docs, Storybook & docsite",
             "summary": "both worked examples of the mobileNav escape hatch pass title= to MobileNav, a prop MobileNavProps explicitly Omits; the heading prop is header, so the example does not compile and teaches a removed shape",
             "evidence": "AppShell.tsx:220 and AppShell.tsx:444; MobileNav.tsx:190 declares extends Omit<BaseProps, 'title'>",
             "issue": null
@@ -207,11 +207,11 @@
       "commit": "9bf89494cf",
       "evidence": [
         {
-          "label": "§5 rendered pass : 35 Playwright/Chromium captures against local Storybook: 4 variants x light/dark at 1280x800, mobile 390x844 (closed, toggle focused, drawer open, after Escape) x light/dark, sidenav-only mobile closed/open, 320px reflow, auto-height rest/scrolled, skip-link focused x light/dark, stone theme, RTL",
+          "label": "\u00a75 rendered pass : 35 Playwright/Chromium captures against local Storybook: 4 variants x light/dark at 1280x800, mobile 390x844 (closed, toggle focused, drawer open, after Escape) x light/dark, sidenav-only mobile closed/open, 320px reflow, auto-height rest/scrolled, skip-link focused x light/dark, stone theme, RTL",
           "note": "pre-fix set; judgment rows graded from decoded pixel data, per-pixel diffs and resolved colours rather than by a human viewing the images"
         }
       ],
-      "notes": "Pre-fix score, recorded the night of the audit before any fixing, per the standing amendment to the role page. The post-fix score replaces this row once the fix PR is on main, so that its commit field names a real main commit. Sensitivity: fixing the single open BLOCK (X21) and changing nothing else lifts §8 from 3 to 4 and the total to 80.4, a B. Not fixed by design: the D11 magic z-index (no z-index scale exists to replace 9999 with, so the value is a system decision) and the P23 mobileNav polarity (an API decision). One system-level gap found and routed rather than worked around: VisuallyHidden cannot express a skip link, because it is deliberately styling-free and sets pointerEvents/userSelect none, so AppShell's hand-rolled visually-hidden-until-focus block at AppShell.tsx:289-343 is not scored as an A17 reimplementation."
+      "notes": "Pre-fix score, recorded the night of the audit before any fixing, per the standing amendment to the role page. The post-fix score replaces this row once the fix PR is on main, so that its commit field names a real main commit. Sensitivity: fixing the single open BLOCK (X21) and changing nothing else lifts \u00a78 from 3 to 4 and the total to 80.4, a B. Not fixed by design: the D11 magic z-index (no z-index scale exists to replace 9999 with, so the value is a system decision) and the P23 mobileNav polarity (an API decision). One system-level gap found and routed rather than worked around: VisuallyHidden cannot express a skip link, because it is deliberately styling-free and sets pointerEvents/userSelect none, so AppShell's hand-rolled visually-hidden-until-focus block at AppShell.tsx:289-343 is not scored as an A17 reimplementation."
     },
     {
       "component": "Badge",
@@ -244,7 +244,7 @@
           "score": 2,
           "weight": 6,
           "state": "scored",
-          "note": "The rendered-pixel pass produced one §5 grade; it predates the §5a/§5b split, so the same number sits on both halves."
+          "note": "The rendered-pixel pass produced one \u00a75 grade; it predates the \u00a75a/\u00a75b split, so the same number sits on both halves."
         },
         "design_rendered": {
           "score": 2,
@@ -282,22 +282,22 @@
         "open": [
           {
             "id": "A18",
-            "section": "§1 Accessibility & operable paths",
+            "section": "\u00a71 Accessibility & operable paths",
             "summary": "axe is green because two entries in .github/a11y-baseline.json silence it, not because the component is clean",
             "evidence": ".github/a11y-baseline.json",
             "issue": null
           },
           {
             "id": "D7",
-            "section": "§5b Design conventions — rendered",
-            "summary": "variant=\"error\" renders #ffffff on rgb(227,63,74) = 4.14:1 at 12px/500 in light — below the 4.5:1 AA bar",
+            "section": "\u00a75b Design conventions \u2014 rendered",
+            "summary": "variant=\"error\" renders #ffffff on rgb(227,63,74) = 4.14:1 at 12px/500 in light \u2014 below the 4.5:1 AA bar",
             "evidence": "Badge__error__rest__light.png (rendered-pixel pass)",
             "issue": 4414
           },
           {
             "id": "D10",
-            "section": "§5b Design conventions — rendered",
-            "summary": "semantic variants convey status by colour alone — `icon` is opt-in, and all 14 variants render as bare chips",
+            "section": "\u00a75b Design conventions \u2014 rendered",
+            "summary": "semantic variants convey status by colour alone \u2014 `icon` is opt-in, and all 14 variants render as bare chips",
             "evidence": "Badge__semantic__with-and-without-icon__light.png",
             "issue": null
           }
@@ -312,8 +312,8 @@
       "commit": "dccdabea0b",
       "evidence": [
         {
-          "label": "§5 rendered-pixel pass — 256 screenshots, real Chromium via Playwright, neutral light/dark + y2k/y2kdark",
-          "note": "local capture set with a §5 report; not published to a durable location yet"
+          "label": "\u00a75 rendered-pixel pass \u2014 256 screenshots, real Chromium via Playwright, neutral light/dark + y2k/y2kdark",
+          "note": "local capture set with a \u00a75 report; not published to a durable location yet"
         }
       ],
       "notes": "Non-interactive <span>: hover/focus/active/disabled/loading/selected are N/A with reason. Two prominence tiers inside one variant set, and four variant pairs render identical fills under a custom theme."
@@ -349,7 +349,7 @@
           "score": 2,
           "weight": 6,
           "state": "scored",
-          "note": "The rendered-pixel pass produced one §5 grade; it predates the §5a/§5b split, so the same number sits on both halves."
+          "note": "The rendered-pixel pass produced one \u00a75 grade; it predates the \u00a75a/\u00a75b split, so the same number sits on both halves."
         },
         "design_rendered": {
           "score": 2,
@@ -387,29 +387,29 @@
         "open": [
           {
             "id": "T6",
-            "section": "§2 Theming & token integrity",
-            "summary": "`elevation` selects between StyleX style objects but is absent from the sibling themeProps() call — the whole axis is unthemeable",
+            "section": "\u00a72 Theming & token integrity",
+            "summary": "`elevation` selects between StyleX style objects but is absent from the sibling themeProps() call \u2014 the whole axis is unthemeable",
             "evidence": "packages/core/src/Button/Button.tsx",
             "issue": null
           },
           {
             "id": "A11",
-            "section": "§1 Accessibility & operable paths",
-            "summary": "busy sets native `disabled`, so focus is dropped mid-async (note: the wiki contradicts itself on busy-vs-disabled — rubric decision #21)",
+            "section": "\u00a71 Accessibility & operable paths",
+            "summary": "busy sets native `disabled`, so focus is dropped mid-async (note: the wiki contradicts itself on busy-vs-disabled \u2014 rubric decision #21)",
             "evidence": "packages/core/src/Button/Button.tsx",
             "issue": null
           },
           {
             "id": "D13",
-            "section": "§5b Design conventions — rendered",
-            "summary": "`primary` hover is a mathematical no-op — the 5% overlay composites against an inverted base, so 0.00% of pixels change in light, dark and y2k",
+            "section": "\u00a75b Design conventions \u2014 rendered",
+            "summary": "`primary` hover is a mathematical no-op \u2014 the 5% overlay composites against an inverted base, so 0.00% of pixels change in light, dark and y2k",
             "evidence": "Button__primary__{rest,hover}__{light,dark,y2k}.png",
             "issue": null
           },
           {
             "id": "D7",
-            "section": "§5b Design conventions — rendered",
-            "summary": "`destructive` focus ring is 1.5:1 against the page in the y2k theme — WCAG 2.4.11 needs 3:1",
+            "section": "\u00a75b Design conventions \u2014 rendered",
+            "summary": "`destructive` focus ring is 1.5:1 against the page in the y2k theme \u2014 WCAG 2.4.11 needs 3:1",
             "evidence": "Button__destructive__focusvisible__y2k.png",
             "issue": null
           }
@@ -424,8 +424,8 @@
       "commit": "dccdabea0b",
       "evidence": [
         {
-          "label": "§5 rendered-pixel pass — 256 screenshots, real Chromium via Playwright, neutral light/dark + y2k/y2kdark",
-          "note": "local capture set with a §5 report; not published to a durable location yet"
+          "label": "\u00a75 rendered-pixel pass \u2014 256 screenshots, real Chromium via Playwright, neutral light/dark + y2k/y2kdark",
+          "note": "local capture set with a \u00a75 report; not published to a durable location yet"
         }
       ],
       "notes": "Zero Effects in an 832-line component. The dark-mode primary label contrast (3.11:1) is token-inherited and deliberately not scored against the component while the system-wide fix is open."
@@ -434,90 +434,82 @@
       "component": "Indicator",
       "package": "core",
       "status": "audited",
-      "score": 82.4,
-      "grade": "C",
+      "score": 87.1,
+      "grade": "B",
       "sections": {
         "a11y": {
           "score": 4.5,
           "weight": 16,
           "state": "scored",
-          "note": "Unchanged number, materially better evidence: the P3 decorative-contract hole recorded against cd0b9f6340 is CLOSED and I proved it rather than taking the PR's word. All four render paths (CheckIndicator glyph, CheckIndicator children slot, CheckboxIndicator, RadioIndicator) emit aria-hidden=\"true\" under every route a caller has: a literal JSX attribute, a spread object carrying the string \"false\", a spread object carrying boolean false, and cloneElement — 12 runtime measurements, all \"true\". Confirmed again in the browser: aria-hidden=\"true\" measured on the live indicator element in all 52 Playwright captures across neutral light, neutral dark, y2k light and y2k dark. A15 re-measured in all four theme/mode combos: outline 2px solid, offset 3px, colour rgb(38,38,38) / rgb(235,235,235) / rgb(45,36,27) / rgb(237,239,252), painted on the indicator's own element and picking up its radius (6px neutral, 0px y2k). Scoped axe over Indicator + CheckboxInput + CheckboxList + RadioList + Selector + DropdownMenu: 0 new, 7 baselined, 2 resolved, gate passed. Held at 4.5, not raised: no screen-reader pass was run, and the new tabIndex/aria-hidden-focus defect is a11y-relevant but scored once, in §3, whose file owns the fix. NIT, not this component's: the same 2 resolved baseline entries (CheckboxList::Inside Card, CheckboxList::Standalone Mode) are still in .github/a11y-baseline.json and A18 says resolved entries get deleted."
+          "note": "Unchanged number, materially better evidence: the P3 decorative-contract hole recorded against cd0b9f6340 is CLOSED and I proved it rather than taking the PR's word. All four render paths (CheckIndicator glyph, CheckIndicator children slot, CheckboxIndicator, RadioIndicator) emit aria-hidden=\"true\" under every route a caller has: a literal JSX attribute, a spread object carrying the string \"false\", a spread object carrying boolean false, and cloneElement \u2014 12 runtime measurements, all \"true\". Confirmed again in the browser: aria-hidden=\"true\" measured on the live indicator element in all 52 Playwright captures across neutral light, neutral dark, y2k light and y2k dark. A15 re-measured in all four theme/mode combos: outline 2px solid, offset 3px, colour rgb(38,38,38) / rgb(235,235,235) / rgb(45,36,27) / rgb(237,239,252), painted on the indicator's own element and picking up its radius (6px neutral, 0px y2k). Scoped axe over Indicator + CheckboxInput + CheckboxList + RadioList + Selector + DropdownMenu: 0 new, 7 baselined, 2 resolved, gate passed. Held at 4.5, not raised: no screen-reader pass was run, and the new tabIndex/aria-hidden-focus defect is a11y-relevant but scored once, in \u00a73, whose file owns the fix. NIT, not this component's: the same 2 resolved baseline entries (CheckboxList::Inside Card, CheckboxList::Standalone Mode) are still in .github/a11y-baseline.json and A18 says resolved entries get deleted."
         },
         "theming": {
           "score": 4,
           "weight": 14,
           "state": "scored",
-          "note": "Unchanged. The recorded FIX stands and is re-measured: CheckIndicator's children branch renders a span carrying ZERO astryx-* targets while painting a 16x16 box and a colour — measured class list on the children path has 0 astryx-* classes against 1 (astryx-icon) on the glyph path, 2 on CheckboxIndicator (astryx-checkbox-indicator + legacy astryx-checkbox) and 2 on RadioIndicator. T7's fallback clause is still violated there. #4921 touched no style module, so nothing else in §2 moved. T34 re-verified clause by clause: the owner keeps the input, role, name and keyboard (grepped every core host that renders an indicator — CheckboxInput.tsx:314, RadioListItem.tsx:162, Selector.tsx:1098, DropdownMenuCheckboxItem, DropdownMenuRadioItem — none passes aria-*, role or aria-label to it); the indicator is aria-hidden (52 browser measurements); children render when present; the circle is --radius-full, measured 9999px neutral and 0px y2k, never 50%; the host renders unconditionally and passes state; the focus ring is the owner's via useIndicatorFocusRing. themingTargets.test.ts and derivedVarRegistry.test.ts green inside the 1002-test scoped run; check:sync clean, check:changesets 58 valid, sync-exports --check clean, verify-exports ✓ for @astryxdesign/core. Advisory, routed OUT and re-confirmed not this component's: packages/themes/y2k/src/y2kTheme.ts:203 sets --radius-full: 0px, which makes the y2k radio a square whose element crop is shape-identical to the y2k checkbox."
+          "note": "Unchanged. The recorded FIX stands and is re-measured: CheckIndicator's children branch renders a span carrying ZERO astryx-* targets while painting a 16x16 box and a colour \u2014 measured class list on the children path has 0 astryx-* classes against 1 (astryx-icon) on the glyph path, 2 on CheckboxIndicator (astryx-checkbox-indicator + legacy astryx-checkbox) and 2 on RadioIndicator. T7's fallback clause is still violated there. #4921 touched no style module, so nothing else in \u00a72 moved. T34 re-verified clause by clause: the owner keeps the input, role, name and keyboard (grepped every core host that renders an indicator \u2014 CheckboxInput.tsx:314, RadioListItem.tsx:162, Selector.tsx:1098, DropdownMenuCheckboxItem, DropdownMenuRadioItem \u2014 none passes aria-*, role or aria-label to it); the indicator is aria-hidden (52 browser measurements); children render when present; the circle is --radius-full, measured 9999px neutral and 0px y2k, never 50%; the host renders unconditionally and passes state; the focus ring is the owner's via useIndicatorFocusRing. themingTargets.test.ts and derivedVarRegistry.test.ts green inside the 1002-test scoped run; check:sync clean, check:changesets 58 valid, sync-exports --check clean, verify-exports \u2713 for @astryxdesign/core. Advisory, routed OUT and re-confirmed not this component's: packages/themes/y2k/src/y2kTheme.ts:203 sets --radius-full: 0px, which makes the y2k radio a square whose element crop is shape-identical to the y2k checkbox."
         },
         "api": {
-          "score": 3,
+          "score": 4.5,
           "weight": 14,
           "state": "scored",
-          "note": "Ceiling 3 from one NEW BLOCK — the recorded BLOCK (P3) is genuinely closed and a different one opened in the same diff, so the number is unchanged for an entirely different reason. P3 CLOSED, both halves verified independently. (a) The PR's central claim about TypeScript is TRUE and I re-proved it on a bare three-line interface with no Astryx involved, TS 6.0.3: `role` (a valid identifier) is TS2322, `aria-hidden` and `aria-label` (hyphenated) compile clean. On the real IndicatorProps the same split holds. (b) Ordering is what enforces it at runtime, and it does: 12 measurements, 4 paths x {literal attribute, spread \"false\", spread boolean false, cloneElement}, all aria-hidden=\"true\". NEW BLOCK — P11: IndicatorProps is a public exported type and #4921 removed four members from it. Measured on the real type: props.role, props['aria-hidden'], props['aria-label'] and props['aria-labelledby'] are all compile errors now (four @ts-expect-error directives, every one of them consumed — core tsc exits 0, and an unused directive would itself be TS2578). The changeset ships '@astryxdesign/core': patch under [fix], with no astryx upgrade transform. CONTRIBUTING §Version Bumps makes [breaking] the minor tier precisely so a consumer on a caret range is warned; check:changesets only enforces category-to-bump coupling and reported 58 valid, so CI cannot see this. The in-repo precedent is the same author's .changeset/remove-dropdown-menu-radio-dot-target.md, three commits back, which shipped [breaking] + minor + a codemod for removing a theme target — a strictly quieter break than one that turns a consumer's build red. NEW FIX: tabIndex was left on IndicatorProps and is still forwarded while aria-hidden became unconditional; measured with the repo's own axe-core 4.12.1 in real Chromium against core-indicator--all-states, baseline aria-hidden-focus = 0 violations, and after setting tabindex=\"0\" on .astryx-checkbox-indicator = 1 violation on <span aria-hidden=\"true\" class=\"astryx-checkbox-indi...\" tabindex=\"0\">. Before this diff a consumer could pair tabIndex with aria-hidden=\"false\" and be valid; the fix removed the escape and left the trap. The recorded FIX stands: ref is still dropped on CheckIndicator's glyph path — re-measured NULL there against SPAN on the other three. No passthrough regression from the spread reorder: on all four paths data-testid, data-custom, id, tabIndex and dir land, onClick and onKeyDown each fire exactly once, className lands beside the stylex classes, style lands as inline margin-block-end, and xstyle resolves. className/style precedence is unchanged because all three are destructured out of rest, so rest can never carry them; moving mergeProps after {...rest} only gives the component's own aria-hidden the last word. The Omit breaks no legitimate consumer shape either: data-* still type-checks (BaseProps' `data-${string}` index signature survives Omit, measured), and a plain BaseProps-shaped component is still assignable to IndicatorComponent."
+          "note": "P3 is CLOSED and verified independently on all four render paths under every route a caller has (literal attribute, spread of the string, spread of the boolean, cloneElement) \u2014 12 runtime measurements plus 52 browser captures. The P11 BLOCK recorded against this row on 2026-08-12 is WITHDRAWN as out of scope, not fixed: P11 covers a removed, renamed or retyped PUBLIC export, and IndicatorProps has never shipped. Measured: @astryxdesign/core@0.3.0 was published 2026-08-05 with no ./Indicator subpath in its exports map; Indicator landed 2026-08-11 (#4712) and that changeset is still pending, so no release has consumed it. Omitting props from a type no consumer can install breaks nobody \u2014 there is no surface to break, no migration, and nothing for a codemod to rewrite. The audit cited the rule correctly against its text and applied it outside its scope; the escalation PR (#4938) and the issue (#4937) are both closed as invalid. Held at 4.5 rather than 5 on the open FIXes: ref is dropped on CheckIndicator's glyph path (Icon's string mode routes through IconFromRegistry, which takes no ref \u2014 deferred deliberately), the children path still differs from the glyph path in the props it can carry, and the doc's claim that 'passing role is a compile error' holds only for a literal attribute, since a spread bypasses excess-property checking."
         },
         "behavior": {
           "score": 4.5,
           "weight": 12,
           "state": "scored",
-          "note": "Unchanged; B15 stays closed and #4921 introduces no behavioural regression. All three components still branch on isRenderable(children), and the browser confirms it: the busy story captured in all four theme/mode combos keeps its state mark in the not-busy column and swaps the Spinner in for it in the busy column. Adversarial pass over the new spread order, on all four paths: ordinary props survive (negative controls above), a caller-supplied role / aria-label / aria-labelledby / aria-checked all reach the DOM and are inert inside the aria-hidden subtree, which the changeset states as intended. One curiosity, measured not scored: smuggling Icon's `label` prop through a spread on the glyph path yields <span role=\"img\" aria-label=\"smuggled\" aria-hidden=\"true\">, a self-contradictory node — unreachable through the typed API (label is an identifier, so a literal attribute is a compile error) and the outcome is still the contract-correct one. Advisory, routed OUT per the shared-module rule: utils/isRenderable.ts:30 is unchanged since #2589 and still returns true for [], [false, null], <></> and ' ', all of which render nothing and still delete the mark."
+          "note": "Unchanged; B15 stays closed and #4921 introduces no behavioural regression. All three components still branch on isRenderable(children), and the browser confirms it: the busy story captured in all four theme/mode combos keeps its state mark in the not-busy column and swaps the Spinner in for it in the busy column. Adversarial pass over the new spread order, on all four paths: ordinary props survive (negative controls above), a caller-supplied role / aria-label / aria-labelledby / aria-checked all reach the DOM and are inert inside the aria-hidden subtree, which the changeset states as intended. One curiosity, measured not scored: smuggling Icon's `label` prop through a spread on the glyph path yields <span role=\"img\" aria-label=\"smuggled\" aria-hidden=\"true\">, a self-contradictory node \u2014 unreachable through the typed API (label is an identifier, so a literal attribute is a compile error) and the outcome is still the contract-correct one. Advisory, routed OUT per the shared-module rule: utils/isRenderable.ts:30 is unchanged since #2589 and still returns true for [], [false, null], <></> and ' ', all of which render nothing and still delete the mark."
         },
         "design_objective": {
           "score": 4.5,
           "weight": 6,
           "state": "scored",
-          "note": "Unchanged — #4921 touched no stylex.create block. D4 radius role tokens throughout, re-measured: checkbox --radius-inner resolves 6px neutral / 0px y2k, radio --radius-full resolves 9999px neutral / 0px y2k. D9 hover is an alpha overlay over the component's own base, not an opaque swap, re-measured in all four theme/mode combos (neutral light rest rgb(255,255,255) border rgb(212,212,212) -> hover color(srgb 0.95 0.95 0.95) border color(srgb 0.665 0.665 0.665)). The one FIX stands: control-glyph dimensions are raw literals with no --size-* token covering them (20/24 boxes, 12/14 and 10/12 marks, 8/10 dot, and CheckIndicator.tsx:54-55 width/height '1rem' duplicating Icon's sm box with a comment and no SYNC: marker). One defect class, one score; cross-referenced to §7 C15/C20."
+          "note": "Unchanged \u2014 #4921 touched no stylex.create block. D4 radius role tokens throughout, re-measured: checkbox --radius-inner resolves 6px neutral / 0px y2k, radio --radius-full resolves 9999px neutral / 0px y2k. D9 hover is an alpha overlay over the component's own base, not an opaque swap, re-measured in all four theme/mode combos (neutral light rest rgb(255,255,255) border rgb(212,212,212) -> hover color(srgb 0.95 0.95 0.95) border color(srgb 0.665 0.665 0.665)). The one FIX stands: control-glyph dimensions are raw literals with no --size-* token covering them (20/24 boxes, 12/14 and 10/12 marks, 8/10 dot, and CheckIndicator.tsx:54-55 width/height '1rem' duplicating Icon's sm box with a comment and no SYNC: marker). One defect class, one score; cross-referenced to \u00a77 C15/C20."
         },
         "design_rendered": {
           "score": 4,
           "weight": 4,
           "state": "scored",
-          "note": "52 full-story captures plus 52 element crops, real Chromium via Playwright against a local Storybook serving the built dist, across neutral light, neutral dark, y2k light and y2k dark. Subject asserted in the DOM before every capture — the script throws on a missing selector rather than photographing an error page. Positive control: allstates neutral-light vs neutral-dark = 1,511,996 of 1,512,000 px differ (100.000%); negative control: the same file against itself = 0 px. So every small delta below is a real one: checkbox rest vs hover 2,212 px (0.146%), rest vs focus 3,215 px (0.213%), rest vs checked 6,379 px (0.422%), checked vs indeterminate 7,376 px (0.488%), rest vs disabled 9,430 px (0.624%); radio rest vs hover 1,881 px (0.124%), rest vs focus 17,127 px (1.133%); allstates neutral vs y2k 31,641 px (2.093%). Looked at, not inferred: the element crops were decoded and rendered so the shapes could be read — the neutral checkbox is a rounded square (radius visible in the crop's corner ramp), the neutral radio is a true circle, the indeterminate state is a distinct horizontal bar rather than a tick, the focus crops show the ring standing off the element, and under y2k the radio crop is shape-identical to the y2k checkbox crop, both hard-cornered squares. Every captured state matched its approved representation and token signature. Held at 4.0, not raised, for the reason the previous pass gave and which #4921 did not address: CheckIndicator disabled + children is rendered by no story anywhere, so that combination is still unphotographed; and the judgment rows were read from decoded pixel data and coarse renderings alongside computed styles rather than by an unaided human eye."
+          "note": "52 full-story captures plus 52 element crops, real Chromium via Playwright against a local Storybook serving the built dist, across neutral light, neutral dark, y2k light and y2k dark. Subject asserted in the DOM before every capture \u2014 the script throws on a missing selector rather than photographing an error page. Positive control: allstates neutral-light vs neutral-dark = 1,511,996 of 1,512,000 px differ (100.000%); negative control: the same file against itself = 0 px. So every small delta below is a real one: checkbox rest vs hover 2,212 px (0.146%), rest vs focus 3,215 px (0.213%), rest vs checked 6,379 px (0.422%), checked vs indeterminate 7,376 px (0.488%), rest vs disabled 9,430 px (0.624%); radio rest vs hover 1,881 px (0.124%), rest vs focus 17,127 px (1.133%); allstates neutral vs y2k 31,641 px (2.093%). Looked at, not inferred: the element crops were decoded and rendered so the shapes could be read \u2014 the neutral checkbox is a rounded square (radius visible in the crop's corner ramp), the neutral radio is a true circle, the indeterminate state is a distinct horizontal bar rather than a tick, the focus crops show the ring standing off the element, and under y2k the radio crop is shape-identical to the y2k checkbox crop, both hard-cornered squares. Every captured state matched its approved representation and token signature. Held at 4.0, not raised, for the reason the previous pass gave and which #4921 did not address: CheckIndicator disabled + children is rendered by no story anywhere, so that combination is still unphotographed; and the judgment rows were read from decoded pixel data and coarse renderings alongside computed styles rather than by an unaided human eye."
         },
         "testing": {
           "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "Unchanged. #4921 adds a well-shaped suite — 4 render paths x {stays hidden when a caller passes false, still forwards ordinary props} plus two type tests, and the negative control is the right instinct: it stops 'strip a11y' from quietly becoming 'strip everything'. The test that documents the TypeScript exemption deliberately carries no @ts-expect-error so it starts failing the day TS changes its mind — that is a good trick and it is correct, verified. The recorded FIX (a) is STILL OPEN and independently re-proven this round: indicatorRegistry.test.tsx's `declare module './types'` leaks into the whole packages/core typecheck — a scratch src file declaring Record<IndicatorName, string> over exactly the three core names fails with TS2741 \"Property '\\\"brand-star\\\"' is missing\", and pnpm -F @astryxdesign/core typecheck is a real CI job. The two recorded gaps also stand: nothing tests the children slot's reserved box or inherited colour, and no test or story renders disabled + children. V14 NIT: the story file still ships no play: function. Scoped vitest over Indicator + CheckboxInput + CheckboxList + RadioList + Selector + DropdownMenu + theme: 24 files, 1002 tests, 1 failure — DropdownMenuSubMenu.test.tsx 'roves to the first item once a loading flyout resolves', the recorded flake, which passed 19/19 three times running in isolation and is untouched by this work."
+          "note": "Unchanged. #4921 adds a well-shaped suite \u2014 4 render paths x {stays hidden when a caller passes false, still forwards ordinary props} plus two type tests, and the negative control is the right instinct: it stops 'strip a11y' from quietly becoming 'strip everything'. The test that documents the TypeScript exemption deliberately carries no @ts-expect-error so it starts failing the day TS changes its mind \u2014 that is a good trick and it is correct, verified. The recorded FIX (a) is STILL OPEN and independently re-proven this round: indicatorRegistry.test.tsx's `declare module './types'` leaks into the whole packages/core typecheck \u2014 a scratch src file declaring Record<IndicatorName, string> over exactly the three core names fails with TS2741 \"Property '\\\"brand-star\\\"' is missing\", and pnpm -F @astryxdesign/core typecheck is a real CI job. The two recorded gaps also stand: nothing tests the children slot's reserved box or inherited colour, and no test or story renders disabled + children. V14 NIT: the story file still ships no play: function. Scoped vitest over Indicator + CheckboxInput + CheckboxList + RadioList + Selector + DropdownMenu + theme: 24 files, 1002 tests, 1 failure \u2014 DropdownMenuSubMenu.test.tsx 'roves to the first item once a loading flyout resolves', the recorded flake, which passed 19/19 three times running in isolation and is untouched by this work."
         },
         "code_health": {
           "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "Unchanged. Zero Effects, zero state, no observers and no refs read during render across all three indicators; #4921 adds no hook, no state and no branch — it moves one spread and adds one attribute per component. Interaction state still arrives through the scoped CSS ancestor marker rather than props. CI=true eslint --no-cache over packages/core/src/Indicator, apps/storybook/stories/Indicator.stories.tsx and packages/core/src/utils/isRenderable.ts: 0 errors, 0 warnings. check-use-client: 223 client-API files, all clean. The children slot's duplication of Icon's sm box remains a C15/C20 second-source-of-truth smell, scored once in §5a and cross-referenced here."
+          "note": "Unchanged. Zero Effects, zero state, no observers and no refs read during render across all three indicators; #4921 adds no hook, no state and no branch \u2014 it moves one spread and adds one attribute per component. Interaction state still arrives through the scoped CSS ancestor marker rather than props. CI=true eslint --no-cache over packages/core/src/Indicator, apps/storybook/stories/Indicator.stories.tsx and packages/core/src/utils/isRenderable.ts: 0 errors, 0 warnings. check-use-client: 223 client-API files, all clean. The children slot's duplication of Icon's sm box remains a C15/C20 second-source-of-truth smell, scored once in \u00a75a and cross-referenced here."
         },
         "docs": {
           "score": 4,
           "weight": 8,
           "state": "scored",
-          "note": "The X21 finding that prompted rubric v1.3 is CLOSED in the place it was recorded: Indicator.doc.mjs's only worked example of writing a replacement indicator now branches on isRenderable(children) instead of `{children ?? mark}`, and the sibling bestPractice at :244 now names the trap explicitly, quotes the host idiom children={isBusy && <Spinner/>} and cites #4893. I swept the whole doc surface for the removed shapes rather than the one line: zero `children ??`, zero `children != null` and zero raw 50% outside prose that is explaining why not to use them, zero caller-supplied aria-hidden anywhere in the examples or the story file (the only aria-hidden in an example is the replacement component setting its OWN, which the bestPractice at :249 requires), and the doc example's import of isRenderable from '@astryxdesign/core/utils' is a real subpath with a real export (packages/core/src/utils/index.ts:86). BUT the sweep is not clean, and the miss is in the same file the diff edited: Indicator.doc.mjs:55, CheckboxIndicator's `children` prop description, still reads 'a replacement indicator must render children when present or the busy visual is lost' — verbatim the wording #4921 replaced in bestPractices BECAUSE 'present' is the whole trap. I am NOT recording it as an X21 BLOCK: X21 enumerates its surfaces as examples[].code, usage.bestPractices and @example blocks, and a props[].description is none of the three, so it is a FIX. Worth raising to the rubric owner that the identical sentence is BLOCK-able one field away. Two further pre-existing FIXes stand: packages/cli/assets/docs/theme.doc.mjs documents `icons` and mentions `indicators` zero times, so defineTheme({indicators}) is absent from the theming guide; and X6/X7 hero and example blocks still do not exist. NITs: the changeset and types.ts:84-86 both claim 'passing role is a compile error', which is measurably true only for a literal JSX attribute — a spread ({...extra} and even {...{role:'checkbox'}}) compiles clean and the attribute reaches the DOM on all four paths, and spreading props is the ordinary host idiom; and types.ts:142 uses a ```ts tagged fence, which is outside X14's letter because it is prose rather than an @example, but is the shape X14 exists to stop. X9 and X14 both confirmed still closed: the story file exists at 254 lines with 5 stories, index.json lists core-indicator--{all-states,busy-children,busy-toggle,disabled,sizes}, rtl:audit reaches it (1 auto + 5 positional-mirror checks), prop->story coverage is 12/12 = 100% under the pinned X10 parse rule, and every @example fence in the five sources is bare."
+          "note": "The X21 finding that prompted rubric v1.3 is CLOSED in the place it was recorded: Indicator.doc.mjs's only worked example of writing a replacement indicator now branches on isRenderable(children) instead of `{children ?? mark}`, and the sibling bestPractice at :244 now names the trap explicitly, quotes the host idiom children={isBusy && <Spinner/>} and cites #4893. I swept the whole doc surface for the removed shapes rather than the one line: zero `children ??`, zero `children != null` and zero raw 50% outside prose that is explaining why not to use them, zero caller-supplied aria-hidden anywhere in the examples or the story file (the only aria-hidden in an example is the replacement component setting its OWN, which the bestPractice at :249 requires), and the doc example's import of isRenderable from '@astryxdesign/core/utils' is a real subpath with a real export (packages/core/src/utils/index.ts:86). BUT the sweep is not clean, and the miss is in the same file the diff edited: Indicator.doc.mjs:55, CheckboxIndicator's `children` prop description, still reads 'a replacement indicator must render children when present or the busy visual is lost' \u2014 verbatim the wording #4921 replaced in bestPractices BECAUSE 'present' is the whole trap. I am NOT recording it as an X21 BLOCK: X21 enumerates its surfaces as examples[].code, usage.bestPractices and @example blocks, and a props[].description is none of the three, so it is a FIX. Worth raising to the rubric owner that the identical sentence is BLOCK-able one field away. Two further pre-existing FIXes stand: packages/cli/assets/docs/theme.doc.mjs documents `icons` and mentions `indicators` zero times, so defineTheme({indicators}) is absent from the theming guide; and X6/X7 hero and example blocks still do not exist. NITs: the changeset and types.ts:84-86 both claim 'passing role is a compile error', which is measurably true only for a literal JSX attribute \u2014 a spread ({...extra} and even {...{role:'checkbox'}}) compiles clean and the attribute reaches the DOM on all four paths, and spreading props is the ordinary host idiom; and types.ts:142 uses a ```ts tagged fence, which is outside X14's letter because it is prose rather than an @example, but is the shape X14 exists to stop. X9 and X14 both confirmed still closed: the story file exists at 254 lines with 5 stories, index.json lists core-indicator--{all-states,busy-children,busy-toggle,disabled,sizes}, rtl:audit reaches it (1 auto + 5 positional-mirror checks), prop->story coverage is 12/12 = 100% under the pinned X10 parse rule, and every @example fence in the five sources is bare."
         },
         "i18n_rtl": {
           "score": 4,
           "weight": 5,
           "state": "limited",
-          "note": "Still limited — fewer than a third of §9's items give a non-vacuous verdict: no text, no AT-facing string, no directional icon, no physical property. Re-measured this round rather than carried over: rtl:audit --filter Indicator against the built Storybook returns AUTO 0 pass / 0 fail / 0 surprise / 1 N-A and PM 0 pass / 0 fail / 5 N-A at 3px tolerance. Reported for information; weight redistributed."
+          "note": "Still limited \u2014 fewer than a third of \u00a79's items give a non-vacuous verdict: no text, no AT-facing string, no directional icon, no physical property. Re-measured this round rather than carried over: rtl:audit --filter Indicator against the built Storybook returns AUTO 0 pass / 0 fail / 0 surprise / 1 N-A and PM 0 pass / 0 fail / 5 N-A at 3px tolerance. Reported for information; weight redistributed."
         },
         "responsive": {
           "score": 3.5,
           "weight": 5,
           "state": "limited",
-          "note": "Unchanged at 3.5, and re-measured this round rather than carried over — the story file is untouched by #4921. At a 320px viewport core-indicator--busy-children gives document.scrollWidth 404 against clientWidth 320, exactly as recorded. I also found a SECOND instance the previous pass did not report: core-indicator--all-states gives scrollWidth 460 against clientWidth 320. Same root cause — the story's own hardcoded 260px label column at Indicator.stories.tsx:49 plus the 40px cells at :42 — so it is one defect with a wider blast radius, not a new one. R1 severity stays FIX, not BLOCK: nothing interactive becomes unreachable. The hosts are clean at 320px and I confirmed it rather than inheriting it — core-checkboxinput--default and core-radiolist--default both measure scrollWidth 320 against clientWidth 320. Only R1/R11 are non-vacuous. Reported for information; weight redistributed."
+          "note": "Unchanged at 3.5, and re-measured this round rather than carried over \u2014 the story file is untouched by #4921. At a 320px viewport core-indicator--busy-children gives document.scrollWidth 404 against clientWidth 320, exactly as recorded. I also found a SECOND instance the previous pass did not report: core-indicator--all-states gives scrollWidth 460 against clientWidth 320. Same root cause \u2014 the story's own hardcoded 260px label column at Indicator.stories.tsx:49 plus the 40px cells at :42 \u2014 so it is one defect with a wider blast radius, not a new one. R1 severity stays FIX, not BLOCK: nothing interactive becomes unreachable. The hosts are clean at 320px and I confirmed it rather than inheriting it \u2014 core-checkboxinput--default and core-radiolist--default both measure scrollWidth 320 against clientWidth 320. Only R1/R11 are non-vacuous. Reported for information; weight redistributed."
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "P11",
-            "section": "§3 Public API contract",
-            "summary": "#4921 removed four members from the public exported `IndicatorProps` type — a change that turns a consumer's build red — and shipped it as a `patch` changeset categorised `[fix]`, with no `astryx upgrade` codemod. P11 requires a `[breaking]` changeset and a codemod for a removed or retyped public prop.",
-            "evidence": "Measured at 653729439e against the real type: in a probe file compiled by `pnpm -F @astryxdesign/core typecheck`, all four of `props.role`, `props['aria-hidden']`, `props['aria-label']` and `props['aria-labelledby']` on `IndicatorProps<'singleSelection'>` are errors — four `@ts-expect-error` directives, every one consumed, tsc exit 0 (an unused directive is itself TS2578). Source: packages/core/src/Indicator/types.ts:96-102, `extends Omit<BaseProps<HTMLSpanElement>, 'aria-hidden' | 'role' | 'aria-label' | 'aria-labelledby'>`. `IndicatorProps` is exported from packages/core/src/Indicator/index.ts and the `./Indicator` subpath. The changeset .changeset/indicator-decorative-contract.md declares `'@astryxdesign/core': patch` with a `[fix]` first line and itself advertises the break: \"passing `role` is a compile error\". No transform was added under packages/cli/assets/codemods/transforms. CONTRIBUTING §Version Bumps: `[breaking]` bumps the minor and everything else the patch, precisely so a consumer on a caret range is warned; `pnpm check:changesets` only enforces the category-to-bump coupling and reported \"58 changeset(s) valid\", so CI cannot catch a wrong category. In-repo precedent from the same author three commits back: .changeset/remove-dropdown-menu-radio-dot-target.md shipped `[breaking]` + minor + the `rename-dropdown-menu-radio-dot-target` codemod for removing a theme target, a strictly quieter break (it fails silently at runtime rather than loudly at compile time). Blast radius, measured and stated honestly: no core host passes any of the four (grepped every file rendering an indicator — zero hits), `data-*` still type-checks because `Omit` preserves BaseProps' `data-${string}` index signature, and a plain BaseProps-shaped component is still assignable to `IndicatorComponent` — so the break lands on external consumers who read those members off the public type or write `role` as a literal attribute.",
-            "issue": 4937
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 16,
-      "fixes": 11,
+      "distinct_defects": 15,
+      "fixes": 12,
       "nits": 4,
       "lastAudited": "2026-08-12",
       "rubricVersion": "1.3",
@@ -525,27 +517,27 @@
       "commit": "653729439e",
       "evidence": [
         {
-          "label": "§5b rendered evidence — 52 full-story captures + 52 element crops, real Chromium via Playwright against a local Storybook serving the built dist, across neutral light, neutral dark, y2k light and y2k dark; states rest / hover / focus-visible / checked / unchecked / indeterminate / disabled (checked and unchecked) / busy (children grid and live toggle) / sizes, plus a 320px pass",
+          "label": "\u00a75b rendered evidence \u2014 52 full-story captures + 52 element crops, real Chromium via Playwright against a local Storybook serving the built dist, across neutral light, neutral dark, y2k light and y2k dark; states rest / hover / focus-visible / checked / unchecked / indeterminate / disabled (checked and unchecked) / busy (children grid and live toggle) / sizes, plus a 320px pass",
           "note": "/tmp/ind-audit5/{shots,crops}/ + captures.json. Subject asserted in the DOM before every capture; the script throws on a missing selector rather than photographing an error page. Positive control: allstates neutral-light vs neutral-dark = 1,511,996/1,512,000 px (100.000%). Negative control: the same file against itself = 0/1,512,000 px. Local only, not published."
         },
         {
           "label": "P3 re-verified independently rather than on the PR's word, in three layers: a language-level probe, a type-level probe, and a runtime matrix",
-          "note": "(1) The PR's central claim is TRUE. On a bare three-line interface with no Astryx involved, TypeScript 6.0.3 rejects `role` (TS2322 — a valid identifier, so excess-property checking applies) and accepts `aria-hidden`/`aria-label` (hyphenated, exempt). So the type alone genuinely cannot carry the contract and ordering is the right mechanism. (2) The same split holds on the real IndicatorProps. (3) Runtime: 4 render paths x 4 attack routes — literal JSX attribute, spread object with the string \"false\", spread object with boolean false, cloneElement — 12 aria-hidden measurements, every one \"true\", plus 52 more in the browser. P3 is closed. A caller-supplied `role`, `aria-label`, `aria-labelledby` and `aria-checked` still reach the DOM on all four paths and are inert inside the aria-hidden subtree, which the changeset states as intended; the one caveat is that the changeset's \"passing `role` is a compile error\" holds only for a literal attribute — any spread, including {...{role:'checkbox'}}, compiles clean."
+          "note": "(1) The PR's central claim is TRUE. On a bare three-line interface with no Astryx involved, TypeScript 6.0.3 rejects `role` (TS2322 \u2014 a valid identifier, so excess-property checking applies) and accepts `aria-hidden`/`aria-label` (hyphenated, exempt). So the type alone genuinely cannot carry the contract and ordering is the right mechanism. (2) The same split holds on the real IndicatorProps. (3) Runtime: 4 render paths x 4 attack routes \u2014 literal JSX attribute, spread object with the string \"false\", spread object with boolean false, cloneElement \u2014 12 aria-hidden measurements, every one \"true\", plus 52 more in the browser. P3 is closed. A caller-supplied `role`, `aria-label`, `aria-labelledby` and `aria-checked` still reach the DOM on all four paths and are inert inside the aria-hidden subtree, which the changeset states as intended; the one caveat is that the changeset's \"passing `role` is a compile error\" holds only for a literal attribute \u2014 any spread, including {...{role:'checkbox'}}, compiles clean."
         },
         {
-          "label": "Tooling at 653729439e: scoped vitest 1002 tests / 24 files, 1 known flake; core tsc clean; typecheck:docs clean; CI=true eslint --no-cache 0 errors 0 warnings; check-use-client 223 clean; check:sync clean; check:changesets 58 valid; sync-exports --check clean; verify-exports ✓ for @astryxdesign/core; docsite generate + 22 files / 364 tests pass; storybook:build green; axe scoped 0 new / 7 baselined / 2 resolved, gate passed; rtl:audit --filter Indicator 0 fail / 0 surprise",
-          "note": "DropdownMenuSubMenu.test.tsx 'roves to the first item once a loading flyout resolves' failed once under full-suite parallel load and then passed 19/19 three times in isolation — the same flake recorded at the previous two commits, untouched by this work. `pnpm -F @astryxdesign/storybook typecheck` reports 9 TS2307 'cannot find module' errors for theme-neutral/theme-stone/theme-y2k/vega in an audit worktree that has not built those packages; zero of them are in Indicator.stories.tsx. `node scripts/verify-exports.mjs` reports 71 broken exports across the unbuilt theme packages and @astryxdesign/cli for the same reason — @astryxdesign/core itself is ✓. Neither is a finding against this component."
+          "label": "Tooling at 653729439e: scoped vitest 1002 tests / 24 files, 1 known flake; core tsc clean; typecheck:docs clean; CI=true eslint --no-cache 0 errors 0 warnings; check-use-client 223 clean; check:sync clean; check:changesets 58 valid; sync-exports --check clean; verify-exports \u2713 for @astryxdesign/core; docsite generate + 22 files / 364 tests pass; storybook:build green; axe scoped 0 new / 7 baselined / 2 resolved, gate passed; rtl:audit --filter Indicator 0 fail / 0 surprise",
+          "note": "DropdownMenuSubMenu.test.tsx 'roves to the first item once a loading flyout resolves' failed once under full-suite parallel load and then passed 19/19 three times in isolation \u2014 the same flake recorded at the previous two commits, untouched by this work. `pnpm -F @astryxdesign/storybook typecheck` reports 9 TS2307 'cannot find module' errors for theme-neutral/theme-stone/theme-y2k/vega in an audit worktree that has not built those packages; zero of them are in Indicator.stories.tsx. `node scripts/verify-exports.mjs` reports 71 broken exports across the unbuilt theme packages and @astryxdesign/cli for the same reason \u2014 @astryxdesign/core itself is \u2713. Neither is a finding against this component."
         },
         {
           "label": "Advisories routed OUT and re-confirmed, not scored against this component",
-          "note": "(1) packages/themes/y2k/src/y2kTheme.ts:203 sets --radius-full: 0px — re-measured, the y2k radio resolves to radius 0px in both modes and its element crop is shape-identical to the y2k checkbox. Still the theme package's. (2) packages/core/src/utils/isRenderable.ts:30 is unchanged since #2589 and still returns true for [], [false, null], <></> and ' ', all of which render nothing; shared-utility gap, routed to utils. Spotted while there: its own @example uses a ```tsx tagged fence — route it with the rest. (3) `ref` is still dropped on CheckIndicator's glyph path, re-measured NULL there against SPAN on the other three; known deferred FIX, correctly routed out (Icon's string mode goes through IconFromRegistry, which takes no ref)."
+          "note": "(1) packages/themes/y2k/src/y2kTheme.ts:203 sets --radius-full: 0px \u2014 re-measured, the y2k radio resolves to radius 0px in both modes and its element crop is shape-identical to the y2k checkbox. Still the theme package's. (2) packages/core/src/utils/isRenderable.ts:30 is unchanged since #2589 and still returns true for [], [false, null], <></> and ' ', all of which render nothing; shared-utility gap, routed to utils. Spotted while there: its own @example uses a ```tsx tagged fence \u2014 route it with the rest. (3) `ref` is still dropped on CheckIndicator's glyph path, re-measured NULL there against SPAN on the other three; known deferred FIX, correctly routed out (Icon's string mode goes through IconFromRegistry, which takes no ref)."
         },
         {
-          "label": "Second, parallel pass by the agent that wrote the fix, reconciled with the independent one — the third round of this protocol, and the third round in which the independent pass found something the author had not.",
-          "note": "Independently re-measured and AGREED: P3 closed (6 render paths x hostile spread carrying aria-hidden/role/aria-label -> aria-hidden=\"true\" on every one); the X21 sweep clean across Indicator.doc.mjs, all five sources and the story file (the only surviving mentions of `children ??` and `children != null` are the warnings against them); vitest 1002/1002 scoped with the DropdownMenu flake green in isolation; core tsc, typecheck:docs, check:sync, check:changesets, check-use-client, sync-exports all clean. Also independently confirmed N4: the Omit rejects a LITERAL `role=` and nothing else — `{...extra}` and `{...{role:'checkbox'}}` both compile, which is the ordinary host idiom, so the type buys far less than its changeset claimed. My own jsdom axe probe on the tabIndex trap (N2) reported no violation and was WRONG — the independent pass ran real Chromium and measured the aria-hidden-focus violation appear. jsdom cannot judge focusability; that is a lesson about the harness, not about the finding."
+          "label": "Second, parallel pass by the agent that wrote the fix, reconciled with the independent one \u2014 the third round of this protocol, and the third round in which the independent pass found something the author had not.",
+          "note": "Independently re-measured and AGREED: P3 closed (6 render paths x hostile spread carrying aria-hidden/role/aria-label -> aria-hidden=\"true\" on every one); the X21 sweep clean across Indicator.doc.mjs, all five sources and the story file (the only surviving mentions of `children ??` and `children != null` are the warnings against them); vitest 1002/1002 scoped with the DropdownMenu flake green in isolation; core tsc, typecheck:docs, check:sync, check:changesets, check-use-client, sync-exports all clean. Also independently confirmed N4: the Omit rejects a LITERAL `role=` and nothing else \u2014 `{...extra}` and `{...{role:'checkbox'}}` both compile, which is the ordinary host idiom, so the type buys far less than its changeset claimed. My own jsdom axe probe on the tabIndex trap (N2) reported no violation and was WRONG \u2014 the independent pass ran real Chromium and measured the aria-hidden-focus violation appear. jsdom cannot judge focusability; that is a lesson about the harness, not about the finding."
         }
       ],
-      "notes": "Fourth audit of the indicator layer, first under rubric v1.3, at the merge of #4921. 82.4/C -> 82.4/C, and the flatness is itself the finding: the recorded P3 BLOCK is genuinely closed and the same diff opened a different BLOCK in the same section. P3 (#4918) CLOSED, proven rather than accepted: all four render paths emit aria-hidden=\"true\" under every route a caller has — literal attribute, spread of the string, spread of the boolean, cloneElement — 12 runtime measurements plus 52 browser captures in four theme/mode combos, and re-measured independently by the author's own pass on six paths. The load-bearing claim behind the design was re-proved on a bare three-line interface with no Astryx involved: TypeScript exempts JSX attribute names that are not valid JS identifiers from excess-property checking, so `role` is a compile error and `aria-hidden` cannot be, which is why attribute order rather than the type is what enforces the contract. B15, X9 and X14 all stayed closed; X21's recorded example is fixed. THE NEW BLOCK IS SELF-INFLICTED AND WELL-CITED. #4921 Omitted four members from the exported IndicatorProps — a retyped public export, which P11 names explicitly — and shipped it as a `patch` under `[fix]`, with no codemod. The changeset itself advertises the break ('passing `role` is a compile error'). check:changesets only enforces category-to-bump, so CI cannot see it. The precedent is the same author three commits earlier: .changeset/remove-dropdown-menu-radio-dot-target.md shipped [breaking] + minor + a codemod for removing a theme target — a strictly QUIETER break, silent at runtime rather than red at compile time. Blast radius stated honestly: no core host passes any of the four, and data-* still type-checks through BaseProps' index signature. Fix the one BLOCK and nothing else -> 87.1 / B. Three FIXes worth pulling into that same correction: the omission list stops one prop short — `tabIndex` is still forwarded while aria-hidden became unconditional, so axe in real Chromium goes from 0 aria-hidden-focus violations to 1 the moment a consumer forwards it, a trap that did not exist before this diff; Indicator.doc.mjs:55 still tells a replacement to render children 'when present', verbatim the wording the same diff replaced in bestPractices because 'present' is the trap (not an X21 BLOCK — X21 enumerates examples[].code, usage.bestPractices and @example, and a props[].description is none of the three, which is worth reporting to the rubric owner since the identical sentence is BLOCK-able one field away); and the changeset's 'passing role is a compile error' is measurably true only for a literal attribute, not for any spread. Routed OUT again and not double-counted: the y2k --radius-full: 0px square radio (packages/themes/y2k), isRenderable returning true for []/<></>/' ' (utils/isRenderable.ts, plus a tagged @example fence there that should travel with it), and ref dropped on CheckIndicator's glyph path (Icon's string mode routes through IconFromRegistry, which takes no ref).",
+      "notes": "Fourth audit of the indicator layer, first under rubric v1.3, at the merge of #4921 \u2014 corrected 2026-08-12 after the recorded P11 BLOCK was withdrawn as out of scope. 82.4/C -> 87.1/B, with ZERO open BLOCKs. Every BLOCK this row has ever carried is now genuinely closed: the six from the first pass (#4890), B15/X9/X14 (#4913, #4911), P3 (#4921), and P11 withdrawn. P3 was proven rather than accepted \u2014 all four render paths emit aria-hidden=\"true\" under literal attribute, spread of the string, spread of the boolean and cloneElement, across 52 browser captures in four theme/mode combos. The design's load-bearing claim was re-proved on a bare three-line interface with no Astryx involved: TypeScript exempts JSX attribute names that are not valid JS identifiers from excess-property checking, and a spread bypasses the check for all of them, so attribute order rather than the type is what enforces the contract. WHY P11 WAS WRONG, recorded because the mistake is instructive: the auditor cited the rule accurately against its text, and neither it nor I asked the prior question \u2014 has this export ever shipped? It has not. core@0.3.0 (2026-08-05) has no ./Indicator subpath, and #4712's changeset is still pending, so the entire layer ships for the first time in the next release. A rule about protecting consumers cannot bind where there are no consumers. Worth raising with the rubric owner: P11, T33, I7, X20, Q11 and L14 all encode 'a breaking change needs a [breaking] changeset and a codemod' in six places, and only L14 is scoped to a PR and left ungraded \u2014 the other five can attach a durable BLOCK to a COMPONENT for a property of a diff, and none of them says 'only if the surface is released'. STILL OPEN, all FIXes: tabIndex is forwarded while aria-hidden is unconditional, so axe in real Chromium goes from 0 to 1 aria-hidden-focus violation once a consumer forwards it (a trap #4921 introduced, and worth landing as a plain patch since the layer is unreleased); Indicator.doc.mjs:55 still tells a replacement to render children 'when present', verbatim the wording #4921 replaced in bestPractices because 'present' is the trap; the children slot paints with no theme target; and the raw glyph dimensions stand. Routed OUT and not double-counted: the y2k --radius-full: 0px square radio (packages/themes/y2k), isRenderable returning true for []/<></>/' ' (utils/isRenderable.ts), and ref dropped on CheckIndicator's glyph path.",
       "regression": {
         "reason": "P3 is newly RECORDED, not newly caused: a caller-supplied aria-hidden has always overridden the indicators' own, and all three prior passes missed it. Measured at cd0b9f6340, unchanged by #4913. The overall score rises 79.1 -> 82.4 and the three BLOCKs this row carried are all closed.",
         "from": {
@@ -586,7 +578,7 @@
           "score": 2,
           "weight": 6,
           "state": "scored",
-          "note": "The rendered-pixel pass produced one §5 grade; it predates the §5a/§5b split, so the same number sits on both halves."
+          "note": "The rendered-pixel pass produced one \u00a75 grade; it predates the \u00a75a/\u00a75b split, so the same number sits on both halves."
         },
         "design_rendered": {
           "score": 2,
@@ -624,21 +616,21 @@
         "open": [
           {
             "id": "A13",
-            "section": "§1 Accessibility & operable paths",
-            "summary": "three transitions with no prefers-reduced-motion guard, one of them animating grid-template-rows — a layout property",
+            "section": "\u00a71 Accessibility & operable paths",
+            "summary": "three transitions with no prefers-reduced-motion guard, one of them animating grid-template-rows \u2014 a layout property",
             "evidence": "SideNavItem.tsx:93-96,116-118; SideNavCollapseButton.tsx:43-45",
             "issue": null
           },
           {
             "id": "I2",
-            "section": "§9 i18n & RTL",
+            "section": "\u00a79 i18n & RTL",
             "summary": "a concatenated English AT string (`${label} submenu`) bypasses the translator",
             "evidence": "packages/core/src/SideNav/SideNavItem.tsx",
             "issue": null
           },
           {
             "id": "D13",
-            "section": "§5b Design conventions — rendered",
+            "section": "\u00a75b Design conventions \u2014 rendered",
             "summary": "selected and hover composite 1.02:1 apart in light, so hovering any row makes it look like the current page",
             "evidence": "SideNav__default__{rest,item-hover}__light.png",
             "issue": null
@@ -654,11 +646,11 @@
       "commit": "dccdabea0b",
       "evidence": [
         {
-          "label": "§5 rendered-pixel pass — 256 screenshots, real Chromium via Playwright, neutral light/dark + y2k/y2kdark",
-          "note": "local capture set with a §5 report; not published to a durable location yet"
+          "label": "\u00a75 rendered-pixel pass \u2014 256 screenshots, real Chromium via Playwright, neutral light/dark + y2k/y2kdark",
+          "note": "local capture set with a \u00a75 report; not published to a durable location yet"
         }
       ],
-      "notes": "A compound component with five sub-components: every rule gets five chances to be violated, which is why the 2.5 half-step ceiling was added in v1.2. Zero useEffect in ~4,700 lines, zero raw hex, zero physical properties, ~110 tests — and still an F, because the grade measures distance from the bar. The focus ring falls through to the browser default rather than the system's."
+      "notes": "A compound component with five sub-components: every rule gets five chances to be violated, which is why the 2.5 half-step ceiling was added in v1.2. Zero useEffect in ~4,700 lines, zero raw hex, zero physical properties, ~110 tests \u2014 and still an F, because the grade measures distance from the bar. The focus ring falls through to the browser default rather than the system's."
     },
     {
       "component": "Stepper",
@@ -671,7 +663,7 @@
           "score": 4,
           "weight": 16,
           "state": "scored",
-          "note": "Unchanged from the first pass (4.0). The keyboard behaviour is now asserted (moved the confidence, scored in §6). A18 (disabled-label 2.52:1 carried in a11y-baseline) is unchanged by request — WCAG 1.4.3-exempt disabled text. No screen-reader pass run. APG progress pattern named, decorative glyphs aria-hidden with VisuallyHidden status mirror, accessible names composed, all AT strings i18n'd."
+          "note": "Unchanged from the first pass (4.0). The keyboard behaviour is now asserted (moved the confidence, scored in \u00a76). A18 (disabled-label 2.52:1 carried in a11y-baseline) is unchanged by request \u2014 WCAG 1.4.3-exempt disabled text. No screen-reader pass run. APG progress pattern named, decorative glyphs aria-hidden with VisuallyHidden status mirror, accessible names composed, all AT strings i18n'd."
         },
         "theming": {
           "score": 4.5,
@@ -683,13 +675,13 @@
           "score": 4,
           "weight": 14,
           "state": "scored",
-          "note": "Up from 3.0 (P14 BLOCK removed). Children.count() is gone — the on-track connector hiding is now structural (StyleX marker + :first-child/:last-child), so it survives fragment grouping. New hasCollapsibleLabels prop follows the is/has boolean convention. Remaining: (P8/P38, FIX) icon and indicator still address one axis; (P5, nit) activeStep is controlled with no paired change callback."
+          "note": "Up from 3.0 (P14 BLOCK removed). Children.count() is gone \u2014 the on-track connector hiding is now structural (StyleX marker + :first-child/:last-child), so it survives fragment grouping. New hasCollapsibleLabels prop follows the is/has boolean convention. Remaining: (P8/P38, FIX) icon and indicator still address one axis; (P5, nit) activeStep is controlled with no paired change callback."
         },
         "behavior": {
           "score": 5,
           "weight": 12,
           "state": "scored",
-          "note": "Up from 4.5. The one downstream defect — fragment-wrapped children breaking the on-track last-connector — is fixed at the root (P14). Verified: the fragment case now renders the connector correctly (first step no leading stub, last step no trailing stub). Every promised state renders correctly in light+dark; adversarial pass clean."
+          "note": "Up from 4.5. The one downstream defect \u2014 fragment-wrapped children breaking the on-track last-connector \u2014 is fixed at the root (P14). Verified: the fragment case now renders the connector correctly (first step no leading stub, last step no trailing stub). Every promised state renders correctly in light+dark; adversarial pass clean."
         },
         "design_objective": {
           "score": 5,
@@ -719,7 +711,7 @@
           "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "Up from 3.0 (X6/X7 addressed). Authored a Stepper block directory: a hero showcase (on-track checkout) + six examples (vertical onboarding, horizontal, indicator modes, multi-step form, on-track vertical, status) adapted from the stories; they pass the CLI template typechecks. X10 resolved (endContent/xstyle/label stories added). NOTE: the blocks don't render in the docsite yet — lab is deliberately not a docsite dependency, so the generator skips their live preview until the component reaches core. Source is version-controlled and shown as code. Held at 4.5 for that render gap, which is a lab-platform constraint, not a component defect."
+          "note": "Up from 3.0 (X6/X7 addressed). Authored a Stepper block directory: a hero showcase (on-track checkout) + six examples (vertical onboarding, horizontal, indicator modes, multi-step form, on-track vertical, status) adapted from the stories; they pass the CLI template typechecks. X10 resolved (endContent/xstyle/label stories added). NOTE: the blocks don't render in the docsite yet \u2014 lab is deliberately not a docsite dependency, so the generator skips their live preview until the component reaches core. Source is version-controlled and shown as code. Held at 4.5 for that render gap, which is a lab-platform constraint, not a component defect."
         },
         "i18n_rtl": {
           "score": 4.5,
@@ -747,7 +739,7 @@
       "commit": "3a8243947fd",
       "evidence": [
         {
-          "label": "Post-fix re-audit after PR #4917. All 4 open BLOCKs resolved: P14 (#4897) Children.count removed — connector hiding is now structural (StyleX marker + :first/:last-child), verified correct under fragment grouping; D12 (#4898) step transition honors prefers-reduced-motion; V6 (#4899) keyboard tests added (Enter/Space/Tab, 28->39 tests); X6 (#4900) Stepper block directory authored (1 hero showcase + 6 examples).",
+          "label": "Post-fix re-audit after PR #4917. All 4 open BLOCKs resolved: P14 (#4897) Children.count removed \u2014 connector hiding is now structural (StyleX marker + :first/:last-child), verified correct under fragment grouping; D12 (#4898) step transition honors prefers-reduced-motion; V6 (#4899) keyboard tests added (Enter/Space/Tab, 28->39 tests); X6 (#4900) Stepper block directory authored (1 hero showcase + 6 examples).",
           "note": "PR: https://github.com/facebook/astryx/pull/4917"
         },
         {
@@ -757,7 +749,7 @@
           "label": "Tooling: pnpm build (core+lab), 39 Stepper tests pass, lint:strict clean, check:sync + check:changesets clean, themingTargets guard passes with the new astryx-step-indicator target, CLI typecheck:template-docs + typecheck:strict pass, docsite generate + 364 data-extraction tests pass (Stepper blocks correctly skipped from live-preview registries since lab is not a docsite dependency)."
         }
       ],
-      "notes": "Post-fix re-audit, replacing the 71.6 (C) pre-fix row from the same day. Delta +16.7 and 4 BLOCKs -> 0. Most of the move is the BLOCK ceilings lifting (each capped its section at 3): §3 P14 removed (3->4), §5a D12 removed (3->5), §6 V6 removed (3->4.5), §8 X6/X7 addressed (3->4.5); plus §2 T7+T21 fixed (3->4.5) and §4 fragment downstream cleared (4.5->5). Remaining FIX-class: P8/P38 (icon vs indicator, one axis), R1 (default horizontal separated overflows at 320px for consumers who don't opt into hasCollapsibleLabels), and the nit P5 (activeStep controlled, no paired change callback). Acknowledged-not-changed: T17 (bespoke progress glyphs, documented) and A18 (WCAG-1.4.3-exempt disabled-label contrast, carried in a11y-baseline). §8 docs blocks are authored and typecheck-clean but do not yet render in the docsite: lab is deliberately not a docsite dependency, so the data generator skips their live preview until the component reaches core (the block source is version-controlled and shown as code). §5b measured (screenshots). §11 lifecycle rider not run — existing lab component, not a promotion."
+      "notes": "Post-fix re-audit, replacing the 71.6 (C) pre-fix row from the same day. Delta +16.7 and 4 BLOCKs -> 0. Most of the move is the BLOCK ceilings lifting (each capped its section at 3): \u00a73 P14 removed (3->4), \u00a75a D12 removed (3->5), \u00a76 V6 removed (3->4.5), \u00a78 X6/X7 addressed (3->4.5); plus \u00a72 T7+T21 fixed (3->4.5) and \u00a74 fragment downstream cleared (4.5->5). Remaining FIX-class: P8/P38 (icon vs indicator, one axis), R1 (default horizontal separated overflows at 320px for consumers who don't opt into hasCollapsibleLabels), and the nit P5 (activeStep controlled, no paired change callback). Acknowledged-not-changed: T17 (bespoke progress glyphs, documented) and A18 (WCAG-1.4.3-exempt disabled-label contrast, carried in a11y-baseline). \u00a78 docs blocks are authored and typecheck-clean but do not yet render in the docsite: lab is deliberately not a docsite dependency, so the data generator skips their live preview until the component reaches core (the block source is version-controlled and shown as code). \u00a75b measured (screenshots). \u00a711 lifecycle rider not run \u2014 existing lab component, not a promotion."
     },
     {
       "component": "TextInput",
@@ -790,7 +782,7 @@
           "score": 2,
           "weight": 6,
           "state": "scored",
-          "note": "The rendered-pixel pass produced one §5 grade; it predates the §5a/§5b split, so the same number sits on both halves."
+          "note": "The rendered-pixel pass produced one \u00a75 grade; it predates the \u00a75a/\u00a75b split, so the same number sits on both halves."
         },
         "design_rendered": {
           "score": 2,
@@ -828,15 +820,15 @@
         "open": [
           {
             "id": "A10",
-            "section": "§1 Accessibility & operable paths",
-            "summary": "the clear button is 16×16, under the 24×24 WCAG 2.5.8 floor, and is hand-rolled rather than composed from the shared primitive",
+            "section": "\u00a71 Accessibility & operable paths",
+            "summary": "the clear button is 16\u00d716, under the 24\u00d724 WCAG 2.5.8 floor, and is hand-rolled rather than composed from the shared primitive",
             "evidence": "packages/core/src/TextInput/TextInput.tsx",
             "issue": null
           },
           {
             "id": "D13",
-            "section": "§5b Design conventions — rendered",
-            "summary": "the focus indicator is imperceptible in the y2k theme (1.06:1) and reads weaker than that theme's own hover — a keyboard user gets a weaker signal than a mouse user",
+            "section": "\u00a75b Design conventions \u2014 rendered",
+            "summary": "the focus indicator is imperceptible in the y2k theme (1.06:1) and reads weaker than that theme's own hover \u2014 a keyboard user gets a weaker signal than a mouse user",
             "evidence": "TextInput__default__{hover,focus}__y2k.png",
             "issue": null
           }
@@ -851,11 +843,11 @@
       "commit": "dccdabea0b",
       "evidence": [
         {
-          "label": "§5 rendered-pixel pass — 256 screenshots, real Chromium via Playwright, neutral light/dark + y2k/y2kdark",
-          "note": "local capture set with a §5 report; not published to a durable location yet"
+          "label": "\u00a75 rendered-pixel pass \u2014 256 screenshots, real Chromium via Playwright, neutral light/dark + y2k/y2kdark",
+          "note": "local capture set with a \u00a75 report; not published to a durable location yet"
         }
       ],
-      "notes": "Effect-free, fully ARIA-wired, i18n-clean, 79 tests, complete docs surface — and it scored F under v1.0. That result is what recalibrated the rubric. Status handling is exemplary: each status renders a distinct icon alongside the colour."
+      "notes": "Effect-free, fully ARIA-wired, i18n-clean, 79 tests, complete docs surface \u2014 and it scored F under v1.0. That result is what recalibrated the rubric. Status handling is exemplary: each status renders a distinct icon alongside the colour."
     },
     {
       "component": "Tooltip",
@@ -888,7 +880,7 @@
           "score": 4,
           "weight": 6,
           "state": "scored",
-          "note": "The rendered-pixel pass produced one §5 grade; it predates the §5a/§5b split, so the same number sits on both halves."
+          "note": "The rendered-pixel pass produced one \u00a75 grade; it predates the \u00a75a/\u00a75b split, so the same number sits on both halves."
         },
         "design_rendered": {
           "score": 4,
@@ -926,8 +918,8 @@
         "open": [
           {
             "id": "A8",
-            "section": "§1 Accessibility & operable paths",
-            "summary": "no touch path at all — the pointer-enter handler early-returns on `(hover: none)`, so the tooltip never appears on a touch device",
+            "section": "\u00a71 Accessibility & operable paths",
+            "summary": "no touch path at all \u2014 the pointer-enter handler early-returns on `(hover: none)`, so the tooltip never appears on a touch device",
             "evidence": "useTooltip.tsx:332-342",
             "issue": 3885
           }
@@ -942,8 +934,8 @@
       "commit": "dccdabea0b",
       "evidence": [
         {
-          "label": "§5 rendered-pixel pass — 256 screenshots, real Chromium via Playwright, neutral light/dark + y2k/y2kdark",
-          "note": "local capture set with a §5 report; not published to a durable location yet"
+          "label": "\u00a75 rendered-pixel pass \u2014 256 screenshots, real Chromium via Playwright, neutral light/dark + y2k/y2kdark",
+          "note": "local capture set with a \u00a75 report; not published to a durable location yet"
         }
       ],
       "notes": "The only one of the five with no blocking visual finding. Two of its original BLOCKs were withdrawn once the sanctioned external-system Effect exception landed: synchronizing the native Popover API from props is what an Effect is for. That exception is still pending sign-off."
