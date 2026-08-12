@@ -513,6 +513,8 @@ Check the scaffolded form too, since that is what a consumer gets: `stripTemplat
 
 ## Template Grading Rubric
 
+*Version 1 — see [Versions](#versions) for what that means and what changed.*
+
 Quality rubric for grading templates. Use this to evaluate any template (page or block) against the guidelines above. Every template in the gallery should score **B or above**.
 
 Completed audit scores live in the central wiki ledger and appear on the sandbox's Template Audits page. See [Recording an audit](#recording-an-audit) for the storage location, scorecard schema, and publication workflow.
@@ -853,3 +855,19 @@ node scripts/template-score-ledger.mjs --stats --json
 ```
 
 The template ledger supports `--stats`, `--queue`, and `--record`. It does not have the component ledger's `--check` or `--file-issues` commands. The ledger is a report, not a CI or merge gate.
+
+### Versions
+
+**Current: 1**, last changed 2026-08-12.
+
+**Cite this version in every audit.** Every new audit scorecard and every current ledger row must carry the exact current value in its `rubricVersion` field. Scores taken under different rubric versions are not directly comparable; re-audit under the current version before interpreting a score delta. Recovered historical rows remain unversioned, as noted below.
+
+**Versioning rule.** Treat the legacy `1` identifier as `1.0`. Bump the **minor** when scoring changes (weights, thresholds, what counts as evidence, or any rule that can change a score) — the next such version is `1.1`. Bump the **patch** when only wording, citations, or a check's detection recipe changes — the next such version is `1.0.1`. Record every change in the dated history below.
+
+**Keep the version synchronized.** When it changes, update the version heading on this page, the scorecard example in [Recording an audit](#recording-an-audit), the live ledger's top-level `rubricVersion`, and the bundled sandbox ledger seed together.
+
+The rubric was introduced on 2026-06-23, followed by a Shell-category scoring change on 2026-06-26 and an image-handling scoring change on 2026-08-10. Because formal version tracking began afterward, those changes are folded into version 1 rather than retroactively numbered.
+
+| Version | Date | What changed |
+|---|---|---|
+| **1** | 2026-08-12 | Established the current seven-category, 100-point template rubric as the tracked baseline. Recovered historical audits remain explicitly unversioned. |
