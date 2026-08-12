@@ -515,6 +515,8 @@ Check the scaffolded form too, since that is what a consumer gets: `stripTemplat
 
 Quality rubric for grading templates. Use this to evaluate any template (page or block) against the guidelines above. Every template in the gallery should score **B or above**.
 
+Completed audit scores live in the central wiki ledger and appear on the sandbox's Template Audits page. See [Recording an audit](#recording-an-audit) for the storage location, scorecard schema, and publication workflow.
+
 ### Grade Scale
 
 | Grade | Score | Meaning |
@@ -764,3 +766,90 @@ When grading a template, produce this format:
 2. [second]
 3. [third]
 ```
+
+### Recording an audit
+
+Where the data lives, and how to publish a completed template review.
+
+**Storage.** `template-scores.json` in the **wiki repository** (`github.com/facebook/astryx.wiki.git`). It contains audited templates only. An unaudited template has no placeholder row to maintain.
+
+**Viewing.** The **[Template Audits page in the sandbox](https://facebook.github.io/astryx/sandbox/templates/)** joins the ledger to the current page and block roster under `packages/cli/assets/templates/`. A template with no ledger entry appears as **TBD**, and a newly added template appears automatically. The page fetches the wiki ledger at runtime, so publishing a score does not require rebuilding the sandbox.
+
+**Who writes.** The human or agent that completed the full audit writes the result. CI does not produce or publish scores because the rubric requires browser inspection and judgment. Publishing requires write access to the Astryx wiki.
+
+#### The write path
+
+Use `scripts/template-score-ledger.mjs`, on `main` since [#4957](https://github.com/facebook/astryx/pull/4957). Run it from the Astryx repository root. Copy the exact `page/<slug>` or `block/<Slug>` ID from the Template Audits table or `--queue`; block IDs are case-sensitive.
+
+```bash
+# Pick an unaudited template first, then the oldest audits
+node scripts/template-score-ledger.mjs --queue --limit 1
+
+# Validate the scorecard and preview the exact ledger diff
+node scripts/template-score-ledger.mjs --record page/centered-hero \
+  --from /tmp/centered-hero-scorecard.json --dry-run
+
+# Commit, rebase, and publish the wiki ledger
+node scripts/template-score-ledger.mjs --record page/centered-hero \
+  --from /tmp/centered-hero-scorecard.json --push
+```
+
+`--push` refreshes the wiki, commits only `template-scores.json`, rebases before publishing, retries one concurrent-writer race, and prints the wiki commit URL. **`--push` is the only publication step**; `--dry-run` never writes or pushes, and a local `--ledger <path>` only updates that file unless the command also includes `--push`. `--from -` reads JSON from stdin when piping is more convenient.
+
+#### What the scorecard contains
+
+Save only the audit payload. Do **not** add `id` or `status`; the tool owns those fields, marks the row `current`, derives the grade, sorts the ledger, and updates the ledger date. Screenshot-test evidence belongs in the `evidence` array, with a descriptive `label` and an `href` when the evidence is available at a durable URL.
+
+```json
+{
+  "score": 88,
+  "lastAudited": "2026-08-12",
+  "commit": "<audited-git-sha>",
+  "rubricVersion": "1",
+  "categories": {
+    "component_purity": {"score": 25, "status": "published"},
+    "icon_purity": {"score": 15, "status": "published"},
+    "custom_css": {"score": 12, "status": "published"},
+    "layout_structure": {"score": 15, "status": "published"},
+    "doc_metadata": {"score": 10, "status": "published"},
+    "image_handling": {"score": 5, "status": "published"},
+    "code_quality": {"score": 6, "status": "published"}
+  },
+  "findings": [
+    "packages/cli/assets/templates/pages/centered-hero/page.tsx:42 uses a raw layout wrapper."
+  ],
+  "topFixes": [
+    "Replace the raw wrapper with the matching Astryx layout primitive."
+  ],
+  "evidence": [
+    {
+      "label": "Light/dark desktop and responsive screenshots",
+      "href": "<evidence-url>"
+    }
+  ],
+  "notes": "Audited at the recorded commit."
+}
+```
+
+A fresh audit uses `published` for category results measured in that pass. `inferred`, `intermediate`, and `unresolved` exist to preserve the provenance of recovered historical results; do not use them to guess missing evidence.
+
+#### Rules that hold on every write
+
+- **Audit the recorded commit at HEAD.** Inspect the rendered template in a real browser, cover light and dark states, and include responsive viewport coverage for page templates.
+- **Work all seven categories.** Every category needs a numeric score within its maximum, and the seven scores must add exactly to the overall score.
+- **Record evidence, not assumptions.** Cite exact file locations for deductions and put the screenshot-test evidence used in the review in the scorecard's `evidence` array.
+- **Let the tool derive the grade.** If `grade` is supplied, it must match the rubric thresholds exactly.
+- **Explain regressions.** A lower re-audit score is refused unless the command includes `--allow-regression "<why>"`; the explanation is stored in the wiki commit message.
+- **Use one exact template ID.** Page IDs are `page/<directory-slug>`; block IDs are `block/<case-sensitive-file-slug>`.
+
+The tool validates unknown fields, duplicate IDs, category maxima, exact totals, provenance fields, and the ledger schema before writing. It also refuses to create a missing one-row ledger, so the historical collection cannot be replaced accidentally.
+
+#### Checking and querying
+
+```bash
+node scripts/template-score-ledger.mjs --stats
+node scripts/template-score-ledger.mjs --queue --limit 5
+node scripts/template-score-ledger.mjs --stats --json
+```
+
+The template ledger supports `--stats`, `--queue`, and `--record`. It does not have the component ledger's `--check` or `--file-issues` commands. The ledger is a report, not a CI or merge gate.

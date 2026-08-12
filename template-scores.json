@@ -4,7 +4,7 @@
   "updated": "2026-08-11",
   "about": "Seed for a central collection of Astryx page and block template audits. Template identity is type/slug, for example page/centered-hero.",
   "caveats": [
-    "The wiki template-scores.json file is not published yet; this bundled seed is the current source.",
+    "The wiki ledger was bootstrapped from the bundled 25-row historical seed.",
     "The initial 25 entries were recovered from merge records and have not been re-run at the current HEAD.",
     "Unpublished category detail remains blank rather than being inferred from the total score."
   ],
