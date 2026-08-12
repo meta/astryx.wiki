@@ -113,6 +113,107 @@
       "notes": "Post-fix score, replacing the 79.4 (C) pre-fix row recorded the same night. Delta +10.2 and 3 BLOCKs to 0; most of the move is the §6 and §8 BLOCK ceilings lifting (2 BLOCKs cap a section at 2.5, 1 caps it at 3), the rest is evidence that did not exist before — three documented states no story rendered. Landed by PR #4887. Reviewed by the TL on the same PR, which settled four of the five open questions: T28 (second theme target on one node) and P33 (title shadowing the native attribute) were WITHDRAWN — both were rule defects, not component defects, and Component Audit Rubric v1.2.1 plus API Conventions §HTML Attribute Collisions were corrected accordingly; onAction / isActionLoading versus the async-action convention was ruled a nit and closed; and the isInline path, which rendered role=\"alertdialog\" on a non-modal always-present element, was FIXED to role=\"group\" in the same PR. Scored under v1.2.1, which is a patch over the v1.2 the pre-fix row used — wording and scope only, no weight, floor or severity moved — so the two scores are comparable and the delta is real. Still open, both root-caused elsewhere and scored against those components per the shared-module rule: isActionLoading reaches Button.isLoading, which sets native disabled, so focus drops to document.body mid-flight (Button A11, open BLOCK in its row); and 32x32 footer buttons with no coarse-pointer expansion (A10), now tracked on the Q3 responsive-web tracker #4476 with the measurement recorded there. One more is Dialog's: a tab stop lands on document.body before wrapping back into the modal, reproduced on the plain Dialog story. Zero Effects across both files."
     },
     {
+      "component": "AppShell",
+      "package": "core",
+      "status": "audited",
+      "score": 78.8,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 4,
+          "weight": 16,
+          "state": "scored",
+          "note": "Verified in real Chromium, not read off the source. A5 passes on the half that matters here: the mobile drawer is a native <dialog> opened with showModal(), measured :modal true, focus lands inside the drawer on open, Escape closes it and focus returns to the toggle button (measured in light and dark). A1/A3: the toggle carries an accessible name, aria-expanded flips true/false, and aria-controls matches the drawer's id (AppShell mints it with useId and passes it through AppShellMobileContext). A10: every interactive target measured 32x32 or larger at 1280, 390 and 320 px. A16: both AppShell-owned strings are catalog keys with descriptions in locales/en.json. Two FIXes hold it at 4. (1) The sidenav-only mobile top bar at AppShell.tsx:760-779 renders the header region with no role=banner, while the topNav path at AppShell.tsx:678 does: measured landmark inventory at 390px is bannerCount 1 for TopNavWithSideNav and 0 for SideNavOnly, so the landmark structure of a page changes with which nav slots it fills. (2) The skip link relies on the browser default focus ring rather than the shared focusOutlineProps from utils/focusOutline.stylex.ts: measured outline auto 1px rgb(0,95,204) in light and rgb(153,200,255) in dark, which is Chromium's colour, not --color-accent, so it will not follow a theme. No screen-reader pass was run and pr-a11y/axe was not run (it needs storybook:build)."
+        },
+        "theming": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "themingTargets.test.ts and derivedVarRegistry.test.ts green; all three rendered targets (astryx-app-shell, astryx-app-shell-header, astryx-app-shell-sidenav) are documented and each rides an element that actually paints. No colour, spacing or radius literal in the component's styling; typography is the semantic --text-body-size; the page background is --color-background-body, which is the role token's documented AppShell case. Custom theme flows through: the stone theme changes 4.35% of pixels against neutral at 1280x800. One FIX: the header-height custom property is written as --appshell-header-height (AppShell.tsx:412-413, 580), which is neither the component's own name as used everywhere else (app-shell) nor marked private, even though JS overwrites it on every resize so a theme setting it would be pointless; T23 wants --_app-shell-header-height, and it is absent from theming.cssProperties[] in the doc (X17, same root, scored here). T28 considered and not a finding: each target sits on its own painting node and the inner TopNav/SideNav targets carry equal specificity, which v1.2.1 names as the sanctioned shape rather than the forbidden multi-component wrapper."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "P1/P2/P3 clean: AppShellProps extends BaseProps, ...rest is spread on the primary rendered element (the root div that carries themeProps), and className/style/xstyle go through mergeProps rather than being clobbered. P15 ref is a prop and forwarded via mergeRefs; displayName set. P21/P20 green (docPropReferences and docPropLiterals pass). Two FIXes. (1) P17: useAppShellMobile is a documented public hook with its own useAppShellMobile.doc.mjs and reaches src/index.ts through the AppShell barrel, but it is missing from packages/core/src/hooks/index.ts, so import {useAppShellMobile} from '@astryxdesign/core/hooks' fails while every other public hook resolves. (2) P23: mobileNav is a boolean-or-config prop whose polarity is inverted against the convention -- omitted means ON, false means off, and true is not accepted at all. That one is a decision, not a correction, and is left for a human."
+        },
+        "behavior": {
+          "score": 4.5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Every state the API promises was rendered and measured rather than argued. All four variant values render distinctly at 1280x800 in light and dark: elevated puts nav on --color-background-body against a surface content panel with a 28px --radius-page corner drawn by the backdrop element (measured nav-vs-content luminance ratio 1.14), wash is uniformly body-coloured, surface is uniformly surface, and section is surface with a 1px divider measured on the LayoutHeader (rgba(0,0,0,0.08) light, rgba(255,255,255,0.1) dark) and on the sidenav's inline end. height=auto measured setting --appshell-header-height to 48px on the shell and holding position across a 600px scroll. Mobile drawer: 32.4% of pixels change on open with mean luminance dropping 245.9 to 228.2 (the backdrop really dims), and after Escape the page is within 0.37% of its pre-open state. B14 passes structurally: the drawer is in the browser top layer, so no ancestor can clip it. One NIT from the adversarial pass: mobileNav={{isOpen: true}} with no onOpenChange is uncloseable with no dev warning, which is standard controlled-component behaviour but a sharp edge on a layout primitive."
+        },
+        "design_objective": {
+          "score": 4,
+          "weight": 6,
+          "state": "scored",
+          "note": "D1/D4/D6/D8 clean from source: spacing is spacingVars throughout, the only radius is the --radius-page role token, type is --text-body-size, and there is no untinted black or white in the component. D12 is vacuous here -- AppShell animates nothing of its own. One FIX: D11, zIndex 9999 on the skip link (AppShell.tsx:339) is a magic number, and the largest in the repo by a factor of twenty (ToastViewport is 500). There is no z-index scale in theme/tokens.stylex.ts to replace it with, so choosing the number is a system decision rather than a component fix; left open deliberately. One NIT: the mobile top bar takes its height from spacingVars['--spacing-12'] (AppShell.tsx:393) where D5 wants a --size-element-* token for a fixed-height bar."
+        },
+        "design_rendered": {
+          "score": 4,
+          "weight": 4,
+          "state": "scored",
+          "note": "35 screenshots captured by driving real Chromium against local Storybook: four variants x light/dark at 1280x800, mobile 390x844 closed/toggle-focused/drawer-open/after-escape in both modes, sidenav-only mobile closed and open, 320px reflow, auto-height at rest and scrolled, skip-link focused in both modes, stone theme, and RTL. Graded from decoded pixel data rather than by a human looking at the images, which is what holds it at 4: light-to-dark flips 99.97% of pixels with mean luminance 248.4 to 38.3, RTL mirrors 40.76% of pixels, the skip link occupies 0.44% of the viewport when focused and nothing else moves, and the drawer's settled frame under prefers-reduced-motion is pixel-identical to the normal one. Skip-link text contrast measured from resolved colours: 15.0:1 light (rgb(38,38,38) on rgb(255,255,255)), 13.4:1 dark (rgb(235,235,235) on rgb(38,38,38)); both clear AA. D3, D15 and D16 could not be judged by eye and are the reason this is not a 5."
+        },
+        "testing": {
+          "score": 3.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "42 colocated tests, green, and they do assert the public contract in places worth crediting: the skip link's i18n key, the banner landmark's presence and absence, breakpoint transitions, defaultIsMobile on first render, the ResizeObserver only in auto mode, ref forwarding, and three regressions from #2243. The gaps are real. There is no user-event anywhere in the file (zero occurrences; two fireEvent.click calls are the whole interaction surface), so V6 keyboard coverage is absent for a component whose keyboard story is Tab-to-skip-link and Escape-on-drawer. V7 is untested: nothing asserts that opening the drawer moves focus into it or that closing returns focus to the toggle, which is the contract I had to verify in a browser instead. And AppShellMobileContext / useAppShellMobile have no test at all, though every other public hook in src/hooks ships one. pr-a11y and rtl:audit were not run (both need storybook:build)."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "One Effect in the file and it is the sanctioned kind: it synchronizes a ResizeObserver, through the shared pooled observeResize/unobserveResize rather than a per-instance observer, one way, with matching teardown and no focus or announcement inside it. Three FIXes. (1) C13: setMobileNavOpen depends on the whole mobileNavConfig object (AppShell.tsx:515-523), so with the documented inline usage mobileNav={{isOpen, onOpenChange}} the callback and therefore the whole mobileContextValue memo (605-625) get a new identity on every render, re-rendering every useAppShellMobile consumer. (2) C4: the header is measured from a mount Effect keyed only on isAuto (570-585), so if the header element appears after mount -- an auto-height shell that gains a topNav or banner later -- no observer is ever attached and the sticky sidenav offset stays 0; a callback ref is what C4 asks for and it is the case the rule names. (3) The file's only lint warning: headerInner != null at line 673 should be isRenderable(headerInner), which the file already imports."
+        },
+        "docs": {
+          "score": 3,
+          "weight": 8,
+          "state": "scored",
+          "note": "Ceiling 3 from one BLOCK. X21 (new in rubric v1.3): both worked examples that show the mobileNav escape hatch pass a title prop to MobileNav -- AppShell.tsx:220 in the prop JSDoc and AppShell.tsx:444 in the component JSDoc -- but MobileNavProps is declared extends Omit<BaseProps, 'title'> and the drawer's heading prop is header. The example does not compile and teaches a prop the component deliberately removed, which is exactly the copy-verbatim harm X21 was added for. Three FIXes besides. X4: usage.anatomy is absent from a component that is nothing but named slots (banner, topNav, sideNav, main). X16: no accessibility guidance in bestPractices, on a component that owns the page's skip link and landmark structure. X11/X12: no story renders any variant except the default -- variant is only reachable through the Playground control -- and there is no narrow-container, long-text or empty story. The rest is in good order: description, 2 do's and 2 don'ts, one hero block and five example blocks, a story file with autodocs, and typecheck:docs green."
+        },
+        "i18n_rtl": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "Both AppShell-owned strings go through useTranslator with well-shaped keys (@astryx.appShell.skipToContent, @astryx.appShell.mobileNavigation), both present in packages/core/locales/en.json with descriptions, so I1-I5 pass. No physical properties or values -- lint:strict is error-tier on that rule and is clean. AppShell owns no directional icon and no arrow-key navigation. RTL rendered and measured: 40.76% of pixels change against LTR at 1280x800 and the nav/main inline positions swap as expected. Not a 5 because rtl:audit --filter AppShell was not run (it needs storybook:build first) and no pseudo-locale text-expansion pass was done, both of which are FIX-level missing evidence rather than defects."
+        },
+        "responsive": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "R1 measured clean at 320px on the kitchen-sink story: scrollWidth equals clientWidth, no horizontal scroll, and every control (dismiss, profile, nav toggle) still present and 28px or larger. AppShell is itself the system breakpoint source (sm 640 / md 768 / lg 1024) and I confirmed those literals appear nowhere else in packages/core/src, so R3 has one source of truth. R4 is satisfied properly: the breakpoint has to be known in JS because the drawer and the context depend on it, and defaultIsMobile seeds useMediaQuery's serverDefault to avoid the SSR flash. Two findings. R11: no narrow-container, long-text or empty story exists, so the a11y and RTL sweeps cannot see those states (FIX). R8: the header region is built twice, once as headerContent and once as autoMobileTopBar for the sidenav-only mobile path, which is the duplication R8 names and is also the root of the missing banner landmark scored in section 1 (NIT here, scored there)."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "X21",
+            "section": "§8 Docs, Storybook & docsite",
+            "summary": "both worked examples of the mobileNav escape hatch pass title= to MobileNav, a prop MobileNavProps explicitly Omits; the heading prop is header, so the example does not compile and teaches a removed shape",
+            "evidence": "AppShell.tsx:220 and AppShell.tsx:444; MobileNav.tsx:190 declares extends Omit<BaseProps, 'title'>",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 16,
+      "fixes": 12,
+      "nits": 3,
+      "lastAudited": "2026-08-12",
+      "rubricVersion": "1.3",
+      "mode": "N",
+      "commit": "9bf89494cf",
+      "evidence": [
+        {
+          "label": "§5 rendered pass : 35 Playwright/Chromium captures against local Storybook: 4 variants x light/dark at 1280x800, mobile 390x844 (closed, toggle focused, drawer open, after Escape) x light/dark, sidenav-only mobile closed/open, 320px reflow, auto-height rest/scrolled, skip-link focused x light/dark, stone theme, RTL",
+          "note": "pre-fix set; judgment rows graded from decoded pixel data, per-pixel diffs and resolved colours rather than by a human viewing the images"
+        }
+      ],
+      "notes": "Pre-fix score, recorded the night of the audit before any fixing, per the standing amendment to the role page. The post-fix score replaces this row once the fix PR is on main, so that its commit field names a real main commit. Sensitivity: fixing the single open BLOCK (X21) and changing nothing else lifts §8 from 3 to 4 and the total to 80.4, a B. Not fixed by design: the D11 magic z-index (no z-index scale exists to replace 9999 with, so the value is a system decision) and the P23 mobileNav polarity (an API decision). One system-level gap found and routed rather than worked around: VisuallyHidden cannot express a skip link, because it is deliberately styling-free and sets pointerEvents/userSelect none, so AppShell's hand-rolled visually-hidden-until-focus block at AppShell.tsx:289-343 is not scored as an A17 reimplementation."
+    },
+    {
       "component": "Badge",
       "package": "core",
       "status": "audited",
