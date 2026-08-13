@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.3 — see [Versions](#versions) for what that means and what changed.*
+*Version 1.4 — see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -115,7 +115,7 @@ Before any of the graded sections are scored on a PR, these must be green. They 
 | Q8 | ARIA still correct for whatever the diff touched. | read + tests | BLOCK — §1 |
 | Q9 | Stories updated for anything the diff changed or added. | read the story file | FIX — §8 X10–X12 |
 | Q10 | Popover/overlay background and layering still correct where the diff touches a layer component. | read + screenshot | BLOCK — §4 B14 |
-| Q11 | Changeset present for a consumer-visible change. | `pnpm check:changesets` | BLOCK — §8 X20 |
+| Q11 | Changeset present for a consumer-visible change. (Presence only — category correctness is P11, released surface only.) | `pnpm check:changesets` | BLOCK — §8 X20 |
 | Q12 | Before/after screenshots attached for any visual change. | Playwright + Storybook | §5 capped at 3/5 without them |
 
 **A new component (or a promotion) runs the full 27-item self-review instead of the quick list** — [[Component Build Protocol]] Phase 10 — and then the whole rubric.
@@ -190,7 +190,7 @@ Eleven sections. Each check has an id (`A8`, `T6`, `P2`…) — **cite the id wh
 
 | | Meaning |
 |---|---|
-| BLOCK | What breaks if it ships is a bright-line failure. A rare trigger, an `eslint-disable`, or "the happy path works" do **not** downgrade it. |
+| BLOCK | What breaks if it ships is a bright-line failure, and a real path reaches it. A rare trigger, an `eslint-disable`, or "the happy path works" do **not** downgrade it — but see [A finding needs a reachable victim](#scoring): no reachable path, no BLOCK. |
 | FIX | Real quality debt; shippable with a stated reason. |
 | NIT | Polish and hygiene. |
 
@@ -224,6 +224,33 @@ Eleven sections. Each check has an id (`A8`, `T6`, `P2`…) — **cite the id wh
 **Token-inherited failures.** When a contrast or token-role failure originates in the token layer rather than the component (the component composites a token pair it cannot change), it is **not scored against the component at all while the system-wide fix is open** — report it as `known systemic — tracked in #4652` (widespread WCAG AA contrast failures across the design system; program tracker #4475) and move on. A component may not be marked down for a defect that lives one layer below it and is already being worked. If the pair is genuinely component-specific — the component picked the wrong token, rather than the token being wrong — that is a normal finding against the component.
 
 **Promotion-lifecycle checks apply to promotion PRs only.** §11's spec/arbitration/vibe/hardening evidence and the `lab`→`core` gate items exist to grade **a promotion diff**. For a component that already lives in `core`, the lifecycle rider is **not run** — do not report a missing spec issue, arbitration record, vibe artifact, or self-review as a finding against a shipped component. Only L4 (review gate), L14 (changeset) and L15 (no public-repo leak) apply to an ordinary PR.
+
+**Migration rules bind released surface only.** Q11, T33, P11, X20 and I7 all require a `[breaking]` changeset and an `astryx upgrade` codemod when a public surface is removed, renamed or retyped. Every one of them exists to protect **installed consumers**. Where there are none, the rule does not apply — there is no surface to break, nobody to migrate, and nothing for a codemod to rewrite.
+
+**Establish that first, before citing any of them.** A surface is *released* when it is present in the latest published version of its package:
+
+```bash
+npm view @astryxdesign/core@latest exports --json | grep -i '<Subpath>'   # is it published?
+ls .changeset/ | xargs grep -l '<the feature>'                            # or still pending?
+```
+
+An entry still sitting in `.changeset/` has never shipped. A whole component can be unreleased: `Indicator` merged 2026-08-11, `core@0.3.0` had gone out on 2026-08-05 with no `./Indicator` subpath, so every export in that layer was unreleased for its first week in `main` — and an audit recorded a P11 BLOCK against it anyway, for omitting props from a type no consumer could install (#4937, withdrawn). Both the auditor and the fix author cited the rule correctly against its text; neither asked whether the export had ever shipped.
+
+**When a migration rule does apply, it grades the diff — record it on the PR, not durably on the component.** These are the only rules in this rubric whose subject is a *changeset*, and a changeset is consumed and deleted at release. A BLOCK derived from one therefore **evaporates on its own**, with nobody fixing anything, and the next audit sees an unexplained score jump. In modes N and O (grading a component), report a migration failure as a **FIX with the PR named**, and raise the BLOCK on the pull request in mode R, where it can actually be acted on before merge. L14 already works this way — scoped to a PR, ungraded — and it is the model for the other five.
+
+**A finding needs a reachable victim.** "Score the failure, not its likelihood" is right, and it is about *users*: a state only 2% of people hit is still a real state, and a rare trigger never downgrades a defect. It does **not** license grading a defect that nothing can currently reach. Before recording one, name who suffers and how they get there.
+
+The test is whether a path exists, not whether it is common:
+
+| | Verdict |
+|---|---|
+| A user reaches it in an uncommon state (slow network, screen reader, 320px, RTL) | **Score it.** Rarity is irrelevant — the state is real and someone is in it. |
+| A consumer reaches it by writing ordinary code (a spread, a documented prop) | **Score it**, even with no call site today — the API invites it. |
+| Reaching it needs code the type rejects, that no call site in the repo contains, and that no doc suggests | **NIT at most**, and usually nothing. Say what would make it reachable. |
+
+The distinction matters because the second and third rows look identical in a scorecard — both are "a consumer could…". The difference is whether the API *permits* it. `tabIndex` on an indicator is the worked example: axe genuinely reports `aria-hidden-focus` for a focusable node in a hidden subtree, measured 0 → 1 violation, which reads like a solid finding. But no call site in `core` passes it, `IndicatorProps` omits it so a literal is a compile error, and no doc mentions it — the only route left is spreading a hostile object at a component whose type forbids it. That is a **NIT**, and it was recorded as a FIX, which produced a PR carrying a new internal module to strip a prop nobody sets (#4947, slimmed to the one-line type omission).
+
+**Corollary: prefer the type over a runtime guard, and say so in the finding.** When a defect is already unrepresentable in the API, the remaining runtime hole is usually not worth a mechanism. Adding one buys a rare case and costs a module, an indirection, and a second thing to keep in sync — and it is *inconsistent* unless every sibling prop gets the same treatment. A finding that can be closed by a type change should say that, rather than leaving the fix shape to whoever picks it up.
 
 **Anchors are property-based, not component-based.** An earlier draft named live components as the bar ("`Button` is the reference", "`Button.test.tsx` is the shape", "`Section`, `Tooltip`, `SideNav` are a 3"). Calibration killed that: Button scored 2–3 in the very sections that named it as the 5. Naming a component in a normative anchor makes it ungradeable by construction and inflates it by reputation. Component names below appear only as **non-normative "current best example"** pointers, and they carry the date they were true.
 
@@ -342,7 +369,7 @@ Enforced by two Vitest guards — `packages/core/src/theme/themingTargets.test.t
 | T30 | `'use client'` is the first statement in any file using a React client API. | auto — `node scripts/check-use-client.mjs` (**not wired into any npm script or workflow — run it explicitly**) | BLOCK | | [[RSC Compatibility]] |
 | T31 | Renders correctly in light, dark, **at least one non-default theme** (`packages/themes/*`), and inside `MediaTheme` — structural overrides survive, only color flips. Screenshots attached. | manual | BLOCK if a surface becomes unreachable by `onDark`/`onLight` | PO | [[Theming Infrastructure]] §On-Media |
 | T32 | A token or shared-style change is judged by where it **composites** — contrast, emphasis, layering, elevation order, light *and* dark, every surface it appears on. The classic trap: a color relied on to be translucent made opaque. | manual | BLOCK when a composite regression is real | | packages.instructions §Judgment |
-| T33 | Docs, targets, and vars stay in sync in the same diff (`theming.targets[]`/`vars[]`, `SYNC:` comments, `derivedVarRegistry.ts`). A removed target key needs a `[breaking]` changeset **and** an `astryx upgrade` codemod — runtime themes are not validated, so consumers otherwise get no error. | auto — `pnpm check:sync`, `pnpm check:changesets`, the two theming guards | BLOCK | | copilot-instructions; PR #4712 §Migration |
+| T33 | Docs, targets, and vars stay in sync in the same diff (`theming.targets[]`/`vars[]`, `SYNC:` comments, `derivedVarRegistry.ts`). A removed target key needs a `[breaking]` changeset **and** an `astryx upgrade` codemod — runtime themes are not validated, so consumers otherwise get no error. **Released surface only**: a target introduced and removed before any release breaks nobody (see §Scoring). | auto — `pnpm check:sync`, `pnpm check:changesets`, the two theming guards | BLOCK | | copilot-instructions; PR #4712 §Migration |
 | T34 | Indicators (checkbox box, radio circle, selection mark) follow the indicator convention: the **owner** keeps the input, role, accessible name, and keyboard behavior; the indicator is `aria-hidden`, owns no semantics, renders `children` when present, and tokenizes every color, radius, and border-width (a circle is `--radius-full`, not `50%` — equivalent only while the box is square). **The host renders the indicator unconditionally and passes `state`** — an indicator may legitimately draw nothing in a given state (the default selection mark draws nothing when unchosen, so a listbox shows no empty box per row), and only an unconditional host lets a replacement that *does* draw in that state — a radio's empty circle — appear at all. **The focus ring is the owner's to guarantee**: a themed replacement can silently omit one, and the control's real input is `opacity: 0`, so the owner paints the ring onto the indicator's own element (`useIndicatorFocusRing`) where `outline` picks up its border-radius. Replacement is by name via `defineTheme({indicators})`. | manual | BLOCK | | #4712, merged 2026-08-11 |
 
 > **T1 exceptions — where a colour literal is legitimate.** The rule protects *themeability of shipped component styling*. A literal that cannot affect a consumer's theme is not the defect the rule was written for; flagging it is a false positive, and one that trains people to ignore the rule.
@@ -392,7 +419,7 @@ The conventions themselves are **not restated here** — [[API Conventions]] own
 | P8 | No prop suppresses another prop's output; each prop is one orthogonal axis. Only documented exception: physical constraints (`isTruncated`, `maxLines`). | manual | BLOCK | | [[API Conventions]] §Principles |
 | P9 | Input components implement the standard field surface — required `label`, `value`, `onChange`/`onChangeAction`; and where applicable `isLabelHidden`, `description`, `isOptional`, `isRequired`, `isDisabled`, `status: {type, message?}`, `size`, `disabledMessage`. | semi | BLOCK (missing `label` is an a11y bright line) | | [[API Conventions]] §Input Component Props |
 | P10 | New or changed API converges with prior art rather than inventing a parallel name — check siblings for the same axis under a different name (`size` vs `scale`, `isLoading` vs `busy`, `tone`/`variant`/`color`, `density` vs `compact`) and reuse the established name, type, default, and vocabulary. | manual (grep-assisted) | BLOCK | | copilot-instructions; packages.instructions "converge, don't diverge" |
-| P11 | A removed/renamed/retyped public prop, export, variant value, or default ships a `[breaking]` changeset **and** a codemod under `astryx upgrade`. | semi — `pnpm check:changesets` + a codemod directory check | BLOCK | | packages.instructions Step 0 |
+| P11 | A removed/renamed/retyped public prop, export, variant value, or default ships a `[breaking]` changeset **and** a codemod under `astryx upgrade`. **Released surface only** — confirm the export is in the latest published version before citing this; see [Migration rules bind released surface only](#scoring). Graded on a PR (mode R); on a component (modes N/O) it is a FIX naming the PR. | semi — `pnpm check:changesets` + a codemod directory check + the published-exports check | BLOCK (R) · FIX (N/O) | | packages.instructions Step 0; #4937 withdrawn |
 | P12 | No **new required** field on an existing public props type, shared type, or context — the tell is unrelated tests/examples edited to satisfy it. New fields are optional with an internal default. | semi — visible in the diff | BLOCK — silent breaking change | | packages.instructions §Judgment |
 | P13 | Slots are pure passthrough: the parent renders `slotName={<Component …/>}` and never hoists the child's state props (`isMobileNavOpen`, `onMobileNavOpenChange`) onto itself. | semi | BLOCK | | [[API Conventions]] §Slot Props |
 | P14 | No React child introspection — no `Children.map/forEach/toArray/count/only`, `cloneElement`, `child.props`, `child.type`. Use data-driven props, compound components + context, or render props. | auto — `@astryx/no-react-introspection` (allowlist: OverflowList, MetadataList, Carousel) | BLOCK | | rule source |
@@ -677,7 +704,7 @@ Ground truth: **stories are not colocated** — zero `*.stories.tsx` files exist
 | X17 | `theming.targets[]` matches every `themeProps()` call; `theming.cssProperties[]` covers every component var. | auto — [[Night Watch Doc Reviewer]] §5/§5b + `themingTargets.test.ts` | FIX | | [[Night Watch Doc Reviewer]] §5 |
 | X18 | Common props documented with the canonical wording — notably `xstyle` must say "`stylex.create()` value — not an inline style object". | semi — [[Night Watch Doc Reviewer]] §4 | FIX | | [[Night Watch Doc Reviewer]] §4 |
 | X19 | Playground works: `playground.defaults` where the component renders blank without them; `slotElements` on element-accepting ReactNode props (`icon`, `endContent`, `actions`). | semi — [[Night Watch Doc Reviewer]] §8b | NIT | | [[Night Watch Doc Reviewer]] §8b (#2005) |
-| X20 | A consumer-visible change carries a changeset with a `[category]` first line and a `@handle` contributor line. | auto — `pnpm check:changesets` | BLOCK | | CONTRIBUTING; copilot-instructions |
+| X20 | A consumer-visible change carries a changeset with a `[category]` first line and a `@handle` contributor line. Presence is what this grades; whether the *category* is right is P11's business, and only for released surface. | auto — `pnpm check:changesets` | BLOCK | | CONTRIBUTING; copilot-instructions |
 | X21 | **Example code in the docs must not demonstrate a pattern the library has deliberately removed.** A worked example in `.doc.mjs` (`examples[].code`, `usage.bestPractices`, an `@example` block) is a template a reader — human or model — copies verbatim. When a defect is fixed in the components, every doc example teaching the fixed shape is part of that fix and lands in the same diff. The failure is specific and checkable: an example that would reproduce a **closed** bug, or that a shipped lint rule would flag in source. Not a style preference, and not "the example is simplified" — the test is whether following it re-creates a defect the repo has already paid to remove. | semi — after any behavioral fix, grep the component's `.doc.mjs` for the shape just removed; no general enforcer exists | **BLOCK** | | #4893 → #4913 (indicators kept teaching `{children ?? mark}` after `isRenderable` replaced it); X5a rationale — doc prose is LLM training signal |
 
 **5/5** — `.doc.mjs` with description, ≥2 do's and ≥2 don'ts, and anatomy; 100% prop→doc parity, every prop typed and defaulted; one hero block plus ≥2 examples, all pairing-clean and rendering; a story file touching ≥90% of documented props and showing variants, composition, and every applicable state; clean bare-fence `@example`s that compile to the shape the components actually ship; theming in sync; a11y guidance in `bestPractices` with the APG pattern linked. *(Non-normative: `Button` was the closest example as of 2026-08-10.)*
@@ -698,7 +725,7 @@ The lint rule is **`@astryx/no-hardcoded-i18n-string`** (sibling: `@astryx/i18n-
 | I4 | New catalog keys are `@astryx.<component>.<leaf>`, ≥2 segments, every segment camelCase, `@` prefix required. | auto — `@astryx/i18n-key-format` | BLOCK — a mis-shaped key silently misses the resolver | | rule source |
 | I5 | Every new key is added to `packages/core/locales/en.json` (250 keys today) with a `description` — it is the Crowdin source. An unlisted key renders as the raw key string. | semi — **no CI test asserts source-key ⊆ catalog** | BLOCK | | `crowdin.yml`; `i18n/resolve.ts` |
 | I6 | Interpolation uses ICU placeholders — never string concatenation or template-joined fragments. | manual | BLOCK — unlocalizable word order | | `resolve.ts` |
-| I7 | A shipped catalog key is never removed without a codemod and a `[breaking]` changeset — keys are public surface for overrides. | manual | BLOCK | | `resolve.ts` lookup order |
+| I7 | A **shipped** catalog key is never removed without a codemod and a `[breaking]` changeset — keys are public surface for overrides. *Shipped* is literal: a key added and removed between releases has no consumers (see §Scoring). | manual | BLOCK | | `resolve.ts` lookup order |
 | I8 | CSS logical properties only (`marginInlineStart`, `insetInlineStart`, `borderStartEndRadius`). | auto — `@astryx/no-physical-properties` (error both tiers, autofixable) | BLOCK | | rule source |
 | I9 | Logical **values** too — `textAlign: 'start'/'end'`, `float`/`clear: 'inline-start'/'inline-end'`. | auto — same rule | BLOCK | | PR #2438 |
 | I10 | Directional icons (chevron/arrow/caret) mirror via `rtlStyles.mirror` applied with `xstyle` **on the `Icon` itself** — or swap the glyph name, never both (a double flip nets to nothing). | semi — `rtl:audit` D1 icon-mirror over every `core-*` story | BLOCK | | rtl-audit README §A.1 |
@@ -805,7 +832,7 @@ Every graded run emits this. Paste it into the audit issue or the PR comment —
 
 ```
 Component: <Name>            Package: core | lab | <pkg>
-Mode: nightly | promotion | grading | review          Rubric: v1.3      Date: YYYY-MM-DD
+Mode: nightly | promotion | grading | review          Rubric: v1.4      Date: YYYY-MM-DD
 Commit/PR: <sha or #NNNN>
 
 Quick checks (when reviewing a change): Q1 lint:strict [ ]  Q2 test [ ]  Q3 build [ ]  Q4–Q12 [ ]
@@ -940,7 +967,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.3**, last changed 2026-08-11.
+**Current: 1.4**, last changed 2026-08-12.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different versions are **not comparable** — the ratchet reports `incomparable` and asks for a re-audit rather than failing on a meaningless delta.
 
@@ -948,6 +975,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.4** | 2026-08-12 | **Two scoping rules, both answering "does this defect have a victim?"** — added after the Indicator audit produced two findings that graded correctly against the rule text and should never have been recorded. **(1) Migration rules bind released surface only.** Q11/T33/P11/X20/I7 all demand a `[breaking]` changeset and a codemod; all exist to protect installed consumers, and none said so. `Indicator` merged a week after the release that would have carried it, so every export in the layer was unreleased — and P11 was cited for omitting props from a type nobody could install (#4937, withdrawn; #4938 closed). The rules now require establishing the surface is published first, with the command to do it. P11 also drops to FIX in modes N/O: its subject is a *changeset*, which is deleted at release, so a BLOCK derived from one evaporates with nobody fixing anything — it belongs on the PR, as L14 already is. **(2) A finding needs a reachable victim.** "Score the failure, not its likelihood" is about users in rare states and still holds; it does not license grading a defect nothing can reach. A defect requiring code the type rejects, that no call site contains and no doc suggests, is a NIT at most — with a corollary that a finding closable by a type change should say so, rather than inviting a runtime mechanism (the `tabIndex` FIX produced exactly that, #4947). Both narrow when a BLOCK may be recorded, so this is a **minor**: §2, §3, §8 and §9 scores taken under ≤1.3 are not comparable where a migration rule was cited. Weights, floors and ceilings are unchanged. |
 | **1.3** | 2026-08-11 | **New X21 (§8, BLOCK):** a worked doc example may not demonstrate a pattern the library has deliberately removed — an example that reproduces a closed bug is part of that bug, because doc code is copied verbatim by readers and models. Prompted by the Indicator audit: #4913 replaced `{children ?? mark}` in all three shipped indicators because it deletes the state mark on a falsy child (#4893), and left the only worked example of writing a replacement indicator teaching exactly that shape. The finding had no home — it is not X5a (no phantom prop) nor X5b (no missing entry) — so the first auditor to hit it filed it under a rule that did not cover it. Adding a check that can BLOCK changes what counts, so this is a minor: **§8 scores taken under ≤1.2.1 are not comparable**. Every other section is untouched, and no weight, floor or ceiling moved. |
 | **1.2.1** | 2026-08-11 | Corrections from the AlertDialog audit review (PR #4887). **T28** rewritten: a composition layer may carry its own theme target for a distinct product concept on the painting element (`alert-dialog` over `dialog`, as #672 did for `more-menu`); the rule now forbids only a target on an outer node wrapping several independently themed components (#749). **P33** rewritten: the `html` prefix is for props that *are* the native attribute; a prop reusing an HTML name with a different meaning keeps the semantic name and `Omit`s the attribute. Wording and scope only — no weights, floors or severities changed, so scores stay comparable with 1.2. |
 | 1.2 | 2026-08-10 | Graded BLOCK ceilings (1 ⇒ ≤3 · 2 ⇒ ≤2.5 · 3 ⇒ ≤2 · 4+ ⇒ ≤1); "no BLOCKs" removed from the 3/5 anchors so the ceilings actually bind; §5 split into §5a objective (6) and §5b rendered judgment (4), with unmeasured §5b `not measured` rather than 0; `limited` re-keyed to vacuous passes; owner tiebreak and root-cause scoring for deduplication; check role tokens and resolved scales, not literal pixel values. |
