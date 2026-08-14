@@ -431,11 +431,32 @@
       "mode": "N",
       "commit": "647ff7e584",
       "evidence": [
-        "n/a - existing core component (§11 not run)",
-        "33 screenshots, before set: every applicable state x light/dark, plus RTL, stone, y2k, forced-colors and 320px",
-        "a11y:audit --components Avatar: 0 violations across 15 stories; 2 baseline entries reported resolved",
-        "rtl:audit --filter Avatar: 5 pass / 0 fail / 0 surprise",
-        "lint:strict, pnpm test, typecheck:docs, check:sync, check-use-client all green"
+        {
+          "label": "Lifecycle evidence rider: n/a, existing core component (§11 not run)"
+        },
+        {
+          "label": "33 screenshots, before set: every applicable state in light and dark, plus RTL, stone, y2k, forced-colors and a 320px viewport, real Chromium via Playwright against the built Storybook",
+          "note": "All 33 verified pixel-distinct; each theme, mode and direction global asserted against the rendered DOM before the capture was trusted. Judgment rows graded from decoded pixel data rather than by eye, which is what holds design_rendered at 4."
+        },
+        {
+          "label": "a11y:audit --components Avatar: 0 violations across 15 stories; 2 baseline entries reported resolved",
+          "note": "Avatar::Default::color-contrast and Avatar::Initials Fallback::color-contrast no longer occur. AvatarGroup::Initials Fallback::color-contrast was outside this run and is untouched."
+        },
+        {
+          "label": "rtl:audit --filter Avatar: 5 positional-mirror checks pass, 0 fail, 0 surprise",
+          "note": "The status dot mirrors to exactly -0.354 of the avatar width against +0.354 in LTR, at every size from 20px to 128px."
+        },
+        {
+          "label": "Tooling actually run: lint:strict (0 errors, 58 warnings, none on Avatar), pnpm test, typecheck:docs, check:sync, check-use-client (234 files), themingTargets (279) and derivedVarRegistry (12)"
+        },
+        {
+          "label": "Released-surface check before citing any migration rule, per rubric v1.4",
+          "note": "npm view @astryxdesign/core@latest exports lists ./Avatar, so the surface is released and P11/T33/X20/I7 would bind if anything were removed. Nothing is removed in this pass."
+        },
+        {
+          "label": "Contrast decoded from real pixels across all four shipped themes in both modes",
+          "note": "--color-neutral under --color-text-secondary: none 5.42/5.07, neutral 6.86/4.37, stone 3.36/4.81, y2k 5.71/6.12 (light/dark). Two combinations fail AA at 19.2px weight 500. Seven core components ship the same pair, so it is not scored here: known systemic, tracked in #4652."
+        }
       ],
       "notes": "PRE-FIX score for the 2026-08-14 nightly pass, recorded before any component change per the standing amendment; the post-fix row follows once the fixes are on main. Grade is C by arithmetic (70.8) and capped at C independently by 4 open BLOCKs. SENSITIVITY: fix the 4 open BLOCKs and change nothing else -> §1 to 4.5, §3 to 4.5, §8 to 4.5 -> projected 89.2 / B. No section was `limited`: every section returned non-vacuous verdicts on at least a third of its items, so no weight was redistributed. NOT SCORED, systemic: the fallback initials pair --color-neutral with --color-text-secondary, and decoded from real pixels that clears AA in 6 of the 8 shipped theme x mode combinations but fails in two - neutral/dark at 4.37:1 and stone/light at 3.36:1, against 4.5:1, since 19.2px at weight 500 is normal text rather than large. Seven core components ship that same pair (Kbd, AvatarGroupOverflow, Pagination, Avatar and three TopNav files), so it is a token-layer choice rather than Avatar's: reported as known systemic - tracked in #4652, and the two failing combinations are useful evidence for it. ADVISORY, belongs to AvatarGroup's future row: inside a group the group's size always wins over a child's explicit `size` prop, because AvatarGroupContextValue.size is non-nullable and Avatar reads `avatarGroup?.size ?? size` (Avatar.tsx:460); measured, <AvatarGroup size=\"sm\"><Avatar size=\"xl\"/></AvatarGroup> renders at sm with no warning. Avatar's own `size` doc does not mention it, which is the half fixable here."
     },
