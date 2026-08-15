@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-08-14",
+  "updated": "2026-08-15",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -913,106 +913,118 @@
       "component": "SideNav",
       "package": "core",
       "status": "audited",
-      "score": 48,
-      "grade": "F",
+      "score": 79.1,
+      "grade": "C",
       "sections": {
         "a11y": {
-          "score": null,
+          "score": 4.5,
           "weight": 16,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "4.0 -> 4.5 in round three. A15 closed by adoption: every focusable surface in the nav family now composes focusOutlineProps.focusVisible from utils/focusOutline.stylex (#4654), so the ring is 2px solid var(--color-accent) at a 3px offset instead of Chrome's 1px UA ring, measured by real Tab keypresses on 124 focus stops at 2560 and 390 in neutral light, dark and y2k. Earlier rounds closed A13 (three unguarded transitions now collapse to 0s under prefers-reduced-motion, confirmed in the built stylesheet), A16/I2 (the concatenated `${label} submenu` string is now a catalog key), A17 (SideNavSection's hand-rolled clip block is now VisuallyHidden), A10 (the split-action control was 196x20 in a 32px row, now stretches; every interactive element measures >=24x24) and A2/X16 (the APG Disclosure pattern is now named in the docs). a11y:audit --components SideNav: 14 stories, 0 violations, 0 new / 0 resolved. Held off 5 by A14 alone -- no forced-colors fallbacks, so the selection fill and hover tint vanish under forced-colors: active and selection goes unexpressed. The §1 5/5 anchor names forced-colors explicitly. A14 lives in the shared navItemStyles module."
         },
         "theming": {
-          "score": null,
+          "score": 4,
           "weight": 14,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "Carried at 4.0, and re-checked in round three rather than assumed: the ring now resolves from --color-accent and tracks the theme (y2k rgb(45,36,27), neutral dark rgb(235,235,235)), so the theme-integrity read had to be re-taken. It came back unmoved. T6 was closed in round one (isDisabled is a theming state on both call sites). The reported T2 did not hold: in drawer mode MobileNav paints the surface and carries its own mobile-nav target, and stacking side-nav on the same node is the specificity conflict T28 says to skip; in drawer-content SideNav returns a fragment and paints nothing. What was genuinely dropped there is the consumer's xstyle/className/style/rest, which is P2/P3 and scored in §3. A theme target for the ring is deliberately absent -- generateThemeRules mangles :focus-visible into .focus-visible and truncates :has(:focus-visible) -- so themeability of the ring is a real gap in the theme layer, not in SideNav."
         },
         "api": {
-          "score": null,
+          "score": 4,
           "weight": 14,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "Carried forward from round one, where P2 was fixed: ...rest is captured and spread on the interactive control in all three render paths, ahead of the owned aria-*/data-testid/role so precedence stays deliberate (P3). Held off higher by two open items that both want a decision rather than a correction: drawer-content still drops the consumer's style props (the only fix is a wrapper element, which trades a P2 defect for a T14 one), and data-testid sits on the row wrapper in the split-action path where P29 puts it on the primary interactive element (moving it would break consumers selecting on it today, so it wants a deprecation)."
         },
         "behavior": {
-          "score": null,
+          "score": 3.5,
           "weight": 12,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "Carried forward. The stale external collapse button is fixed -- a SideNavCollapseButton rendered outside the sidenav now takes the same controlled collapsible config, and handleRef is deprecated in its favour -- but that defect is one defect with the render-phase ref read and is scored once at its root in §7. Same for the click-then-spring-back-open path found by the B12 adversarial pass and fixed with a red-before-green test; crediting it a third time here would be inflation. What holds the section: loading/empty/overflow are still unverified and B13 composition is still unshown."
         },
         "design_objective": {
-          "score": 2,
+          "score": 3,
           "weight": 6,
           "state": "scored",
-          "note": "The rendered-pixel pass produced one §5 grade; it predates the §5a/§5b split, so the same number sits on both halves."
+          "note": "Held at 3.0 by the 1-BLOCK ceiling, and the BLOCK is D12 -- the collapsible group animates grid-template-rows, a layout property. Graded under the rubric as it read at grading time. The rubric has since gained a sanctioned exception for exactly this shape (animating grid-template-rows 1fr<->0fr for a disclosure opening to an unknown height, with reduced motion honoured, a small subtree and a brief user-initiated change) and names this component's collapsible group as its precedent. This PR added the reduced-motion guard, so all three conditions hold. Applied, the ceiling lifts and this section reads 4.0 -- see the sensitivity line in notes. It is not folded into the recorded score because it is a change of ruler, not of code."
         },
         "design_rendered": {
-          "score": 2,
+          "score": 3.5,
           "weight": 4,
-          "state": "scored"
+          "state": "scored",
+          "note": "2.5 -> 3.5, of which +0.5 is a ruler change and +0.5 is this diff. The focus-visible row of the state-visual matrix now passes on mechanism and signature (2px solid var(--color-accent) at 3px, resolving per theme). The pressed row was withdrawn as a false positive: the rubric now reads scale(0.98) as the button press treatment, and a nav row takes the overlay alone. Held off 4 by D13 -- hover composites #f2f2f2 and selected #f0f0f0 in light, 1.023:1 apart, so hovering any row makes it look like the current page (dark is fine at 1.176:1). D13 lives in the shared NavItem/navItemStyles.stylex.ts that six components composite, so it stays advisory against SideNav, and it is an open visual-design decision rather than an adoption of something already settled."
         },
         "testing": {
-          "score": null,
+          "score": 4.5,
           "weight": 8,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "4.5, no move in round three despite 12 new tests, all 12 red on the merge base. Across the three rounds: 6 red-before-green tests for the round-one fixes, 9 over the flyout's pointer contract, 12 over the shared ring. SideNav.test.tsx 133/133, TopNav*.test.tsx 91/91 in isolation. The section does not move because what holds it is unchanged: rtl:audit exists and SideNav has no curated targets.json entry, so all 14 pointer-metric checks come back N/A -- a curation gap this component could close, worth +0.8 to 5.0 as a separate change. The two other reasons quoted in round two are now inadmissible under the corrected §6: no repo-wide VRT, and jsdom's inability to assert Tab containment inside the flyout, are both missing tooling, which is never a deduction against a component."
         },
         "code_health": {
-          "score": null,
+          "score": 4.5,
           "weight": 8,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "3.5 -> 4.5 in round two. C12 was the section's last open finding: the flyout composes the shared useMenuHover instead of hand-rolled timers, the unmount-cleanup Effect leaves SideNavItem entirely (net -18 lines), and SideNav.tsx now runs no Effects at all. C19 (uncleaned timers) went with it -- the timer test asserts vi.getTimerCount() === 0 after unmount. Only the hook's pointer half is wired: its keyboard half is a useListFocus over [role=\"menuitem\"] and this flyout renders links and buttons inside a focus-trapped role=\"dialog\", so wiring it would have traded a hover bug for a keyboard bug (DropdownMenuSubMenu makes the same call). Held off 5 by the render-phase write to collapseStateRef, which the deprecated handleRef path still reads. Disclosed cost: useMenuHover calls useMediaQuery before its own isEnabled short-circuit, so every SideNavItem now holds a matchMedia listener; the fix belongs in the hook."
         },
         "docs": {
-          "score": null,
+          "score": 3.5,
           "weight": 8,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "Carried forward. X16 closed with A2 -- the docs now name the APG Disclosure pattern and carry accessibility guidance -- and the size prop was added to all three doc variants. The reported X5a did not reproduce: `as` is documented and present, so there is no phantom prop and docPropReferences.test.ts would have caught one; the real defect ran the other way (source-to-doc drift, X5b, which has no enforcer). Reporting it as an X5a BLOCK inflated the original blocker count by one."
         },
         "i18n_rtl": {
-          "score": null,
+          "score": 4,
           "weight": 5,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "Carried forward. I2 closed: t('@astryx.sideNavItem.submenuLabel', {label}) with an ICU placeholder and a described key in en.json, asserted under the pseudo locale on purpose, since a concatenated template produces the same English string and only a locale swap can tell them apart. rtl:audit --filter SideNav reports 0 fail and 0 surprise, but honestly: 14 of 14 pointer-metric checks are N/A for want of a curated targets.json entry, so it is an evidence gap rather than coverage. That gap is the FIX holding both this section and §6."
         },
         "responsive": {
-          "score": null,
+          "score": 3.5,
           "weight": 5,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "3.0 -> 3.5 in round two. Touch adaptation is what this section grades, and the flyout no longer runs hover logic on a pointer that cannot hover: useMenuHover gates on (hover: hover), so a tap or a passing finger no longer schedules a hover-open, while a hybrid laptop with both a touchscreen and a mouse keeps hovering. Tap-to-open through click is unchanged. Held off 4 by R1: 320px reflow is unverified, because no automated reflow check exists and no narrow-viewport story ships."
         }
       },
       "blocks": {
-        "count": 12,
+        "count": 1,
         "open": [
           {
-            "id": "A13",
-            "section": "§1 Accessibility & operable paths",
-            "summary": "three transitions with no prefers-reduced-motion guard, one of them animating grid-template-rows — a layout property",
-            "evidence": "SideNavItem.tsx:93-96,116-118; SideNavCollapseButton.tsx:43-45",
-            "issue": null
-          },
-          {
-            "id": "I2",
-            "section": "§9 i18n & RTL",
-            "summary": "a concatenated English AT string (`${label} submenu`) bypasses the translator",
-            "evidence": "packages/core/src/SideNav/SideNavItem.tsx",
-            "issue": null
-          },
-          {
-            "id": "D13",
-            "section": "§5b Design conventions — rendered",
-            "summary": "selected and hover composite 1.02:1 apart in light, so hovering any row makes it look like the current page",
-            "evidence": "SideNav__default__{rest,item-hover}__light.png",
-            "issue": null
+            "id": "D12",
+            "section": "§5a Design conventions — objective",
+            "summary": "SideNavItem's collapsible group animates grid-template-rows, a layout property. Recorded open because that is how the PR was graded; the rubric has since sanctioned exactly this shape for a disclosure opening to an unknown height and names this component as the precedent, and the reduced-motion condition it requires was added by this PR. Under the sanction the finding closes, §5a reads 4.0 and the total is 80.3 / B with zero BLOCKs. Tracked for a real resolution (View Transitions) in #4882.",
+            "evidence": "packages/core/src/SideNav/SideNavItem.tsx — childrenCollapsible grid-template-rows 1fr<->0fr",
+            "issue": 4882
           }
         ]
       },
-      "distinct_defects": 35,
-      "fixes": null,
-      "nits": null,
-      "lastAudited": "2026-08-10",
-      "rubricVersion": "1.1",
+      "distinct_defects": 4,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-08-11",
+      "rubricVersion": "1.2",
       "mode": "O",
-      "commit": "dccdabea0b",
+      "commit": "f4868b2466",
       "evidence": [
         {
-          "label": "§5 rendered-pixel pass — 256 screenshots, real Chromium via Playwright, neutral light/dark + y2k/y2kdark",
-          "note": "local capture set with a §5 report; not published to a durable location yet"
+          "label": "Fix PR https://github.com/facebook/astryx/pull/4880, merged as f4868b2466 — 52.6 (F) → 79.1 (C) over three rounds",
+          "note": "Round one the audit fixes, round two the useMenuHover adoption (C12), round three the shared focus ring (A15) once #4654 landed the one definition to adopt. 17 findings verified against the source before anything was touched; four did not hold as reported and are stated in the PR rather than papered over (X5a a false positive, A17 in the wrong file, T2 mis-framed as theming, C12's severity FIX not BLOCK)."
+        },
+        {
+          "label": "Focus ring measured, not read from source: 124 focus stops under real Tab keypresses in Chromium, getComputedStyle on document.activeElement, at 2560x1400 and 390x844 in neutral light, neutral dark and y2k",
+          "note": "Before: 1px auto rgb(0,95,204) with the offset varying by element (1px on links, 0px on buttons) and the colour identical in y2k, because it is Chrome's. After: 2px solid accent at a uniform 3px, byte-for-byte what TabList, TopNavItem, Link and Button produce from the same utility. 123 of 124 stops draw it; the 124th is TopNavHeading, which does not consume navItemStyles and is deliberately outside this diff."
+        },
+        {
+          "label": "Screenshots: 32 before/after pairs for the unchanged states (rounds one and two) plus 32 focus-state pairs (round three), real Chromium against Storybook, both sides built from their own @astryxdesign/core dist/",
+          "note": "The first 32 are byte-identical at 0.000% and maxΔ 0 — the load-bearing evidence that behavioural and semantic fixes disturbed no pixels. The round-three set moves only where it should: 0.020–1.040% on the changed surfaces, 0.000% on four controls (TopNavItem, Link, Button, MobileNav close) that this diff does not touch. Not committed — the repo has no home for audit media."
+        },
+        {
+          "label": "Blast radius wider than SideNav: the ring adoption also changes SideNavHeading, and TopNavMenu / TopNavMegaMenu / TopNavMegaMenuItem in drawer mode",
+          "note": "That is the point — A15 was advisory against SideNav precisely because the defect was shared. No consumer drew its own ring, checked by measuring every one before touching anything, so there is no double ring; TopNavItem, which adopted in #4654, is the control that proves it."
+        },
+        {
+          "label": "Tooling run: lint:strict 0 errors; a11y:audit --components SideNav 14 stories 0 violations, 0 new / 0 resolved; rtl:audit --filter SideNav 0 fail 0 surprise (14/14 checks N/A, no curated targets.json); build, typecheck, typecheck:docs, check:sync, check:changesets, check:use-client, check:package-boundaries all green",
+          "note": "Full suite 9664 passed / 9 failed: two packages/cli cases that assert case-sensitive path resolution and cannot pass on macOS, four TransferList and two perf-budget timeouts under load, and one SideNav waitFor flake on the layer's async focus restore that passes 3/3 in isolation. All nine reproduce with the diff reverted."
         }
       ],
-      "notes": "A compound component with five sub-components: every rule gets five chances to be violated, which is why the 2.5 half-step ceiling was added in v1.2. Zero useEffect in ~4,700 lines, zero raw hex, zero physical properties, ~110 tests — and still an F, because the grade measures distance from the bar. The focus ring falls through to the browser default rather than the system's."
+      "notes": "POST-FIX row for PR #4880, recorded 2026-08-14 after the fixes landed on main as f4868b2466, per the standing rule that a post-fix row's commit must name a real main commit. Graded under rubric v1.2, mode O, on 2026-08-11. Read the delta against the PR's own before-score, not against this row's predecessor: the ledger held 48.0 / F under v1.1 with nine of eleven sections unpublished, so 48.0 cannot be reconstructed, and v1.2 changed the rules (graded BLOCK ceilings, the §5a/§5b split, limited re-keyed to vacuous passes). The PR freshly graded the unmodified code at the merge base under v1.2 at 52.6, so the honest chain is: 48.0 under v1.1, the same code 52.6 under v1.2, 73.8 after round one, 76.7 after round two, 77.1 after two rubric corrections (a change of ruler, no code), 79.1 after round three. SENSITIVITY: apply the D12 sanction the rubric now carries -- it names this component's collapsible group as its precedent and this PR added the reduced-motion condition it requires -- and §5a goes 3.0 to 4.0, the total to 80.3, and the grade to B with zero BLOCKs open. That is 79.1's single largest open question and it is a ruler call, not a code call, so it is left out of the headline and put here. Also unrecorded because they are decisions rather than corrections: D13 (hover 1.02:1 from selected in light, shared navItemStyles, wants a different selection treatment), A14 (no forced-colors fallbacks, same owner, the only thing holding §1 off 5), the collapsed variant not being addressable as a theming state, drawer-content dropping style props, data-testid on the split-action row wrapper, and whether the collapsed flyout should be a menu rather than a dialog of links. Two further half-steps are cheap and known: a curated rtl:audit targets.json entry takes §6 to 5.0, and TopNavHeading's UA ring is one line outside this diff's blast radius."
     },
     {
       "component": "Stepper",
