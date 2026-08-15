@@ -461,6 +461,151 @@
       "notes": "PRE-FIX score for the 2026-08-14 nightly pass, recorded before any component change per the standing amendment; the post-fix row follows once the fixes are on main. Grade is C by arithmetic (70.8) and capped at C independently by 4 open BLOCKs. SENSITIVITY: fix the 4 open BLOCKs and change nothing else -> §1 to 4.5, §3 to 4.5, §8 to 4.5 -> projected 89.2 / B. No section was `limited`: every section returned non-vacuous verdicts on at least a third of its items, so no weight was redistributed. NOT SCORED, systemic: the fallback initials pair --color-neutral with --color-text-secondary, and decoded from real pixels that clears AA in 6 of the 8 shipped theme x mode combinations but fails in two - neutral/dark at 4.37:1 and stone/light at 3.36:1, against 4.5:1, since 19.2px at weight 500 is normal text rather than large. Seven core components ship that same pair (Kbd, AvatarGroupOverflow, Pagination, Avatar and three TopNav files), so it is a token-layer choice rather than Avatar's: reported as known systemic - tracked in #4652, and the two failing combinations are useful evidence for it. ADVISORY, belongs to AvatarGroup's future row: inside a group the group's size always wins over a child's explicit `size` prop, because AvatarGroupContextValue.size is non-nullable and Avatar reads `avatarGroup?.size ?? size` (Avatar.tsx:460); measured, <AvatarGroup size=\"sm\"><Avatar size=\"xl\"/></AvatarGroup> renders at sm with no warning. Avatar's own `size` doc does not mention it, which is the half fixable here."
     },
     {
+      "component": "AvatarGroup",
+      "package": "core",
+      "status": "audited",
+      "score": 66.2,
+      "grade": "D",
+      "sections": {
+        "a11y": {
+          "score": 2.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Two open BLOCKs cap this at 2.5; the anchor read is otherwise about a 4. What works is careful: a single Tab stop with roving arrow focus over interactive children via the shared useListFocus, an itemSelector keyed to a data-avatar-item marker so roving skips a nested button in a status slot, a VisuallyHidden keyboard hint wired through aria-describedby only when interactive children exist, every AT string in the catalog, and axe green across all 15 stories (0 violations). A2 open: no APG pattern or technique is named in the docs, so a reader cannot check the implementation against anything. A10 open and group-specific: at size xsm the group's own overlap leaves an interactive avatar only 21px of uncovered hit area (measured by elementFromPoint sampling), under the 24px WCAG 2.5.8 floor; a standalone xsm Avatar measures 24px, so the shortfall is the group's doing, not Avatar's. Avatar's own A10 finding is separately open and is not scored here. A18: the a11y baseline still carries a resolved AvatarGroup entry that no longer occurs."
+        },
+        "theming": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "No BLOCK. Colour, radius, spacing and weight all come from tokens; no hex, rgb or hsl anywhere in the component; themeProps sits on the painting element in both files; both theming guards and check:sync pass; logical properties throughout; use client present in all three files. Held at 4 rather than 5 because one visual value is not a token: the overflow label's font size is a raw size * 0.35 computation (T21), scored in 5a where the fix lives and cross-referenced here per one-defect-one-score. Two nits carried, neither scored: the avatar-group-overflow target exposes no size data while avatar-group and avatar both do, and onClick selects styles.button without appearing in themeProps (T6) although a theme can still reach that variation through the button tag selector."
+        },
+        "api": {
+          "score": 3,
+          "weight": 14,
+          "state": "scored",
+          "note": "One open BLOCK caps this at 3; the anchor read is a 4. The surface is otherwise clean: BaseProps extended, rest captured and spread on the primary element, mergeProps and composeEventHandlers used correctly, displayName set, ref declared on the props interface, types exported from the barrel, no any, and no React child introspection at all, which is the point of the compositional API. The BLOCK is the size cascade: AvatarGroupContext always carries a size, so Avatar's avatarGroup?.size ?? size resolves to the group's value even when the consumer never set one. Measured: a standalone Avatar size=xl renders 128px; the same avatar inside a bare AvatarGroup renders 40px. Untidy but unscored: AvatarGroupOverflow's onClick is typed () => void and drops the event, and AvatarGroupContextValue is published surface with no doc entry."
+        },
+        "behavior": {
+          "score": 3,
+          "weight": 12,
+          "state": "scored",
+          "note": "One open BLOCK caps this at 3. The BLOCK is B1: AvatarGroupOverflow is a public export with an explicit numericSize fallback for use outside a group, but its base style is display: flex on a span, so outside a group it is a block-level flex container and stretches to the full container width. Measured 1168px wide in a 1168px parent instead of a 40px circle. Two FIXes: a negative count renders the string +-3 and announces -3 more, which the component's own documented example count={users.length - 3} produces whenever the list is shorter than the slice; and an empty group still exposes role=group with the label Avatars over a 0x0 box. Adversarial pass otherwise clean: nested groups render, a 4912 count grows into a pill with nothing clipped, rapid arrow cycling wraps correctly."
+        },
+        "design_objective": {
+          "score": 3,
+          "weight": 6,
+          "state": "scored",
+          "note": "One open BLOCK caps this at 3. The BLOCK is the overflow label's font size, and the pixel evidence is stronger than the source read: fontSize is a raw size * 0.35 (D6, and T21 in section 2), which renders 7px at xsm and 8.4px at sm, under the 12px legibility floor the rubric holds as non-tunable. Decoding the captured crops shows the consequence, so this is also a D7 failure the component causes itself rather than one inherited from the token layer: at xsm the darkest pixel the glyph reaches is 190,190,190 on a 240,240,240 field, a measured 1.63:1 against a 4.5:1 requirement, and 1.37:1 in dark; no pixel in the glyph reaches the 82,82,82 the token specifies, because the stroke is thinner than a pixel. At md and above the same pairing measures 6.86:1 light. One FIX: the overflow keeps its negative overlap margin when it is the group's first child, where Avatar guards the same margin with :not(:first-child) — measured -12px, putting the element at x=4 while its own group box starts at x=16. Overlap geometry is otherwise correct and consistent: round(size * 0.25) at every size, verified against rendered boxes."
+        },
+        "design_rendered": {
+          "score": 4,
+          "weight": 4,
+          "state": "scored",
+          "note": "38 screenshots captured in real Chromium against a static Storybook build, every story in neutral light and neutral dark, plus overflow-button hover, focus-visible and pressed in both modes and a 320px viewport. The auditor cannot look at the images, so every judgment row was assessed numerically instead: contrast from decoded pixels, measured geometry, and token signatures read back through getComputedStyle. That caps this section at 4 by the same reasoning the previous four runs used and Cindy accepted. What the numbers say: hover resolves --color-overlay-hover as an alpha layer composited over the component's own base rather than an opaque fill, which is the Overlay representation's signature; pressed uses --color-overlay-pressed the same way, correctly without the button scale(0.98) treatment since the archetype is an indicator, not a depressing button; focus-visible resolves through the shared focusOutlineProps. Contrast at md and above is 6.86:1 light, 4.37:1 dark; the dark figure is the --color-text-secondary over --color-neutral token pairing rather than a wrong choice by this component, so it is reported as known systemic — #4652 and not scored here."
+        },
+        "testing": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "No BLOCK. 25 colocated tests, all green, and they assert the public contract rather than internals: roles and accessible names, the roving tabindex distribution, arrow-key movement including the overflow button as the last item, the negative case that roving skips a nested status button, ref forwarding on both the span and button branches, zero and 4912 counts, and the ICU overflow label re-resolved through a French override. No test slop, no snapshots, no computed-style assertions. One FIX, aggregated: nothing pins the behaviour this audit measured — no test covers the size cascade, the standalone overflow, the overflow as first child, a negative count, or RTL."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "No BLOCK. One effect, no observers, no refs read in render, context value memoized, behaviour composed from useListFocus and VisuallyHidden rather than reimplemented, lint:strict clean at 0 errors. Two FIXes. C20: AvatarGroupOverflow falls back to a bare 36 when rendered outside a group, a literal that silently duplicates Avatar's md value and will drift from it. C16: hasInteractiveItems is derived by querying the DOM in a dependency-less layout effect, so the keyboard hint and its aria-describedby are absent from the first paint and from any server render, then appear after commit. The clean fix is a registration callback from the children rather than a DOM probe, which is the shape PR #5034 is introducing on Avatar for status labels, so it is left rather than duplicated here."
+        },
+        "docs": {
+          "score": 3,
+          "weight": 8,
+          "state": "scored",
+          "note": "One open BLOCK caps this at 3. X5a: the docs teach a max prop the component does not have. AvatarGroup.doc.mjs bestPractices opens with 'Set max to limit visible avatars when the list is long; 3-5 is typical', and the same guidance is repeated in docsZh and docsDense — but AvatarGroupProps has no max, and the whole design is compositional precisely so the group never introspects or slices children. docPropReferences.test.ts passes, because it checks props[] entries and not bestPractices prose, so this drifted silently. Doc prose is LLM training signal and this one instructs a reader or a model to write <AvatarGroup max={3}>, which does nothing. X21 was checked specifically and is clean: no worked example teaches a removed pattern, and every example compiles against the current prop types. Two FIXes: no non-showcase example block exists (156 of 158 component block directories have one), and prop-to-story coverage is 5 of 10 documented props across the two components, against an 80% repo baseline."
+        },
+        "i18n_rtl": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "No BLOCK, and RTL was measured rather than read. All three keys are in en.json with descriptions, correctly shaped, and the overflow label uses an ICU {count, number} argument that a test re-resolves under a French override. No physical properties or values anywhere; direction is never read during render. In the browser at all five sizes the overlap flips cleanly: margin-inline-start becomes margin-right at the identical magnitude and the sibling step reverses sign, so the stack builds right-to-left with the same geometry. pnpm rtl:audit --filter AvatarGroup reports 1 pass, 0 fail. Held at 4 for evidence rather than defects: the overlap is directional behaviour with no curated rtl-audit target, so 14 of 15 stories come back N-A, and there is no RTL story."
+        },
+        "responsive": {
+          "score": 3,
+          "weight": 5,
+          "state": "scored",
+          "note": "One FIX. At a 320px viewport the group produces horizontal scroll: the ManyAvatars story measures a 353px group against a 320px client width, and AllSizes reaches a 448px scroll width on its xl row. No control becomes unreachable and nothing is clipped, so this is the cosmetic half of R1 rather than the blocking half. There is a narrow-container story. Whether the group should wrap, scroll, or auto-collapse into the overflow indicator is a design decision, not a correction, so it is reported rather than fixed. Touch reachability is scored in section 1 under A10."
+        }
+      },
+      "blocks": {
+        "count": 6,
+        "open": [
+          {
+            "id": "X5a",
+            "summary": "AvatarGroup.doc.mjs teaches a max prop that does not exist, in bestPractices and in both the zh and dense translations; the component is compositional and never slices children.",
+            "issue": null
+          },
+          {
+            "id": "A2",
+            "summary": "No APG pattern or focus-management technique is named in the docs for a group that implements a single tab stop with roving arrow focus.",
+            "issue": null
+          },
+          {
+            "id": "A10",
+            "summary": "At size xsm the group's overlap leaves an interactive avatar 21px of uncovered hit area, under the 24px WCAG 2.5.8 floor; a standalone xsm Avatar measures 24px, so the group causes the shortfall.",
+            "issue": null
+          },
+          {
+            "id": "P2-cascade",
+            "summary": "AvatarGroupContext always carries a size, so the group's untouched md default silently overrides an explicit child size prop: Avatar size=xl renders 128px standalone and 40px inside a bare AvatarGroup.",
+            "issue": null
+          },
+          {
+            "id": "B1",
+            "summary": "AvatarGroupOverflow uses display: flex, so outside a group the public export renders as a full-width block flex container, measured 1168px wide instead of a 40px circle.",
+            "issue": null
+          },
+          {
+            "id": "D6-D7",
+            "summary": "The overflow label font size is a raw size * 0.35 computation, rendering 7px at xsm and 8.4px at sm; the glyph never reaches its token colour, measured 1.63:1 light and 1.37:1 dark against a 4.5:1 requirement.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 16,
+      "fixes": 8,
+      "nits": 4,
+      "lastAudited": "2026-08-15",
+      "rubricVersion": "1.4",
+      "mode": "N",
+      "commit": "e07f38ff68",
+      "evidence": [
+        {
+          "label": "38 pre-fix screenshots, real Chromium via Playwright against a static Storybook build with @astryxdesign/core rebuilt first: all 15 AvatarGroup stories in neutral light and neutral dark, plus overflow-button hover, focus-visible and pressed in both modes, plus 320px captures",
+          "path": "/tmp/nw-ag-shots/before",
+          "note": "Pre-fix half of the night's evidence; the after pair and the published asset branch land on the audit PR."
+        },
+        {
+          "label": "Size cascade measured in the browser: group size versus each child's own size prop, at all five named sizes plus a numeric size and a group with no size prop at all",
+          "note": "Standalone Avatar size=xl renders 128px; inside a bare AvatarGroup with no size prop it renders 40px. Every child renders at the group's size regardless of its own, at every size tested."
+        },
+        {
+          "label": "Overlap geometry and RTL measured from rendered boxes at all five sizes",
+          "note": "Overlap is round(size * 0.25) at every size and matches in both directions; under RTL margin-inline-start resolves to margin-right at the same magnitude and the sibling step reverses sign."
+        },
+        {
+          "label": "Interactive hit targets measured by elementFromPoint sampling of the uncovered area of each avatar",
+          "note": "Uncovered width per interactive avatar: xsm 21px, sm 24px, md 35px, lg 45px, xl 115px. Only xsm falls under the WCAG 2.5.8 24px floor."
+        },
+        {
+          "label": "Contrast measured from decoded pixels of element crops of the overflow indicator, light and dark, at all five sizes",
+          "note": "xsm 1.63:1 light and 1.37:1 dark; sm 1.14:1 light; md, lg and xl 6.86:1 light and 4.37:1 dark. The dark figure at md and above is the token pairing, reported as known systemic #4652 and not scored."
+        },
+        {
+          "label": "Automated checks: pnpm lint:strict 0 errors, 25 AvatarGroup tests green, themingTargets and docProp guards green, check:sync clean, check-use-client clean, a11y:audit 0 violations across 15 stories, rtl:audit 1 pass 0 fail",
+          "note": "a11y:audit also reports one resolved baseline entry, AvatarGroup::Initials Fallback::color-contrast, still sitting in .github/a11y-baseline.json."
+        }
+      ],
+      "notes": "Pre-fix score, recorded before any fixing per the TL's standing amendment to the role page's step 5. First audit of this component. Compound component: AvatarGroup.tsx, AvatarGroupOverflow.tsx and AvatarGroupContext.ts, plus two doc files and one story file, so every rule gets several chances to be violated and the v1.2 half-step ceilings are doing real work here. Six open BLOCKs; fix all six and change nothing else projects to about 79 (C). Two of the six are being left deliberately rather than fixed: the size cascade, whose only clean fix makes AvatarGroupContextValue.size optional, a breaking change to a type published in @astryxdesign/core@0.4.1 and one that needs Avatar.tsx to change alongside it while PRs #5030 and #5034 are open on that file; and the xsm target size, where reducing the overlap ratio or imposing a minimum uncovered width is a visual design decision rather than a correction. The post-fix score is recorded separately once the fixes are on main."
+    },
+    {
       "component": "Badge",
       "package": "core",
       "status": "audited",
