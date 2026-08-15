@@ -107,7 +107,19 @@ The bare `pnpm changeset` CLI still works, but then you must follow the body con
 
 Before releasing, audit all changesets for breaking API changes that need codemods.
 
+**Only published packages need codemods.** `@astryxdesign/lab` (and `vega`, and
+anything else private) is never published, so it has no consumers to migrate and
+**is allowed to break freely** — a breaking change confined to lab needs no
+codemod, and reviewers should not ask for one. See [[Contributing with AI
+Assistants]]: not being importable is exactly what buys lab that freedom.
+
+Promoting a component **out** of lab into core is additive from the published
+side — core gains a component, and no published API changed — so it needs no
+codemod either.
+
 ### What needs a codemod
+
+Every row below assumes the change lands in a **published** package.
 
 | Change | Codemod needed? | Example |
 |--------|----------------|---------|
@@ -122,6 +134,7 @@ Before releasing, audit all changesets for breaking API changes that need codemo
 | New component | ❌ No | Additive |
 | Bug fix | ❌ No | Unless it changes expected behavior |
 | Import path changed | ✅ Yes | `@astryxdesign/core/Layout` → `@astryxdesign/core/Stack` |
+| Anything at all in `lab` | ❌ No | Lab is private and breaks freely |
 
 ### How to audit
 
