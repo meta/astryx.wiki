@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-08-15",
+  "updated": "2026-08-16",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -328,137 +328,133 @@
       "component": "Avatar",
       "package": "core",
       "status": "audited",
-      "score": 70.8,
+      "score": 78.4,
       "grade": "C",
       "sections": {
         "a11y": {
           "score": 2.5,
           "weight": 16,
           "state": "scored",
-          "note": "Two open BLOCKs, so the ceiling binds at 2.5 (the anchor read was 3). A1: an interactive avatar built with `href` or `onClick` and neither `alt` nor `name` renders <a>/<button> with aria-label={undefined} over decorative content only (the inner <img> carries alt=\"\", the default icon is aria-hidden), so the control has no accessible name. Avatar.tsx:519-524 guards it with a console.warn, which helps the developer and not the user; Button, the prior art Avatar's element-swap copies, makes `label` a required prop and forecloses the state in the type. A10: measured in Chromium on the new Interactive story, the interactive root is 20x20 at size=\"xsm\" and 16x16 at size={16}, both under the WCAG 2.5.8 24x24 minimum, and there is no coarse-pointer expansion at any size; styles.interactive sets padding: 0 (Avatar.tsx:160-173) and the box comes from the size on the content div. The docs recommend xsm for inline mentions, so the small interactive avatar is a documented shape. One FIX: A18, .github/a11y-baseline.json still carries Avatar::Default::color-contrast and Avatar::Initials Fallback::color-contrast, and a11y:audit --components Avatar reports both resolved (0 violations across 15 stories). Verified and passing: A15, the focus ring is the theme accent measured at rgb(0,100,224) 2px with a 3px offset from focusOutlineProps.focusVisible, not the Chromium default; A16, the one AT-facing string goes through useTranslator; A17, the component composes useTooltip, focusOutlineProps, mergeProps, mergeRefs and useLinkComponent rather than reimplementing them; A14, captured under forcedColors: active, where the status dot keeps its per-variant shape glyph so status survives the loss of colour. N/A with reasons: A6/A7 (no live region), A11/A12 (no busy, disabled or input state), A13 (no animation), A19 (promotion only)."
+          "note": "Unchanged, and shown unchanged rather than assumed. A18 closed: the two resolved Avatar color-contrast entries are gone from .github/a11y-baseline.json, and the post-fix run reports 0 new, 0 baselined, 0 resolved across 18 stories (up from 15, because the new Interactive story means the axe sweep reaches the standalone <a>/<button> root for the first time). Both BLOCKs are still open, so the 2-BLOCK ceiling of 2.5 still binds and the section cannot move until they are settled. A1: an interactive avatar with neither alt nor name is still a control with no accessible name; closing it means making the name required in the type when href or onClick is set, which is a new required field on released public surface (P12) and therefore a decision, not a fix-pass correction. A10: measured again on the post-fix build, the interactive root is still 20x20 at size=\"xsm\" and 16x16 at size={16}. Deliberately not fixed: a min-size on the interactive root follows the house precedent (Switch.tsx:128, MetadataListItem.tsx:73) but changes rendered layout for shipped consumers, and an invisible expanded hit area steals clicks between the deliberately overlapping avatars of a facepile. Recommended shape, for a human: gate the minimum on !avatarGroup so it applies only to the standalone case, which is the broken one. Verified again post-fix: the focus ring still resolves from --color-accent at rgb(0,100,224), 2px with a 3px offset, in both modes; the forced-colors capture is byte-identical to the before."
         },
         "theming": {
-          "score": 4,
+          "score": 4.5,
           "weight": 14,
           "state": "scored",
-          "note": "One FIX, T7. The paint is split across two nodes and only the outer one carries a target: `.astryx-avatar` is documented with visualProps ['size'], but the width, height, border-radius and overflow clip that make the avatar an avatar live on an untargeted child div. Measured by injecting the rule a theme would emit, .astryx-avatar[data-size=\"lg\"]{width:80px;height:80px}: the root becomes 80x80 and the circle stays 48x48, so the documented size axis selects but cannot size. Everything else is clean and several parts are exemplary. No colour, spacing, shadow or duration literal in any of the three source files (grepped hex/rgb/hsl, boxShadow, textSizeVars, defaultMarker, ':hover' - all empty). Four rendered targets, all four documented, both Vitest guards pass unmodified (themingTargets 279, derivedVarRegistry 12) and lint:strict is clean on the component. T19 holds: AvatarStatusDotVariantMap is an extensible interface in the component's public subpath barrel, the variant type is keyof that map, and variantStyleMap/glyphShapeMap are Partial records so an augmented variant falls through to base styles. T30 green over 234 files. Rendered and compared in neutral, stone and y2k, light and dark. WITHDRAWN: border-radius being unreachable from a theme is not scored, because Avatar.doc.mjs states as a best practice that the circular shape is deliberately fixed system-wide; the size half is the finding. T34 is N/A: AvatarStatusDot is a status badge with its own variant map, not one of the checkbox/radio/selection-mark indicators #4712 governs."
+          "note": "T7 closed, and the fix is measured rather than argued. The avatar's box now rides the element that carries the astryx-avatar target: injecting the rule defineTheme emits for the documented size axis, .astryx-avatar[data-size=\"lg\"]{width:80px;height:80px}, moves the root from 80x80/content 48x48 before to 80x80/content 80x80 after. A regression test pins the contract (the size lands on the element carrying the theme target, and not on the child), red before and green after, with a second case for the interactive root. Nothing else moved: 31 of the 33 before/after screenshot pairs are byte-identical, including all five named sizes in light, dark, stone and y2k, the group ring geometry and the status-dot placement, so the change is what a theme can reach and not what ships by default. Held at 4.5 rather than 5: MediaTheme was not exercised, and the border-radius half of the same split is still unreachable from a theme. That half is left deliberately - Avatar.doc.mjs states as a best practice that the circular shape is fixed system-wide - but it is worth a human deciding whether the wrapper should accept a radius override at all, since today it accepts one and the clip ignores it."
         },
         "api": {
           "score": 3,
           "weight": 14,
           "state": "scored",
-          "note": "One BLOCK, so the ceiling binds at 3; the anchor read was 4.5 and the surface is otherwise close to exemplary. P14: getStatusLabel (Avatar.tsx:366-372) calls isValidElement(status) and then reads status.props.label to compose the status into the avatar's accessible name. That is the child introspection P14 forbids, and the harm is the one the rule names: a consumer whose own <OnlineBadge/> renders an AvatarStatusDot internally carries no `label` prop on the outer element, so the status is silently dropped from the accessible name with no error. The enforcer misses it because @astryx/no-react-introspection only flags .props on identifiers literally named child/element/el/item (no-react-introspection.js:148-176, its own comment calls this a heuristic), and the variable here is `status`. Left open: the alternatives P14 names are a data-driven prop (a `statusLabel` string) or context, both public API changes. Worth recording that the introspection was added to FIX an a11y defect: the role=\"img\" root prunes descendant semantics, so the composed name is the only route by which the status reaches assistive tech (WCAG 4.1.2). Everything else holds: P1/P2/P3 (rest is captured and spread on the primary rendered element in all three branches, with role/aria/data set after it and className/style/xstyle merged through mergeProps), P4, P7, P10 (the href/onClick/static trichotomy is Button's, named as such), P12, P15, P16, P19, P20, P21, P29, P34, P36. WITHDRAWN: `tooltip?: string | boolean` is not a P4 or P23 violation - it is a two-prop collapse with a documented default, and P23's 3-prop threshold is written for boolean|object config props."
+          "note": "Unchanged. P14 is still open and still the only thing holding this section at its ceiling: getStatusLabel (Avatar.tsx:366-372) reads status.props.label, so a consumer whose own wrapper component renders an AvatarStatusDot internally loses the status from the accessible name with no error. Left open because both alternatives P14 names, a data-driven statusLabel prop or context, are public API changes. The anchor read without it is 4.5. One thing did improve here without moving the score: the `size` prop now documents that an AvatarGroup's size overrides it, which was previously true and undocumented."
         },
         "behavior": {
-          "score": 4,
+          "score": 4.5,
           "weight": 12,
           "state": "scored",
-          "note": "One FIX, from the B12 adversarial pass. A whitespace-only name (`<Avatar name=\" \" />`, the shape `name={user.displayName}` produces on a blank profile) renders an empty plate and sets role=\"img\" with aria-label=\" \": no initials, because getInitials trims to nothing, and no default icon, because showIcon tests `!name` and a space is truthy. The empty-string case is handled correctly (role=\"presentation\", default icon), so the two disagree. B1, B5-B8 are N/A: the API promises no disabled, loading, status or selected state. Verified: the fallback chain renders correctly at every step (valid src, broken src to fallbackSrc, both broken to initials, all broken with no name to the icon), captured at xl in light and dark; a changed src after a failure gets a fresh attempt rather than the stale error, which the tests assert. B14 N/A (the tooltip is a real popover layer, unclipped). Routed to Needs Review rather than scored: an interactive avatar has no hover and no pressed visual - measured, hover changes 0.56% of pixels and press 0.09%, and both deltas are the tooltip rather than the avatar. Whether a media element that is also a link should take the Hovered (Overlay) representation is an archetype question the rubric explicitly says not to settle per audit."
+          "note": "B9 closed. A whitespace-only name or alt is now treated as absent, so <Avatar name=\" \" /> renders the default icon and stays decorative instead of showing an empty plate under role=\"img\" with a blank aria-label; the empty-string case already behaved that way, and the two now agree. Four regression tests, red before and green after, covering the icon fallthrough, the decorative role, a meaningful alt surviving a blank name, and the blank-alt mirror. Held at 4.5 rather than 5 because the adversarial pass left one open question rather than a defect: an interactive avatar has no hover and no pressed visual, measured at 0.56% and 0.09% of pixels changed, and both of those deltas are the tooltip rather than the avatar. Whether a media element that is also a link takes the Hovered (Overlay) representation is an archetype question routed to review."
         },
         "design_objective": {
           "score": 4,
           "weight": 6,
           "state": "scored",
-          "note": "One FIX, D6. The initials font size is size x 0.4, so measured in Chromium it renders at 14.4px at md, 9.6px at sm, 8px at xsm and 6.4px at size={16} - under the 12px legibility floor the rubric names as the one number a theme may not tune away, on a surface the docs recommend for inline mentions. Not fixed: the correct answer is a cutoff below which initials give way to the icon, and choosing it is a design decision. D4 holds, --radius-full is the role token and there is no nested pair to be concentric with. D9 holds, --color-neutral is an alpha token composited over the surface rather than an opaque fill. D10 is exemplary and is the reason the forced-colors capture passes: each status variant pairs its colour with a distinct fill topology (filled, ring, minus bar) drawn as a stroked SVG in currentColor. D11 and D12 are vacuous (no shadow, no z-index, no animation). WITHDRAWN: the 20/24/36/48/128 size scale is not a D5 raw-height finding. Those values are the public API - `size` accepts them as literals and the doc enumerates them - and --size-element-{sm,md,lg} is 28/32/36, a control scale the doc explicitly declines because avatars align with media rather than glyphs. D5 has no carve-out for a component whose size scale IS its prop surface."
+          "note": "Unchanged. D6 is still open: the initials font size is size x 0.4, so it renders at 9.6px at sm, 8px at xsm and 6.4px at size={16}, under the 12px legibility floor. Not fixed, because the correct answer is a cutoff below which initials give way to the default icon and choosing that cutoff is a design decision, not a correction. Everything else in the objective set was already clean and is unchanged, confirmed by the byte-identical before/after pairs."
         },
         "design_rendered": {
           "score": 4,
           "weight": 4,
           "state": "scored",
-          "note": "33 screenshots, every applicable state in light and dark, plus RTL, two non-default themes (stone, y2k), forced-colors and a 320px viewport; all 33 verified pixel-distinct, and each theme/mode global asserted against the rendered DOM before the capture was trusted. Held at 4, matching the three previous nightly runs: the judgment rows (D3, D13, D15, D16) were assessed numerically rather than by eye - percent-of-pixels-changed between states, decoded plate and ink colours, measured geometry and token signatures - and a numeric pass cannot stand in for looking at the image. What the numbers do settle: the state deltas are real and distinct (hover 0.56%, focus-visible 0.62%, press 0.09%); the focus ring resolves from --color-accent at the documented 3px offset in both modes; the status dot sits at a constant 0.354 of the avatar width from centre at every size from 20px to 128px and mirrors exactly under RTL (rtl:audit D5, 5 of 5 positional-mirror checks pass); the hover treatment is the tooltip only, with no overlay tint on the avatar itself. D7 is measured and reported below rather than scored here."
+          "note": "33 captures before and 33 after, at the same states: every applicable state in light and dark, plus RTL, stone, y2k, forced-colors and 320px. All 33 verified pixel-distinct within each set, and each theme, mode and direction global asserted against the rendered DOM before the capture was trusted. Held at 4 for the same reason as the three previous nightly runs, and it is the honest reason: the judgment rows (D3, D13, D15, D16) were assessed numerically - percent-of-pixels-changed, decoded plate and ink colours, measured geometry, token signatures - rather than by looking at the images, and a numeric pass is not the same check. The before/after comparison is the strongest evidence this pass produced: 31 of 33 pairs byte-identical, the two that differ being the theming probe (the fix) and the narrow-container capture (an honest 320px harness replacing a fixed-width one that overflowed the viewport by its own construction)."
         },
         "testing": {
-          "score": 4,
+          "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "89 colocated cases across Avatar (45), AvatarStatusDot (19) and AvatarGroup (25), all green, and they read as a contract spec rather than a smoke test: the accessible-name composition has eight cases covering alt over name, a labelled status, an unlabelled status, a custom status node and the decorative fallthrough; the fallback chain asserts the retry-after-error path in both directions; the tooltip block covers all four tooltip values plus the aria-describedby split between the default name tooltip and a custom string. V9 green, V11 clean (rtl:audit reports 5 pass, 0 fail, 0 surprise). Held off 5 by the gap V10 names and §8 scores: pre-fix no story rendered a standalone interactive avatar, so neither the axe sweep nor the RTL sweep ever reached the <a>/<button> root, its focus ring or its hit target - the a11y run covered 15 stories and none of them was interactive. Keyboard behaviour on the interactive path is native and untested. One NIT: the fallback font-size test asserts against the inline style string, which V4 lists as a computed-style assertion; it is a deliberate regression guard against reintroducing a removed internal var and says so, so it is recorded and left."
+          "note": "Six new regression tests, each verified red against the unfixed component and green after (stash the component change: 6 failed / 45 passed; restore: 51 passed), which is the B16 evidence shape. 95 colocated cases across the three Avatar files, all green. The gap that held this at 4 is closed: the standalone interactive avatar now has a story, so the axe sweep covers 18 stories instead of 15 and the RTL sweep 7 instead of 5, both clean, and the interactive DOM is swept for the first time. Held at 4.5 rather than 5: keyboard behaviour on the interactive path is native and still has no user-event test, and the one NIT stands (the fallback font-size test asserts against the inline style string, a deliberate regression guard against a removed internal var)."
         },
         "code_health": {
-          "score": 4,
+          "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "Zero Effects in either component, which is the 5/5 property, and the interaction logic is all derived during render from props. One FIX, C12: Avatar.tsx:519-524 hand-rolls a dev warning with a bare console.warn in the render body, where the repo ships useDevWarning for exactly this. The consequences are real rather than stylistic - the shared helper is a no-op in production and fires once per mount, while this one ships the warning to production builds and repeats it on every render. One NIT, C21: the comment above it justifies the choice by asserting that Field, Timestamp and Popover warn the same way; all three use devWarning/useDevWarning, so the comment documents a sibling convention that does not exist. Otherwise clean: no state that could be derived, no refs read in render, no observers, no listeners to leak, and C20 is exemplary - CIRCLE_EDGE_OFFSET_RATIO, INITIALS_FONT_SIZE_RATIO, GLYPH_STROKE_WIDTH and MINUS_BAR_SPAN are all named with their derivation written out. C15 does not fire: glyphShapeMap and variantStyleMap are 2 and 3 entries, keyed off the public variant map."
+          "note": "C12 closed: the interactive-name warning goes through useDevWarning instead of a bare console.warn in the render body, so it fires once per mount rather than on every render and compiles out of production builds. C21 closed with it: the comment justifying the bare call claimed Field, Timestamp and Popover warn the same way, and all three use devWarning/useDevWarning. The four existing dev-warning tests pass unchanged against the hook. Held at 4.5 rather than 5 only because nothing was measured that would justify a 5 beyond what was already true: zero Effects, no derivable state, no refs read in render, no observers, every constant named with its derivation."
         },
         "docs": {
-          "score": 3,
+          "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "One BLOCK, so the ceiling binds at 3. X21: the primary JSDoc @example on the Avatar component (Avatar.tsx:400) is `<Avatar src=\"/user.jpg\" status={<OnlineIndicator />} />`, and OnlineIndicator does not exist - not in core, not in lab, not in any app, nowhere in the repo but that line and the .d.ts built from it. It does not compile, it renders in Storybook autodocs as the worked example for the status prop, and doc code is copied verbatim by readers and models, which is X21's whole rationale. The real API is <AvatarStatusDot variant=\"success\" label=\"Online\" />, three lines above in the same file. Two FIXes: X10, the story file exercises 7 of the 12 documented props (href, as, target, rel and onClick have no story), so prop-to-story coverage is 58% against a repo baseline of 80%; and X12, no story renders a standalone interactive avatar, long or non-Latin names, or a narrow container. Otherwise strong: usage.description, 4 do's and 2 don'ts, anatomy for all four parts, all 12 props documented with types and defaults, the theming block matches all four rendered targets, a hero block plus eight example blocks, autodocs tagged, typecheck:docs and check:sync green. WITHDRAWN: <CheckIcon /> in the AvatarStatusDot @example is not the same finding - it reads as a consumer's own icon import (the story imports it from heroicons), not as a phantom Astryx export."
+          "note": "X21 closed: the primary JSDoc example taught status={<OnlineIndicator />}, a component that exists nowhere in the repo, does not compile, and ships in Storybook autodocs and the built .d.ts as the worked example for the status prop. It now uses AvatarStatusDot, the real API. X10 closed: prop-to-story coverage goes from 7 of 12 documented props to 12 of 12, since href, as, target, rel and onClick are all exercised by the new Interactive story. X12 closed: the interactive state, long and non-Latin names, and a narrow container all have stories now. The size prop's doc entry gained the AvatarGroup override note in all three doc variants. Held at 4.5 rather than 5: docsZh is still English prose rather than a translation, which no rubric check covers and which is content work rather than an audit fix."
         },
         "i18n_rtl": {
           "score": 5,
           "weight": 5,
           "state": "scored",
-          "note": "The strongest section, and the one most likely to have hidden an English-only assumption. Initials generation is grapheme-based via a module-level Intl.Segmenter with a code-point fallback, and measured across scripts it is correct: Arabic gives the first grapheme of the first and last word, CJK and Greek behave, a flag emoji survives as one grapheme rather than a split surrogate pair, and Turkish dotted i uppercases correctly. The one user-visible composed string goes through useTranslator with an ICU key, @astryx.avatar.nameWithStatus, present in en.json with a translator description that tells the localiser the separator and order are theirs to change - I6 handled rather than concatenated. Zero physical properties or values. I11 is the risk the status dot invites and it is handled explicitly: the dot anchors with insetInlineEnd and mirrors its outward translate under [dir=\"rtl\"], and rtl:audit --filter Avatar confirms it, 5 of 5 positional-mirror checks pass with 0 surprises, measured mirror offsets of exactly -0.354 against +0.354 in LTR. Direction is never read during render; it is a CSS selector. WITHDRAWN: `bottom` in statusPosition is not an I8 finding - @astryx/no-physical-properties covers the inline axis only, by design, because the block axis does not flip under RTL."
+          "note": "Unchanged at 5, and re-verified post-fix rather than carried forward: rtl:audit --filter Avatar now covers 7 stories instead of 5 (the interactive and narrow-container stories are new) and reports 7 pass, 0 fail, 0 surprise. The status dot's mirror offsets are unchanged at exactly -0.354 against +0.354 in LTR, and the RTL captures are byte-identical before and after. Initials generation remains grapheme-based and correct across Arabic, CJK, Greek, flag emoji and Turkish dotted i, which the new Long and Non-Latin Names story now renders where the audits can see it."
         },
         "responsive": {
-          "score": 3,
+          "score": 4,
           "weight": 5,
           "state": "scored",
-          "note": "Nothing is wrong that is not scored elsewhere, and nothing was demonstrated either. Pre-fix there was no narrow-container story, no long-text story and no coarse-pointer evidence, which is the 3/5 anchor exactly: it reflows, but no story or screenshot showed it. R6 and A10 are the same defect and are scored in §1. R2 holds by absence - no ResizeObserver, no media query, no breakpoint of its own; the avatar is a fixed-size box and adapts by not needing to. R5, R8, R9, R10 are N/A: no overlay, no responsive mode swap, no mobile affordance."
+          "note": "R11 closed: narrow-container and long-text stories exist, and there is a 320px capture. The reflow measurement is now honest as well as passing - the first harness was a fixed 320px box inside the preview's 16px padding, which overflowed a 320px viewport by its own construction (336 against 320); with maxWidth it measures 320 against 320, no horizontal scroll. Held at 4 rather than 5: no coarse-pointer emulation capture, and A10 (the touch target, scored in §1) is the substance of what R6 would ask here."
         }
       },
       "blocks": {
-        "count": 4,
+        "count": 3,
         "open": [
           {
             "id": "A1",
-            "summary": "An interactive avatar (href/onClick) with neither alt nor name renders a control with no accessible name; guarded only by a console.warn, where Button requires `label` in the type. Closing it is a public type change on released surface (P12), so it is a decision, not a fix-pass correction.",
+            "summary": "An interactive avatar (href/onClick) with neither alt nor name renders a control with no accessible name; guarded only by a dev warning, where Button requires `label` in the type. Closing it is a new required field on released public surface (P12), so it is a decision. Raised in PR #5030 Needs Review.",
             "issue": null
           },
           {
             "id": "A10",
-            "summary": "Interactive hit target measured at 20x20 (size=\"xsm\") and 16x16 (size={16}), under WCAG 2.5.8's 24x24, with no coarse-pointer expansion at any size. Both candidate fixes need a human call: a min-size changes layout for shipped consumers, and an invisible expanded hit area steals clicks between the deliberately overlapping avatars of a facepile.",
+            "summary": "Interactive hit target measured at 20x20 (size=\"xsm\") and 16x16 (size={16}), under WCAG 2.5.8's 24x24, with no coarse-pointer expansion. Both candidate fixes change released behaviour: a min-size changes layout, an invisible expanded area steals clicks between the overlapping avatars of a facepile. Recommended shape (gate the minimum on !avatarGroup) raised in PR #5030 Needs Review.",
             "issue": null
           },
           {
             "id": "P14",
-            "summary": "getStatusLabel reads status.props.label (Avatar.tsx:366-372); a consumer's own wrapper component that renders AvatarStatusDot internally silently loses its status from the accessible name. The enforcer misses it (name-based heuristic). The alternatives are a statusLabel prop or context, both public API changes.",
-            "issue": null
-          },
-          {
-            "id": "X21",
-            "summary": "The primary JSDoc @example teaches `status={<OnlineIndicator />}`, a component that does not exist anywhere in the repo; it ships in Storybook autodocs and in the built .d.ts.",
+            "summary": "getStatusLabel reads status.props.label (Avatar.tsx:366-372); a consumer's own wrapper that renders AvatarStatusDot internally silently loses its status from the accessible name. The alternatives are a statusLabel prop or context, both public API changes. Raised in PR #5030 Needs Review.",
             "issue": null
           }
         ]
       },
-      "distinct_defects": 10,
-      "fixes": 5,
-      "nits": 2,
+      "distinct_defects": 6,
+      "fixes": 1,
+      "nits": 1,
       "lastAudited": "2026-08-14",
       "rubricVersion": "1.4",
       "mode": "N",
-      "commit": "647ff7e584",
+      "commit": "c5dd8eb84d",
       "evidence": [
         {
           "label": "Lifecycle evidence rider: n/a, existing core component (§11 not run)"
         },
         {
-          "label": "33 screenshots, before set: every applicable state in light and dark, plus RTL, stone, y2k, forced-colors and a 320px viewport, real Chromium via Playwright against the built Storybook",
-          "note": "All 33 verified pixel-distinct; each theme, mode and direction global asserted against the rendered DOM before the capture was trusted. Judgment rows graded from decoded pixel data rather than by eye, which is what holds design_rendered at 4."
+          "label": "33 before and 33 after screenshots, real Chromium via Playwright against the built Storybook with @astryxdesign/core rebuilt between the passes",
+          "note": "https://github.com/facebook/astryx/tree/assets/pr-5030/pr-assets (before/ and after/). Every applicable state in light and dark, plus RTL, stone, y2k, forced-colors and 320px. 31 of the 33 pairs are byte-identical; the two that differ are the theming probe (the T7 fix) and the narrow-container capture (an honest 320px harness replacing a fixed-width one). Judgment rows graded from decoded pixel data rather than by eye, which is what holds design_rendered at 4."
         },
         {
-          "label": "a11y:audit --components Avatar: 0 violations across 15 stories; 2 baseline entries reported resolved",
-          "note": "Avatar::Default::color-contrast and Avatar::Initials Fallback::color-contrast no longer occur. AvatarGroup::Initials Fallback::color-contrast was outside this run and is untouched."
+          "label": "Fix PR https://github.com/facebook/astryx/pull/5030",
+          "note": "Six regression tests, each verified red against the unfixed component and green after: stash the component change and the suite reports 6 failed / 45 passed, restore it and 51 pass."
         },
         {
-          "label": "rtl:audit --filter Avatar: 5 positional-mirror checks pass, 0 fail, 0 surprise",
-          "note": "The status dot mirrors to exactly -0.354 of the avatar width against +0.354 in LTR, at every size from 20px to 128px."
+          "label": "a11y:audit --components Avatar after the fix: 0 violations across 18 stories, 0 new, 0 baselined, 0 resolved",
+          "note": "18 stories rather than 15 because the new Interactive story means the axe sweep reaches the standalone <a>/<button> root for the first time. The baseline is two entries smaller and nothing was added."
         },
         {
-          "label": "Tooling actually run: lint:strict (0 errors, 58 warnings, none on Avatar), pnpm test, typecheck:docs, check:sync, check-use-client (234 files), themingTargets (279) and derivedVarRegistry (12)"
+          "label": "rtl:audit --filter Avatar after the fix: 7 positional-mirror checks pass, 0 fail, 0 surprise",
+          "note": "7 stories rather than 5, for the same reason. Mirror offsets unchanged at -0.354 against +0.354 in LTR."
         },
         {
-          "label": "Released-surface check before citing any migration rule, per rubric v1.4",
-          "note": "npm view @astryxdesign/core@latest exports lists ./Avatar, so the surface is released and P11/T33/X20/I7 would bind if anything were removed. Nothing is removed in this pass."
+          "label": "Tooling actually run: lint:strict (0 errors, 58 warnings, none on Avatar), pnpm build, pnpm -F @astryxdesign/sandbox build, typecheck:docs, check:sync, check:changesets, check-use-client (234 files)",
+          "note": "pnpm test: 10015 tests with 2 pre-existing failures in packages/cli (component dispatcher case sensitivity, hook-discovery bare-name resolution), reproduced on 647ff7e584 with this branch stashed, so they are not this diff."
         },
         {
-          "label": "Contrast decoded from real pixels across all four shipped themes in both modes",
-          "note": "--color-neutral under --color-text-secondary: none 5.42/5.07, neutral 6.86/4.37, stone 3.36/4.81, y2k 5.71/6.12 (light/dark). Two combinations fail AA at 19.2px weight 500. Seven core components ship the same pair, so it is not scored here: known systemic, tracked in #4652."
+          "label": "Theming fix measured rather than argued",
+          "note": "Injecting the rule defineTheme emits for the documented size axis, .astryx-avatar[data-size=\"lg\"]{width:80px;height:80px}: before, root 80x80 with content 48x48; after, 80x80 and 80x80."
         }
       ],
-      "notes": "PRE-FIX score for the 2026-08-14 nightly pass, recorded before any component change per the standing amendment; the post-fix row follows once the fixes are on main. Grade is C by arithmetic (70.8) and capped at C independently by 4 open BLOCKs. SENSITIVITY: fix the 4 open BLOCKs and change nothing else -> §1 to 4.5, §3 to 4.5, §8 to 4.5 -> projected 89.2 / B. No section was `limited`: every section returned non-vacuous verdicts on at least a third of its items, so no weight was redistributed. NOT SCORED, systemic: the fallback initials pair --color-neutral with --color-text-secondary, and decoded from real pixels that clears AA in 6 of the 8 shipped theme x mode combinations but fails in two - neutral/dark at 4.37:1 and stone/light at 3.36:1, against 4.5:1, since 19.2px at weight 500 is normal text rather than large. Seven core components ship that same pair (Kbd, AvatarGroupOverflow, Pagination, Avatar and three TopNav files), so it is a token-layer choice rather than Avatar's: reported as known systemic - tracked in #4652, and the two failing combinations are useful evidence for it. ADVISORY, belongs to AvatarGroup's future row: inside a group the group's size always wins over a child's explicit `size` prop, because AvatarGroupContextValue.size is non-nullable and Avatar reads `avatarGroup?.size ?? size` (Avatar.tsx:460); measured, <AvatarGroup size=\"sm\"><Avatar size=\"xl\"/></AvatarGroup> renders at sm with no warning. Avatar's own `size` doc does not mention it, which is the half fixable here."
+      "notes": "POST-FIX scorecard, PREPARED AND HELD, deliberately not pushed. Per Cindy's standing amendment the post-fix row goes into the ledger only once the fixes are on main, so the commit field above is a placeholder and must be replaced with the real main sha for PR #5030 before this is recorded. The pre-fix row (70.8 / C, 4 open BLOCKs) was pushed the same night as wiki commit cb71c14bf7 and is what the ledger currently holds. Delta 70.8 to 78.4, +7.6, from six closed findings: docs 3 to 4.5 (X21 was a BLOCK, so closing it lifted the ceiling as well as the anchor, which is the single biggest move at +1.5 on weight 8), responsive 3 to 4, and half-steps on theming, behavior, testing and code_health. a11y, api, design_objective, design_rendered and i18n_rtl are unchanged, and shown unchanged rather than assumed: a11y and api are pinned at their BLOCK ceilings, and every geometry and colour measurement is byte-identical before and after across 31 of the 33 screenshot pairs. The grade stays C because three BLOCKs remain open, all three needing a decision rather than a correction. SENSITIVITY: fix the 3 open BLOCKs and change nothing else -> a11y 2.5 to 4.5 (+6.4) and api 3 to 4.5 (+4.2) -> projected 89.0 / B. Still not scored, systemic: the fallback plate pairs --color-neutral with --color-text-secondary and, decoded from real pixels, fails AA in 2 of the 8 shipped theme x mode combinations (neutral/dark 4.37:1, stone/light 3.36:1); seven core components ship the same pair, so it is known systemic, tracked in #4652, and changing Avatar's ink alone would diverge it from six siblings. Still advisory, belongs to AvatarGroup's row: a group's size always wins over a child's explicit size prop; the documentation half was fixed here."
     },
     {
       "component": "AvatarGroup",
