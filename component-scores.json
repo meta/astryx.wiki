@@ -769,23 +769,26 @@
           "weight": 5
         }
       },
-      "blocks": [
-        {
-          "id": "A5",
-          "summary": "Dismiss unmounts the focused dismiss button and focus lands on <body>; measured document.activeElement === BODY after Enter on the dismiss button. ToastViewport.tsx:250-273 already treats this handoff as required.",
-          "issue": null
-        },
-        {
-          "id": "A6a",
-          "summary": "role=alert/status is rendered born with its content and nothing routes through useAnnounce; measured zero singleton live regions on the page and zero mutations into any pre-existing live region when a banner appears. ToastViewport.tsx:188-193 records that this shape is not announced.",
-          "issue": null
-        },
-        {
-          "id": "T19",
-          "summary": "BannerStatusMap is documented as augmentable but all four status lookups are closed Records; adding the documented augmentation produces 4 tsc errors inside Banner.tsx (153,164,396,444) and at runtime an unknown status yields no icon, no background and no ARIA role.",
-          "issue": null
-        }
-      ],
+      "blocks": {
+        "count": 3,
+        "open": [
+          {
+            "id": "A5",
+            "summary": "Dismiss unmounts the focused dismiss button and focus lands on <body>; measured document.activeElement === BODY after Enter on the dismiss button. ToastViewport.tsx:250-273 already treats this handoff as required.",
+            "issue": null
+          },
+          {
+            "id": "A6a",
+            "summary": "role=alert/status is rendered born with its content and nothing routes through useAnnounce; measured zero singleton live regions on the page and zero mutations into any pre-existing live region when a banner appears. ToastViewport.tsx:188-193 records that this shape is not announced.",
+            "issue": null
+          },
+          {
+            "id": "T19",
+            "summary": "BannerStatusMap is documented as augmentable but all four status lookups are closed Records; adding the documented augmentation produces 4 tsc errors inside Banner.tsx (153,164,396,444) and at runtime an unknown status yields no icon, no background and no ARIA role.",
+            "issue": null
+          }
+        ]
+      },
       "distinct_defects": 19,
       "fixes": 12,
       "nits": 4,
