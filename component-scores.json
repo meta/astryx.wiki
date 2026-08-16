@@ -707,6 +707,132 @@
       "notes": "Non-interactive <span>: hover/focus/active/disabled/loading/selected are N/A with reason. Two prominence tiers inside one variant set, and four variant pairs render identical fills under a custom theme."
     },
     {
+      "component": "Banner",
+      "package": "core",
+      "status": "audited",
+      "score": 73,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 2.5,
+          "state": "scored",
+          "weight": 16
+        },
+        "theming": {
+          "score": 3,
+          "state": "scored",
+          "weight": 14
+        },
+        "api": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 4,
+          "state": "scored",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 4,
+          "state": "scored",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4,
+          "state": "scored",
+          "weight": 4
+        },
+        "testing": {
+          "score": 3.5,
+          "state": "scored",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8
+        },
+        "docs": {
+          "score": 3.5,
+          "state": "scored",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 3.5,
+          "state": "scored",
+          "weight": 5
+        }
+      },
+      "blocks": [
+        {
+          "id": "A5",
+          "summary": "Dismiss unmounts the focused dismiss button and focus lands on <body>; measured document.activeElement === BODY after Enter on the dismiss button. ToastViewport.tsx:250-273 already treats this handoff as required.",
+          "issue": null
+        },
+        {
+          "id": "A6a",
+          "summary": "role=alert/status is rendered born with its content and nothing routes through useAnnounce; measured zero singleton live regions on the page and zero mutations into any pre-existing live region when a banner appears. ToastViewport.tsx:188-193 records that this shape is not announced.",
+          "issue": null
+        },
+        {
+          "id": "T19",
+          "summary": "BannerStatusMap is documented as augmentable but all four status lookups are closed Records; adding the documented augmentation produces 4 tsc errors inside Banner.tsx (153,164,396,444) and at runtime an unknown status yields no icon, no background and no ARIA role.",
+          "issue": null
+        }
+      ],
+      "distinct_defects": 19,
+      "fixes": 12,
+      "nits": 4,
+      "lastAudited": "2026-08-16",
+      "rubricVersion": "1.4",
+      "mode": "nightly",
+      "commit": "f19156761f",
+      "evidence": [
+        {
+          "label": "Contrast and rest captures — 4 statuses x light/dark x neutral+stone",
+          "path": "pr-assets/before/",
+          "note": "Decoded-pixel contrast of title, description and glyph against each header's own background. Neutral min 6.18:1, stone min 6.00:1; all clear WCAG AA."
+        },
+        {
+          "label": "Focus destination after dismiss",
+          "note": "Real Chromium: focus the dismiss button, press Enter, read document.activeElement. Result BODY, banner removed from the DOM, no live-region text."
+        },
+        {
+          "label": "Accessibility tree via CDP Accessibility.getFullAXTree",
+          "note": "role=alert for warning/error and role=status for info/success, live/atomic/relevant all present, accessible name empty. No singleton [data-astryx-live-region] node exists on the page, and inserting a live region born with text mutates none."
+        },
+        {
+          "label": "Reflow at 320px CSS width",
+          "path": "pr-assets/before/Banner__error__overflow-longword__light.png",
+          "note": "A long unbroken word gives document.scrollWidth 529px at a 320px viewport (horizontal scroll); title scrollWidth 469 vs clientWidth 228. A long sentence wraps cleanly at 320px."
+        },
+        {
+          "label": "Module-augmentation probe",
+          "note": "Adding the BannerStatusMap augmentation the index.ts JSDoc documents makes tsc emit 4 errors inside Banner.tsx at lines 153, 164, 396 and 444."
+        },
+        {
+          "label": "Falsy slot probe",
+          "note": "children={false} renders the expand affordance and opens a 25px empty content area; description='' renders a zero-height empty div."
+        },
+        {
+          "label": "Theme-target reach for banner, banner-icon and banner-content",
+          "note": "All three targets resolve and reach the elements they claim, including the glyph on both the default and custom-icon paths (#4201, #4838 ground is sound)."
+        },
+        {
+          "label": "Composition",
+          "path": "pr-assets/before/Banner__all__stacked__light.png",
+          "note": "Four stacked banners keep a uniform 16px gap; a 240px constrained parent produces no overflow."
+        }
+      ],
+      "notes": "Pre-fix baseline, recorded before any change per Cindy's standing amendment. Post-fix score is held and will be recorded once the fixes land on main. Sensitivity: fix the 3 open BLOCKs and change nothing else -> projected 80.6 / B. Visual evidence: 23 captures (4 statuses x light/dark x neutral+stone, overflow at 320px, stacked, constrained 240px). Contrast measured from decoded pixels: title/description/glyph vs their own header background clear AA in every status and mode (neutral min 6.18:1, stone min 6.00:1). §5b judgment rows (D3/D13/D15/D16) were assessed numerically only (decoded-pixel contrast, percent-of-pixels-changed, measured geometry, token signatures) because the auditor cannot view images; that caps §5b at 4. Advisory, not scored against Banner: under the default neutral theme the info banner paints no background at all (measured contrast 1.00 between banner interior and page, light and dark) because defineTheme component overrides that set a plain CSS property land in @layer astryx-theme while StyleX emits @layer priority1..priority10 registered after it, so the theme declaration always loses. Verified synthetically and generally, not only for Banner."
+    },
+    {
       "component": "Button",
       "package": "core",
       "status": "audited",
