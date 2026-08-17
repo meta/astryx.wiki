@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1",
-  "updated": "2026-08-12",
+  "updated": "2026-08-17",
   "about": "Seed for a central collection of Astryx page and block template audits. Template identity is type/slug, for example page/centered-hero.",
   "caveats": [
     "The wiki ledger was bootstrapped from the bundled 25-row historical seed.",
@@ -797,6 +797,65 @@
         }
       ],
       "notes": "Graded at HEAD 27d139ff9695a13e42e0342896584e0f0053c4f8. Template is byte-identical to the earlier measurement commit 47af759b27d. Rendered via @astryxdesign/sandbox with the real neutral theme; light SSR emits data-theme=light and dark SSR emits nested data-theme=dark. Mobile responsive collapse is matchMedia-driven (AppShell default breakpoint md=768); verified in a live hydrated capture."
+    },
+    {
+      "id": "page/shell-top-nav",
+      "score": 90,
+      "grade": "A",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 5,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx: component purity clean — 0 raw HTML opening tags; only React fragments (<>) and locally-defined PascalCase helpers (MegaItems, MegaFeatured) alongside Astryx components (AppShell, TopNav, Card, Grid, Stack, VStack, Icon, IconButton, Button, Badge).",
+        "page.tsx: icon purity clean — all 17 heroicons rendered via <Icon icon={X} .../> (e.g. page.tsx:112 items map, page.tsx:150,225,232,238); 0 raw <svg>/<path>.",
+        "page.tsx:42-52 custom_css: 5 individual CSS declarations across 3 stylex.create objects — contentMax {maxWidth, marginInline}, megaItems {gridColumn, width}, megaFeatured {width}. Justified (centered gutters + pixel-identical mega-menu panels to prevent panel-jump), but 5 declarations lands in the 4-10 band (5 pts).",
+        "template.doc.mjs:5-13 doc_metadata clean — type:'page', name, description (accurate), isReady:boolean all present.",
+        "page.tsx:172,187 image_handling — both /template-assets/texture-beige-horizontal-1.png and -2.png resolve under apps/docsite/public/template-assets/ (verified present).",
+        "page.tsx:3 'use client' present; default export ShellTopNav (page.tsx:130); imports self-contained (@astryxdesign/core/*, @heroicons/react/24/outline, @stylexjs/stylex); realistic mock data (Lumen storefront, Studio Mara, 'Up to 50% off', cart Badge 3); no dead code — all 17 icon imports used.",
+        "layout_structure: AppShell root is CORRECT and required for the 'Shell - Top Nav' category (rubric Shell exception); global centered TopNav present; responsive Grid columns={{minWidth:160, repeat:'fit'}} (page.tsx:215); single page with inert '#' links."
+      ],
+      "topFixes": [
+        "custom_css (5/15, biggest gap): reduce the 5 stylex declarations — consider Astryx layout props / Center for the contentMax gutter (maxWidth+marginInline) and a token-driven width for the mega panels to shed custom declarations and reach the 0-3 band.",
+        "If panel-width locking can be achieved via a component prop (e.g. a fixed-width Grid/Stack API) instead of stylex width, drop megaItems.width and megaFeatured.width to further cut custom CSS.",
+        "Otherwise no functional gaps — template is otherwise clean; keep documenting the panel-jump rationale so the remaining declarations stay clearly justified."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render. Shell category: AppShell root is the required/correct root (rubric Shell exception), scored 15/15."
     },
     {
       "id": "page/side-gallery",
