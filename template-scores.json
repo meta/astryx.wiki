@@ -629,27 +629,59 @@
       "id": "page/documentation",
       "score": 97,
       "grade": "A",
-      "status": "historical",
-      "lastAudited": "2026-04-20",
-      "commit": "568f239a0a4b4e3c42fd3eb4132fe31f01b885bd",
-      "pr": 1509,
-      "rubricVersion": "Historical template rubric · unversioned",
-      "categories": {},
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 12,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
       "findings": [
-        "Custom CSS fell from six to three justified declarations; centering and wrapping moved to Astryx props."
+        "page.tsx:14-16 previewCard uses style={{borderRadius:'var(--radius-element)'}} (1 CSS declaration) applied at page.tsx:251 — token-based, justified but ideally a Card radius prop.",
+        "page.tsx:19-21 cardGrid uses style={{margin:-8}} (1 CSS declaration) applied at page.tsx:238 — a negative-margin alignment hack (documented) that Grid gap/padding should own; -1 in custom_css.",
+        "page.tsx:231 <StackItem size=\"fill\" /> empty spacer alongside the hero StackItem — acceptable but leaves the right side of the hero blank (no media/illustration), a minor structural gap for a docs hero.",
+        "Docs template hint: no LayoutPanel start-slot in-page section nav; categories are rendered as inline Heading sections only. Not required for this catalog layout, noted as a minor docs-convention miss.",
+        "page.tsx:0 No raw HTML tags, no raw SVG/icons, no image refs — component/icon/image purity clean.",
+        "page.tsx:3 'use client' is the first executable statement (line 1 is the Meta copyright comment) — correct pattern; default export at page.tsx:209; imports self-contained (@astryxdesign/core/* + react type only)."
       ],
-      "topFixes": [],
+      "topFixes": [
+        "Replace style={{margin:-8}} negative-margin hack (page.tsx:19-21/238) with Grid gap/padding or a container inset so no custom CSS declaration is needed (recovers custom_css).",
+        "Move the borderRadius override (page.tsx:14-16/251) onto a Card radius/token prop to eliminate the remaining custom CSS declaration.",
+        "Fill the empty hero StackItem (page.tsx:231) with a /template-assets/ illustration or Astryx media, and consider a LayoutPanel start slot for in-page category navigation per docs-template convention."
+      ],
       "evidence": [
         {
-          "label": "Historical merge-commit audit claim",
-          "href": "https://github.com/facebook/astryx/commit/568f239a0a4b4e3c42fd3eb4132fe31f01b885bd"
-        },
-        {
-          "label": "Pull request #1509",
-          "href": "https://github.com/facebook/astryx/pull/1509"
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
         }
       ],
-      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
       "id": "page/documentation-design",
