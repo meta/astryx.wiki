@@ -1377,6 +1377,69 @@
       "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred. The historical record called this C; the table derives B from the current thresholds."
     },
     {
+      "id": "page/payment-form",
+      "score": 67,
+      "grade": "C",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 2,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 0,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx:508,521,547,552,557 — 5 raw <img> tags for brand/card-network logos (PayPal, Google Pay, Visa, Mastercard, Amex); none use the exempt /template-assets/ src, so all count toward Component Purity (3-5 bucket = 15).",
+        "page.tsx:509,522,548,553,558 — Image Handling = 0: all five logo <img> srcs are absolute external URLs (paypalobjects.com CDN, pay.google.com, raw.githubusercontent.com). Rubric scores any absolute/CDN/external URL as 0.",
+        "page.tsx:161-198 — 21 custom CSS declarations across 9 inline style objects (fullWidth, formColBasis, summaryContent, summarySticky[4], summaryMobileOrder, paypalButton[2], gpayButton[2], brandLogo[2], cardLogo[7]); 21+ bucket = 2.",
+        "page.tsx:190-198 — cardLogo alone declares 7 properties (height,width,borderRadius,borderWidth,borderStyle,borderColor,backgroundColor); the largest single contributor to the CSS-property count.",
+        "page.tsx:176-186 — paypalButton/gpayButton hardcode brand hex (#FFC439, #000) rather than tokens; acceptable brand exception but still counted as custom-CSS declarations.",
+        "page.tsx:273-277 — Layout root correct: <Layout height=\"fill\"> + <LayoutContent> + <Center> wrapping a Section; matches Form-Checkout (non-Shell) requirement, no AppShell, no raw div root = 15.",
+        "page.tsx:298-301 — responsive two-column checkout via <Stack direction={isMobile?'vertical':'horizontal'}> with <Grid columns=...> field rows; single inert page.",
+        "page.tsx:330-765 — all form controls use Astryx components (TextInput, Selector, CheckboxInput, RadioList, NumberInput, TextArea); no raw <input>/<label>/<select>/<form>. Icon Purity clean (no raw <svg>); all icons via <Icon icon={X}/> at 774,784,794,960 = 15.",
+        "page.tsx:112-122 — the 3 product images (/template-assets/light-product-1.png, -4.png, -5.png) are rendered via <Thumbnail> and all resolve under apps/docsite/public/template-assets/; these do NOT offset the absolute-URL logos that drive Image Handling to 0.",
+        "template.doc.mjs:5-9 — doc metadata complete & accurate: type:'page', name:'Checkout Form', description present, isReady:true = 10.",
+        "page.tsx:3 'use client' present; page.tsx:200 default export; imports limited to @astryxdesign/core/*, @heroicons/react/*, react; realistic mock data (Speckled Stoneware Mug, $78, real US states); _setPaymentMethod underscore-prefixed (intentional unused, no dead code) = 10."
+      ],
+      "topFixes": [
+        "Image Handling (0->5) & Component Purity: replace the 5 external-URL logo <img> tags with committed /template-assets/ assets (or Astryx Thumbnail/Image), eliminating all absolute CDN/external URLs.",
+        "Custom CSS (2->~12): fold the 21 inline style declarations into Astryx token props / component APIs (e.g. use Stack sizing, Card surface, Divider) so only a few justified declarations remain.",
+        "Consolidate brand-button styling (paypalButton/gpayButton/brandLogo/cardLogo) into a minimal set of token-driven styles once logos are local, further reducing the CSS-property count."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
+    },
+    {
       "id": "page/product-detail",
       "score": 82,
       "grade": "B",
