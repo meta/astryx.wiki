@@ -2128,6 +2128,73 @@
         }
       ],
       "notes": "Audited at the recorded commit via static source analysis + browser render. Source integrity verified: page.tsx is exactly 931 lines."
+    },
+    {
+      "id": "page/theme-showcase",
+      "score": 27,
+      "grade": "F",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 4,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 0,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 0,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 0,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 8,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx:319 root element is a raw <div> (not Layout/Center) — layout root violation; also 2 raw CSS props (minHeight, backgroundColor) inline",
+        "page.tsx:325 raw <div> wrapper with 2 inline CSS props (padding, backgroundColor); Section/VStack equivalent exists",
+        "page.tsx:383,458,710,781,794,916,1048,1206,1214 additional unnecessary raw <div> elements (VStack/HStack/Section equivalents exist)",
+        "page.tsx:891,897 raw <span> for KPI values (Text equivalent exists)",
+        "page.tsx:437 raw <br /> inside Text (should use two Text lines / whitespace)",
+        "page.tsx:452,1046 raw <img> — necessary exception (src is /template-assets/*.png), not penalized",
+        "page.tsx:11-22 icons imported from lucide-react and rendered raw (e.g. <Search size={20} />) — never wrapped in Astryx <Icon>; no @astryxdesign/core/Icon import",
+        "page.tsx:573,588,603 lucide icons rendered as bare JSX children (not even icon={} prop) — icon purity violations",
+        "page.tsx:838,846,854,862,870 ACTIVITY array stores raw lucide icon JSX (<ShoppingBag/>, <Banknote/>) as children — icon purity violations (>=8 non-prop violations, 25 total raw lucide usages)",
+        "page.tsx:59-166 `styles` object: ~55 raw CSS declarations across 21 style groups (backgroundColor, minWidth, textAlign, maskImage, WebkitMaskImage, marginInline, etc.)",
+        "page.tsx:170-246 `inlineStyles` object: ~48 raw CSS declarations across 10 style groups (width/height 40px, borderRadius, objectFit, flexShrink, fontSize 24, fontWeight 700, letterSpacing, etc.)",
+        "page.tsx:320,326,469,1052,1119 additional inline style={{}} CSS declarations — total custom CSS declarations ~110, far exceeding the 21+ = 0 band",
+        "template.doc.mjs: all 4 required PAGE fields present & accurate (type:'page', name, description, isReady:true); `category` intentionally omitted (isHiddenFromOverview:true) — not one of the 4 required fields, no deduction",
+        "page.tsx:11 imports from 'lucide-react' violate self-contained-imports code-quality check (allowed: @astryxdesign/core/*, @heroicons/react/*, same-file)",
+        "page.tsx: images watch/headphones/backpack/wallet/tumbler/throw_ all resolve to apps/docsite/public/template-assets/*.png (Neutral-Watch/Headphones/Backpack/Wallet/Tumbler/Blanket)"
+      ],
+      "topFixes": [
+        "Replace the raw <div> root (page.tsx:319) with a Layout or Center root and swap all inner raw <div>/<span>/<br> for VStack/HStack/Section/Text to restore component + layout purity (+4→+30 component, +0→+15 layout)",
+        "Wrap every lucide icon in Astryx <Icon icon={X} size=\"sm\"/> (or migrate to @heroicons/react) and stop storing raw icon JSX in data arrays — recovers icon_purity (+15) and self-contained-imports (+2)",
+        "Move the ~110 raw CSS declarations in the `styles`/`inlineStyles` objects and inline style={{}} blocks onto Astryx token props (gap/padding/variant/color/height='fill', AspectRatio, Divider) to recover custom_css (+15)"
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render. Source verified at exactly 1273 lines. Template is a non-'Shell -' content page: its template.doc.mjs has no `category` (intentional, isHiddenFromOverview), so it must use a Layout/Center root — but it uses a raw <div> root. Icons come from lucide-react rendered raw; heavy per-theme CSS lives in two style objects. All 6 /template-assets images resolve."
     }
   ]
 }
