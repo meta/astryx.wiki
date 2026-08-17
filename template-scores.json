@@ -935,21 +935,18 @@
       "id": "page/file-explorer",
       "score": 90,
       "grade": "A",
-      "status": "historical",
-      "lastAudited": "2026-06-12",
-      "commit": "55693c176f5d0d1e953d733721d42680aca41510",
-      "pr": 2620,
-      "rubricVersion": "Historical template rubric · unversioned",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
       "categories": {
         "component_purity": {
           "score": 30,
-          "status": "inferred",
-          "note": "The commit stated every category except Custom CSS was maxed."
+          "status": "published"
         },
         "icon_purity": {
           "score": 15,
-          "status": "inferred",
-          "note": "The commit stated every category except Custom CSS was maxed."
+          "status": "published"
         },
         "custom_css": {
           "score": 5,
@@ -957,41 +954,41 @@
         },
         "layout_structure": {
           "score": 15,
-          "status": "inferred",
-          "note": "The commit stated every category except Custom CSS was maxed."
+          "status": "published"
         },
         "doc_metadata": {
           "score": 10,
-          "status": "inferred",
-          "note": "The commit stated every category except Custom CSS was maxed."
+          "status": "published"
         },
         "image_handling": {
           "score": 5,
-          "status": "inferred",
-          "note": "The commit stated every category except Custom CSS was maxed."
+          "status": "published"
         },
         "code_quality": {
           "score": 10,
-          "status": "inferred",
-          "note": "The commit stated every category except Custom CSS was maxed."
+          "status": "published"
         }
       },
       "findings": [
-        "Custom CSS scored 5/15; five declarations were described as multi-pane layout plumbing tracked by #2594 and #2623.",
-        "An earlier subcommit claimed 97; the final merge message explicitly records 90."
+        "page.tsx:0 Component Purity 30/30 — zero raw HTML intrinsic tags; entire tree built from @astryxdesign/core (Layout, Toolbar, List, ListItem, HStack, VStack, Section, Avatar, MetadataList, SegmentedControl, IconButton, Text, Icon). Only React fragments used at L360/L415.",
+        "page.tsx:0 Icon Purity 15/15 — no raw <svg>/<path>/etc; every heroicon wrapped via <Icon icon={X}/> (L364,376,391,397,403,409,419,425,431,437,443,476-486,491) or passed as icon={} prop.",
+        "page.tsx:262-270 Custom CSS 5/15 — 8 individual CSS declarations across 5 CSSProperties objects: page{height} (262), columnRow{overflowX,overflowY} (263), scrollable{overflowY} (264), fixedColumn{flexShrink} (265), detailColumn{flexGrow,flexShrink,flexBasis} (266-270). Applied via style= at L352,452,463,510. Falls in the 4-10 declarations band (=5); overflow/flex used for horizontal column-scroll + fixed/detail column sizing not fully expressible via tokens, but still counts against purity.",
+        "page.tsx:351 Layout & Structure 15/15 — root is <Layout> with LayoutContent (correct for a content page; NOT AppShell). Category 'Tools - File Explorer' is not a Shell- category. Responsive column layout, single page, inert nav (forward button isDisabled).",
+        "template.doc.mjs:4-10 Doc Metadata 10/10 — type:'page', name:'File Explorer', description accurate ('Column-based file browser inspired by macOS Finder'), isReady:true all present and accurate.",
+        "page.tsx:73,119,122,164-166,174-175 Image Handling 5/5 — no <img> and no image URLs; the .png/.jpg strings are mock filesystem entry names (string data), not rendered images. No /template-assets/ refs to resolve.",
+        "page.tsx:1-3 Code Quality 10/10 — 'use client' present (L3, after standard L1 copyright comment, first statement); default export FileExplorerPage (L292); imports only from @astryxdesign/core/* and @heroicons/react/* (self-contained); realistic mock data (Screenshot 2026-03-28.png, Q1-report.xlsx, team-presentation.pptx, README.md — no lorem/foo/Item 1); no dead code, all 34 imports referenced."
       ],
-      "topFixes": [],
+      "topFixes": [
+        "Reduce Custom CSS (biggest deduction, -10): replace the 5 inline CSSProperties objects (overflow/flex declarations at L262-270) with Astryx token equivalents where possible — e.g. rely on Section/HStack scroll+sizing props or a supported overflow token — to move from the 4-10 band toward 0-3.",
+        "If overflow/flex escape hatches are unavoidable, consolidate and document them (single stylex.create block with justification comments) so intent is clear and any future token support can replace them cleanly.",
+        "Consider exposing the horizontal-scroll column-row behavior through a layout primitive so the template needs no raw style props at all, achieving full Component/CSS purity."
+      ],
       "evidence": [
         {
-          "label": "Historical merge-commit audit claim",
-          "href": "https://github.com/facebook/astryx/commit/55693c176f5d0d1e953d733721d42680aca41510"
-        },
-        {
-          "label": "Pull request #2620",
-          "href": "https://github.com/facebook/astryx/pull/2620"
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
         }
       ],
-      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
       "id": "page/form-two-column",
