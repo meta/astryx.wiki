@@ -2007,6 +2007,65 @@
         }
       ],
       "notes": "Audited at the recorded commit via static source analysis + browser render."
+    },
+    {
+      "id": "page/table-page-heatmap-status",
+      "score": 100,
+      "grade": "A",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 15,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx: 0 raw HTML intrinsic JSX tags — layout built entirely from Astryx primitives (Layout/LayoutHeader/LayoutContent/VStack/HStack/StackItem/Table/Card-free). Full component purity.",
+        "page.tsx:44 <svg> appears only inside a JS template-literal string used to build a data:image/svg+xml avatar source (avatarSvg helper) — it is NOT rendered JSX, so it is not a raw-SVG/Icon-purity violation. All rendered icons use <Icon icon={X} size=\"sm\"/> at page.tsx:348, :353, :359.",
+        "page.tsx: no style={{...}}, no stylex.create, no stylex.props(), no className anywhere — zero custom CSS declarations. Heatmap colorRange (page.tsx:411) and Chart margin (page.tsx:406) are Astryx Chart data/token props, not CSS.",
+        "page.tsx:344 root is <Layout height=\"fill\"> with header/content slots — correct non-AppShell root for a normal content page; single page with inert href=\"#\" links (page.tsx:294).",
+        "template.doc.mjs: type:'page', name, description, isReady:true all present and accurate.",
+        "page.tsx:371 Avatar src is a self-contained data:image/svg+xml data URI (avatarSvg) — no external/CDN/absolute URL and no /template-assets/ dependency; always resolves offline.",
+        "page.tsx:3 'use client' (after mandatory copyright header); page.tsx:422 default export; imports only @astryxdesign/core/*, @astryxdesign/lab, @heroicons/react/*; realistic mock data (Sarah Chen, INC-4001, real Meta product names); no dead code — useMemo is used at page.tsx:400, all imports referenced."
+      ],
+      "topFixes": [
+        "Nit only: the inline avatarSvg data-URI generator (page.tsx:39-46) hand-rolls SVG markup; prefer Avatar's built-in initials/color fallback or a /template-assets/ image so no SVG string is authored in-template.",
+        "Optional: pass explicit accessible labeling/caption context to the heatmap Chart so the visualization has a text alternative alongside the table.",
+        "Optional: replace inert href=\"#\" incident Links with clearer non-navigational affordance if a single-page template is desired."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render. Source integrity verified: page.tsx is 467 lines and uses a heatmap (Chart + ChartHeatmapGL with colorRange). Clean template: 0 raw HTML, 0 icon violations, 0 custom CSS, correct Layout root, complete doc metadata, self-contained data-URI avatars."
     }
   ]
 }
