@@ -1889,6 +1889,65 @@
       "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
     },
     {
+      "id": "page/table-page",
+      "score": 100,
+      "grade": "A",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 15,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx: 0 raw HTML intrinsic tags — data grid uses the Astryx <Table> data-driven API (columns/renderCell, proportional/pixel widths at lines 352-381, 426-433) rather than raw <table>/<thead>/<tr>/<td>/<th>. Full component purity.",
+        "page.tsx:402,407,410: all icons wrapped in <Icon icon={FunnelIcon|ArrowDownTrayIcon|PlusIcon} size=\"sm\" />; 0 raw <svg>/<path> elements. Icon purity clean.",
+        "page.tsx: 0 custom CSS — no stylex.create/props, no className, no inline style={{}}; layout expressed purely via Astryx token props (gap, padding, width, height=\"fill\", vAlign, size=\"fill\").",
+        "page.tsx:392: root element is <Layout height=\"fill\"> with header/content slots (LayoutHeader/LayoutContent) — correct root for the \"Table - Basic\" normal content page category (not AppShell, not a raw div). Single page, responsive proportional/pixel column widths.",
+        "template.doc.mjs:5-10: type:'page', name:'Searchable Table', description present and accurate, isReady:true — all required PAGE fields present and accurate.",
+        "page.tsx: no image URLs or <img> tags present — image handling N/A, full marks.",
+        "page.tsx:3 'use client' present; :383 default export TablePageTemplate; imports self-contained (react + @astryxdesign/core/* + @heroicons/react/24/outline only); realistic mock data (36 named dogs with breeds/bios, not lorem/foo/Item 1); no dead code — all 24 imported identifiers are referenced."
+      ],
+      "topFixes": [
+        "None required — template scores full marks in every category. Optionally keep the biography column readable on narrow viewports (proportional(5) may crowd on mobile), but this is not a rubric deduction.",
+        "Optional: expose the toolbar IconButtons (Filter/Download/Add at lines 400-410) as functional handlers rather than inert affordances for a more complete demo.",
+        "Optional: consider paginating or virtualizing the 38-row dataset if the template is meant to demonstrate large-data behavior."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
+    },
+    {
       "id": "page/table-page-chart",
       "score": 95,
       "grade": "A",
