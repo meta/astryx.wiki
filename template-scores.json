@@ -1702,33 +1702,58 @@
       "id": "page/product-detail",
       "score": 82,
       "grade": "B",
-      "status": "historical",
-      "lastAudited": "2026-06-10",
-      "commit": "3386904fec282fa63d5a45e059fe50dcbc5f8a3a",
-      "pr": 2612,
-      "rubricVersion": "Historical template rubric · unversioned",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
       "categories": {
+        "component_purity": {
+          "score": 25,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 2,
+          "status": "published"
+        },
         "layout_structure": {
           "score": 15,
-          "status": "published",
-          "note": "Improved from 8/15."
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
         }
       },
       "findings": [
-        "Remaining styles covered image fill/radius, selected-thumbnail outline, and a sticky information column without component-prop equivalents."
+        "page.tsx:138 raw <img> (hero) — necessary exception (/template-assets/ src, no Astryx Image primitive #2582) but counted toward raw-tag total",
+        "page.tsx:156 raw <img> (thumbnail) — necessary exception (/template-assets/ src) but counted; 2 raw tags all-necessary => Component Purity 25/30",
+        "page.tsx:30-33 stickyInfo custom CSS: position, top, alignSelf (3 declarations)",
+        "page.tsx:37-42 heroImage custom CSS: width, height, objectFit, borderRadius (4 declarations)",
+        "page.tsx:46-51 thumbImage custom CSS: width, height, objectFit, display (4 declarations); 11 total declarations => Custom CSS 2/15 (all justified: image fill/radius #2582, sticky #2613, but count lands in 11-20 band)"
       ],
-      "topFixes": [],
+      "topFixes": [
+        "Reduce custom CSS declarations (11 -> <=3): the biggest point loss (13 pts). Consolidate heroImage/thumbImage into a single shared fill style, or push objectFit/borderRadius fixes upstream to AspectRatio (#2582) so image styling is prop-driven.",
+        "Eliminate remaining raw <img> tags once an Astryx Image/Thumbnail primitive lands (#2582) to reclaim the final 5 pts in Component Purity (25 -> 30).",
+        "Remove the sticky-column custom style by adding a sticky/align prop to an Astryx layout primitive (#2613), further shrinking Custom CSS declaration count."
+      ],
       "evidence": [
         {
-          "label": "Historical merge-commit audit claim",
-          "href": "https://github.com/facebook/astryx/commit/3386904fec282fa63d5a45e059fe50dcbc5f8a3a"
-        },
-        {
-          "label": "Pull request #2612",
-          "href": "https://github.com/facebook/astryx/pull/2612"
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
         }
       ],
-      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
       "id": "page/product-gallery",
