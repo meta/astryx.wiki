@@ -992,41 +992,62 @@
     },
     {
       "id": "page/form-two-column",
-      "score": 92,
+      "score": 90,
       "grade": "A",
-      "status": "historical",
-      "lastAudited": "2026-06-10",
-      "commit": "4b2088e3963194fa86491d56a46ab3e3ead637aa",
-      "pr": 2614,
-      "rubricVersion": "Historical template rubric · unversioned",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
       "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
         "custom_css": {
-          "score": 12,
-          "status": "published",
-          "note": "Improved from 8/15."
+          "score": 5,
+          "status": "published"
         },
         "layout_structure": {
           "score": 15,
-          "status": "published",
-          "note": "Improved from 8/15."
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
         }
       },
       "findings": [
-        "Improved from 81 to 92 through responsive grids, corrected image behavior and alt text, and fewer custom styles.",
-        "The remaining cap was image markup and fill CSS without a dedicated image component."
+        "page.tsx:110 <img> raw HTML tag — but with /template-assets/ src, a necessary exception per rubric (AspectRatio has no image primitive, #2582); not penalized. No other raw HTML tags.",
+        "page.tsx:52-60 two inline style objects contribute 6 individual CSS declarations: pageStyle {minHeight} (line 53) + illustrationImg {width,height,objectFit,borderRadius,overflow} (lines 56-60). Falls in 4-10 band = 5/15. Documented AspectRatio/image cover workaround but still custom CSS.",
+        "page.tsx:8 root is Center (correct content-page root; not AppShell). Responsive via Grid columns={{minWidth}}; single page. Layout & Structure full marks.",
+        "template.doc.mjs:5-11 all required PAGE fields present & accurate: type:'page', name, description, isReady:true. Doc Metadata full marks.",
+        "page.tsx:22 ILLUSTRATION_URL '/template-assets/light-working-vertical-2.png' resolves to apps/docsite/public/template-assets/light-working-vertical-2.png. Image Handling full marks.",
+        "page.tsx:3 'use client' directive first (after copyright header); default export FormTwoColumnPage; imports only @astryxdesign/core/* + react; realistic mock data (real inquiry reasons, budget ranges, contact emails); no unused imports/vars/dead code. Code Quality full marks (10/10).",
+        "Icon Purity: no icons or raw SVG present in template. Full marks."
       ],
-      "topFixes": [],
+      "topFixes": [
+        "Reduce custom CSS (currently 6 declarations, page.tsx:52-60): eliminate the inline style objects once an Astryx Image primitive / AspectRatio objectFit+radius props land (#2582), moving from the 4-10 band (5/15) toward 12-15/15.",
+        "Track the #2582 AspectRatio/Image gap so the cover-crop workaround (objectFit/borderRadius/overflow on raw <img>) can be replaced with a first-class component, removing the sole raw HTML tag at page.tsx:110.",
+        "No further high-impact fixes — component purity, icons, layout, doc metadata, image handling, and code quality are all at full marks."
+      ],
       "evidence": [
         {
-          "label": "Historical merge-commit audit claim",
-          "href": "https://github.com/facebook/astryx/commit/4b2088e3963194fa86491d56a46ab3e3ead637aa"
-        },
-        {
-          "label": "Pull request #2614",
-          "href": "https://github.com/facebook/astryx/pull/2614"
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
         }
       ],
-      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
       "id": "page/gallery-hero",
