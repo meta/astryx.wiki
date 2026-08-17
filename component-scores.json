@@ -1288,6 +1288,161 @@
       "notes": "First audit of ListInput (lab, RFC #4531, landed #4740). Mode O (on-demand grading of a shipped component), rubric v1.3. §11 lifecycle rider NOT run (existing/shipped component, not a promotion) — only L4/L14/L15 apply and are clean (CI-mergeable, no changeset needed for private lab, no public-repo leak). §5b MEASURED (not the nightly not_measured default). Total 77.2 (C); the C is the arithmetic band AND the BLOCK cap. Three distinct open BLOCKs, each with an issue: A3 aria-required on role=group (#4958), T4 undocumented astryx-list-input target (#4959), I1 no i18n on any string (#4960). SENSITIVITY: fix the 3 open BLOCKs and change nothing else -> §1 3.0->4.5, §2 3.0->4.5, §9 2.5->5.0 -> projected 88.7 (B). The component is otherwise strong: generic controlled API, effect-discipline, full keyboard+pointer reorder with focus restoration, tokenized composited motion with reduced-motion + view-transition handling, pristine RTL, container-query responsive, 19 contract tests. Two of the three BLOCKs (T4 undocumented target, I1 no i18n) are invisible in CI purely because the core-scoped guards (themingTargets.test.ts, @astryx/no-hardcoded-i18n-string) do not scan packages/lab."
     },
     {
+      "component": "RichTextEditor",
+      "package": "richtext",
+      "status": "audited",
+      "score": 62.3,
+      "grade": "D",
+      "sections": {
+        "a11y": {
+          "score": 2,
+          "weight": 16,
+          "state": "scored",
+          "note": "3 BLOCKs cap at 2. (1) A1 RichTextView renders a bare ContentEditable, so its role=textbox has no accessible name — axe aria-input-field-name (serious), masked today by .github/a11y-baseline.json. (2) A3/A5 isReadOnly and isDisabled produce byte-identical DOM (contenteditable=false, aria-readonly=true, tabIndex=-1, opacity .5, cursor not-allowed): disabled is never announced as disabled, and a read-only editor is unreachable by keyboard so its content cannot be read or copied. (3) A10 the block-format Selector measures 68x20 fine / 77x23 coarse, under the 24px floor; icon buttons are 28x28 at BOTH pointer types, so nothing expands for touch. Otherwise strong: the WCAG 2.1.2 Tab-escape plugin (Escape then Tab, with re-arm rules) is the best implementation of that pattern in the repo and is tested; label/description/status/counter/hint all wired through aria-describedby; aria-required and aria-invalid correct; VisuallyHidden composed; axe green with 0 new violations across 18 stories. A6b hand-wired aria-live counter and A18 (10 stale baseline entries) are FIXes. A16 untranslated AT strings cross-ref to §9."
+        },
+        "theming": {
+          "score": 2.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "2 BLOCKs cap at 2.5. (1) T17/C15: 15 inline <svg> glyphs hand-authored as a Record<string, ReactNode> in RichTextEditorToolbar.tsx:198-384, shadowing the icon registry, plus TextGlyph painting ¶/H1/H2/H3 via an inline style={{fontSize:'0.75rem',fontWeight:700}}. (2) T5: themeProps('rich-text-editor', {size, status}) but doc.mjs declares visualProps: [] — a theme cannot select on size or status, and themingTargets.test.ts does not scan this package. FIXes: raw type/border values in editorTheme.ts (1.5rem/1.25rem/1.125rem headings, 0.9em code, 3px quote border); the whole rich-content layer (headings, quote, lists, code) carries no target and no vars, so a theme reaches the field chrome but nothing the editor renders; docs teach registerIcons() instead of defineTheme({icons}) (T18). Clean: zero hex/rgb/hsl, spacing/radius all tokens, logical properties throughout, 'use client' present, field chrome themes correctly (verified in y2k)."
+        },
+        "api": {
+          "score": 3,
+          "weight": 14,
+          "state": "scored",
+          "note": "1 BLOCK caps at 3. P1/T12: RichTextViewProps does not extend BaseProps — `pnpm typecheck` is RED today (TS2339 x2 at RichTextView.tsx:148-149 for className/style) — and className/style are applied beside {...stylex.props()} instead of through mergeProps(), so a consumer className silently deletes the view's own styling. FIXes: P4 linkOpensInNewTab (boolean without is/has); P15 forwardRef instead of the React 19 ref prop, ref absent from the props interface; P19 `format as any` with an eslint-disable; P37 hasAutoFocus sets no data-autofocus so the prop is inert inside a Dialog. The editor's own surface is good: rest captured and spread on the ContentEditable (the primary element), full Field surface (label/isLabelHidden/description/isRequired/isOptional/status/statusVariant/size/width), documented defaults, imperative handle with focus/clear/getEditorState/getMarkdown/getHTML/getEditor gated on editable."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "No BLOCKs. Every state the API promises renders: rest, focus, error/detached/tooltip status, counter and over-limit, description, required, seeded content, links, link dialog, read-only, disabled. Adversarial pass run in real Chromium: the link dialog preserves the Lexical selection and restores focus, 140 chars over an 80 limit turns the counter red without layout break, the toolbar scrolls rather than clipping at 320px, malformed RichTextView JSON is caught before LexicalComposer init and renders the fallback (tested). FIX: read-only borrows the disabled treatment (50% opacity + not-allowed), so two API states look identical — the a11y half of that defect is scored in §1."
+        },
+        "design_objective": {
+          "score": 3.5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing entirely on spacingVars incl. half-steps; radius and elevation inherited from the Field chrome; no animation at all, so no D12 exposure; alpha overlays and stacking left to core primitives. FIXes: raw font sizes in editorTheme (D6 role tokens exist), a 3px quote border, an inline style object in TextGlyph, and a literal zIndex: 1 on the status icon."
+        },
+        "design_rendered": {
+          "score": 3.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "28 screenshots in real Chromium at DPR 2 — rest/focus/hover/toolbar/read-only/disabled/error/detached/tooltip/counter/over-limit/description/required/content/links/link-dialog, in neutral light, neutral dark, y2k, RTL and 320px. State-visual conformance: focus = the field Ring style (inset box-shadow + border darkening, measured), error = border + icon + message (never colour alone), hover overlay on toolbar controls, disabled = native non-editable + dimmed. Mismatch: read-only uses the disabled representation. The bundled SVG glyph set also reads slightly apart from the core icon language (stroke weight/scale)."
+        },
+        "testing": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "86 colocated tests, all green, and they assert the public contract rather than the DOM: ARIA wiring (aria-labelledby/describedby/required/invalid/multiline), the full Tab-escape state machine incl. the bare-modifier case, imperative-handle behaviour and its read-only/disabled no-ops, markdown transformers and round-trips, RichTextView malformed-JSON recovery and list markers, link creation/sanitization/new-tab attributes, and the Cmd+K vs Cmd+Shift+K distinction. Gaps: nothing asserts an accessible name on RichTextView (the axe defect), nothing asserts read-only differs from disabled, `pnpm typecheck` is red and no job catches it, and rtl:audit matches 0 curated targets (V11)."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "No BLOCKs. Every Effect synchronizes Lexical — a real external system with no declarative form: command registration (Tab escape), toolbar selection sync, text-content listener, one-way value re-seed in RichTextView (first run guarded), all via mergeRegister with clean teardown. State is minimal and derived from listeners; no refs read in render; the transformers array is memoized on prop identity. FIXes: AutoFocusOnMount reimplements @lexical/react's AutoFocusPlugin (C12) and focuses from an Effect; the hand-authored icon map (C15) is scored in §2; `as any` in the format dispatch."
+        },
+        "docs": {
+          "score": 3.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "doc.mjs exists, typechecks, and carries a real usage.description plus 9 substantial do's; the story file ships 18 stories including composition, a narrow/stress case, links, auto-link, persistence and the imperative handle. FIXes: only 1 don't (needs >=2); no usage.anatomy; no props entries for isOptional/isRequired/labelTooltip/namespace/ref and none at all for the toolbar or view; no a11y guidance and the APG pattern is never named (A2); the ReadOnly story renders an empty box; docs recommend registerIcons(). X6/X7 (hero + example blocks) are N/A — the docsite generator skips private packages, so richtext has no docsite page to host them. Story is titled Lab/RichTextEditor though the package is richtext (nit)."
+        },
+        "i18n_rtl": {
+          "score": 1.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "2 BLOCKs, and the 1/5 anchor matches on its face. (1) I1/I2/I4/I5: not one string in the package is translated — every toolbar label and tooltip, the heading labels, the link dialog's title/field/buttons and its validation message, the toolbar's default accessible label and group labels, the editor's Tab-escape hint, and the live-region counter announcements are English literals, with no @astryx.* keys in en.json. (2) I10: the undo/redo glyphs do not mirror in RTL (screenshot) — inline SVGs carry no rtlStyles.mirror and no glyph swap. Credit where due: the CSS is fully logical (insetInlineStart/paddingInline/marginBlock throughout, zero physical properties) and the action row's order flips correctly. No curated rtl:audit target exists (I17)."
+        },
+        "responsive": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "Clean at 320px: documentElement.scrollWidth === clientWidth, no clipped control — the action row scrolls horizontally by design (overflowX auto + overscroll containment) and narrow + stress-test stories exist (R11). Coarse-pointer sizing is honored for body text (max(1rem, --text-body-size)) but not for hit targets, which is scored as A10 in §1."
+        }
+      },
+      "blocks": {
+        "count": 8,
+        "open": [
+          {
+            "id": "I1",
+            "summary": "No i18n anywhere in the package: every visible and AT-facing string is an English literal (toolbar labels/tooltips, HEADING_LABELS, link dialog title/URL/buttons/validation message, default toolbar label, group labels, DEFAULT_TAB_ESCAPE_HINT, counter announcements) with no useTranslator() and no en.json keys.",
+            "issue": 5160
+          },
+          {
+            "id": "A1",
+            "summary": "RichTextView renders a bare <ContentEditable/>, so the read-only view ships role=textbox with no accessible name; axe aria-input-field-name (serious) is masked by .github/a11y-baseline.json.",
+            "issue": 5160
+          },
+          {
+            "id": "A3",
+            "summary": "isReadOnly and isDisabled produce identical DOM (contenteditable=false, aria-readonly=true, tabIndex=-1, opacity .5): disabled is never exposed as disabled, and read-only content is unreachable by keyboard.",
+            "issue": 5160
+          },
+          {
+            "id": "A10",
+            "summary": "Block-format Selector hit target measures 68x20 (fine) / 77x23 (coarse), under the WCAG 2.5.8 24px floor; no toolbar control expands on coarse pointers (28x28 at both).",
+            "issue": 5160
+          },
+          {
+            "id": "T17",
+            "summary": "15 inline <svg> glyphs hand-authored as a Record<string, ReactNode> shadowing the icon registry, plus TextGlyph painting heading glyphs through an inline style object with raw font values.",
+            "issue": 5160
+          },
+          {
+            "id": "T5",
+            "summary": "themeProps('rich-text-editor', {size, status}) while doc.mjs declares visualProps: [] — the theme target exposes neither style-driving prop.",
+            "issue": 5160
+          },
+          {
+            "id": "P1",
+            "summary": "RichTextViewProps does not extend BaseProps (pnpm typecheck fails with TS2339 on className/style) and className is set beside stylex.props() rather than merged, clobbering the component's own class.",
+            "issue": 5160
+          },
+          {
+            "id": "I10",
+            "summary": "Undo/redo glyphs do not mirror under RTL — the inline SVGs carry no rtlStyles.mirror and no glyph swap; rtl:audit has no curated target for the component.",
+            "issue": 5160
+          }
+        ]
+      },
+      "distinct_defects": 26,
+      "fixes": 15,
+      "nits": 3,
+      "lastAudited": "2026-08-17",
+      "rubricVersion": "1.4",
+      "mode": "grading",
+      "commit": "6e7f89c16f5",
+      "evidence": [
+        {
+          "label": "Screenshot contact sheet (28 states)",
+          "path": "audit-screenshots/richtexteditor-2026-08-17/ on branch audit/richtexteditor-20260817-screens",
+          "note": "neutral light + dark, y2k, RTL, 320px; captured in Chromium at DPR 2"
+        },
+        {
+          "label": "axe (pnpm a11y:audit --components RichTextEditor)",
+          "note": "18 stories, 0 new violations, 3 baselined (1 is the RichTextView name defect), 10 resolved entries to delete"
+        },
+        {
+          "label": "Unit tests (pnpm vitest run packages/richtext)",
+          "note": "86/86 pass"
+        },
+        {
+          "label": "pnpm -F @astryxdesign/richtext typecheck",
+          "note": "RED — TS2339 x2 at RichTextView.tsx:148-149"
+        },
+        {
+          "label": "pnpm rtl:audit --filter RichTextEditor",
+          "note": "0 curated targets — no RTL coverage"
+        },
+        {
+          "label": "Audit issue",
+          "path": "https://github.com/facebook/astryx/issues/5160"
+        }
+      ],
+      "notes": "First ledger entry for richtext/RichTextEditor. Full grading pass (mode O) under rubric v1.4, every section measured including §5b from rendered pixels (28 shots: neutral light/dark, y2k, RTL, 320px). Score 62.3 = D; 8 open BLOCKs also cap the overall at C. SENSITIVITY: fix the 8 open BLOCKs and change nothing else → §1 ~4, §2 ~4, §3 ~4, §9 ~4 → projected ~78 (C). ROOT CAUSE worth acting on before any of the individual fixes: eslint.config.js scopes the entire astryxConfig (i18n, hardcoded styles, require-base-props, no-classname-clobber, boolean-prop-naming, physical properties) to packages/core/src/** only, and both theming guards are core-only — so lint:strict is green on a package carrying hardcoded strings, inline SVG glyphs, a props type that skips BaseProps and a className clobber. Extending the config to packages/{lab,richtext}/src/** auto-detects 6 of the 8 BLOCKs (same root cause recorded against lab/TransferList). The engineering underneath is good: the WCAG 2.1.2 Tab-escape plugin, Lexical-only Effects with clean teardown, 86 contract tests, clean 320px reflow. X6/X7 N/A (docsite skips private packages). Full findings, evidence and screenshots in issue #5160."
+    },
+    {
       "component": "SideNav",
       "package": "core",
       "status": "audited",
