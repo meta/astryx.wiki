@@ -327,29 +327,63 @@
     },
     {
       "id": "page/centered-hero",
-      "score": 95,
+      "score": 90,
       "grade": "A",
-      "status": "historical",
-      "lastAudited": "2026-06-10",
-      "commit": "4348786581c77255909acf4055d919771ad6f66b",
-      "pr": 2583,
-      "rubricVersion": "Historical template rubric · unversioned",
-      "categories": {},
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 5,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
       "findings": [
-        "Remaining custom CSS is image fill, cap, and radius styling with no component-prop equivalent; tracked by #2582."
+        "page.tsx:65 raw <img> tag — necessary exception (/template-assets/ src), counted but not penalized; no other raw HTML tags in file",
+        "page.tsx:18-20 style={{}} heroImage object declares 3 CSS properties (width, height, objectFit)",
+        "page.tsx:23-25 heroFrame object declares 3 CSS properties (maxWidth, marginInline, borderRadius); 6 custom declarations total -> 4-10 bucket = 5/15",
+        "page.tsx:57 icon correctly wrapped: <Icon icon={ArrowRightIcon} size=\"sm\" color=\"inherit\" /> — no raw SVGs",
+        "page.tsx:30-32 root is Layout + LayoutContent (correct for normal content page, not AppShell); VStack hAlign=\"center\" achieves centered hero; single page",
+        "page.tsx:67 IMAGE_URL /template-assets/light-scene-horizontal-1.png resolves to apps/docsite/public/template-assets/light-scene-horizontal-1.png (verified, 1047490 bytes)",
+        "template.doc.mjs:5-10 all required page fields present & accurate: type='page', name, description, isReady=true",
+        "page.tsx:3 'use client' present; line 1 is copyright comment. Default export at line 28. Imports self-contained (@astryxdesign/core/*, @heroicons/react/*). Copy is realistic (no lorem/foo). No dead code."
       ],
-      "topFixes": [],
+      "topFixes": [
+        "Replace the 6 inline style={{}} CSS declarations (heroImage width/height/objectFit; heroFrame maxWidth/marginInline/borderRadius) with Astryx token props / AspectRatio sizing to recover up to 10 pts in Custom CSS",
+        "Prefer an Astryx image/media primitive over raw <img> if one exists to remove the last raw HTML tag (currently a permitted exception, no penalty)",
+        "Move border-radius to an Astryx token prop on the frame component rather than a raw var() in inline style"
+      ],
       "evidence": [
         {
-          "label": "Historical merge-commit audit claim",
-          "href": "https://github.com/facebook/astryx/commit/4348786581c77255909acf4055d919771ad6f66b"
-        },
-        {
-          "label": "Pull request #2583",
-          "href": "https://github.com/facebook/astryx/pull/2583"
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
         }
       ],
-      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
       "id": "page/classic-gallery",
