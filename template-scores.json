@@ -1652,31 +1652,65 @@
     },
     {
       "id": "page/mixed-gallery",
-      "score": 75,
-      "grade": "B",
-      "recordedGrade": "C",
-      "status": "historical",
-      "lastAudited": "2026-06-10",
-      "commit": "e9a6850df979fef3bc47e12960a670a0bb84fb47",
-      "pr": 2608,
-      "rubricVersion": "Historical template rubric · unversioned",
-      "categories": {},
+      "score": 65,
+      "grade": "C",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 2,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 8,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
       "findings": [
-        "An intermediate pass claimed 85, but later correctness work lowered the squash-subject score to 75.",
-        "Responsive masonry required container-query grid behavior that the Grid component could not express."
+        "page.tsx:138 raw <div className=\"mixed-gallery-grid\"> used as the gallery grid container instead of an Astryx Grid primitive (unnecessary raw tag; Astryx equivalent exists).",
+        "page.tsx:119 raw <style>{GALLERY_CSS}</style> tag injects a full stylesheet at runtime (unnecessary raw tag).",
+        "page.tsx:105 raw <img src={image.src}> — necessary exception (/template-assets/ image, no Astryx image primitive per #2582) but still counted toward raw-tag total (3 raw tags → 3-5 band).",
+        "page.tsx:40-57 GALLERY_CSS defines ~7 CSS declarations (display, gap, grid-template-columns, grid-column, plus @container overrides) — the responsive grid is a hand-rolled @container grid, not Grid+minChildWidth.",
+        "page.tsx:21-34 three inline style objects add ~6 CSS declarations (containerType, containerName, width, height, objectFit, borderRadius).",
+        "page.tsx:138,143 two className string literals ('mixed-gallery-grid', 'mixed-gallery-hero') count toward custom CSS. Total ~14 declarations → 11-20 band = 2.",
+        "page.tsx:138 gallery grid does NOT use Grid + minChildWidth; it uses a raw div + <style> @container query. Root is Layout (correct for content page), responsive works, single page — valid root but grid-primitive issue = 8.",
+        "template.doc.mjs:4-11 all required PAGE fields present and accurate (type:'page', name, description, isReady:true).",
+        "page.tsx:69-87 all 5 image srcs are /template-assets/*.png and all resolve under apps/docsite/public/template-assets/.",
+        "page.tsx: code quality clean — 'use client' present (line 3, after copyright header), default export, self-contained imports (@astryxdesign/core/* + react type), realistic titles, no dead code."
       ],
-      "topFixes": [],
+      "topFixes": [
+        "Replace the raw <div className=\"mixed-gallery-grid\"> + <style> @container grid with an Astryx Grid using minChildWidth for the responsive column layout (fixes component purity, layout, and most of the custom CSS in one change).",
+        "Remove the GALLERY_CSS <style> injection and the three inline style objects; express radius/fill via Astryx props/tokens instead of hand-rolled CSS declarations.",
+        "If a spanning hero is required, model it with Astryx layout primitives (e.g. nested Grid/VStack) rather than grid-column span rules so no custom CSS or raw div is needed."
+      ],
       "evidence": [
         {
-          "label": "Historical merge-commit audit claim",
-          "href": "https://github.com/facebook/astryx/commit/e9a6850df979fef3bc47e12960a670a0bb84fb47"
-        },
-        {
-          "label": "Pull request #2608",
-          "href": "https://github.com/facebook/astryx/pull/2608"
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
         }
       ],
-      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred. The historical record called this C; the table derives B from the current thresholds."
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
       "id": "page/payment-form",
