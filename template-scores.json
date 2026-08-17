@@ -1025,6 +1025,68 @@
       "notes": "Audited at the recorded commit via static source analysis. 0 raw HTML tags and 0 raw SVGs (full component/icon purity). Sole hard deduction is 28 stylex.create CSS declarations (21+ band -> 0), largely inherent to the pointer-based drag-and-drop implementation. Layout uses a <Section> root wrapping <Layout> rather than a top-level Layout/Center, and fixed-width scroll columns, docked to the 'valid root but issues' band. Total 78 = B."
     },
     {
+      "id": "page/library",
+      "score": 80,
+      "grade": "B",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 20,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 5,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx:343 raw <div style={thumbnailWrapper}> wrapping the thumbnail image is unnecessary — an Astryx Box/Center wrapper (or Card media slot) could hold the aspect-ratio container without a raw intrinsic tag (1 unnecessary raw tag → 20/30).",
+        "page.tsx:344 raw <img> is a necessary exception (root-relative /template-assets/ src) and is not penalized, but still counted as a raw tag.",
+        "page.tsx:322-326 thumbnailWrapper CSSProperties defines 4 custom CSS declarations (position, aspectRatio, overflow, flexShrink).",
+        "page.tsx:328-333 thumbnailImage CSSProperties defines 5 custom CSS declarations (position, inset, width, height, objectFit) — 9 raw CSS properties total (4-10 band → 5/15).",
+        "page.tsx:1 leading copyright comment precedes the 'use client' directive on page.tsx:3; directive is still the first executable statement so code-quality is not docked.",
+        "Icon usage OK: MagnifyingGlassIcon passed via startIcon prop (page.tsx) — no raw SVG (15/15).",
+        "Layout root is Layout with LayoutHeader/LayoutContent (correct for a Content - Card Grid page, not AppShell); Grid uses columns={{minWidth: 320}} responsive min-width sizing; single page (15/15).",
+        "All 30 imageUrl values are root-relative /template-assets/*.png and every one resolves to a checked-in file under apps/docsite/public/template-assets/ (5/5).",
+        "template.doc.mjs: type:'page', name, description, isReady:true all present and accurate (10/10).",
+        "Code quality: default export present, imports limited to @astryxdesign/core/* + @heroicons/react/24/outline + same-file, realistic component-catalog mock data (Stack/Grid/Card with real descriptions, not lorem), no dead code (10/10)."
+      ],
+      "topFixes": [
+        "Replace the raw <div style={thumbnailWrapper}> at page.tsx:343 with an Astryx wrapper (e.g. Box/Center or a Card media region) to reach 0 raw non-exception tags and recover component-purity points.",
+        "Eliminate the 9 custom CSS declarations (thumbnailWrapper/thumbnailImage, page.tsx:322-333) by using Astryx token props / an Astryx aspect-ratio or media primitive instead of hand-rolled position/inset/objectFit CSS.",
+        "If an Astryx image/thumbnail primitive exists, route the <img> through it so the raw <img> exception (page.tsx:344) is also removed."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
+    },
+    {
       "id": "page/login",
       "score": 97,
       "grade": "A",
