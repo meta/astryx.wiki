@@ -419,6 +419,66 @@
       "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
     },
     {
+      "id": "page/kanban-board",
+      "score": 78,
+      "grade": "B",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 0,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 8,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx:233-283 custom_css: stylex.create defines 28 individual CSS declarations across 8 style objects (boardColumns overflowX/overflowY/height/padding; columnShell flexShrink/flexBasis/height; card cursor/userSelect/touchAction/transition + :hover boxShadow; floating position/insetBlockStart/insetInlineStart/pointerEvents/cursor/boxShadow/zIndex; floatingAt width/transform; ghost height/borderRadius/backgroundColor; toolbarDivider height/marginBlock/alignSelf; columnEmptyState paddingBlock) -> 21+ band = 0. Declarations are functionally justified for the pointer drag-and-drop (fixed floating clone, ghost placeholder, horizontal-scroll board) but the rubric caps 21+ at 0 regardless of justification.",
+        "page.tsx:664 layout_structure: root element is <Section height=\"100dvh\"> wrapping <Layout>, not a top-level <Layout> or <Center> as required for a content (Tools) page category.",
+        "page.tsx:229,240-244,723-733 layout_structure: board uses fixed COLUMN_WIDTH (300px) columns with overflow-x scroll instead of Grid + minChildWidth; correct kanban pattern but not a responsive reflow grid.",
+        "page.tsx:1-753 component_purity: zero raw lowercase HTML tags; all UI is composed from @astryxdesign/core components and locally-defined PascalCase sub-components (BoardCardBody, BoardCard, BoardColumn) -> 30.",
+        "page.tsx: icon_purity: no raw <svg>/<path>/etc; every icon rendered via <Icon icon={X} .../> or passed through an icon={<Icon.../>} prop (lines 386-390, 406, 699-714) -> 15.",
+        "template.doc.mjs:5-10 doc_metadata: type:'page', name:'Kanban Board', description present, isReady:true -> all required fields present & accurate = 10.",
+        "page.tsx: image_handling: no <img> tags or image URLs anywhere -> 5.",
+        "page.tsx:3 code_quality: 'use client' present (first statement after mandatory copyright header); page.tsx:421 default export; imports only from react/@stylexjs/stylex/@astryxdesign/core/@heroicons; mock data realistic (real task titles, Task 4821 refs, dated); no dead code / unused imports -> 10."
+      ],
+      "topFixes": [
+        "Reduce custom CSS: this is the only real deduction (-15). Move as much drag/layout styling onto Astryx component props/tokens as possible; the drag-clone/ghost styles that genuinely need CSS are unavoidable, but trimming the styles object below the 21 threshold (ideally to <=10 justified declarations) recovers up to 15 pts.",
+        "Change the root from <Section> to a top-level <Layout height=\"fill\"> (keep the 100dvh sizing via the host or Layout) to satisfy the Layout/Center root requirement and recover the layout_structure deduction (+7 toward 15).",
+        "Where feasible, express the column track with Grid/minChildWidth semantics (or document the horizontal-scroll board as intentional) so the layout reads as responsive rather than fixed-width."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis. 0 raw HTML tags and 0 raw SVGs (full component/icon purity). Sole hard deduction is 28 stylex.create CSS declarations (21+ band -> 0), largely inherent to the pointer-based drag-and-drop implementation. Layout uses a <Section> root wrapping <Layout> rather than a top-level Layout/Center, and fixed-width scroll columns, docked to the 'valid root but issues' band. Total 78 = B."
+    },
+    {
       "id": "page/login",
       "score": 97,
       "grade": "A",
