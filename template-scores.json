@@ -906,6 +906,62 @@
       "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
     },
     {
+      "id": "page/ide",
+      "score": 77,
+      "grade": "B",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 20,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 2,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx:439 raw <span> used as decorative timeline dot in history List (styles.historyTimelineDot); an Astryx tokenized primitive would avoid raw HTML. Only real JSX raw tag (the <div>/<span> at lines 106/108 are inside the EDITOR_CODE string literal, not rendered).",
+        "page.tsx:31-79 styles object declares 22 raw CSS properties across 11 rule objects plus 8 inline properties on the two CodeBlock style={{}} props = 30 total custom declarations (21+ band).",
+        "page.tsx:439-441 historyTimelineDot span carries 6 hardcoded CSS props (width:8, height:8, borderRadius, backgroundColor token, marginTop:6, flexShrink:0) - largest single custom-CSS cluster.",
+        "page.tsx:283-289 & 320-326 CodeBlock instances use inline style={{width,height,borderWidth:0,borderRadius:0}} to force full-bleed panes instead of a token/prop-driven fill."
+      ],
+      "topFixes": [
+        "Cut custom CSS from 30 declarations toward the token system: replace the two CodeBlock inline style={{}} full-bleed hacks and the fileExplorer/editorArea/terminal wrapper rules with Astryx layout props (height=fill, padding tokens) - biggest score lever (custom_css 2/15).",
+        "Replace the raw <span> timeline dot (page.tsx:439) with an Astryx primitive/Icon so component_purity returns to 30 and removes the 6-property historyTimelineDot rule.",
+        "Consolidate remaining pane-sizing declarations (minHeight:0/overflow/display:grid) into Stack/StackItem size props to further reduce the custom_css declaration count."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render. Raw div/span and http URL at lines 106/108/121 are literal content inside the EDITOR_CODE/TERMINAL_OUTPUT template strings rendered by CodeBlock, not JSX, so they are not counted. No /template-assets/ references. Root is Layout with nested Layout panes (correct for Tools - IDE content page); mobile collapses side/end panels via useMediaQuery."
+    },
+    {
       "id": "page/incident-console",
       "score": 90,
       "grade": "A",
