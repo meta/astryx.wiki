@@ -30,7 +30,7 @@ Ten items. Each has its own section below so a review or an audit can cite it pr
 
 ### Keyboard
 
-- [ ] Full APG keyboard support for the pattern, including RTL arrow-key flipping via the shared focus hooks (they take `isRtl`).
+- [ ] Full APG keyboard support for the pattern, including RTL arrow-key flipping via the shared focus hooks (they auto-detect direction from the container's computed `direction`, read lazily on keydown — the `isRtl` override is deprecated and must not be passed).
 
 ### Focus
 
