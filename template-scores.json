@@ -266,6 +266,66 @@
       "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
+      "id": "page/blank",
+      "score": 100,
+      "grade": "A",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 15,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published",
+          "note": "Category is 'Shell - Blank' but this is a scaffold:true starter, not a nav-composition demo; the rubric's Shell/AppShell-root rule targets TopNav/SideNav shell examples. Scored by intent: a content-only Layout root is correct for an empty scaffold, so 15/15."
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx:1-16 Zero raw HTML opening tags; only Astryx components used (Layout, LayoutContent, Text) -> component_purity full 30.",
+        "page.tsx:1-16 No icons and no raw <svg>/<path>/etc anywhere -> icon_purity full 15.",
+        "page.tsx:1-16 No stylex.create, no inline style={{}}, no className, no stylex.props(); type=\"large\" is an Astryx token prop (not counted) -> custom_css full 15.",
+        "page.tsx:9 Root element is Layout (with LayoutContent), not AppShell/raw div; single page, no responsive grid needed in this minimal scaffold -> layout_structure full 15. NOTE: template.doc.mjs:12 declares category 'Shell - Blank'; the strict rubric maps 'Shell -' to an AppShell-root requirement, but this scaffold intentionally ships a content-only Layout root (correct per host-shell-owns-chrome guidance) with no global TopNav/SideNav present, so Layout is the correct root here.",
+        "template.doc.mjs:5-13 type:'page', name:'Blank', description:'Minimal page scaffold', isReady:true all present and accurate -> doc_metadata full 10.",
+        "page.tsx No image references / no <img> -> image_handling full 5 (no-image case).",
+        "page.tsx:3 'use client' is first statement (after the copyright comment); page.tsx:8 default export present; imports only from @astryxdesign/core; intentionally empty scaffold has no placeholder/lorem mock data (no junk = fine); no unused imports or dead code -> code_quality full 10."
+      ],
+      "topFixes": [
+        "Reconcile the doc category with the root component: either rename category away from 'Shell -' (e.g. 'Starter - Blank') to match the content-only Layout root, or, if a shell starter is intended, add an AppShell root with global TopNav/SideNav — currently 'Shell - Blank' + Layout root is a semantic mismatch.",
+        "Consolidate the two separate import statements from @astryxdesign/core (Layout/LayoutContent and Text) into a single import line for cleanliness.",
+        "Optionally seed a minimal, realistic content example (a Heading + a line of real copy) so the scaffold demonstrates the intended content pattern rather than a bare placeholder string."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render. Minimal blank scaffold (scaffold:true). Scored by intent on layout: although the category string begins 'Shell -', the template is an empty starter rather than a shell/nav-composition demo, so the content-only Layout root is correct and layout_structure is 15/15. Recommended follow-up: rename the category to a non-'Shell -' value (e.g. 'Starter - Blank') so category and root agree."
+    },
+    {
       "id": "page/centered-hero",
       "score": 95,
       "grade": "A",
