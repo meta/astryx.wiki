@@ -205,6 +205,67 @@
       "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
+      "id": "page/ai-chat-landing",
+      "score": 97,
+      "grade": "A",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 12,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx:42 custom CSS declaration `minHeight: '100%'` (pageStyle) applied via style={pageStyle} on line 310 — justified for content-fill vertical centering, but still a raw CSS property.",
+        "page.tsx:43 custom CSS declaration `minHeight: 84` (composerInput) applied via style={composerInput} on line 332 — justified composer min height, raw CSS property.",
+        "page.tsx:44 custom CSS declaration `paddingInline: 'var(--spacing-3)'` (categories) applied via style={categories} on line 434 — justified inline padding using a design token, raw CSS property.",
+        "Component purity: 0 raw HTML opening tags; only React fragment (page.tsx:407) and imported Astryx/heroicon components used — no deduction.",
+        "Icon purity: all icons rendered via <Icon icon={X}/> or icon={X} prop; no raw <svg>/<path> — no deduction.",
+        "Layout: root is <Layout height=\"fill\" contentWidth={720}> + <LayoutContent> (page.tsx:301-306) with responsive Grid columns={{minWidth:280}} (page.tsx:455) — correct root for a content page, single page.",
+        "Doc metadata: type:'page', name, description, isReady:true all present and accurate in template.doc.mjs.",
+        "Image handling: no image URLs or <img> tags in page.tsx.",
+        "Code quality: 'use client' first directive (page.tsx:3), default export (page.tsx:298), self-contained imports (@astryxdesign/core/*, @heroicons/react/*, react), realistic mock data (Cindy Zhang, Alex Johnson, project_brief.pdf), no dead code — all 5 checks pass."
+      ],
+      "topFixes": [
+        "Replace the three inline CSSProperties objects (pageStyle minHeight, composerInput minHeight, categories paddingInline) with Astryx token props (e.g. height=\"fill\"/contentPadding on the relevant Layout/VStack) to reach a perfect 15/15 on custom CSS.",
+        "If composer min-height and content-fill can be expressed via component props (VStack grow / Layout height), drop the CSSProperties import entirely.",
+        "Confirm the paddingInline token value maps to an existing Astryx spacing prop so no raw var() reference is needed."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
+    },
+    {
       "id": "page/centered-hero",
       "score": 95,
       "grade": "A",
