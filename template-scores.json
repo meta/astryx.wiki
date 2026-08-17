@@ -1409,39 +1409,64 @@
     },
     {
       "id": "page/login-card",
-      "score": 92,
-      "grade": "A",
-      "status": "historical",
-      "lastAudited": "2026-06-10",
-      "commit": "14d9b8cef381f3e09d7333e3775dc13635cd72f2",
-      "pr": 2587,
-      "rubricVersion": "Historical template rubric · unversioned",
+      "score": 85,
+      "grade": "B",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
       "categories": {
-        "custom_css": {
-          "score": 12,
+        "component_purity": {
+          "score": 30,
           "status": "published"
         },
         "icon_purity": {
-          "score": null,
-          "status": "unresolved",
-          "note": "An intermediate pass reported 15/15, but the final implementation restored inline SVG logos without publishing final category points."
+          "score": 10,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 5,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
         }
       },
       "findings": [
-        "The body background moved an intermediate overall score from 100 to 97; later inline-logo changes produced the final recorded 92."
+        "page.tsx:18-28 AppleIcon defined as inline raw <svg>/<path> component rendered via icon={<AppleIcon />} at page.tsx:173 — not wrapped in <Icon>; icon-purity violation (brand mark, no heroicon/asset equivalent).",
+        "page.tsx:30-55 GoogleIcon defined as inline raw <svg>/<path> component rendered via icon={<GoogleIcon />} at page.tsx:179 — not wrapped in <Icon>; icon-purity violation.",
+        "page.tsx:58-61 pageStyle inline style declares 2 custom CSS properties (minHeight, backgroundColor) via style={pageStyle} on Center at page.tsx:89 — justified (standalone page paints body background).",
+        "page.tsx:64-67 contentStyle inline style declares 2 custom CSS properties (width, maxWidth) via style={contentStyle} on VStack at page.tsx:90 — justified (Stack has no maxWidth prop; caps column at 400px).",
+        "page.tsx:0 Component Purity: zero raw HTML intrinsic tags (div/span/button/section/p/input/a/form/etc.) — full Astryx primitives (Center, VStack, Card, Text, Heading, TextInput, Button, Link, Divider).",
+        "page.tsx:89 Layout: root is Center (axis=both) — correct for a standalone auth page (not AppShell); single page with inert nav (#) links; responsive via maxWidth cap that shrinks on narrow screens.",
+        "template.doc.mjs:4-11 Doc metadata complete & accurate: type:'page', name:'Login Card', description present, isReady:true.",
+        "page.tsx: no <img>/image URLs — image handling N/A (full marks).",
+        "page.tsx:3 'use client' present (first statement after copyright comment); page.tsx:69 default export; imports self-contained (react, @heroicons/react, @astryxdesign/core); realistic copy (Product Inc., name@company.com); no dead code."
       ],
-      "topFixes": [],
+      "topFixes": [
+        "Icon purity (page.tsx:18-55,173,179): wrap the Apple/Google brand marks in <Icon icon={AppleIcon} /> (pass the component, not a rendered element) so social buttons use the Icon primitive instead of inline raw <svg>/<path>.",
+        "Custom CSS (page.tsx:58-67): remove the two inline style objects — replace pageStyle background with a Center/Box background token prop and use a first-class maxWidth prop (or Box) instead of style={{maxWidth:400}} to reach 0 custom declarations.",
+        "Keep the Center root and complete doc metadata as-is — no change needed there; focus effort on the icon and CSS items above."
+      ],
       "evidence": [
         {
-          "label": "Historical merge-commit audit claim",
-          "href": "https://github.com/facebook/astryx/commit/14d9b8cef381f3e09d7333e3775dc13635cd72f2"
-        },
-        {
-          "label": "Pull request #2587",
-          "href": "https://github.com/facebook/astryx/pull/2587"
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
         }
       ],
-      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
       "id": "page/login-split",
