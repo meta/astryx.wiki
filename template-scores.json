@@ -198,6 +198,68 @@
       "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
     },
     {
+      "id": "page/dashboard",
+      "score": 95,
+      "grade": "A",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 12,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 8,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx:20 code_quality: imports third-party 'recharts' (BarChart/LineChart/Line/XAxis/YAxis/CartesianGrid/Tooltip/ResponsiveContainer) — not in the self-contained allowlist (@astryxdesign/core/*, @heroicons/react/*, same-file), so the self-contained-imports check fails (-2).",
+        "page.tsx:451 custom_css: inline style={{color}} on <Icon> legend swatch — 1 CSS declaration (dynamic per-series token color).",
+        "page.tsx:480 custom_css: inline style={{color: entry.color}} on <Icon> tooltip swatch — 1 CSS declaration.",
+        "page.tsx:671 custom_css: inline style={{color: d.color}} on <Icon> stacked-bar legend swatch — 1 CSS declaration. 3 declarations total, all justified as data-driven categorical token colors with no Astryx color-prop equivalent (-3 vs perfect).",
+        "component_purity: 0 raw HTML opening tags (grep for lowercase intrinsic + svg-family tags returned none) — full 30.",
+        "icon_purity: every icon rendered via <Icon icon={X}/> (StopIcon/ArrowUp/ArrowDown/ArrowPath); no raw <svg>/<path> — full 15.",
+        "layout_structure: root is <Layout height=\"fill\" content={<LayoutContent padding={6}>}> — correct content-page root (not AppShell) for the 'Dashboard - Analytics' category; responsive via <Grid columns={{minWidth,repeat:'fit'}}>; single page — full 15.",
+        "template.doc.mjs:5-9 doc_metadata: type:'page', name:'Analytics Dashboard', description present, isReady:true (boolean) — all required page fields present and accurate — full 10.",
+        "image_handling: no <img> / no image URLs anywhere in page.tsx — full 5.",
+        "page.tsx:720-721 minor: orphaned '// ===== SIDENAV =====' comment header with no following code (harmless empty section marker, not a commented-out code block; no deduction)."
+      ],
+      "topFixes": [
+        "Remove the third-party recharts dependency (page.tsx:10-20) — charts/sparklines/stacked bars should be built with the Astryx charts package to satisfy self-contained imports and recover the 2 code-quality points.",
+        "Replace the 3 inline style={{color}} swatches on <Icon> (page.tsx:451,480,671) with an Astryx-native colored indicator/token mechanism to reach 0 custom CSS declarations (+3).",
+        "Drop the empty '// ===== SIDENAV =====' comment section (page.tsx:720-721) for tidiness."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
+    },
+    {
       "id": "page/detail-page",
       "score": 97,
       "grade": "A",
