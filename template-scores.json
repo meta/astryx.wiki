@@ -1284,6 +1284,71 @@
       "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
     },
     {
+      "id": "page/messaging-shell",
+      "score": 50,
+      "grade": "D",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 8,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 2,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 0,
+          "status": "published",
+          "note": "STRICT (primary): category 'Shell - Messaging' requires an AppShell root with global TopNav/SideNav chrome; the actual root is a raw <div> (page.tsx:648) wrapping <Layout>, so by-the-letter this scores 0. BY-INTENT alternative: this is not a nav-composition shell demo — it renders no global TopNav/SideNav/Skeleton. It is a Slack-style messaging CONTENT app (workspace rail, channel sidebar, message stream, thread panel built on the Chat family) that is arguably miscategorized. Treated as a content page, the <Layout>+<LayoutContent>+<LayoutPanel> composition is the correct content root, it is responsive via useMediaQuery breakpoints (1024px/768px), and it is a single page. As a content page it would score 15 (the raw <div style={styles.root}> wrapper at page.tsx:648 is a minor blemish but Layout itself is the semantic root). By-intent layout_structure = 15, raising the by-intent TOTAL from 50 to 65. Human decides which to publish."
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx:648 root element is a raw <div style={styles.root}> wrapping <Layout>; category 'Shell - Messaging' strictly requires an AppShell root with global TopNav/SideNav -> STRICT layout_structure = 0. (By-intent: this is a content messaging app, not a nav-shell demo; Layout root is arguably correct -> 15.)",
+        "page.tsx:409 raw <div style={styles.railSpacer}> flex spacer - unnecessary, an Astryx StackItem size='fill' / spacer would serve.",
+        "page.tsx:440 raw <div style={styles.sidebarSearch}> padding wrapper - unnecessary, tokenized Box/StackItem equivalent exists.",
+        "page.tsx:482 raw <div style={styles.sectionGap}> margin wrapper - unnecessary.",
+        "page.tsx:544 raw <div style={styles.chatFill}> flex:1 wrapper - unnecessary.",
+        "page.tsx:637 raw <div style={styles.threadComposer}> padding wrapper - unnecessary.",
+        "6 raw <div> opening tags total (page.tsx:409,440,482,544,637,648) -> component_purity 6-10 band = 8.",
+        "Custom CSS: 41 individual declarations (40 in the styles Record<string,CSSProperties> object at page.tsx:74-140 + 1 inline style={{alignItems:'baseline'}} at page.tsx:604) -> 21+ band = 2. Uses semantic tokens (var(--spacing-*)) but count exceeds threshold.",
+        "Icon purity: 0 violations - all icons via <Icon icon={X} .../> or startIcon={MagnifyingGlassIcon} prop; no raw <svg>/<path>. = 15.",
+        "doc_metadata: type:'page', name, description, isReady:false all present and accurate = 10.",
+        "image_handling: no image URLs / <img> in page.tsx = 5.",
+        "code_quality: 'use client' first statement (page.tsx:3, after copyright header), default export MessagingShellPage, self-contained imports (@astryxdesign/core/*, @heroicons/react/24/outline only), realistic mock data (Mira Chen, Devon Park, #design-systems, ISO timestamps), no dead code / unused imports = 10."
+      ],
+      "topFixes": [
+        "Resolve the category-vs-root mismatch: either re-root on <AppShell> with real global TopNav/SideNav chrome to match the 'Shell -' category (recovers STRICT layout_structure to 15), OR recategorize away from 'Shell -' to a content category so the existing <Layout> root is valid (recovers by-intent 15).",
+        "Cut custom CSS from 41 declarations toward <=3 by replacing the styles object with Astryx layout token props (Stack/HStack gap+padding, StackItem size='fill', Layout/LayoutPanel height='fill') - biggest single-category swing (2 -> up to 12/15).",
+        "Remove the 6 raw <div> wrappers (page.tsx:409,440,482,544,637,648), replacing spacer/padding/flex divs with Astryx Stack/StackItem primitives to reach 0 raw tags (component_purity 8 -> 30)."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at commit 87046008b612344f3e0d3299d4199f1f87029efb via static source analysis + browser render. Scored strictly against rubric v1: category 'Shell - Messaging' requires an AppShell root, but the actual root is a raw <div> (page.tsx:648) wrapping <Layout> and the template renders no global TopNav/SideNav/Skeleton chrome, so layout_structure = 0. Note: this appears to be a miscategorized Slack-style messaging content app (built on LayoutPanel + the Chat family) rather than a nav-composition shell demo; if recategorized to a content category and re-rooted off the raw <div>, layout_structure would be 15 (total 65). The low score reflects the category/root mismatch plus heavy custom CSS (41 declarations) and 6 raw <div> wrappers — see findings."
+    },
+    {
       "id": "page/mixed-gallery",
       "score": 75,
       "grade": "B",
