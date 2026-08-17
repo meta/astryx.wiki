@@ -1032,28 +1032,61 @@
       "id": "page/gallery-hero",
       "score": 85,
       "grade": "B",
-      "status": "historical",
-      "lastAudited": "2026-06-10",
-      "commit": "8044501e0412cc9ac8901557fc2ca9804e15f3eb",
-      "pr": 2609,
-      "rubricVersion": "Historical template rubric · unversioned",
-      "categories": {},
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 25,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 5,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
       "findings": [
-        "Final review explicitly retained 85, overriding an intermediate 95 claim.",
-        "The recorded cap was missing image primitives plus image-fill CSS; responsive grid and side padding were fixed."
+        "page.tsx:85 raw <img> inside AspectRatio (1 raw HTML tag). It is a necessary exception (/template-assets/ src, no Astryx Image primitive) but still counted: 1-2 necessary raw tags = 25/30.",
+        "page.tsx:34-38 galleryImage style object = 3 custom CSS declarations (width, height, objectFit).",
+        "page.tsx:40-42 galleryImageClip style object = 1 custom CSS declaration (borderRadius). Total 4 declarations -> 4-10 band = 5/15. Justified (documented AspectRatio limitation, issue #2582) but rubric bands on raw count.",
+        "page.tsx:9,12,73 ArrowRightIcon correctly wrapped in <Icon icon={ArrowRightIcon}/> — no raw SVG (icon_purity 15/15).",
+        "page.tsx:46-92 root is Layout with LayoutContent — correct root for a content/gallery page; Grid uses columns={{minWidth:200,repeat:'fit'}} (responsive minChildWidth-equivalent); single page (layout_structure 15/15).",
+        "template.doc.mjs:5,6,8-9,10 type:'page', name, description, isReady:true all present & accurate (doc_metadata 10/10).",
+        "page.tsx:16,20,24 all three /template-assets/ srcs resolve under apps/docsite/public/template-assets/ (image_handling 5/5).",
+        "page.tsx:3 'use client' first code line; :44 default export; imports only @astryxdesign/core/* + @heroicons/react/*; realistic copy/alt text; no dead code (code_quality 10/10)."
       ],
-      "topFixes": [],
+      "topFixes": [
+        "Adopt an Astryx Image/AspectRatio objectFit+radius API (tracked in #2582) so the raw <img> at page.tsx:85 and the two style objects (page.tsx:34-42) can be removed — recovers up to 5 component_purity + 10 custom_css points.",
+        "Once #2582 lands, delete galleryImage/galleryImageClip CSSProperties objects and the CSSProperties import (page.tsx:5) to reach 0 custom CSS declarations (custom_css 5 -> 15).",
+        "No other correctness issues; remaining gap is purely the unavoidable image-primitive workaround."
+      ],
       "evidence": [
         {
-          "label": "Historical merge-commit audit claim",
-          "href": "https://github.com/facebook/astryx/commit/8044501e0412cc9ac8901557fc2ca9804e15f3eb"
-        },
-        {
-          "label": "Pull request #2609",
-          "href": "https://github.com/facebook/astryx/pull/2609"
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
         }
       ],
-      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
       "id": "page/ide",
