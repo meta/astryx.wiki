@@ -1757,29 +1757,62 @@
     },
     {
       "id": "page/product-gallery",
-      "score": 85,
-      "grade": "B",
-      "status": "historical",
-      "lastAudited": "2026-06-10",
-      "commit": "9abdb9ddb04c8363c4d1649b4ec1fada822705da",
-      "pr": 2618,
-      "rubricVersion": "Historical template rubric · unversioned",
-      "categories": {},
+      "score": 92,
+      "grade": "A",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 25,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 12,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
       "findings": [
-        "The merge message described this as the template ceiling; missing image primitives capped two categories."
+        "page.tsx:101 raw <img> (necessary exception: /template-assets/ src, no Image primitive to object-fit-fill AspectRatio per #2582) — counts as 1 necessary raw tag, caps component purity at 25/30",
+        "page.tsx:19-23 custom CSS object `image` with 3 declarations (width, height, objectFit) applied via style={image} at line 101; justified (documented workaround for missing Image primitive #2582) — 12/15",
+        "page.tsx:143 icon correctly wrapped <Icon icon={ArrowRightIcon} color=\"inherit\"/> — no violations",
+        "page.tsx:121 root is <Layout height=\"fill\"> (correct content-page root, not AppShell); header Grid columns={{minWidth:280}} (line 128) and product Grid columns={{minWidth:300}} (line 149) both use responsive auto-fill reflow — correct layout",
+        "template.doc.mjs:4-11 all page fields present & accurate (type:'page', name, description, isReady:true)",
+        "page.tsx:42-88 all 6 image srcs are /template-assets/*.png and all resolve under apps/docsite/public/template-assets/",
+        "page.tsx:3 'use client' first directive; page.tsx:119 default export; imports @astryxdesign/core/* + @heroicons/react/* + react type only; realistic mock data (product names, $75.00 prices); no dead code — full 10/10"
       ],
-      "topFixes": [],
+      "topFixes": [
+        "Component purity 25→30: replace raw <img> (page.tsx:101) with an Astryx Image/Thumbnail primitive once one lands (#2582) to eliminate the last raw HTML tag and the accompanying custom CSS",
+        "Custom CSS 12→15: removing the image object-fit workaround (lines 19-23) alongside the <img> replacement drops all 3 custom declarations",
+        "No other deductions — remaining categories are at max"
+      ],
       "evidence": [
         {
-          "label": "Historical merge-commit audit claim",
-          "href": "https://github.com/facebook/astryx/commit/9abdb9ddb04c8363c4d1649b4ec1fada822705da"
-        },
-        {
-          "label": "Pull request #2618",
-          "href": "https://github.com/facebook/astryx/pull/2618"
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
         }
       ],
-      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
       "id": "page/settings",
