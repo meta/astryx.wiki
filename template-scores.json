@@ -634,30 +634,67 @@
     },
     {
       "id": "page/detail-page",
-      "score": 97,
+      "score": 90,
       "grade": "A",
-      "status": "historical",
-      "lastAudited": "2026-06-10",
-      "commit": "c065d978ddaaa914f258d392c25440aee853468a",
-      "pr": 2624,
-      "rubricVersion": "Historical template rubric · unversioned",
-      "categories": {},
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 5,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
       "findings": [
-        "Zero raw HTML, proper Layout slots, Thumbnail usage, and responsive panels.",
-        "The only recorded deduction was negative-margin tab-row CSS without a component prop; tracked by #2622."
+        "page.tsx:53-59 custom CSS: tabsRow inline style has 3 declarations (marginInline:-12, marginBottom:-16, marginTop:12) — justified optical-alignment bleed for tab bar (no edge-dock prop on TabList, #2622)",
+        "page.tsx:61-63 custom CSS: itemsList inline style has 1 declaration (marginInline:-8) — justified optical-alignment inset for List (no inset prop on List, #2626)",
+        "page.tsx:261 style={tabsRow} applied to HStack (1 of 2 inline style call sites)",
+        "page.tsx:308 style={itemsList} applied to List (2 of 2 inline style call sites) — total 4 individual CSS declarations, all justified, lands in 4-10 band = 5 pts",
+        "page.tsx: 0 raw HTML intrinsic tags (full component purity)",
+        "page.tsx: 0 raw SVG tags; all icons wrapped via <Icon icon={X}/> or icon={<Icon.../>} prop (lines 179, 214, 224, 449, 461, 471, 495, 505, 508)",
+        "page.tsx:3 'use client' present as first statement (line 1 is the standard copyright header) — awarded",
+        "page.tsx:567 default export present (DetailPage2Template)",
+        "page.tsx:67-71 image srcs /template-assets/light-product-{1..5}.png all resolve under apps/docsite/public/template-assets/",
+        "page.tsx: imports are all @astryxdesign/core/*, @heroicons/react/*, or react — self-contained; no dead code; realistic mock data (Jane Doe, Alex Rivera, Visa ...7482, $89.00)",
+        "template.doc.mjs: type:'page', name, description, isReady all present and accurate",
+        "page.tsx:701(root) root element is <Layout> (correct for Content - Order Detail page category; not AppShell); responsive via useMediaQuery + LayoutPanel/fullscreen Dialog; single page"
       ],
-      "topFixes": [],
+      "topFixes": [
+        "Reduce/remove the 4 optical-alignment negative-margin inline CSS declarations (tabsRow line 53-59, itemsList line 61-63) once TabList edge-dock (#2622) and List inset (#2626) props land — this is the only category below full marks (custom_css 5/15)",
+        "Replace the mobile fullscreen Dialog panel workaround with a native Drawer/Sheet once available (#2575) to simplify structure and remove the dual desktop/mobile panel state",
+        "When TabList gains an edge-dock prop, drop the tabsRow inline style entirely and rely on the prop for the header-divider alignment"
+      ],
       "evidence": [
         {
-          "label": "Historical merge-commit audit claim",
-          "href": "https://github.com/facebook/astryx/commit/c065d978ddaaa914f258d392c25440aee853468a"
-        },
-        {
-          "label": "Pull request #2624",
-          "href": "https://github.com/facebook/astryx/pull/2624"
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
         }
       ],
-      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
       "id": "page/documentation",
