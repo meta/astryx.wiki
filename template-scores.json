@@ -416,30 +416,62 @@
     },
     {
       "id": "page/contact-form",
-      "score": 92,
+      "score": 100,
       "grade": "A",
-      "status": "historical",
-      "lastAudited": "2026-05-02",
-      "commit": "09be607225ce7bdefdcdce31e6f238dd38a26900",
-      "pr": 1967,
-      "rubricVersion": "Historical template rubric · unversioned",
-      "categories": {},
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 15,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
       "findings": [
-        "Improved from 75 to 92 with a responsive Grid, fewer page-level styles, and better card semantics.",
-        "Three justified image declarations remained because no general image component existed."
+        "page.tsx: 0 raw HTML opening tags across all 292 lines — every element is an Astryx component (Center, VStack, HStack, Section, Grid, Card, Text, Icon, TextInput, Selector, CheckboxInput, RadioList, TextArea, Divider, Banner, Token, Button, Link). No <form>, <input>, <label>, <select>, or <div> present. Component purity = 30/30.",
+        "page.tsx:130 icon rendered correctly as <Icon icon={item.icon} size=\"lg\" color=\"accent\"/>; heroicons imported at 24-27 but only passed through the Icon wrapper / icon prop. Zero raw <svg>/<path>/etc. Icon purity = 15/15.",
+        "page.tsx: no style={{}}, no stylex.create/props, no className anywhere; all styling via Astryx token props (gap, padding, paddingBlock, maxWidth, columns.minWidth, hAlign, width, variant, size, color, weight, type). Custom CSS = 15/15.",
+        "page.tsx:110 root is <Center axis=\"horizontal\"> (valid content-page root per category 'Form - Basic'; not AppShell, not raw div). Responsive grids use Grid columns={{minWidth: N}} at :126, :147, :171. Single inert page (Link href=\"#\" at :280). Layout & structure = 15/15.",
+        "template.doc.mjs: type:'page', name:'Contact Form', description present & accurate, isReady:true all present and matching the rendered template. Doc metadata = 10/10.",
+        "page.tsx: no <img>, no /template-assets/ refs, no absolute/CDN/placeholder image URLs. Image handling (no images) = 5/5.",
+        "page.tsx: 'use client' at :3 (immediately after copyright header, standard Astryx convention); default export at :79; imports only from @astryxdesign/core/* and @heroicons/react/24/outline; realistic mock data (campaign goals, $5K–$100K+/mo budgets, launch timelines) not lorem/foo; no unused imports or dead code. Code quality = 10/10."
       ],
-      "topFixes": [],
+      "topFixes": [
+        "None required — template scores full marks in every category; maintain zero-raw-HTML, token-only styling on future edits.",
+        "Optional: keep the copyright header + 'use client' ordering consistent so the client-boundary directive stays the first executable line.",
+        "Optional: if a submit endpoint is ever added, wrap fields in a <form> (an allowed necessary exception) rather than introducing raw inputs."
+      ],
       "evidence": [
         {
-          "label": "Historical merge-commit audit claim",
-          "href": "https://github.com/facebook/astryx/commit/09be607225ce7bdefdcdce31e6f238dd38a26900"
-        },
-        {
-          "label": "Pull request #1967",
-          "href": "https://github.com/facebook/astryx/pull/1967"
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
         }
       ],
-      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+      "notes": "Audited at the recorded commit via static source analysis + browser render. Frozen source verified at exactly 292 lines. No images referenced, so no /template-assets/ resolution needed."
     },
     {
       "id": "page/dashboard",
