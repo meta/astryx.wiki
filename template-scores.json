@@ -1576,6 +1576,65 @@
       "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
     },
     {
+      "id": "page/shell-nav",
+      "score": 100,
+      "grade": "A",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 15,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "component_purity page.tsx:1-321 zero raw HTML intrinsic tags; only Fragment (<>) short-syntax + Astryx components (AppShell, TopNav, SideNav, Layout, Card, Stack/VStack/HStack, Text, Button, etc.). Full 30.",
+        "icon_purity page.tsx:36,44,214,254 all icons rendered via <Icon icon={FolderIcon|DocumentTextIcon|PlayIcon}/> or passed as startIcon={MagnifyingGlassIcon} prop; zero raw <svg>/<path>/etc. Full 15.",
+        "custom_css page.tsx:1-321 zero custom CSS: no style={{}}, no className, no stylex; layout done entirely via Astryx token props (gap, padding, width, height, contentPadding). Full 15.",
+        "layout_structure page.tsx:191 root is AppShell rendering global TopNav (topNav) + SideNav (sideNav) with Layout/LayoutHeader/LayoutContent body and Skeleton-style grey Card placeholders — this is the CORRECT/REQUIRED root for the 'Shell - Top Nav + Left Sidebar' category per the rubric's Shell exception; SideNav is responsive/resizable (defaultWidth/minWidth/maxWidth); single page (inert menu items via noop). Full 15.",
+        "doc_metadata template.doc.mjs:5-13 type:'page', name:'Shell Nav', description present & accurate to the render, isReady:true — all four required PAGE fields present & accurate. Full 10.",
+        "image_handling page.tsx:1-321 no <img>, no image URLs, no /template-assets/ refs. Full 5.",
+        "code_quality page.tsx:3 'use client' is first code line (line 1 is the Meta copyright comment, per Astryx convention); page.tsx:181 default export function ShellNav; imports only from @astryxdesign/core/* + @heroicons/react/24/outline + react (self-contained); realistic mock data (VS Code-style File/Edit/View/Window/Help menu bar, src/components/AppShell.tsx file tree, ⌘ shortcuts — no lorem/foo/Item 1); no dead code (all 25 imports + TreeListItemData type used). Full 10."
+      ],
+      "topFixes": [
+        "None required — template scores a perfect 100 (A). It is an exemplary Shell template: AppShell root with global TopNav + SideNav, zero raw HTML/SVG/CSS, self-contained imports, and realistic mock data.",
+        "Optional polish: consider a brief inline comment near the AppShell root noting the intentional Shell-category chrome, to guide future template authors copying this pattern.",
+        "Optional polish: the empty onChange={() => {}} on the search TextInput (page.tsx:243) is intentional for a static shell demo; could be replaced with the shared noop for consistency."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render. AppShell is the correct/required root for this Shell category (Shell - Top Nav + Left Sidebar): the template's root MUST be AppShell rendering global TopNav + SideNav with Skeleton/placeholder body content — so layout_structure scores full 15 and AppShell is NOT a deduction here (unlike ordinary page templates which must use Layout/Center)."
+    },
+    {
       "id": "page/shell-side-nav",
       "score": 100,
       "grade": "A",
