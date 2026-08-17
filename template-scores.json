@@ -171,6 +171,69 @@
       "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
     },
     {
+      "id": "page/classic-gallery",
+      "score": 77,
+      "grade": "B",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 20,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 2,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx:150 raw <div> wraps each gallery image for absolute-fill positioning — an Astryx Box could serve this role, so counted as an unnecessary raw tag (1-2 with any unnecessary => 20).",
+        "page.tsx:151 raw <img> with /template-assets/ src — a NECESSARY exception per rubric (counted but not penalized as unnecessary).",
+        "page.tsx:15-19 'outer' style object: 4 raw CSS declarations (maxWidth, width, paddingInline, paddingBlock) — token-backed but hand-written.",
+        "page.tsx:21-25 'imageWrapper' style object: 4 declarations (position, aspectRatio, borderRadius, overflow) needed for the aspect-ratio image frame.",
+        "page.tsx:27-28 'textCenter' style object: 1 declaration (textAlign) — could be handled by VStack hAlign / Text alignment.",
+        "page.tsx:30-35 'imgFill' style object: 5 declarations (position, inset, width, height, objectFit) for the object-fit cover fill technique — no Astryx equivalent. 14 raw CSS declarations total (11-20 band => 2).",
+        "page.tsx:110 root is <Layout height=\"fill\"> with LayoutContent — correct content-page root (not AppShell), matches 'Gallery - Basic' category.",
+        "page.tsx:149 gallery grid uses <Grid columns={{minWidth: 260, repeat: 'fit'}} gap={4}> — correct responsive Grid API (minWidth is the current Astryx minChildWidth equivalent).",
+        "template.doc.mjs:5-12 doc metadata complete & accurate: type:'page', name:'Classic Gallery', description present, isReady:true.",
+        "page.tsx images: all 10 srcs are root-relative /template-assets/*.png and every one resolves to apps/docsite/public/template-assets/ (verified on disk) => full image handling score.",
+        "page.tsx:3 'use client' present; page.tsx:107 default export present; imports only from @astryxdesign/core/* and react; realistic editorial copy (no lorem/foo); no dead code or unused imports => full code quality."
+      ],
+      "topFixes": [
+        "Replace the raw <div> image wrapper at page.tsx:150 with an Astryx Box (or Grid item wrapper) to reach 0 raw non-exception tags and lift component purity to 30.",
+        "Cut custom CSS: the 14 hand-written declarations (esp. 'textCenter' textAlign and the outer max-width/padding) should move to Astryx props (Center/Section maxWidth, VStack alignment, padding tokens); the imgFill/imageWrapper object-fit technique is the only truly-necessary raw CSS.",
+        "If Astryx ships an aspect-ratio image/media primitive, adopt it for imageWrapper+imgFill to eliminate the remaining absolute-positioning CSS block entirely."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render. All 10 gallery images resolve under apps/docsite/public/template-assets/. Only 2 raw HTML tags (div wrapper + img); img is a necessary /template-assets/ exception."
+    },
+    {
       "id": "page/contact-form",
       "score": 92,
       "grade": "A",
