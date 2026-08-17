@@ -444,6 +444,69 @@
       "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
+      "id": "page/dashboard-portfolio",
+      "score": 83,
+      "grade": "B",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 15,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 8,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx:24-33 imports recharts (third-party) — fails code_quality self-contained-imports check (-2); charts should use @astryxdesign/charts or Astryx primitives.",
+        "page.tsx:369 raw <defs> SVG element (recharts gradient) — raw lowercase intrinsic tag.",
+        "page.tsx:370 raw <linearGradient> SVG element — raw lowercase intrinsic tag.",
+        "page.tsx:371 raw <stop> SVG element — raw lowercase intrinsic tag.",
+        "page.tsx:376 raw <stop> SVG element — raw lowercase intrinsic tag (4 raw SVG tags total, 3-5 band = component_purity 15).",
+        "page.tsx: no raw HTML icon <svg>/<path>; all icons wrapped in <Icon icon={...}/> (ArrowUpIcon/ArrowDownIcon) — icon_purity clean.",
+        "page.tsx: no stylex.create, no style={{}}, no className — custom_css clean (0 declarations).",
+        "page.tsx:339-343 root is Layout height=\"fill\" with LayoutContent content — correct root for a normal page (not AppShell); grids use Grid columns={{minWidth,repeat:'fit'}} responsive; single page — layout_structure full.",
+        "template.doc.mjs:5-13 type:'page', name, description, isReady:true all present and accurate — doc_metadata full.",
+        "page.tsx: no <img> and no image URLs — image_handling full (5).",
+        "page.tsx:3 'use client' first line (2); page.tsx:333 default export (2); realistic mock data e.g. Apple Inc./$294,200/AAPL (2); no dead code / all imports used (2); recharts third-party import breaks self-contained imports (0) — code_quality 8."
+      ],
+      "topFixes": [
+        "Replace the recharts dependency (AreaChart/LineChart/ResponsiveContainer + <defs>/<linearGradient>/<stop>) with @astryxdesign/charts or Astryx-native chart primitives — this simultaneously fixes the self-contained-imports code_quality miss (+2) and removes the 4 raw SVG tags, pushing component_purity toward 30 (+15 headroom).",
+        "If a gradient fill is still needed, express it through Astryx chart theming/tokens rather than raw <defs>/<linearGradient>/<stop> SVG elements.",
+        "Keep the current Layout/Grid/Icon/mock-data structure — those categories are already clean; no further action needed there."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
+    },
+    {
       "id": "page/detail-page",
       "score": 97,
       "grade": "A",
