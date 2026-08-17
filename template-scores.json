@@ -2066,6 +2066,68 @@
         }
       ],
       "notes": "Audited at the recorded commit via static source analysis + browser render. Source integrity verified: page.tsx is 467 lines and uses a heatmap (Chart + ChartHeatmapGL with colorRange). Clean template: 0 raw HTML, 0 icon violations, 0 custom CSS, correct Layout root, complete doc metadata, self-contained data-URI avatars."
+    },
+    {
+      "id": "page/table-page-shoe-store-heatmap",
+      "score": 92,
+      "grade": "A",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 10,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 12,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx:35 — icon purity: raw inline <svg> (with <rect>, <g>, 3x <path>) is hand-authored as a template-literal string in shoeSvg() and injected as a data:image/svg+xml URI into Thumbnail.src, instead of using <Icon icon={X}/> or an asset; counts as a raw-SVG icon violation (-5).",
+        "page.tsx:817 — custom CSS: inline style={{width: 36, height: 36, flexShrink: 0}} on Thumbnail = 3 raw CSS properties (justified thumbnail sizing) (-3).",
+        "page.tsx:35,55,61,67,73,79,85 — hardcoded hex colors (#FDE68A/#DC2626/#DBEAFE/... in shoeSvg bg+accent) instead of design tokens; noted under custom CSS, cosmetic only.",
+        "page.tsx:846-847 — Chart series use hardcoded hex color '#3b82f6' (area gradient + line) instead of a chart palette / design token; token-usage nit, no additional deduction beyond custom CSS band.",
+        "Component purity: 0 raw lowercase HTML JSX tags — all UI via Layout/VStack/HStack/StackItem/Text/Heading/Button/IconButton/Badge/Link/Thumbnail/Table/Chart (30/30).",
+        "Layout: root is <Layout height=\"fill\"> with LayoutHeader + LayoutContent — correct content-page root (not AppShell); single page; Table owns responsive layout (15/15).",
+        "Doc metadata: template.doc.mjs has type:'page', name, description, isReady:true — all present and accurate to the rendered area-chart + table (10/10).",
+        "Image handling: no /template-assets/ refs and no external/CDN/absolute URLs — product thumbnails are self-contained inline data:image/svg+xml URIs that resolve at render (5/5).",
+        "Code quality: 'use client' first line, default export, self-contained imports (@astryxdesign/core/*, @astryxdesign/charts, @heroicons/react/*), realistic mock data (Sarah Chen, real emails, $130), no dead code/unused imports — 10/10. @astryxdesign/charts is first-party (packages/charts), not third-party.",
+        "Naming note: slug/description reference 'heatmap' but the page renders a revenue area+line Chart and an orders Table — no heatmap component; doc description accurately describes what renders (area chart), so no deduction."
+      ],
+      "topFixes": [
+        "Replace the hand-authored raw <svg> string in shoeSvg() (page.tsx:35) with a proper <Icon icon={...}/> or a committed /template-assets/ image so no raw SVG markup drives icon rendering (recovers icon_purity).",
+        "Drop the inline style={{width, height, flexShrink}} on Thumbnail (page.tsx:817) in favor of Thumbnail size props / tokens to reach 0 custom CSS.",
+        "Swap hardcoded hex colors (chart series '#3b82f6' at page.tsx:846-847 and shoeSvg palette) for design tokens / the charts color palette."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render. Source integrity verified: page.tsx is exactly 931 lines."
     }
   ]
 }
