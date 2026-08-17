@@ -679,6 +679,65 @@
       "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
+      "id": "page/documentation-technical",
+      "score": 90,
+      "grade": "A",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 5,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx: no raw HTML intrinsic tags anywhere; all UI via Astryx primitives (Layout/LayoutContent/LayoutPanel, VStack/HStack/StackItem, Text/Heading, Card, Button, DropdownMenu, List/ListItem, CodeBlock, Selector, Divider, Icon, Outline) - component_purity full 30.",
+        "page.tsx:110/119/127 (SparklesIcon/ClipboardDocumentIcon/ChevronDownIcon) all wrapped in <Icon icon={...}/>; zero raw <svg>/<path> - icon_purity full 15.",
+        "page.tsx:41-46 outlinePanel style object contains 4 raw CSS declarations (position:'sticky', top:24, alignSelf:'start', paddingBlockStart:120) applied via style={outlinePanel} at page.tsx:73 - 4 declarations lands in the 4-10 bucket = 5. Justified (sticky outline nav) but still counts as custom CSS.",
+        "page.tsx:62 root is <Layout> (contentWidth=960, height=auto) - correct root for a content docs page (not AppShell); in-page section nav placed in the LayoutPanel end slot (page.tsx:69-77) exactly as the docs rubric requires; responsive fallback swaps Outline for Selector on mobile via useMediaQuery (page.tsx:52,86-94); single page with inert links - layout_structure full 15.",
+        "template.doc.mjs:5-11 all required PAGE fields present and accurate: type:'page', name:'Documentation Technical', description (accurate), isReady:true - doc_metadata full 10.",
+        "page.tsx: no <img>/image URLs/CDN links of any kind - image_handling full 5.",
+        "page.tsx:3 'use client' first statement; page.tsx:48 default export; imports only @astryxdesign/core/* + @heroicons/react/24/outline (page.tsx:5-23); realistic mock content (real npm install cmd, real ThemeProvider snippet, dated 'Last updated March 30, 2026', concrete AI prompt) - not lorem/foo; all 18 imports used, no dead code - code_quality full 10."
+      ],
+      "topFixes": [
+        "Replace the 4-property outlinePanel inline style object (page.tsx:41-46, applied at :73) with Astryx layout/token props (or a sticky-capable primitive prop) to eliminate the last custom-CSS declarations and recover custom_css to full 15.",
+        "If a sticky in-page nav primitive lands, drop the manual paddingBlockStart:120 offset in favor of a token-based spacing prop so the panel offset is theme-driven rather than a hardcoded px value.",
+        "Otherwise no material issues - template is already grade A; keep the LayoutPanel end-slot nav pattern and the mobile Selector fallback as the reference implementation for docs pages."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
+    },
+    {
       "id": "page/editor",
       "score": 87,
       "grade": "B",
