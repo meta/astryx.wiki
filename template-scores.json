@@ -1470,46 +1470,61 @@
     },
     {
       "id": "page/login-split",
-      "score": 75,
-      "grade": "B",
-      "recordedGrade": "C",
-      "status": "historical",
-      "lastAudited": "2026-06-12",
-      "commit": "c2d0935e20146694b76a549725ea66a756915c71",
-      "pr": 2597,
-      "rubricVersion": "Historical template rubric · unversioned",
+      "score": 65,
+      "grade": "C",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
       "categories": {
+        "component_purity": {
+          "score": 8,
+          "status": "published"
+        },
         "icon_purity": {
           "score": 15,
-          "status": "published",
-          "note": "Last explicitly published category value."
+          "status": "published"
         },
         "custom_css": {
-          "score": 5,
-          "status": "intermediate",
-          "note": "Published before later implementation changes."
+          "score": 2,
+          "status": "published"
         },
         "layout_structure": {
-          "score": 8,
-          "status": "intermediate",
-          "note": "Published before later responsive-layout work."
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
         }
       },
       "findings": [
-        "The merge message contains intermediate totals near 83 and 90; the squash subject explicitly records the final 75."
+        "page.tsx:101 raw <style> tag injects a hand-written container-query CSS block (LOGIN_SPLIT_CSS) — a raw HTML element and custom CSS mechanism Astryx layout primitives should cover",
+        "page.tsx:103 raw <div style={cardWrap}> wrapper (width/maxWidth/marginInline) — unnecessary; a Center/VStack with a maxWidth token would avoid the raw div and inline styles",
+        "page.tsx:241 raw <div className=\"login-split-image\"> wrapper used only to drive order/width via the injected container query — avoidable with StackItem/Grid ordering",
+        "page.tsx:200,213,247 three raw <img> tags — the /template-assets/ src is a necessary exception but counted per rubric (logos in Button icon slots + cover image)",
+        "page.tsx:37-50 stylex-free inline style objects: pageStyle(minHeight,backgroundColor), cardWrap(width,maxWidth,marginInline), coverImage(width,height,objectFit) = 8 declarations",
+        "page.tsx:59-77 raw LOGIN_SPLIT_CSS string = 8 CSS declarations (container-type,container-name,padding x2,width,order x2) plus className usages at :109 and :241 — total 18 custom-CSS declarations (11-20 band => 2 pts)"
       ],
-      "topFixes": [],
+      "topFixes": [
+        "Replace the injected <style>/container-query block and the two wrapper <div>s with Astryx layout primitives (Grid ordering / StackItem / Center maxWidth) to cut raw HTML from 6 to just the 3 necessary <img> tags and slash the custom-CSS declaration count",
+        "Move the inline style objects (pageStyle, cardWrap, coverImage) onto Astryx token props (Center padding/background, Card maxWidth, image sizing) to raise Custom CSS from 2 toward 12+",
+        "Keep the container-query responsive behavior but express reorder/inset via Grid + design tokens instead of a hand-authored CSS string so the template stays compiler-free without raw declarations"
+      ],
       "evidence": [
         {
-          "label": "Historical merge-commit audit claim",
-          "href": "https://github.com/facebook/astryx/commit/c2d0935e20146694b76a549725ea66a756915c71"
-        },
-        {
-          "label": "Pull request #2597",
-          "href": "https://github.com/facebook/astryx/pull/2597"
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
         }
       ],
-      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred. The historical record called this C; the table derives B from the current thresholds."
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
       "id": "page/login-sso",
