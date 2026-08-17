@@ -906,6 +906,65 @@
       "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
     },
     {
+      "id": "page/incident-console",
+      "score": 90,
+      "grade": "A",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 5,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx:56-83 styles record defines 10 individual CSS declarations across 5 style objects (contentFill: height,minHeight; searchRow: padding; groupHeader: padding,backgroundColor; rows: overflowY,minHeight; inspector: padding,height,overflowY) — 4-10 band = 5/15. All are token-valued (var(--spacing-*)/var(--color-background-muted)) and justified as fill/scroll container glue, but the count lands in the 4-10 tier.",
+        "page.tsx: 0 raw HTML intrinsic tags — full component purity (30/30).",
+        "page.tsx:330,520,570 all icon usage wrapped as <Icon icon={BellAlertIcon|PlusIcon}/>; 0 raw <svg>/<path> — icon purity 15/15.",
+        "page.tsx:503 root is <Layout height=\"fill\"> with LayoutHeader/LayoutContent/LayoutPanel — correct content-page root (NOT AppShell); responsive via useMediaQuery('(max-width: 1024px)') hiding the inspector; single page — layout 15/15.",
+        "template.doc.mjs: type:'page', name, description, isReady:false all present and accurate — doc metadata 10/10.",
+        "page.tsx: no image refs / no <img> — image handling 5/5.",
+        "page.tsx:3 'use client' present (after standard copyright comment on line 1); page.tsx:462 default export; imports only from @astryxdesign/core/* and @heroicons/react/*; realistic mock data (Priya Raman, INC-2417, checkout-api, sev1); no dead code — code quality 10/10."
+      ],
+      "topFixes": [
+        "Reduce custom CSS: fold the fill/scroll glue (height:100%/minHeight:0/overflowY:auto in contentFill, rows, inspector) into Astryx container props (e.g. StackItem size=\"fill\", height=\"fill\", scrollable container props) so the styles record drops from 10 declarations toward 0-3 and recovers up to 10 pts in custom_css.",
+        "Replace token-valued padding/backgroundColor in searchRow/groupHeader with Astryx padding/color props on HStack/VStack instead of raw style objects.",
+        "Once CSS glue is removed, drop the CSSProperties styles record and the type import entirely to keep the file fully props-driven."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
+    },
+    {
       "id": "page/kanban-board",
       "score": 78,
       "grade": "B",
