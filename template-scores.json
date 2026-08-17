@@ -885,6 +885,66 @@
       "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
     },
     {
+      "id": "page/table",
+      "score": 98,
+      "grade": "A",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 15,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 8,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx: 0 raw HTML opening tags — every element is an Astryx component (Layout/LayoutHeader/LayoutContent, HStack, Text, Button, Table, Badge); full component_purity.",
+        "page.tsx: no icons rendered and no raw <svg>/<path>/etc. — icon_purity clean.",
+        "page.tsx: no stylex.create, no style={{}}, no className, no stylex.props(); only Astryx token props (type, weight, variant, size, color, vAlign, hAlign) — custom_css clean.",
+        "page.tsx:67 root is <Layout> with header/content slots (LayoutHeader + LayoutContent) — correct root for a content page (not a Shell category), single page, uses the data-driven <Table data={} columns={} idKey> API rather than raw <table>/<tr>/<td>; layout_structure full.",
+        "template.doc.mjs:5-9 all required PAGE fields present and accurate: type:'page', name:'Simple Table' (string), description:'Data table with actions' (string), isReady:false (boolean). Scored on presence/accuracy per task note; isReady:false and isHiddenFromOverview:true are the template's declared values.",
+        "page.tsx: no image references at all — image_handling full.",
+        "page.tsx:3 'use client' is the first statement (after the copyright comment) [+2]; page.tsx:63 default export function TablePage [+2]; imports only from @astryxdesign/core and react [+2]; no dead code / unused imports [+2].",
+        "page.tsx:22-24 mock data uses placeholder names 'Item One'/'Item Two'/'Item Three' — exactly the generic 'Item 1'-style placeholder the rubric penalizes; not realistic mock data (no Sarah Chen / $12,450-style entries) [-2 code_quality]."
+      ],
+      "topFixes": [
+        "Replace the placeholder SAMPLE_DATA ('Item One/Two/Three') with realistic domain rows (e.g. real-looking names, dates, and statuses) to recover the final code_quality point.",
+        "Optional: add a datetime/relative-time treatment for the Updated column so mock data reads like production content.",
+        "Optional: flip isReady to true once the template is finalized so it surfaces in the overview (does not affect this rubric score, which grades field presence/accuracy)."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render. Template is a content page (category 'Table - Basic'); root correctly uses Layout, not AppShell. Uses the Astryx data-driven Table API (no raw table markup). doc has isReady:false and isHiddenFromOverview:true; per task instructions doc_metadata is scored on presence/accuracy of required fields, not their values."
+    },
+    {
       "id": "page/table-grouped",
       "score": 85,
       "grade": "B",
