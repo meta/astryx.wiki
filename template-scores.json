@@ -145,6 +145,66 @@
       "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred. The historical record called this A+; the table derives A from the current thresholds."
     },
     {
+      "id": "page/ai-chat",
+      "score": 73,
+      "grade": "C",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 25,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 0,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 8,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx:296 raw <style> tag injects a hand-rolled CSS string (AI_CHAT_CSS); 1 raw HTML tag, treated as necessary since Astryx has no style-injection primitive for the container query (component_purity -5).",
+        "page.tsx:58-62,63-68,69-72,73-76,77-80,86-89 six CSSProperties objects (root/chatColumn/chatLayout/artifactScroll/articleBody/artifactPanelWidthVar) = 15 inline-style declarations (height,width,containerType,containerName,flex,minWidth,height,flex,minHeight,flex,overflowY,maxWidth,marginInline,--artifact-panel-width...).",
+        "page.tsx:90-111 raw AI_CHAT_CSS <style> block adds ~10 more CSS declarations across .ai-chat-resize-handle/.ai-chat-artifact-panel and the @container query (display,overflow,flex-direction,width,flex-shrink x2, display:none, width:100%, flex-shrink:1).",
+        "page.tsx:694,701 two className usages (ai-chat-resize-handle, ai-chat-artifact-panel) add 2 more; total custom-CSS declarations ~27 -> 21+ bucket = 0 (custom_css).",
+        "page.tsx:295 layout root is <VStack> (wrapping <style> + <Layout>), not a top-level <Layout> or <Center> as required for a content page; Layout is used correctly one level down and content is single-page + responsive via container query, so 'valid Astryx root but issues' = 8 (layout_structure -7).",
+        "page.tsx:3 'use client' is the first statement (after the copyright comment); default export present (line 254); imports are self-contained (@astryxdesign/core/*, @heroicons/react/*, react); mock data realistic (JWT refresh, auth-service.ts/middleware.ts, cli:remote-server); no dead code -> code_quality full 10.",
+        "template.doc.mjs:5-11 type:'page', name, description, isReady:true all present and accurate -> doc_metadata full 10.",
+        "No <img>/image URLs in page.tsx (line 310 'placeholder' is a ChatComposer prop, not an image) -> image_handling full 5."
+      ],
+      "topFixes": [
+        "Eliminate the raw <style> block and the six CSSProperties objects: express the resizable split-pane sizing and mobile collapse through Astryx layout props / Grid instead of hand-rolled CSS + container queries (recovers up to 15 custom_css pts and removes the raw <style> tag).",
+        "Make <Layout> the top-level root (move the <style>/container wrapper concern into Layout or a token-based approach) so the page satisfies the content-page root rule and recovers the 7 layout_structure pts.",
+        "Once CSS is component-driven, drop the two className hooks and the --artifact-panel-width custom property, keeping the file free of custom declarations."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
+    },
+    {
       "id": "page/centered-hero",
       "score": 95,
       "grade": "A",
