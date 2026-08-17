@@ -1348,34 +1348,64 @@
     },
     {
       "id": "page/login",
-      "score": 97,
+      "score": 90,
       "grade": "A",
-      "status": "historical",
-      "lastAudited": "2026-06-09",
-      "commit": "dd2ec3ee1390a8cc6ce9d81103d47716519675bf",
-      "pr": 2585,
-      "rubricVersion": "Historical template rubric · unversioned",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
       "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
         "custom_css": {
-          "score": 12,
+          "score": 5,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
           "status": "published"
         }
       },
       "findings": [
-        "A final body-background declaration changed the recorded total from 100 to 97, overriding the squash subject."
+        "page.tsx:17-18 pageStyle declares 2 raw CSS properties (minHeight, backgroundColor) via style={} — justified (standalone auth page paints its own body background; no host shell)",
+        "page.tsx:23-24 contentStyle declares 2 raw CSS properties (width, maxWidth) via style={} — justified (VStack/Stack has no maxWidth prop to cap the column at 400px)",
+        "Custom CSS total = 4 individual declarations across 2 style objects, landing in the 4-10 bucket (5 pts) despite both being justified",
+        "page.tsx:44 root is Center (axis=both) — correct root for a standalone auth page in category 'Login - Basic' (not a 'Shell -' template, so AppShell is correctly NOT used)",
+        "page.tsx:49 CubeIcon correctly wrapped in <Icon icon={CubeIcon} size=lg/> — no raw SVG",
+        "0 raw HTML lowercase tags; all elements are @astryxdesign/core components (Center, VStack, Icon, Text, Card, Heading, Banner, TextInput, Button)",
+        "No image references / <img> in source",
+        "template.doc.mjs: type:'page', name, description, isReady:true all present and accurate",
+        "Code quality: 'use client' directive (line 3, after license comment), default export, self-contained imports (@astryxdesign/core/*, @heroicons/react/*), realistic copy ('Product Inc.', 'you@example.com'), no dead code — all 12 imports used"
       ],
-      "topFixes": [],
+      "topFixes": [
+        "Add a maxWidth prop to VStack/Stack (or a maxWidth token prop) so contentStyle's width/maxWidth declarations can be dropped — removing 2 of the 4 raw CSS properties",
+        "Provide a first-class page-background mechanism (e.g. a bodyBackground prop on Center or a page-background token) so pageStyle's minHeight/backgroundColor no longer need raw style — would zero out custom CSS and recover the full 15 pts",
+        "Once both style objects are eliminated, the CSSProperties import and both module-level style constants can be removed, tightening the file toward 0 custom CSS"
+      ],
       "evidence": [
         {
-          "label": "Historical merge-commit audit claim",
-          "href": "https://github.com/facebook/astryx/commit/dd2ec3ee1390a8cc6ce9d81103d47716519675bf"
-        },
-        {
-          "label": "Pull request #2585",
-          "href": "https://github.com/facebook/astryx/pull/2585"
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
         }
       ],
-      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
       "id": "page/login-card",
