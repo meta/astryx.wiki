@@ -1528,34 +1528,62 @@
     },
     {
       "id": "page/login-sso",
-      "score": 97,
+      "score": 90,
       "grade": "A",
-      "status": "historical",
-      "lastAudited": "2026-06-10",
-      "commit": "b1bc4edd273ec01c016d9add5878f3d82e54c39a",
-      "pr": 2595,
-      "rubricVersion": "Historical template rubric · unversioned",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
       "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
         "custom_css": {
-          "score": 12,
+          "score": 5,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
           "status": "published"
         }
       },
       "findings": [
-        "Custom CSS fell from seven to three declarations; the remaining full-bleed background image had no component-prop equivalent."
+        "page.tsx:0 Component Purity 30/30 — zero raw HTML intrinsic tags; entire tree built from Astryx primitives (Center, Card, VStack, HStack, Text, TextInput, Button, Section, Link, Divider, Avatar).",
+        "page.tsx:175 Icon Purity 15/15 — the sole icon (ShieldCheckIcon) is wrapped in <Icon icon={ShieldCheckIcon}/>; SSO providers use <Avatar> letter abbreviations instead of raw brand <svg> marks, so no icon_purity violations.",
+        "page.tsx:100 Custom CSS 5/15 — style={pageStyle} applies an inline style object (lines 25-29) with 4 raw CSS declarations (minHeight, backgroundImage, backgroundSize, backgroundPosition) for the full-bleed background image; 4 props lands in the 4-10 bucket.",
+        "page.tsx:100 Layout & Structure 15/15 — root is <Center axis=\"both\"> which is the correct root for a standalone auth page (not AppShell, not raw div); single centered page.",
+        "template.doc.mjs:5 Doc Metadata 10/10 — type:'page', name, description, isReady all present and accurate.",
+        "page.tsx:23 Image Handling 5/5 — BG_URL='/template-assets/building.png' resolves to apps/docsite/public/template-assets/building.png.",
+        "page.tsx:3 Code Quality 10/10 — 'use client' first statement, default export (LoginSSO), self-contained imports (@astryxdesign/core/*, @heroicons/react/*, react), realistic mock data (Google Workspace, Microsoft Entra ID, Okta, Meta SSO, Apple Business), no dead/unused code."
       ],
-      "topFixes": [],
+      "topFixes": [
+        "Reduce/eliminate the 4 inline CSS declarations in pageStyle (page.tsx:25-29): the full-bleed background image is the only reason to drop below a perfect Custom CSS score — consider whether a host/shell background slot or a background-capable Astryx primitive can carry this instead of a raw inline style object.",
+        "If any background styling must remain, scope it as tightly as possible (e.g. a single minimal declaration) to move from the 4-10 bucket toward the 1-3 justified bucket.",
+        "No further high-impact fixes — the template is otherwise clean across all six remaining categories."
+      ],
       "evidence": [
         {
-          "label": "Historical merge-commit audit claim",
-          "href": "https://github.com/facebook/astryx/commit/b1bc4edd273ec01c016d9add5878f3d82e54c39a"
-        },
-        {
-          "label": "Pull request #2595",
-          "href": "https://github.com/facebook/astryx/pull/2595"
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
         }
       ],
-      "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
     },
     {
       "id": "page/messaging-shell",
