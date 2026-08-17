@@ -560,6 +560,65 @@
       "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
     },
     {
+      "id": "page/documentation-design",
+      "score": 90,
+      "grade": "A",
+      "status": "current",
+      "lastAudited": "2026-08-17",
+      "commit": "87046008b612344f3e0d3299d4199f1f87029efb",
+      "rubricVersion": "1",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published"
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published"
+        },
+        "custom_css": {
+          "score": 5,
+          "status": "published"
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published"
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published"
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published"
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published"
+        }
+      },
+      "findings": [
+        "page.tsx: 0 raw HTML opening tags across ~760 lines — full Astryx component purity (Heading/Text/Table/Card/VStack/HStack/Layout etc.). component_purity 30/30.",
+        "page.tsx: 0 raw SVG icons; all icons wrapped as <Icon icon={PlusIcon}/>, <Icon icon={ArrowTopRightOnSquareIcon}/>, <Icon icon={ArrowsPointingOutIcon}/>. icon_purity 15/15.",
+        "page.tsx:34 tabListFlush = {marginInlineStart:'-12px'} (1 declaration) + page.tsx:35-39 outlinePanel = {position, top, alignSelf, paddingBlockStart} (4 declarations) = 5 custom CSS declarations total via inline style objects. Falls in 4-10 band -> custom_css 5/15. Declarations are justified (sticky outline-panel positioning + TabList flush alignment have no Astryx token prop equivalent) but the 4-10 count band caps the score at 5.",
+        "page.tsx:568 root is <Layout> (correct for a content/docs page, not AppShell); in-page section nav (Outline) lives in a LayoutPanel end slot (page.tsx:579-590); responsive via useMediaQuery('(max-width:768px)') swapping the outline panel for a Selector; single page. layout_structure 15/15.",
+        "template.doc.mjs: type:'page', name:'Documentation Design', description present & accurate, isReady:true — all required PAGE fields present and accurate. doc_metadata 10/10.",
+        "page.tsx: no <img> and no image URLs anywhere. image_handling 5/5 (no-images clause).",
+        "page.tsx:3 'use client' first executable line; page.tsx:757 default export DesignDocumentationPage; imports only from @astryxdesign/core/* and @heroicons/react/24/outline; mock data is realistic (real component names + doc copy, Avatar name='Alice'); no unused imports or dead code. code_quality 10/10 (2+2+2+2+2)."
+      ],
+      "topFixes": [
+        "Reduce custom CSS: the 4 declarations in outlinePanel (position/top/alignSelf/paddingBlockStart, page.tsx:35-39) push the count into the 4-10 band (5 pts). If Astryx exposes a sticky/offset prop on LayoutPanel, move sticky positioning there to drop to <=3 declarations and recover custom_css to 12+.",
+        "Fold tabListFlush marginInlineStart (page.tsx:34) into a TabList alignment/negative-inset prop if available, eliminating the last inline style declaration.",
+        "No other deductions — component/icon purity, layout root, doc metadata, image handling, and code quality are all perfect."
+      ],
+      "evidence": [
+        {
+          "label": "Light/dark desktop + mobile screenshots (embed render at pinned HEAD)"
+        }
+      ],
+      "notes": "Audited at the recorded commit via static source analysis + browser render."
+    },
+    {
       "id": "page/editor",
       "score": 87,
       "grade": "B",
