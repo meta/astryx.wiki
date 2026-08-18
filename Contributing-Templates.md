@@ -61,6 +61,64 @@ Discovery is recursive — the CLI and sandbox scan `templates/pages/` and `temp
 | A form card, data table with filters, hero section | **Block** | Focused patterns that compose into pages |
 | A realistic usage example for a component | **Block** | Put it in `blocks/components/<Component>/` |
 
+## Naming a Template
+
+The folder name (page) or file name (block) is the template's slug — the ID a
+contributor copies (`astryx template <slug>`) and one of the signals `astryx
+build "<idea>"` ranks when it picks a template for a prompt. Name for the
+**pattern**, and let metadata carry the domain vocabulary.
+
+**Name for the component/pattern archetype, not the data or the task.** The best
+slug describes the reusable UI pattern in the system's own vocabulary:
+`data-table`, `dashboard`, `detail-panel`, `kanban-board`, `file-explorer`.
+
+| Style | Example | Verdict |
+|---|---|---|
+| **Component / pattern** | `data-table`, `dashboard`, `detail-panel` | ✅ **Use this.** Generalizes across domains, reinforces the category, most discoverable. |
+| Hybrid `{adjective}-{pattern}` | `filterable-table`, `split-detail` | ✅ Good fallback when the bare pattern name is ambiguous. |
+| Data-shape / domain noun | `customer-list`, `order-detail` | ⚠️ Avoid. Over-fits one noun — a `customer-list` under-serves the identical "product list" or "invoice list" request. |
+| Purpose / verb phrase | `search-and-filter`, `monitor-kpis` | ❌ Avoid as a slug. Verbs rank worst in `build`; they don't match the pattern vocabulary a search expands to. |
+
+**Put the domain nouns and synonyms in `category` and `description`, not the
+slug.** This is the "name for humans, index for machines" split. `build`'s search
+folds the `category` string (word-split) and every rendered component name into a
+page's keywords, so metadata is where domain vocabulary earns its retrieval — for
+free, and expandable without renaming anything:
+
+```js
+// A records table. Slug = the pattern; category/description = the vocabulary.
+export const doc = {
+  type: 'page',
+  name: 'Customer Directory',                    // display name — human-facing
+  description:
+    'Browsable, searchable, filterable table of customer, user, or order ' +
+    'records with an action toolbar.',           // nouns + synonyms live here
+  category: 'Table - Records',                   // category words become keywords
+  isReady: true,
+};
+```
+
+**Mechanical rules for slugs:**
+
+- **kebab-case**, lowercase, matching the folder/file name. Blocks follow
+  `{Component}{Variant}` in PascalCase (see [Block templates](#block-templates)).
+- **No `-page`, `-app`, `-view`, or `-screen` suffix.** `build`'s search treats
+  those as stopwords, so `table-page` ranks exactly like `table` — the suffix is
+  dead weight. Drop it: name it `table`, or better, `data-table`.
+- **Give every page a specific, non-empty `category`.** It is the strongest
+  keyword signal a page has, and an empty category forfeits it. Prefer a
+  `{Domain} - {Pattern}` shape (`Dashboard - Analytics`, `Table - Records`).
+- **Keep `description` tight but vocabulary-rich** — one sentence that names the
+  pattern *and* the domain nouns a builder would search for.
+
+> **Why this is the convention.** It was chosen by an [[API Arbitration]] that
+> measured all four naming styles against `build`'s real scoring: a name-only
+> control, a noun-generalization probe, and rank in the live roster. Component
+> and hybrid names won on retrieval and generalized cleanly across domain nouns;
+> data-shape names spiked on their own noun and under-served siblings; verb/
+> purpose names ranked worst. The domain vocabulary belongs in metadata, which
+> `build` weights more heavily than the slug anyway.
+
 ## template.doc.mjs
 
 ### Page template doc
@@ -655,6 +713,13 @@ Templates should style through Astryx component props (`gap`, `padding`, `varian
 #### 5. Doc Metadata (10 pts)
 
 Read the `.doc.mjs` file and check for required fields.
+
+> **Naming is a soft signal here, not a scored line.** Slugs, `category`, and
+> `description` should follow [Naming a Template](#naming-a-template) — pattern-
+> based slug, specific non-empty `category`, vocabulary-rich `description`. A
+> convention miss (e.g. a `-page` suffix, an empty `category`, or a data-shape
+> slug) is worth a finding and a fix suggestion, but does **not** by itself cost
+> Doc Metadata points; the points below grade field *presence and accuracy*.
 
 ##### Page templates — required fields:
 - `type: 'page'`
