@@ -1443,6 +1443,145 @@
       "notes": "First ledger entry for richtext/RichTextEditor. Full grading pass (mode O) under rubric v1.4, every section measured including §5b from rendered pixels (28 shots: neutral light/dark, y2k, RTL, 320px). Score 62.3 = D; 8 open BLOCKs also cap the overall at C. SENSITIVITY: fix the 8 open BLOCKs and change nothing else → §1 ~4, §2 ~4, §3 ~4, §9 ~4 → projected ~78 (C). ROOT CAUSE worth acting on before any of the individual fixes: eslint.config.js scopes the entire astryxConfig (i18n, hardcoded styles, require-base-props, no-classname-clobber, boolean-prop-naming, physical properties) to packages/core/src/** only, and both theming guards are core-only — so lint:strict is green on a package carrying hardcoded strings, inline SVG glyphs, a props type that skips BaseProps and a className clobber. Extending the config to packages/{lab,richtext}/src/** auto-detects 6 of the 8 BLOCKs (same root cause recorded against lab/TransferList). The engineering underneath is good: the WCAG 2.1.2 Tab-escape plugin, Lexical-only Effects with clean teardown, 86 contract tests, clean 320px reflow. X6/X7 N/A (docsite skips private packages). Full findings, evidence and screenshots in issue #5160."
     },
     {
+      "component": "Schedule",
+      "package": "lab",
+      "status": "audited",
+      "score": 69.7,
+      "grade": "D",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "Strong APG foundation: TimeGrid ships a visually-hidden role=grid/row/columnheader/rowheader/gridcell accessibility layer paired with an aria-hidden visual layer; MonthlyView wires grid/row/columnheader/gridcell with aria-current=date and aria-colindex on the visible structure; the frame is a labelled region (section aria-label=titleLabel); event cells carry a full accessible label (title, category, time); pagination/view-selector compose Button/IconButton/ButtonGroup/DropdownMenu core primitives; Spinner is aria-labelled; A6a live regions N/A (no announcements); A11 busy-never-disables holds (loading only swaps events to [] + shows spinner, pagination stays enabled, no focus drop); focus ring visible in light AND dark (verified). Capped at 3 by 1 BLOCK: scrollable-region-focusable (axe serious) — the month grid (overflowX:auto + monthGridSurface minWidth 784px) and the time-grid allDayRow/body become keyboard-inaccessible scroll containers with no tabindex and no focusable child, so a keyboard-only user cannot scroll to clipped days/hours (WCAG 2.1.1). Verified live via @axe-core at 820px. FIX: the read-only role=grid implements no arrow-key/roving-tabindex navigation (defensible for aria-readonly data grids, noted). Advisory (→IconButton, #4476): pagination targets measure 28x28 with no coarse-pointer 44px expansion. Contrast failures are owned by §5b/D7; untranslated AT strings by §9/A16."
+        },
+        "theming": {
+          "score": 3,
+          "weight": 14,
+          "state": "scored",
+          "note": "Token integrity is otherwise strong: zero raw hex/rgb/hsl (all colors via colorVars or color-mix on vars), no boxShadow, spacing/radius/border all tokenized, semantic typeScaleVars (no raw textSizeVars), logical properties throughout, one themeProps('schedule') target, 'use client' correct on every client file (check-use-client green), renders correctly in light/dark + y2k + stone custom themes (structure survives, only color flips — T31 ok). Capped at 3 by 1 BLOCK: T4 — the rendered astryx-schedule class is entirely undocumented (Schedule.doc.mjs has NO theming block), so a theme author cannot discover the themeable surface; themingTargets.test.ts only scans core, so lab is unguarded. FIX T7: themeProps('schedule') rides the OUTER root div (measured 1200x864 layout wrapper) while the border/background/radius paint on the inner .frame <section> — the target sits on a non-painting node; a theme rule on astryx-schedule cannot reach the painted surface. FIX: the 10 event category color maps (eventSurface*/eventDot*/eventPast*) are a hand-authored 30-entry Record keyed by ScheduleEventColor — a themeable-variant axis that should derive from a *VariantMap (T19/C15), not a switch."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "Model API shape: ScheduleProps extends BaseProps<HTMLDivElement>, ...rest captured and spread on the primary rendered element which also carries themeProps + mergeProps(className/style/xstyle) (P2/P3 ok), fully-controlled date paired with onChangeDate, boolean-free surface, no left/right directional props, generic view-object + plugin composition is clean, types derived. FIX (BLOCK at promotion): P15 — ref is neither declared on ScheduleProps nor forwarded to the root, and Schedule has no displayName (sibling Stepper declares ref?: React.Ref + forwards it + sets displayName); require-ref-prop is core-scoped so lab escaped it. NIT: onChangeDate reads slightly off the onXChange convention for a single controlled 'date' value (defensible). No open BLOCK in O-mode."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "Every state the API promises works and was captured: rest (4 views), loading (spinner beside title, dimensions stable via reserved visibility:hidden slot, interaction not blocked — B6 ok), empty (paged to an event-free month/list — renders full grid, no blank hole, no collapse — B9 ok), overflow (long event titles ellipsize), selected/current (accent today-pill + aria-current), past (dimmed). View-selector dropdown escapes its container (B14 ok); fixed-height weekly composition scrolls correctly (B13). Adversarial: rapid pagination, single-day list, multi-day all-day spans, overnight events all render. FIX: a rejected async loader throws to the consumer's nearest error boundary (correct React contract) but this is undocumented — a consumer with no boundary gets a blank crash; the doc should state Schedule must be wrapped in an ErrorBoundary. No test exercises the reject path."
+        },
+        "design_objective": {
+          "score": 4,
+          "weight": 6,
+          "state": "scored",
+          "note": "On-scale from source: spacing all spacingVars (6 distinct steps 0.5-4, well varied — D3 ok), radius all role tokens (--radius-inner/-container/-full, D4 ok), type via semantic typeScaleVars with a 12px body floor exactly (D6 ok), no pure black/white, alpha overlays via color-mix, no gradient/glow/side-stripe AI tells (D16 clean). FIXes: magic-number event-stacking math (marginBlockStart `${30 + level*29}px`, `${2 + level*27}px`, insetInlineStart `${level*8}%`, minWidth `columnCount*140`) — layout constants with no token provenance (C20/D5); a raw 2px borderTop on the current-time line and a raw zIndex:20 for it (small, local, bounded); gridAutoRows 128px / timeGrid height 640px are component layout decisions (T2b-ish, acceptable)."
+        },
+        "design_rendered": {
+          "score": 3,
+          "weight": 4,
+          "state": "scored",
+          "note": "SCREENSHOTS CAPTURED for every applicable state — 32 images via real Chromium (Playwright) against local Storybook with @astryxdesign/core+lab+build rebuilt: monthly/weekly/day/list at rest in light AND dark; y2k (light+dark) and stone custom themes; RTL for monthly/weekly/list; async loading spinner + loaded; pagination hover + focus-visible (light+dark, ring visible both); view-selector open; empty month/list; 320px narrow (all views); coarse-pointer; fixed-height. State-visual conformance: today=accent fill + aria-current (matches selection style), past=dimming, hover/focus=core-primitive overlay/outline mechanisms — all matched to approved representations. Craft is high (squint test passes, clear hierarchy, concentric radii). Capped at 3 by 1 BLOCK: D7 — ListView past-event dimming uses opacity:0.5 on the whole row, dropping body title to 3.41:1 and the secondary time text to 2.36:1 on white (dark: 5.02 / 2.70), below WCAG AA 4.5 — confirmed live by @axe-core (2.35 & 3.40 reported). This is the component's OWN mechanism choice (not a token-pair/#4652 issue): the grid views dim via bounded color-mix (measured 8:1, pass), only ListView reaches for raw opacity. Non-past pairs pass (7.81:1 / 6.83:1)."
+        },
+        "testing": {
+          "score": 3.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "19 tests, green locally. Asserts the public contract well: ARIA grid/columnheader/gridcell/aria-current/aria-colindex across monthly + time-grid (21 role/attr assertions — V5 strong), onChangeDate called with the exact preserved-time-of-day Instant (V3), async loader called once with numeric Instant range boundaries + result rendered, array-event range filtering, list grouping, plugin header customization + view-selector, plus unit tests for createEventFromISO and sortEvents and a dedicated useCurrentTime.test.ts (mount clock read, unmount/remount re-read). Gaps: no userEvent keyboard coverage (V6 — only fireEvent.click on pagination; acceptable given no custom grid keyboard nav but Tab-order/Escape on the view-selector untested), no focus-management assertions (V7), no live-region (N/A), no play: functions (V14 nit). Green CI, real interaction-depth gaps."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Exemplary for a component this complex (20 files, 4 views, plugin system, timezone math). ZERO useEffect/useLayoutEffect anywhere. The shared clock is a module-pooled useSyncExternalStore (single setInterval shared across all subscribers, torn down when the last unsubscribes, SSR snapshot 0) — the sanctioned external-system pattern, not an Effect. Async events use a Suspense-throwing WeakMap cache keyed by loader identity + range (stable, GC-safe). State is derived via useMemo/useCallback; the one useState is a lazy mount-time focusDate default (never set — correct, not a C5 smell). No DOM in state, no ResizeObserver, no ref-in-render, no Children introspection/cloneElement, no hand-rolled a11y primitive. presentational purity holds."
+        },
+        "docs": {
+          "score": 3.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Rich .doc.mjs: typecheck:docs green, docsite generate green (X8), usage.description present, bestPractices 3 do's + 3 don'ts (X3 ok), 7-part anatomy with required flags (X4), full 9-prop table with types/defaults/descriptions, prop prose references only real props (X5a ok). Prop->story coverage 8/9 (headingLevel unexercised — X10 FIX). a11y guidance partially surfaced (anatomy notes ARIA grid roles + aria-readonly; a bestPractice covers SR category announcement + color-not-alone). Gaps: NO theming block (X17, cross-ref T4/§2); no block directory (no hero showcase + example blocks — X6/X7, the lab norm, core/promotion-weighted); the WAI-ARIA Grid pattern is not explicitly named/linked (X16/A2); the async-loader ErrorBoundary requirement is undocumented."
+        },
+        "i18n_rtl": {
+          "score": 1.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Worst section, and worse than sibling lab components whose RTL was clean. 3 BLOCKs (ceiling 2.0; held at 1.5 because RTL is actively broken, not merely un-i18n'd). I1/I2/A16: every visible AND AT-facing string is hardcoded English — 'Loading events', 'All day', 'Event', 'View', 'Schedule time grid', 'Previous/Next month|week|day|list range', 'Today', 'Schedule pagination', plus the visually-hidden grid labels; NO useTranslator/useAnnounce anywhere (siblings Stepper/ListInput do use it); @astryx/no-hardcoded-i18n-string is core-scoped so lab never fires. I6/I9: event time ranges are template-joined ('7:00 AM - 8:00 AM') LTR content with no bidi isolation, and hour labels are single Intl formats — in RTL they visibly SCRAMBLE ('2:00 AM - 3:00 AM' renders as 'AM - 3:00 AM 2:00', '4:30 PM - 7:00 PM' as 'PM - 7:00 PM 4:30'), confirmed in screenshots. I10: PaginationPlugin chevronLeft/chevronRight neither mirror (rtlStyles.mirror) nor name-swap in RTL, so the prev/next arrows point the wrong way (sibling Calendar wraps the identical chevrons in rtlStyles.mirror; rtl:audit auto-discovery is core-* scoped so lab escapes it). Off 1.0 only because CSS logical properties/values ARE used throughout (zero physical props) and the RTL box layout otherwise mirrors correctly."
+        },
+        "responsive": {
+          "score": 3,
+          "weight": 5,
+          "state": "scored",
+          "note": "List view reflows cleanly at 320px (no horizontal scroll, events stack readably — the sparse-friendly view works). But R1/R11 FIX cluster: at 320px the header grid (minmax(0,1fr) auto minmax(0,1fr)) does NOT reflow, so the centered range title overlaps the pagination controls on ALL views (verified in screenshots); and the month/week/day grids enforce minWidth (784px / 140px-per-day-column) so days/hours clip and require horizontal scroll — arguably the sanctioned WCAG 1.4.10 exception for a 2D data grid, but there is NO narrow-viewport story (R11) and the clip compounds the scrollable-region-focusable a11y BLOCK. R5 (mobile overflow scroll) works via the fixed-height composition. No hard R1 BLOCK: interactive controls (pagination, view-selector) stay reachable; the failures are cosmetic-overlap + missing narrow stories."
+        }
+      },
+      "blocks": {
+        "count": 6,
+        "open": [
+          {
+            "id": "I1",
+            "summary": "No i18n: every visible + AT-facing string is hardcoded English (no useTranslator/useAnnounce) — labels, aria-labels, visually-hidden grid text, defaults",
+            "issue": null
+          },
+          {
+            "id": "I6",
+            "summary": "Event time ranges + hour labels are template-joined LTR content with no bidi isolation; they scramble in RTL ('2:00 AM - 3:00 AM' renders 'AM - 3:00 AM 2:00')",
+            "issue": null
+          },
+          {
+            "id": "I10",
+            "summary": "PaginationPlugin chevronLeft/chevronRight neither mirror (rtlStyles.mirror) nor name-swap in RTL, so prev/next arrows point the wrong way",
+            "issue": null
+          },
+          {
+            "id": "T4",
+            "summary": "astryx-schedule theme target is undocumented — Schedule.doc.mjs has no theming block, so the themeable surface is undiscoverable (themingTargets.test.ts is core-scoped)",
+            "issue": null
+          },
+          {
+            "id": "D7",
+            "summary": "ListView past-event dimming via opacity:0.5 drops title to 3.41:1 and time text to 2.36:1 (< WCAG AA 4.5); the component's own mechanism, confirmed live by axe (grid views use bounded color-mix and pass)",
+            "issue": null
+          },
+          {
+            "id": "A11y-scroll",
+            "summary": "scrollable-region-focusable (axe serious): month grid (overflowX:auto + minWidth 784px) and time-grid scroll regions have no tabindex/focusable child, so keyboard users cannot scroll to clipped days/hours (WCAG 2.1.1)",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 11,
+      "fixes": 6,
+      "nits": 2,
+      "lastAudited": "2026-08-18",
+      "rubricVersion": "1.5",
+      "mode": "O",
+      "commit": "0f4d45f88d",
+      "evidence": [
+        {
+          "label": "32 screenshots via real Chromium (Playwright, executablePath=/tmp/chromium v149 + LD_LIBRARY_PATH bundled libs) against local Storybook :6006 with @astryxdesign/build+core+lab rebuilt: monthly/weekly/day/list rest in light+dark; y2k light+dark and stone custom themes; RTL monthly/weekly/list; async loading-spinner + loaded; pagination hover + focus-visible (light+dark); view-selector open; empty month/list; 320px narrow all views; coarse pointer; fixed-height",
+          "note": "captured to /tmp/schedule-shots; every applicable state matched to an approved state representation and viewed by the auditor"
+        },
+        {
+          "label": "Contrast measured live with @axe-core/playwright and by getComputedStyle: past-event ListView opacity:0.5 -> time 2.35:1, title 3.40:1 (axe serious); non-past secondary #525252-on-#fff 7.81:1 (pass); grid past-pill color-mix 8.02:1 (pass); today pill 15:1. Root-caused to ListView's opacity choice, not the token layer"
+        },
+        {
+          "label": "scrollable-region-focusable confirmed live via @axe-core at 820px on the monthly role=grid (div.astryx... overflowX:auto)"
+        },
+        {
+          "label": "RTL bidi scramble + unmirrored chevrons confirmed in weekly/list RTL screenshots and cropped LTR-vs-RTL pagination pair"
+        },
+        {
+          "label": "Tooling run green locally: 19 Schedule unit tests (vitest), check-use-client (242 files), check:sync, lab build, core build, typecheck:docs (EXIT 0), docsite generate (EXIT 0), eslint on packages/lab/src/Schedule (0 errors). Note: @astryx design/i18n/a11y/ref lint rules are scoped to packages/core/src so they do NOT run on lab — the i18n/ref/token findings above are unguarded on lab and hand-verified"
+        },
+        {
+          "label": "Pagination IconButton hit targets measured 28x28 (>=24 floor, no coarse-pointer 44px expansion) — advisory to IconButton primitive, tracked on the responsive-web target-size backlog"
+        }
+      ],
+      "notes": "First audit of Schedule (lab, v0.1.9 — shipped since #4406). Mode O (on-demand full-component grading), rubric v1.5. Read-only calendar shell (month/week/day/list views via createSchedule*View factories) with a plugin header system, Suspense-based async event loading, and timezone-aware date math across 20 files. §11 lifecycle rider is n/a — existing shipped lab component, not a promotion. Grade is D (69.7) capped at C-or-below anyway by 6 open BLOCKs. Calibrates against sibling lab components ListInput (77.2/C, BLOCKs A3+T4+I1) and TransferList (75.9/C, BLOCKs A11+I1+T4): Schedule shares their I1 (no i18n) and T4 (no theming block) BLOCKs but scores lower because it adds three more — D7 (past-opacity contrast), the scrollable-region a11y BLOCK, and genuinely broken RTL (I6 bidi scramble + I10 unmirrored chevrons) where both siblings had clean RTL that pulled their §9 up. Standout strength: §7 code health is a clean 5 (zero effects, pooled useSyncExternalStore clock) — rare for a calendar. SENSITIVITY: fix the 6 open BLOCKs (route strings through useTranslator + ICU + bidi isolation, mirror the chevrons, document the theme target + move it to the painting node, switch ListView past-dimming to bounded color-mix, make the scroll regions keyboard-focusable) and change nothing else -> projected ~82 (B). The lab-escapes-core-lint gap (i18n/ref/token/a11y rules are core-scoped) is the systemic reason these shipped unguarded — worth a program note. No issues auto-filed by this pass; BLOCK issues to be filed separately per the recording protocol."
+    },
+    {
       "component": "SideNav",
       "package": "core",
       "status": "audited",
