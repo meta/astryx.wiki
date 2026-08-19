@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-08-17",
+  "updated": "2026-08-19",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -1558,6 +1558,105 @@
         }
       ],
       "notes": "POST-FIX row for PR #4880, recorded 2026-08-14 after the fixes landed on main as f4868b2466, per the standing rule that a post-fix row's commit must name a real main commit. Graded under rubric v1.2, mode O, on 2026-08-11. Read the delta against the PR's own before-score, not against this row's predecessor: the ledger held 48.0 / F under v1.1 with nine of eleven sections unpublished, so 48.0 cannot be reconstructed, and v1.2 changed the rules (graded BLOCK ceilings, the §5a/§5b split, limited re-keyed to vacuous passes). The PR freshly graded the unmodified code at the merge base under v1.2 at 52.6, so the honest chain is: 48.0 under v1.1, the same code 52.6 under v1.2, 73.8 after round one, 76.7 after round two, 77.1 after two rubric corrections (a change of ruler, no code), 79.1 after round three. SENSITIVITY: apply the D12 sanction the rubric now carries -- it names this component's collapsible group as its precedent and this PR added the reduced-motion condition it requires -- and §5a goes 3.0 to 4.0, the total to 80.3, and the grade to B with zero BLOCKs open. That is 79.1's single largest open question and it is a ruler call, not a code call, so it is left out of the headline and put here. Also unrecorded because they are decisions rather than corrections: D13 (hover 1.02:1 from selected in light, shared navItemStyles, wants a different selection treatment), A14 (no forced-colors fallbacks, same owner, the only thing holding §1 off 5), the collapsed variant not being addressable as a theming state, drawer-content dropping style props, data-testid on the split-action row wrapper, and whether the collapsed flyout should be a menu rather than a dialog of links. Two further half-steps are cheap and known: a curated rtl:audit targets.json entry takes §6 to 5.0, and TopNavHeading's UA ring is one line outside this diff's blast radius."
+    },
+    {
+      "component": "Stepper",
+      "package": "core",
+      "status": "audited",
+      "score": 89.9,
+      "grade": "B",
+      "sections": {
+        "a11y": {
+          "score": 4,
+          "weight": 16,
+          "state": "scored",
+          "note": "APG ordered-list progress pattern (ol/li), active step aria-current='step'; decorative glyphs aria-hidden with a VisuallyHidden completed/warning/error mirror composed into clickable steps' names; native <button> keyboard (Enter/Space, Tab skips disabled), asserted in tests; focus-visible ring on the owner in every theme; reduced-motion collapses the only transition to 0s; all AT strings i18n'd incl. the now-localized default aria-label (@astryx.stepper.label). Held at 4.0: no explicit forced-colors block (glyphs rely on currentColor, acceptable) and no live screen-reader pass. Two pre-existing color-contrast baseline entries (disabled-step, WCAG 1.4.3-exempt; endContent Badge, shared-token) are not introduced here."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Painting indicator carries its own astryx-step-indicator target (progress+status), validated by themingTargets; badge digit uses --text-supporting-size; description lineHeight now --spacing-4 and badge lineHeight dropped (grid-centered) — no raw literals remain. Held at 4.5 for the sanctioned bespoke progress glyphs (local <svg>, currentColor+tokens, distinct from registry status glyphs). Renders correctly under the stone custom theme (light+dark)."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "Structural on-track connector hiding (StyleX marker + :first/:last-child) survives fragment grouping; is/has boolean convention (hasCollapsibleLabels); localized default label via ?? t(). Remaining FIX: icon and indicator address one axis (P8/P38); nit: activeStep controlled with no paired change callback (P5)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Every promised state renders correctly in light+dark and the stone theme; fragment-grouped connector correct; adversarial pass clean. isRenderable guards mean an empty-string description / false child no longer leaks a wrapper."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing/radius/height/type role tokens throughout; alpha overlays; cheap transform/opacity motion; reduced-motion honored. Every objective row passes from source."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "28 screenshots captured (real Chromium, retina) across 10 states x light/dark neutral + 3 x light/dark stone + 320px + coarse pointer. Squint test passes, no AI tells, AA contrast in both modes, semantic colors + on-track connectors correct. Held at 4.5 as judgment rows graded from decoded pixels rather than a human eye."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "38 tests: ARIA (list/aria-current/hidden text), keyboard (Enter/Space/Tab-skip-disabled, on-track), status data-attrs, indicator modes, fragment-grouping, collapsible labels. Held at 4.5: no explicit focus-management test (Stepper traps no focus, largely N/A)."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Zero useEffect; single memoized context value; progress derived during render; structural CSS (marker + container query) for layout. No introspection (Children.count gone). The five bare != null JSX render guards are now isRenderable(), so no empty wrappers leak — the last code-health smell is removed."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Stepper block directory: 1 hero showcase + 6 examples, all pairing-clean; Stepper.doc.mjs full usage (description, do/don'ts, anatomy) + theming; Step now a proper subComponentOf:'Stepper' doc (description + 11 props), passing the docsite completeness test. Blocks now RENDER in the docsite (they import @astryxdesign/core/Stepper) — the lab render gap that held this at 4.5 is closed."
+        },
+        "i18n_rtl": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "All visible + AT strings via useTranslator; @astryx.step.* + new @astryx.stepper.label in en.json with descriptions; ICU interpolation for the step number (follows provider locale); logical CSS throughout. rtl:audit --filter stepper: D1 N/A (no directional icons), D5 N/A across 27 stories (no logical-anchor+physical-transform), 0 failures/0 surprises. v1.5 I19/I20/I21 all N/A (no editable surface, no truncation, no locale-sensitive formatting)."
+        },
+        "responsive": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "Opt-in hasCollapsibleLabels gives horizontal steppers a container-query narrow-width strategy (current-step-only labels); 320px + coarse-pointer screenshots captured. R1 (default horizontal separated overflows at 320px for consumers who don't opt in) remains a FIX; on-track-horizontal fits 320px; coarse targets >=24px."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 1,
+      "lastAudited": "2026-08-19",
+      "rubricVersion": "1.5",
+      "mode": "P",
+      "commit": "b216605b81c",
+      "evidence": [
+        {
+          "label": "lab->core promotion (PR #5201). Real move (git renames lab->core), relative imports, index.ts + package.json ./Stepper export, story Lab/->Core/, 7 showcase blocks repointed to @astryxdesign/core/Stepper (docsite previews now render). Promotion-time fixes cleared the core bar: localized default aria-label (i18n BLOCK), two lineHeight tokenizations + one import-type (lint:strict BLOCKs), five isRenderable render-guard fixes, and Step.doc.mjs -> subComponentOf (docsite completeness BLOCK).",
+          "note": "PR: https://github.com/facebook/astryx/pull/5201"
+        },
+        {
+          "label": "Gates green: 38 core tests, CI-tier eslint 0/0 on Stepper, core+lab build, core typecheck + typecheck:docs, docsite generate + 377 data-extraction tests (Stepper showcase + 6 examples now render), check:i18n-catalog, sync-exports --check, check:sync, check:changesets, repo-wide ASTRYX_STRICT_LINT eslint 0 errors."
+        },
+        {
+          "label": "Visual evidence: 28 screenshots (real Chromium, deviceScaleFactor 2) — 10 states x light/dark neutral, 3 x light/dark stone, 320px narrow, coarse pointer. All render correctly, no anomalies. RTL audit D1/D5 N/A, 0 failures."
+        }
+      ],
+      "notes": "lab->core promotion re-grade under rubric v1.5, replacing the 88.3 (B, v1.2.1, lab) row conceptually (this is the core entry). 0 open BLOCKs; clears the promotion gate (>=B, 0 BLOCKs, all a11y items verified in PR #5201). Delta vs the v1.2.1 lab score is not directly comparable (rubric minor bump: v1.5 added I19/I20/I21, all N/A here). Section movement from the fixes in this PR: code_health 4.5->5 (isRenderable removes the last nullish-guard smell), docs 4.5->5 (docsite render gap closed now that blocks resolve against core). Remaining: FIX R1 (default horizontal separated overflows 320px without hasCollapsibleLabels), FIX P8/P38 (icon vs indicator one axis), nit P5 (activeStep controlled, no paired callback). Acknowledged-not-changed: sanctioned bespoke progress glyphs (T17), and two pre-existing color-contrast a11y-baseline entries (disabled-step WCAG-1.4.3-exempt; endContent shared-Badge-token) not introduced by this PR. §5b measured (28 screenshots). §11 lifecycle: L1/L2/L13/L14/L15 pass; L4 pending CI+review."
     },
     {
       "component": "Stepper",
