@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-08-19",
+  "updated": "2026-08-21",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -942,6 +942,110 @@
         }
       ],
       "notes": "Pre-fix baseline, recorded before any change per Cindy's standing amendment. Post-fix score is held and will be recorded once the fixes land on main. Blockquote is 95 source lines with two props, so a large share of the rubric is structurally inapplicable: four sections fall under the one-third non-vacuous threshold and are marked limited with their weight redistributed (a11y 3/19 items, code_health 4/21, i18n_rtl 5/18, responsive 2/11). Rubric behaviour worth flagging: the section carrying the only BLOCK is the one marked limited, so its weight redistributes away and the BLOCK contributes nothing to the arithmetic. Scoring a11y at its full 16 weight instead gives 75.9 rather than 79.7; both are C, so the letter does not depend on the choice, but the rule mechanically rewards a component for failing a section it barely applies to. SENSITIVITY: fixing the single open BLOCK and changing nothing else leaves the total at 79.7/C under the limited rule (it would be 81.7/B with a11y at full weight); the C cap lifts either way. Section 5b judgment rows (D3/D13/D15/D16) were assessed numerically only (measured geometry, computed contrast ratios, token signatures, resolved type scale) because the auditor captures pixels but cannot view them; that caps 5b at 4. Not scored against Blockquote: defineTheme component overrides do not reach it, which is #5095 reproduced on a second and structurally unrelated component. Section 11 evidence rider: n/a, existing core component."
+    },
+    {
+      "component": "BottomSheet",
+      "package": "core",
+      "status": "audited",
+      "score": 89.1,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Named + roled (native <dialog>; role=alertdialog for purpose=required), full keyboard (Escape close, drag+flick via pointer/touch), focus restored to trigger on close (triggerRef), focus ring visible in neutral light, neutral dark AND y2k (verified in screenshots), scroll lock via useScrollLock, standalone traps focus via native showModal() while the switcher composes useFocusTrap. Busy/disabled states are N/A (no such API). Touch reveal N/A — the grab handle is always visible, 24px-tall x full-width hit area. One FIX, already tracked as #5207 (pre-existing, not a new finding): axe scrollable-region-focusable (serious) on the tall / snap-points-with-peek / no-scrim sheets in BOTH light and dark — the overflowY:auto body <div> has no tabIndex, so a keyboard-only user cannot scroll a content-only sheet (WCAG 2.1.1). pr-a11y never caught it because no story rendered the sheet open; measured out-of-process here and it matches #5207 exactly. No open BLOCK in this section; held below 5 by that FIX and by no live screen-reader pass."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Every value is a token or token-derived: background/radius/shadow are --color-background-surface / --radius-container / whole --shadow-high (T1/T3 clean, boxShadow uses the whole shadow token). themeProps('bottom-sheet') sits on the painting element styles.sheet (T7). Both Vitest guards (themingTargets, derivedVarRegistry) pass unmodified — the rendered astryx-bottom-sheet class matches the doc target (T4/T5). Logical properties throughout (T13 lint error-clean). No style-only or transform-carrying wrappers. Verified in light, dark and the y2k custom theme: structural overrides survive (radius flattens to squared corners/pill/checkboxes) while only shape+color change (T31). Scrim ::backdrop uses --color-overlay; its theme target was intentionally removed in #5082."
+        },
+        "api": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "All three interfaces extend BaseProps; ...rest is captured and spread on the primary rendered element (P2). Booleans are is/has (isOpen, hasScrim, isSwipeDismissAllowed); the layer callback is onOpenChange(isOpen) (P6). Standalone controlled / switcher-context modes are a discriminated union with `never` guards so isOpen+sheetId cannot mix. ref declared on props + forwarded, displayName set (P15). No child introspection (P14). snapPoints/purpose/height converge with Dialog's vocabulary (P10). Held at 4.5 (no blocking issue) — the never-overloaded union is a slightly unusual public surface but correct."
+        },
+        "behavior": {
+          "score": 4.5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Every promised state renders and was verified: rest, tall (92dvh), capped (62dvh), hug (fit-content), snap detents, peek (slide + thinned scrim, screenshot-confirmed), half working-surface (full scrim retained), no-scrim (page stays interactive), form/required dismissal gating. Drag/flick/dismiss/settle, interrupted-drag restore, context-menu/blur/visibility/multi-touch cancellation, viewport re-anchor on resize, and mobile-keyboard accommodation all have tests (203 pass). Adversarial paths covered. One soft spot (cross-ref §1): keyboard-only scroll of a content-only sheet body."
+        },
+        "design_objective": {
+          "score": 4.5,
+          "weight": 6,
+          "state": "scored",
+          "note": "On-scale spacing (spacingVars, no raw padding/margin/gap in styles), concentric radius role tokens (--radius-container top corners, --radius-full pill), dvh height budgets + --size-element-lg pill width, transform/opacity-only motion with @starting-style entry and prefers-reduced-motion collapse to 0.01s (D12 clean — no layout-property animation). One FIX: zIndex:1000 on the non-modal shell is a hardcoded magic layer value (D11/C20) — defensible as the established escape hatch since no z-index token exists system-wide, but still a literal."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "MEASURED — real Chromium (Playwright, Chrome-for-Testing 1228) against the built Storybook. 39 rest captures (11 stories x neutral-light / neutral-dark / y2k) plus hover (overlay tint over base), pressed, focus-visible (accent offset outline, confirmed in all 3 themes), half-detent, peek-detent (thinned scrim vs full-scrim half — mechanism matches Design Conventions), 320px reflow and no-scrim, all viewed by eye. State-visual conformance matrix passes: hover=overlay mechanism, focus=outline style, selection N/A, peek=documented slide. Squint test passes, spacing rhythm intentional, no AI tells. Held at 4.5 — mid-transition drag motion judged from settled frames, not video."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "203 colocated tests pass (BottomSheet 64, Switcher 24, Panel 9, useSheetGestures 45, snapOffsets 34 + more). Asserts the public contract: controlled/uncontrolled, callback args, ARIA roles/names, Escape close, focus trap + restore, purpose gating, drag/snap/flick geometry, keyboard-accommodation, switcher handoff, and an explicit IME-composition Escape test on the SWITCHER. Gap (cross-ref §9 BLOCK): the standalone path has NO IME-composition Escape test — exactly the unguarded path. axe run out-of-process here, green except the scroll-region FIX."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Heavy but disciplined imperative layer. Every Effect synchronizes a genuinely external system and says so: native <dialog> top-layer lifecycle, window/visualViewport resize+orientation, document blur/visibility, ResizeObserver, touch listeners. ResizeObservers are per-sheet (not per-row) and disconnected on cleanup; listeners balanced (8/8 add/remove in each hook). No ref read during render (reads are inside effects/callbacks/the useMemo resolver). 11 set-state-in-effect disables are all measurement-driven and individually commented. Held at 4.5 for the sheer density of imperative state, though each piece is justified."
+        },
+        "docs": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "Rich .doc.mjs: description, playground with defaults, 10 examples, hero showcase block + 5 example blocks (all pairing-clean, valid metadata), stories for every documented state, ~100% prop->doc coverage, typecheck:docs passes, docsDense present. Two FIXes: X3 — usage.bestPractices has 3 do's but only 1 don't (rubric wants >=2 each); X4 — no usage.anatomy enumerating the parts (grab handle, scrim, scrollable body). One NIT: A2/X16 — the APG dialog/alertdialog pattern is implemented and role=alertdialog is documented, but the pattern is not named/linked by name."
+        },
+        "i18n_rtl": {
+          "score": 3,
+          "weight": 5,
+          "state": "scored",
+          "note": "Logical properties/values throughout (I8/I9 lint error-clean), no hardcoded user-facing strings (aria-label is the consumer-supplied required `label`; dev warnings are dev-only), no directional icons to mirror. BUT one open BLOCK owned here (I19): the standalone BottomSheet Escape path — both handleKeyDown and the native onCancel handleCancel — dismisses on Escape with NO IME composition guard. The base Dialog (isImeKeyEvent at Dialog.tsx:492) and the sibling BottomSheetSwitcher (isImeKeyEvent at BottomSheetSwitcher.tsx:574, with a dedicated test) both guard it; utils/ime.ts names closing a dialog mid-composition as the exact bug. Reachable: a CJK user pressing Escape to cancel an IME composition inside a standalone info/form sheet (the documented mobile-keyboard + purpose=form use cases) dismisses the sheet instead. The @astryx/no-unguarded-ime-keydown lint rule does not fire because a <dialog> is not an 'editable surface' in its heuristic, so this is a manual finding. 1 BLOCK caps the section at 3.0."
+        },
+        "responsive": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Reflows at 320px with no horizontal scroll (verified in screenshot), dvh budgets, sheet fills available height on short viewports, overlays scroll at mobile size (capped/tall bodies), @media(hover:hover) not needed (no :hover rules; touch handled via pointer/touch), coarse-pointer handle. Narrow/long-content/empty stories exist. rtl:audit could not run in the sandbox (needs a browser it can't download) but logical props are lint-clean, so RTL correctness is asserted at the source level; the audit-evidence gap is a FIX-tier omission, not a defect."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "I19",
+            "summary": "Standalone BottomSheet Escape (handleKeyDown + native onCancel) dismisses with no IME composition guard; Dialog and BottomSheetSwitcher both guard via isImeKeyEvent. A CJK user's Escape-to-cancel-composition dismisses a standalone info/form sheet. Fix: early-return on isImeKeyEvent(event.nativeEvent) in both handlers, mirroring Dialog.tsx:492.",
+            "issue": 5302
+          }
+        ]
+      },
+      "distinct_defects": 5,
+      "fixes": 4,
+      "nits": 1,
+      "lastAudited": "2026-08-21",
+      "rubricVersion": "1.6",
+      "mode": "O",
+      "commit": "6f36dda3c8",
+      "evidence": [
+        {
+          "label": "45 screenshots, real Chromium (Chrome-for-Testing 1228) via Playwright against the built @astryxdesign/storybook (core rebuilt first) on an Apple-Silicon CLI node. 39 rest captures = 11 BottomSheet/Switcher stories x neutral-light / neutral-dark / y2k custom theme; plus hover, pressed, focus-visible, half-detent, peek-detent, 320px reflow (all light) and focus-visible/hover/pressed/peek (dark) + focus-visible (y2k).",
+          "note": "states: rest, hover, pressed, focus-visible, half-detent, peek-detent, 320px, no-scrim; themes: neutral light, neutral dark, y2k"
+        },
+        {
+          "label": "axe-core 4.10 run out-of-process against the opened sheets (pr-a11y never opens them): 8 stories x light+dark. Only finding = scrollable-region-focusable (serious) on tall / snap-points-with-peek / no-scrim, both modes (6 nodes). No BottomSheet entries were added to .github/a11y-baseline.json (A18 clean)."
+        },
+        {
+          "label": "Tooling actually run: pnpm lint:strict scoped to src/BottomSheet (0 errors), 203 BottomSheet tests pass, core build, themingTargets + derivedVarRegistry Vitest guards pass unmodified, check:sync, check-use-client, typecheck:docs, verify-exports (@astryxdesign/core ✓). Screenshots + axe driven from a CLI node because the sandbox cannot download Chromium."
+        }
+      ]
     },
     {
       "component": "Button",
