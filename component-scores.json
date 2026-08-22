@@ -1022,6 +1022,135 @@
       ]
     },
     {
+      "component": "Breadcrumbs",
+      "package": "core",
+      "status": "audited",
+      "score": 68.6,
+      "grade": "D",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "Ceiling 3 from one open BLOCK. A10: the menu-trigger and onClick-only crumbs render a 20px-tall button while their sibling links are 28px, measured in Chromium, because itemStyles.buttonReset applies padding: 0 after itemStyles.link sets paddingBlock. Under the 24px WCAG 2.5.8 floor, and 8px out of vertical alignment inside the same trail. Also open as a FIX: all three interactive paths fall through to the browser default focus ring (1px auto rgb(0,95,204), offset 1px) instead of the shared focusOutlineProps.focusVisible that core Link uses; SideNavItem measures 2px solid rgb(0,100,224) at offset 3px for comparison, so a theme's focus accent does not reach a breadcrumb. Otherwise sound: nav landmark with a translated accessible name, ol/li, real links, the APG menu-button pattern on the menu crumb with useListFocus and useTypeahead, focus restored to the trigger on close, axe 0 violations across all 12 stories with no new baseline entries. A2 (pattern not named in the docs) is scored once in docs, where the fix lives."
+        },
+        "theming": {
+          "score": 3,
+          "weight": 14,
+          "state": "scored",
+          "note": "Ceiling 3 from one open BLOCK. T6: variant selects between StyleX style objects on both breadcrumb-item (defaultSize/supportingSize, defaultCurrent/supportingCurrent) and breadcrumb-item-menu-trigger (defaultLink/supportingLink), and neither themeProps() call carries it. Measured in Chromium: with variant=\"supporting\", .astryx-breadcrumbs carries data-variant=\"supporting\" but .astryx-breadcrumb-item carries no data attribute at all, so a theme cannot target the supporting crumb. T7 open as a FIX: paint is split, with the type scale on the li that holds the target and the color on the untargeted child link or span. Everything else is clean: no hex/rgb/hsl anywhere, no boxShadow template, no inline svg, no physical properties, logical values throughout, semantic typeScaleVars, an extensible BreadcrumbsVariantMap in the public barrel with the prop derived by keyof, all four rendered targets documented, both theming guards green, 'use client' present. Not scored here: a theme rule setting font-size on .astryx-breadcrumb-item loses to the component's own rule, which is #5095, reproduced identically on DropdownMenu as a control."
+        },
+        "api": {
+          "score": 3,
+          "weight": 14,
+          "state": "scored",
+          "note": "Ceiling 3 from one open BLOCK. P8: menu suppresses both href and onClick, which is the one thing the rule forbids. It is deliberate, documented in the JSDoc and the doc prose, warned at dev time and covered by tests, so the behaviour is predictable, but the prop surface still lets a consumer write a combination the component then ignores. Closing it is a discriminated union on BreadcrumbItemProps rather than a runtime guard, which is a public API change and not a fix-pass decision. Otherwise the surface is clean and sibling-aligned: BaseProps extended, ...rest captured and forwarded, is-prefixed booleans, startIcon rather than leftIcon, ref plus displayName on both components, derived variant type, no child introspection, defaults agreeing between source and docs, and the whole Breadcrumb* menu alias re-export set mirroring ContextMenu on purpose. One nit: data-testid is destructured and re-applied by hand when ...rest already carries it."
+        },
+        "behavior": {
+          "score": 3.5,
+          "weight": 12,
+          "state": "scored",
+          "note": "B8 open as a FIX: with variant=\"supporting\" the current crumb is pixel-identical to a link at rest, measured in Chromium as the same color rgb(82,82,82), weight, size and text-decoration, because supportingCurrent and supportingLink both resolve to --color-text-secondary. The default variant does distinguish them (rgb(23,23,23) vs rgb(82,82,82)), so the supporting variant simply lost its own mechanism. Adversarial pass run and clean elsewhere: a single-item trail hides its separator, an empty trail collapses to zero height with no blank hole, a middle crumb can be current, menu plus isCurrent carries both aria-current and aria-haspopup, menu plus href warns and menu wins, a submenu does not pollute the roving order. Hover is guarded by @media (hover: hover) and measured. B5, B6 and B7 are N/A: the component has no disabled, loading or status state. Edge cases are argued rather than demonstrated: no story renders a long label, a narrow container or an empty trail."
+        },
+        "design_objective": {
+          "score": 4,
+          "weight": 6,
+          "state": "scored",
+          "note": "Every spacing, radius and type value is a role token; no raw radius, no pure black or white, no local motion (the menu rides the shared layerAnimations), no magic z-index. The supporting step renders at 12px, exactly on the legibility floor rather than under it. Held off 5 because D5 fails on the main render path: the button crumbs are 20px tall against the links' 28px, which is the A10 defect surfacing here as an off-scale height. D9, D10 and D14 are N/A by absence."
+        },
+        "design_rendered": {
+          "score": 3.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "30 screenshots captured in real Chromium against a freshly built Storybook with @astryxdesign/core rebuilt first: 8 stories at rest, plus hover, focus-visible, pressed, menu open, RTL and 320px, in light and dark. Graded numerically rather than by eye, which is the standing cap at 4 for this run. Marked down to 3.5 for two state representations that do not match the family: focus is the browser's ring rather than the documented offset outline (D13, scored in a11y), and the supporting variant's current state has no visible representation at all (D13, scored in behavior)."
+        },
+        "testing": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "37 colocated tests that read as a contract: roles and accessible names, the link/button/span branch, explicit and auto-detected aria-current including the anchor case, the LinkProvider override, the menu's ArrowDown/Escape/roving/typeahead paths, focus restoration to the trigger, the checkbox and radio menu items, a submenu that does not break the roving order, and the menu-versus-href warning. V10 open as a FIX and it is the real gap: no story renders a disabled element, so the two new Chromium sweeps for A20 and A21 checked 0 elements across all 12 Breadcrumbs stories, and no story renders a long label or a narrow container either. No play: functions in the story file."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No state at all in BreadcrumbItem beyond refs, nothing derivable held, no ref read in render, no observers, no listeners to clean up, no hand-rolled a11y primitive. The shared pipeline is composed rather than reimplemented: useListFocus, useTypeahead, usePopover, useLinkComponent, renderDropdownItems, mergeProps, mergeRefs. Two Effects, both argued in source: a dev-only mutual-exclusion warning, and the auto-current detection, which reads sibling DOM because P14 forbids the React child introspection that would be the alternative. The unguarded requestAnimationFrame around focusFirst is the same shape ContextMenu ships, so it is a family pattern rather than a finding here. lint:strict clean, check-use-client clean, check:sync clean."
+        },
+        "docs": {
+          "score": 3.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Ceiling 4 from four open FIXes, read down to 3.5. X16 with A2: neither doc file names the APG Breadcrumb pattern or the menu-button pattern the menu crumb implements, and bestPractices carries no accessibility guidance at all. X5b: the BreadcrumbItem prop list is duplicated in Breadcrumbs.doc.mjs components[] and in BreadcrumbItem.doc.mjs, and the two have drifted, with menu and menuSize present only in the second. X10: xstyle and menuSize are exercised by no story. X12: no story for a long label, a narrow container or an empty trail. The rest is in good shape: description, 4 do's and 3 don'ts, anatomy, one hero block plus five example blocks, bare-fence @example blocks, all four theme targets documented, canonical xstyle wording, slotElements for the playground."
+        },
+        "i18n_rtl": {
+          "score": 3,
+          "weight": 5,
+          "state": "scored",
+          "note": "Ceiling 3 from one open BLOCK. I10: the shipped BreadcrumbsCustomSeparator block renders a chevron and an arrow as the recommended separators, and the doc's own separator slotElement is <Icon icon=\"chevronRight\">. Measured in RTL with dir applied to the real container: the glyph renders with transform: none, so a directional separator in an RTL trail points against the reading direction. It neither mirrors nor swaps. The trail's own RTL geometry is correct and was measured: direction resolves to rtl, items run right to left, each separator sits on the leading side of its label, no horizontal scroll. I17 open as a FIX: rtl:audit --filter Breadcrumbs reports 0 pass / 0 fail / 12 N-A, so nothing about this component is under the harness today. Everything else passes: the nav label goes through useTranslator, the key is in en.json with a description, zero physical properties or values, no direction read during render, and I18 verified by measurement (a 54-character label and an unbroken 53-character token both wrap at 320px with no overflow). I19 and I21 are N/A: no editable surface, no locale-sensitive output. I20 verified: the component does not count or truncate display text."
+        },
+        "responsive": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "R1 measured and clean: a five-level trail at 320px wraps to two rows with document scrollWidth equal to clientWidth, no clipped control, and both a long label and an unbroken long token stay inside the viewport. The trail does not collapse behind an overflow control; it wraps, which is a coherent choice and is left as a design question rather than a finding. R11 open as a FIX: no narrow-container, long-text or empty story. Most of the section is N/A by absence: no observers, no breakpoints, no media query, no overlay of its own, no duplicated responsive structure."
+        }
+      },
+      "blocks": {
+        "count": 4,
+        "open": [
+          {
+            "id": "A10",
+            "summary": "Menu-trigger and onClick-only crumbs render a 20px-tall interactive target, under the 24px WCAG 2.5.8 floor and 8px shorter than their sibling links, because buttonReset's padding: 0 lands after link's paddingBlock (BreadcrumbItem.tsx:171-177).",
+            "issue": null
+          },
+          {
+            "id": "T6",
+            "summary": "variant selects StyleX style objects on breadcrumb-item and breadcrumb-item-menu-trigger but is absent from both themeProps() calls; measured zero data-* attributes on .astryx-breadcrumb-item under variant=\"supporting\" (BreadcrumbItem.tsx:357, 621).",
+            "issue": null
+          },
+          {
+            "id": "P8",
+            "summary": "menu suppresses href and onClick, warned at dev time rather than made unrepresentable; closing it is a discriminated union on BreadcrumbItemProps, which is a public API decision (BreadcrumbItem.tsx:290-304).",
+            "issue": null
+          },
+          {
+            "id": "I10",
+            "summary": "The shipped custom-separator block and the doc's separator example both teach a directional glyph that does not mirror in RTL; measured transform: none with dir=rtl applied (BreadcrumbsCustomSeparator.tsx:9-13, Breadcrumbs.doc.mjs separator slotElements).",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 12,
+      "fixes": 6,
+      "nits": 2,
+      "lastAudited": "2026-08-22",
+      "rubricVersion": "1.7",
+      "mode": "N",
+      "commit": "e891c0dc871",
+      "evidence": [
+        {
+          "label": "30 before-audit screenshots, real Chromium via Playwright against a locally built Storybook with @astryxdesign/core rebuilt first: 8 stories at rest plus hover, focus-visible, pressed, menu open, RTL and 320px, in light and dark",
+          "note": "Captured for the pre-fix half of the night's evidence; the after pass and the published asset branch follow on the audit PR."
+        },
+        {
+          "label": "A20 and A21 measured, first outing on this component: both Chromium sweeps report 0 disabled elements across all 12 Breadcrumbs stories, so both pass vacuously and are recorded N/A rather than as passes",
+          "note": "The component's API has no disabled state, and the styling it does write is already compliant: itemStyles.link carries the guarded hover ':hover:where(:not(:disabled,[aria-disabled=\\\"true\\\"]))' and the guarded cursor ':is(:disabled,[aria-disabled=\\\"true\\\"])': 'not-allowed'. A disabled DropdownMenuItem is reachable through the documented menu prop but no story renders one, which is the V10 finding."
+        },
+        {
+          "label": "Accessibility tree read over CDP (Accessibility.getFullAXTree and getPartialAXTree): nav landmark named Breadcrumb, an ol list with three listitems, real link nodes per crumb, and the menu crumb exposed as a button with expanded=false",
+          "note": "Whether aria-current=\"page\" reaches the accessibility tree is UNVERIFIED, not a finding: a control page with <a href aria-current=\"page\"> also reported no current property over this CDP build, so the method is blind to the attribute. What is measurable is that the current crumb is a bare span mapping to role generic with an empty accessible name, while the same span given a role maps to that role with its text as the name."
+        },
+        {
+          "label": "Theming reach measured by injecting the rules a theme emits into @layer astryx-theme: color on .astryx-breadcrumb-item reaches the element, font-size does not, and neither border-radius nor --_dropdown-menu-radius reaches .astryx-breadcrumb-menu",
+          "note": "Not scored against Breadcrumbs. DropdownMenu was run as a control and behaves identically, so the property half is #5095 (https://github.com/facebook/astryx/issues/5095). The two private vars BreadcrumbItem sets are already classified as cross-component in derivedVarRegistry.test.ts, a deliberate repo decision."
+        },
+        {
+          "label": "Tooling actually run against this commit: pnpm lint:strict over the component and its story (clean), vitest over Breadcrumbs plus themingTargets, derivedVarRegistry, docPropReferences and docPropLiterals (421 passed), a11y:audit --components Breadcrumbs (0 violations across 12 stories, baseline unchanged), rtl:audit --filter Breadcrumbs (0 pass / 0 fail / 12 N-A), check:sync, check-use-client, disabled-hover-audit and disabled-cursor-audit"
+        }
+      ],
+      "notes": "Pre-fix score, first audit of this component; it was the top of the queue as never-audited. 4 open BLOCKs cap the grade at C, and the arithmetic lands below that at D. Sensitivity: fixing A10, T6 and I10 and changing nothing else projects roughly 78 (C); P8 is an API-shape decision that a fix pass may not settle, and it holds the C cap on its own. The component is stronger than the number suggests: axe is clean across every story, the test file is a genuine contract spec, the menu path composes the DropdownMenu pipeline rather than reimplementing it, and RTL geometry is correct where it was measured. What the number is measuring is a theme surface that cannot see the variant, one interactive target under the WCAG floor, an API axis that overlaps another, and documented examples that break in RTL."
+    },
+    {
       "component": "Button",
       "package": "core",
       "status": "audited",
