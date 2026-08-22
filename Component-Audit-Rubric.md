@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.4 — see [Versions](#versions) for what that means and what changed.*
+*Version 1.7 — see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -839,7 +839,7 @@ Every graded run emits this. Paste it into the audit issue or the PR comment —
 
 ```
 Component: <Name>            Package: core | lab | <pkg>
-Mode: nightly | promotion | grading | review          Rubric: v1.4      Date: YYYY-MM-DD
+Mode: nightly | promotion | grading | review          Rubric: v1.7      Date: YYYY-MM-DD
 Commit/PR: <sha or #NNNN>
 
 Quick checks (when reviewing a change): Q1 lint:strict [ ]  Q2 test [ ]  Q3 build [ ]  Q4–Q12 [ ]
