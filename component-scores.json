@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-08-21",
+  "updated": "2026-08-22",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -819,11 +819,11 @@
       "component": "Blockquote",
       "package": "core",
       "status": "audited",
-      "score": 79.7,
-      "grade": "C",
+      "score": 89.4,
+      "grade": "B",
       "sections": {
         "a11y": {
-          "score": 3,
+          "score": 4.5,
           "state": "limited",
           "weight": 16
         },
@@ -838,7 +838,7 @@
           "weight": 14
         },
         "behavior": {
-          "score": 3.5,
+          "score": 4.5,
           "state": "scored",
           "weight": 12
         },
@@ -853,17 +853,17 @@
           "weight": 4
         },
         "testing": {
-          "score": 3.5,
+          "score": 4.5,
           "state": "scored",
           "weight": 8
         },
         "code_health": {
-          "score": 3.5,
+          "score": 5,
           "state": "limited",
           "weight": 8
         },
         "docs": {
-          "score": 3,
+          "score": 4.5,
           "state": "scored",
           "weight": 8
         },
@@ -873,75 +873,65 @@
           "weight": 5
         },
         "responsive": {
-          "score": 4,
+          "score": 4.5,
           "state": "limited",
           "weight": 5
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A2",
-            "summary": "The cite prop renders its attribution inside a bare <footer>, and <blockquote> is a sectioning root rather than sectioning content, so HTML-AAM maps that <footer> to a contentinfo document landmark. Measured in Chromium via CDP Accessibility.getFullAXTree: three quotes with cite produce three non-ignored role=contentinfo nodes. axe names Blockquote.tsx:87 <footer> under landmark-no-duplicate-contentinfo and landmark-unique as soon as a second landmark exists on the page; the repo's own BlockquoteTestimonials block ships three. pr-a11y is green only because every Blockquote story renders one isolated quote.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 15,
-      "fixes": 9,
-      "nits": 5,
+      "distinct_defects": 5,
+      "fixes": 2,
+      "nits": 3,
       "lastAudited": "2026-08-17",
       "rubricVersion": "1.4",
       "mode": "nightly",
-      "commit": "b3dd679619",
+      "commit": "3281a24101",
       "evidence": [
         {
-          "label": "Accessibility tree via CDP Accessibility.getFullAXTree",
-          "note": "WithCitation exposes role=blockquote with an empty accessible name, and a non-ignored role=contentinfo for the attribution <footer>. Cloning the quote to three copies gives contentinfo x3. The quote's own StaticText is 'Design is not just what it looks like and feels like. Design is how it works.' and the attribution 'Steve Jobs' sits inside the same blockquote subtree."
+          "label": "contentinfo landmark removed, verified in the accessibility tree",
+          "path": "https://github.com/facebook/astryx/tree/assets/pr-5144",
+          "note": "CDP Accessibility.getFullAXTree reports 0 non-ignored contentinfo nodes after the fix, against 1 per quote before (3 for three quotes). The blockquote subtree is now role=blockquote, StaticText quotation, StaticText attribution, with no landmark between them."
         },
         {
           "label": "axe on a realistic multi-quote page",
-          "note": "@axe-core/playwright against three quotes plus an ordinary page <footer>: landmark-no-duplicate-contentinfo and landmark-unique both fire, and the node axe prints is Blockquote's own <footer>. Scoped pnpm a11y:audit --components Blockquote is 0 violations across all five shipped stories, because each renders a single isolated quote."
+          "note": "Three quotes plus an ordinary page footer: before, 5 violations including landmark-no-duplicate-contentinfo and landmark-unique, both naming Blockquote's own <footer>. After, 3 violations, none from Blockquote (landmark-one-main, page-has-heading-one and region are artifacts of the bare synthetic page). Scoped pnpm a11y:audit --components Blockquote is 0 violations across all 8 stories with 0 new baseline entries."
         },
         {
-          "label": "Theme-target reach for astryx-blockquote",
-          "path": "pr-assets/before/",
-          "note": "Injected the exact CSS defineTheme emits (generateThemeCSS output: @layer astryx-theme { @scope([data-astryx-theme=\"neutral\"]) to ([data-astryx-theme]) { .astryx-blockquote { ... } } }). All three declarations lose: color, border-inline-start-color and padding-inline-start stay at their StyleX values. The identical rule with the @layer wrapper removed wins all three. Page carries two disjoint layer statements: '@layer reset, astryx-base, astryx-theme, product;' and '@layer priority1;'. This is #5095, not a Blockquote defect, and is not scored. Token-level theming does reach the component: the y2k theme moves the border to 3px, padding to 24px and both colors."
+          "label": "The landmark fix is visually a no-op",
+          "path": "https://github.com/facebook/astryx/tree/assets/pr-5144",
+          "note": "Root rect x40 y40 w820 h52 and cite rect x58 y72 w802 h20, identical before and after, with margin-block-start 8px on the cite unchanged. The <footer> carried no border or padding, so the cite's margin was collapsing through it."
         },
         {
-          "label": "Server render after PR #4407 dropped 'use client'",
-          "note": "react-dom/server renderToString produces the full blockquote markup including the footer and cite. The component is genuinely server-safe; check-use-client.mjs is clean at 236 files. Nothing in the repo asserts this, which is the V12 finding."
+          "label": "Falsy and empty-string cite no longer emit an element",
+          "note": "isRenderable replaces the bare != null guard. cite={false} and cite=\"\" now render innerHTML of just the quotation, with no <cite>. @astryx/no-nullish-jsx-guard no longer flags this file; lint:strict warnings go 56 to 55."
         },
         {
-          "label": "Falsy and empty-string cite",
-          "note": "cite={cond && author} and cite=\"\" both emit <footer><cite></cite></footer>, measured in renderToString and in Chromium. Rendered footer height is 0, so there is no visible gap, but the empty <cite> reaches the DOM and the accessibility tree. @astryx/no-nullish-jsx-guard already flags Blockquote.tsx:86 and names isRenderable as the fix; the rule is warn in both lint tiers."
+          "label": "Overflow at 320px fixed",
+          "path": "https://github.com/facebook/astryx/tree/assets/pr-5144",
+          "note": "overflow-wrap: break-word on the root. A 107-character word goes from scrollWidth 813 against clientWidth 238 to 238 against 238; a long URL from 373 against 238 to 238 against 238."
         },
         {
-          "label": "Overflow at 320px",
-          "path": "pr-assets/before/Blockquote__edge__longWord__320.png",
-          "note": "A 107-character unbroken word gives the blockquote scrollWidth 813 against clientWidth 238 at a 320px viewport; a long URL gives 373 against 238. No document-level horizontal scroll, so this is cosmetic overflow rather than an unreachable control. overflow-wrap resolves to normal; Markdown, Code, ChatMessageBubble and Tooltip all set break-word."
+          "label": "Server render asserted",
+          "note": "PR #4407 dropped 'use client' from this file and nothing checked the result. A react-dom/server renderToString test now asserts the blockquote, the astryx-blockquote class and the cite all render on the server."
         },
         {
-          "label": "RTL, measured in a real browser",
-          "path": "pr-assets/before/Blockquote__withCitation__rest__rtl.png",
-          "note": "Under dir=rtl the rule moves to the right edge: border-left 0px, border-right 2px, padding-left 0px, padding-right 16px. pnpm rtl:audit --filter Blockquote is 0 fail, 0 surprise, 1 N-A auto and 5 N-A positional."
+          "label": "Docs and stories",
+          "note": "usage.anatomy added; bestPractices goes from 2 do and 1 don't to 3 do and 2 don't, including accessibility guidance and a don't covering the footer wrapper; playground.defaults added; the 'accent-colored left border' description corrected in English, Chinese, dense docs and the JSDoc. Prop-to-story coverage 2 of 3 to 3 of 3 via a pull-quote story exercising xstyle. LongContent and NarrowContainer stories added for the long-text and narrow cases the a11y and RTL sweeps could not previously see."
         },
         {
-          "label": "Contrast, computed from rendered colours",
-          "note": "Light: text and cite rgb(82,82,82) on rgb(255,255,255) = 7.81:1. Dark: rgb(163,163,163) on rgb(27,27,27) = 6.83:1. Both clear WCAG AA for body text. The decorative rule is 1.48:1 light and 2.20:1 dark, which carries no text or control requirement. Cite renders at 12px, exactly the legibility floor, with line-height 1.67; body is 16px/1.5 and the 16-to-12 step is 1.33x."
+          "label": "Unchanged and re-verified",
+          "note": "RTL still flips (border-left 0, border-right 2px, padding-right 16px); rtl:audit 0 fail 0 surprise; y2k custom theme still reaches the component through tokens (3px rule, 24px padding); contrast 7.81:1 light and 6.83:1 dark, both clear AA; body 16px/1.5 and cite 12px/1.67."
         },
         {
           "label": "Visual captures",
-          "path": "pr-assets/before/",
-          "note": "21 captures: five stories in light and dark, plus RTL, the y2k custom theme, 320px, and six content edge cases (empty children, long word, very long text, falsy cite, empty-string cite, long cite)."
-        },
-        {
-          "label": "Composition and reflow",
-          "note": "In-content story at a 320px viewport produces no document horizontal scroll (scrollWidth 320 = clientWidth 320). The component composes cleanly inside Card, Section, Grid and VStack across the shipped stories and blocks."
+          "path": "https://github.com/facebook/astryx/tree/assets/pr-5144",
+          "note": "22 before and 26 after captures on the orphan assets branch, with the raw measurements.json for each pass."
         }
       ],
-      "notes": "Pre-fix baseline, recorded before any change per Cindy's standing amendment. Post-fix score is held and will be recorded once the fixes land on main. Blockquote is 95 source lines with two props, so a large share of the rubric is structurally inapplicable: four sections fall under the one-third non-vacuous threshold and are marked limited with their weight redistributed (a11y 3/19 items, code_health 4/21, i18n_rtl 5/18, responsive 2/11). Rubric behaviour worth flagging: the section carrying the only BLOCK is the one marked limited, so its weight redistributes away and the BLOCK contributes nothing to the arithmetic. Scoring a11y at its full 16 weight instead gives 75.9 rather than 79.7; both are C, so the letter does not depend on the choice, but the rule mechanically rewards a component for failing a section it barely applies to. SENSITIVITY: fixing the single open BLOCK and changing nothing else leaves the total at 79.7/C under the limited rule (it would be 81.7/B with a11y at full weight); the C cap lifts either way. Section 5b judgment rows (D3/D13/D15/D16) were assessed numerically only (measured geometry, computed contrast ratios, token signatures, resolved type scale) because the auditor captures pixels but cannot view them; that caps 5b at 4. Not scored against Blockquote: defineTheme component overrides do not reach it, which is #5095 reproduced on a second and structurally unrelated component. Section 11 evidence rider: n/a, existing core component."
+      "notes": "Post-fix score for PR #5144, held per Cindy's standing amendment and to be recorded once the PR is on main. Before was 79.7/C with 1 open BLOCK at commit b3dd679619 (ledger commit ed9b5538e2). Fixed: the contentinfo document landmark (A2, BLOCK), the bare nullish slot guard (C12), overflow of a long unbroken word at narrow widths (B10, R1), the missing server render test (V12), and six documentation gaps (X3, X4, X10, X11, X12, X16). Four sections remain limited because fewer than a third of their items produce a non-vacuous verdict on a 95-line two-prop presentational component. Rubric behaviour worth flagging: before the fix the limited rule and the full-weight alternative diverged by 3.8 points (79.7 against 75.9) purely because the section carrying the only BLOCK was the redistributed one; after the fix they converge (89.4 against 89.5), which is the clearest evidence that the divergence was the BLOCK escaping the arithmetic. Section 5b judgment rows were assessed numerically only (measured geometry, computed contrast, token signatures, resolved type scale) because the auditor captures pixels but cannot view them; that caps 5b at 4. Deliberately not fixed, each a decision rather than a correction: the attribution still sits inside the blockquote rather than in a figure with figcaption as the HTML spec directs; the cite prop reuses the native blockquote cite attribute name with a different meaning and the native source URL is unreachable (P33); the attribution is a raw <cite> rather than Text as=\"cite\" (T29); the rule's width comes from a spacing token where no border-width token of that size exists (T3); measure runs past 75ch, which Text does not constrain either. Not scored against Blockquote: defineTheme component overrides do not reach it, reproduced here with the exact generateThemeCSS output, which is #5095 on a second and structurally unrelated component. Section 11 evidence rider: n/a, existing core component."
     },
     {
       "component": "BottomSheet",
