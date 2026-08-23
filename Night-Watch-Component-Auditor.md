@@ -49,6 +49,20 @@ Work [[Component Audit Rubric]] end to end, as a [full component grading](https:
 
 Write the scorecard before changing a single line. It is the *before* half of the night's evidence, and you cannot prove a fix worked without it.
 
+#### RTL applicability is mandatory
+
+Run `pnpm rtl:audit -- --filter <Name>` for every component, new or existing. Do not call `0 pass / 0 fail / all N-A` clean. Read the component source and every story for directional icons, contextual separators or connectors, positioned affordances, control order, scrolling or dragging, overlays, and horizontal keyboard behavior. Then leave the component in exactly one state:
+
+- **measured**: an applicable automatic or curated dimension ran;
+- **verified N-A**: add a specific `core/Name` or `lab/Name` reason to `apps/storybook/rtl-audit/verified-not-applicable.json`;
+- **coverage gap**: the harness has no dimension for behavior you found.
+
+A coverage gap is a system-level finding. Link [#5364](https://github.com/facebook/astryx/issues/5364) rather than filing one issue per component, add or extend the reusable detector/target, and re-run the component. Never invent a target that measures unrelated behavior just to turn N-A into pass. A verified-N/A entry is not an allowlist: remove it if later behavior makes an RTL dimension applicable.
+
+For text decorations, context decides applicability. A slash in prose is neutral; an `aria-hidden` slash between repeated breadcrumb items communicates progression and D6 measures it. Unicode-mirrored angle quotes must not also receive a CSS flip; arrows and contextual slashes require one mirror or a glyph swap.
+
+Chrome's CDP accessibility tree does not reliably expose `aria-current`. Verify the DOM attribute and the element's computed or implicit role separately; absence from the AX tree alone is unverified, not a failure.
+
 ### 3. Fix what you can
 
 Fix the findings that have a clear right answer — a raw value that should be a token, a missing `themeProps`, a prop name that breaks convention, an unguarded hover, a missing test. Work in one branch: `night-watch-component-audit/<Component>/YYYY-MM-DD`.

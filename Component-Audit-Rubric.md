@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.7 — see [Versions](#versions) for what that means and what changed.*
+*Version 1.8; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -732,14 +732,14 @@ The lint rule is **`@astryx/no-hardcoded-i18n-string`** (sibling: `@astryx/i18n-
 | I7 | A **shipped** catalog key is never removed without a codemod and a `[breaking]` changeset — keys are public surface for overrides. *Shipped* is literal: a key added and removed between releases has no consumers (see §Scoring). | manual | BLOCK | | `resolve.ts` lookup order |
 | I8 | CSS logical properties only (`marginInlineStart`, `insetInlineStart`, `borderStartEndRadius`). | auto — `@astryx/no-physical-properties` (error both tiers, autofixable) | BLOCK | | rule source |
 | I9 | Logical **values** too — `textAlign: 'start'/'end'`, `float`/`clear: 'inline-start'/'inline-end'`. | auto — same rule | BLOCK | | PR #2438 |
-| I10 | Directional icons (chevron/arrow/caret) mirror via `rtlStyles.mirror` applied with `xstyle` **on the `Icon` itself** — or swap the glyph name, never both (a double flip nets to nothing). | semi — `rtl:audit` D1 icon-mirror over every `core-*` story | BLOCK | | rtl-audit README §A.1 |
+| I10 | Directional visuals mirror exactly once. Icons (chevron/arrow/caret) use `rtlStyles.mirror` with `xstyle` **on the `Icon` itself**, or swap the glyph name, never both. Contextual text decorations are judged by role: `/` in prose is neutral, while an `aria-hidden` `/` between repeated breadcrumb items communicates progression and must mirror; Unicode-mirrored `›`/`‹`/`»`/`«` must not also receive a CSS flip. | semi: `rtl:audit` D1 icon-mirror + D6 directional-decoration | BLOCK | | rtl-audit README §A.1/§A.3 |
 | I11 | Never pair a logical anchor with an unflipped physical `translate` — the element lands on the wrong side in RTL. Lint cannot catch this; it is the interaction of two individually-legal declarations. | semi — `rtl:audit` D5 positional-mirror (6/6 true positives, 0 false positives at full-library scale) | BLOCK | | rtl-audit README §A.2 |
 | I12 | Center an absolutely-positioned auto-width element with `rtlStyles.centerInline()`, not a hand-rolled `left: 50%`. | auto — the rule emits a distinct message pointing at the helper | BLOCK | | `utils/rtlStyles.ts` |
 | I13 | Horizontal arrow-key navigation flips under RTL, via the shared focus hooks reading direction lazily on keydown (`isRtlElement`), not at render. | manual | BLOCK | | [[Accessibility Checklist]] §Keyboard |
 | I14 | Direction resolution order: CSS logical → `rtlStyles.mirror` → lazy DOM read (`isRtlElement`) → `useDirection()` **last** (render-time use risks a hydration mismatch). | manual | FIX | | `i18n/useDirection.ts` |
 | I15 | Prev/next control order swaps and directional scroll/drag math inverts under RTL; add a `targets.json` entry for any new directional behavior. | semi — `rtl:audit` D2/D3 | BLOCK | | rtl-audit README §B |
 | I16 | Don't leak the layer's internal RTL positioning into a call site — express "don't flip this" as a named hook option. | manual | FIX | | PR #3486 |
-| I17 | Run `pnpm rtl:audit -- --filter <Name>` and paste the scorecard on any PR adding directional UI or a new component. | semi — CI runs it scoped; weekly full sweep | FIX (BLOCK for promotion) | | CONTRIBUTING §RTL audits |
+| I17 | Run `pnpm rtl:audit -- --filter <Name>` for every audited component, new or existing. The applicability rollup must be **measured** or carry a specific checked-in **verified N-A** reason. An unexplained all-N-A result is a coverage gap, not a clean scorecard. | semi: CI runs it scoped; weekly full sweep | FIX (BLOCK for promotion) | | CONTRIBUTING §RTL audits; rtl-audit README §C |
 | I18 | Text expansion doesn't break layout — no fixed widths on translatable text; verify with ~1.4× pseudo-locale or a long-string story. | manual | FIX | | i18n text expansion |
 | I19 | An editable surface that acts on a command key guards the IME composition keydown — early-return on `isImeKeyEvent(e)` (from `utils/ime`) before reading Enter/Escape/arrows. A composing Enter commits the composition; treating it as "accept" is a defect for every CJK user. | auto — `@astryx/no-unguarded-ime-keydown` (error in both tiers) | BLOCK | | `utils/ime.ts`; #4892, #4907–#4909 |
 | I20 | User-visible text is measured and cut by **grapheme cluster**, never by UTF-16 code unit — no `.length` for a character count, no `.charAt(0)`, no `.slice(0, n)` on a display string. One emoji is one character to the reader; a code-unit slice splits a surrogate pair and paints `�`, and a code-unit count tells the user (and the screen reader) the wrong number. Use `characterCount` / `firstCharacter` / `truncateCharacters` from `utils/characters`, never a local `Intl.Segmenter`. | semi — no enforcer; grep `.length` / `.slice(` / `.charAt(` over user-facing text and read each hit | BLOCK for a displayed count or a truncation; FIX elsewhere | | #4759; `utils/characters.ts` (#4776) |
@@ -747,9 +747,9 @@ The lint rule is **`@astryx/no-hardcoded-i18n-string`** (sibling: `@astryx/i18n-
 
 > **Severity note.** §9 carries a lot of blocking weight for its 5 points. Blocking is reserved for **defects**: an untranslated string, a mis-shaped key, a physical property, a chevron that doesn't mirror, a wrong-side element. **Missing *evidence*** — no `rtl:audit` scorecard pasted (I17), no pseudo-locale check (I18) — is FIX, not BLOCK, outside a promotion.
 
-**5/5** — every visible and AT-facing string is a `@astryx.*` key present in `en.json` with a description; ICU for interpolation; locale-sensitive output follows the provider rather than the host; zero physical properties or values; `rtl:audit` D1+D5 clean with a curated target added for new directional behavior; direction never read during render; arrow-key flipping from the shared hooks.
-**3/5** — all visible text localized and logical CSS throughout, but one AT-facing label or `announce()` literal remains, or `useDirection()` is used at render in one low-risk spot, or D2/D3 behavior was verified by hand without adding a curated target.
-**1/5** — English literals in `label`/`aria-label`/announcements or a suppression on the i18n rule; locale-sensitive output that ignores the provider; physical `marginLeft`/`left`/`textAlign: 'left'` in shipped styles; a chevron that neither mirrors nor swaps (or does both); a logical-anchor + physical-translate element landing on the wrong side.
+**5/5:** every visible and AT-facing string is a `@astryx.*` key present in `en.json` with a description; ICU for interpolation; locale-sensitive output follows the provider rather than the host; zero physical properties or values; `rtl:audit` D1+D5+D6 clean, curated targets cover applicable directional behavior, and every component is measured or verified N-A with no coverage gaps; direction never read during render; arrow-key flipping from the shared hooks.
+**3/5:** all visible text localized and logical CSS throughout, but one AT-facing label or `announce()` literal remains, or `useDirection()` is used at render in one low-risk spot, or applicable D2/D3 behavior was verified by hand without adding a reusable target.
+**1/5:** English literals in `label`/`aria-label`/announcements or a suppression on the i18n rule; locale-sensitive output that ignores the provider; physical `marginLeft`/`left`/`textAlign: 'left'` in shipped styles; a directional visual that neither mirrors nor swaps (or does both); a logical-anchor + physical-translate element landing on the wrong side; an unexplained all-N-A RTL result presented as clean.
 
 ---
 
@@ -839,7 +839,7 @@ Every graded run emits this. Paste it into the audit issue or the PR comment —
 
 ```
 Component: <Name>            Package: core | lab | <pkg>
-Mode: nightly | promotion | grading | review          Rubric: v1.7      Date: YYYY-MM-DD
+Mode: nightly | promotion | grading | review          Rubric: v1.8      Date: YYYY-MM-DD
 Commit/PR: <sha or #NNNN>
 
 Quick checks (when reviewing a change): Q1 lint:strict [ ]  Q2 test [ ]  Q3 build [ ]  Q4–Q12 [ ]
@@ -974,7 +974,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.7.1**, last changed 2026-08-22.
+**Current: 1.8**, last changed 2026-08-23.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different versions are **not comparable** — the ratchet reports `incomparable` and asks for a re-audit rather than failing on a meaningless delta.
 
@@ -982,6 +982,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.8** | 2026-08-23 | **RTL applicability is now explicit for every component, new or existing.** I10 adds contextual text decorations to the rendered RTL contract: role determines whether a glyph is directional, so `/` in prose remains neutral while an `aria-hidden` slash between repeated breadcrumb items must mirror; Unicode-mirrored angle quotes must not be flipped twice. I17 no longer accepts an unexplained all-N-A scorecard as clean: each component must be measured, carry a specific checked-in verified-N-A reason, or remain a coverage gap. This changes what counts as evidence in §9, so scores taken under ≤1.7.1 are not comparable. The executable contract is in #5365 and tracked by #5364. |
 | **1.7.1** | 2026-08-22 | **A21's expected value is `default`, not `not-allowed`** (PR #5335). Same check, different target: a disabled control sealed behind `pointer-events: none` is never hit-tested, so it shows whatever its ancestor shows and no declaration on it can change that — 75 of 635 disabled elements in the story set are sealed. A cursor the library can only paint on part of itself is not a guarantee, and the disabled state already carries its own visual treatment; `default` also matches the internal XDS convention. A patch, not a minor: **no component was audited under 1.7**, so no score is invalidated. |
 | **1.7** | 2026-08-22 | **New A21 (§1, FIX):** a disabled element must answer the pointer with `not-allowed`. A20 carried the cursor as a rider; it needs its own check because the failure has its own shape. StyleX merges `props()` one PROPERTY at a time, so a later style setting `cursor` at all discards the earlier declaration's conditions — SegmentedControlItem held a correctly guarded `cursor: pointer` on its base and a flat `disabled: {cursor: 'default'}` applied after it, and shipped a disabled segment answering with a plain arrow. The sweep that found it measures what a pointer would actually get: it hit-tests five points per disabled element in Chromium, so it also sees a child that declares its own cursor over part of the control. An element sealed behind `pointer-events: none` is N/A rather than a pass — 75 of 635 disabled elements in the story set are, and their cursor comes from an ancestor. Adding a FIX-capable check can move §1's graded floors: **§1 scores taken under ≤1.6 are not comparable**. No weight, ceiling or severity elsewhere moved. |
 | **1.6** | 2026-08-19 | **New A20 (§1, FIX):** no disabled element may paint a hover state. `:hover` matches a disabled control in every engine, and the shape that hides the defect is specific to StyleX — a `disabled` style setting a flat value overrides the DEFAULT condition only, so the variant's `:hover` class survives the merge and wins under the pointer. Button shipped that in every variant and it reached eleven components that render a Button; Link, Item, NavHeadingMenuItem, SideNavItem and TopNavItem had their own. Both halves read as correct in review, which is why the check is scored `auto`: `@astryx/no-hover-on-disabled` rejects an unguarded hover at author time, and a Chromium sweep forces `:hover` on every disabled element in every story and fails on any painted difference (jsdom has neither a pointer nor a cascade, so no unit test can see this). Adding a FIX-capable check can move §1's graded floors, so this is a minor: **§1 scores taken under ≤1.5 are not comparable**. No weight, ceiling or severity elsewhere moved. |
