@@ -184,6 +184,15 @@ A theming target is a public API commitment — a stable seam consumers build ag
 
 7. **Consolidate at the design level first.** If components disagree on a visual (indicator glyph, checkbox size, separator treatment), resolve the design convergence before deciding it's themeable. Reach for a target only when the system genuinely needs per-theme variation — not to paper over an inconsistency that should be fixed once, in the design.
 
+8. **Name the target `<component-kebab>-<part>`.** The root target is the component's own name kebab-cased — every word separated, exactly as the component spells it: `CheckboxInput` → `checkbox-input`, `ProgressBar` → `progress-bar`, `CodeBlock` → `code-block`. A sub-element appends its part to that root: `checkbox-input-label`, `progress-bar-fill`, `code-block-title`. **Never run a compound name together** (`progressbar`, `codeblock`, `hovercard`) — the key a theme author writes is the target minus the `astryx-` prefix, and a key that matches no target **fails silently**: no error, no warning, the rule simply never emits. Someone who writes `'progress-bar'` because the component is `ProgressBar` gets nothing and no explanation.
+
+   Two deliberate exceptions:
+
+   - **A container names its parts for the part, not the container.** `TabList` owns `tab`, `tab-strip`, `tab-indicator`; `Breadcrumbs` owns `breadcrumb-item`; `Stepper` owns `step`. A theme author is styling *a tab*, not *the tab list's tab*, and the plural-container prefix reads worse for no gain.
+   - **A shared primitive owns the shared name.** `Indicator` owns `checkbox-indicator` and `radio-indicator` because it is the element both render; `Field` owns `input-clear-button` and `input-status-icon`, and the components that once shipped their own copies now deprecate onto it. One concept, one target — see principle 3.
+
+   Neither exception licenses a run-together spelling. When the root is wrong, fix it with `deprecatedFor` (below) rather than a second parallel name.
+
 ```ts
 defineTheme({
   name: 'meta',
@@ -563,7 +572,6 @@ function ImageCard({ src }: { src: string }) {
 Uses `OffscreenCanvas` with 10×10 sampling and perceptual brightness (BT.709 luma). Supports regional sampling via normalized coordinates.
 
 ## Theming Targets Reference
-
 Each component documents its theming targets in its `.doc.mjs` file. Targets have **variants** (from props) and **states** (from runtime state), both expressed as CSS class names.
 
 ```ts
@@ -583,6 +591,21 @@ components: {
 ```
 
 Run `npx astryx component <Name>` for the full theming section of any component — targets, variants, states, vars, and `defineTheme` examples. The doc files are the source of truth; this wiki intentionally avoids exhaustive lists that go stale.
+
+### Renaming a target
+
+A shipped target is frozen: someone's theme selects it, and removing it breaks their app silently. Rename by **emitting both names** and marking the old one, never by swapping.
+
+```js
+// {Name}.doc.mjs — the old target keeps working, and says what replaced it
+{className: 'astryx-progressbar', deprecatedFor: 'progress-bar'},
+{className: 'astryx-progress-bar'},
+```
+
+The component renders both classes, so existing themes resolve unchanged and new ones use the correct name. `deprecatedFor` names the **key**, not the class — the same string a theme author writes in `components: {}`. The old spelling drops in the next major.
+
+An **unreleased** target — merged but not in a published version — is not frozen. Rename it outright, in place, before the cut.
+
 
 ### CLI theme config
 

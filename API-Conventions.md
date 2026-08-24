@@ -59,6 +59,22 @@ Component names are unprefixed — `Button`, not `AstryxButton`.
 
 **Examples:** `Button`, `TextInput`, `Selector`, `CheckboxInput`, `VStack`
 
+### Theme Target Naming
+
+A component's theme targets derive mechanically from its name, kebab-cased with every word separated: `<component-kebab>-<part>`.
+
+| Component | Root target | A sub-element |
+| --- | --- | --- |
+| `Button` | `astryx-button` | — |
+| `CheckboxInput` | `astryx-checkbox-input` | `astryx-checkbox-input-label` |
+| `ProgressBar` | `astryx-progress-bar` | `astryx-progress-bar-fill` |
+| `CodeBlock` | `astryx-code-block` | `astryx-code-block-title` |
+
+**Never run a compound name together.** `progressbar`, `codeblock`, `hovercard` are wrong: a theme author writes the target minus `astryx-`, so someone who reads `ProgressBar` and writes `'progress-bar'` gets a rule that matches nothing, with no error and no warning.
+
+Two exceptions, both in [Theming Infrastructure](Theming-Infrastructure#principles-for-authoring-theming-targets) principle 8: a plural container names its parts for the part (`TabList` → `tab`), and a shared primitive owns the shared name (`Indicator` → `checkbox-indicator`). Neither licenses a run-together spelling.
+
+
 ### File Naming
 
 Files match export names. This is the LLM-friendly default — no re-export indirection.
