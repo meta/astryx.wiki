@@ -6,6 +6,7 @@
 
 Astryx releases all packages at the same version number for clear compatibility. The release process:
 
+0. **Clear the release gate** — read the day's visual + a11y verdict; a broken gate blocks the cut
 1. **Accumulate changes** — PRs land on `main` with changesets
 2. **Identify codemods** — Breaking changes get AST-based codemods
 3. **Version bump** — `pnpm version-packages` applies changesets, refresh the lockfile, create a PR
@@ -29,6 +30,49 @@ All non-private packages are published together at the same version (a Changeset
 `@astryxdesign/lab` and `@astryxdesign/vega`, and the apps/internal packages are **private** and never published. `@astryxdesign/storybook` and `@astryxdesign/sandbox` are in the changesets `ignore` list. (Source of truth: the `fixed` array in `.changeset/config.json`.)
 
 **Rule: All packages bump to the same version.** This is enforced by the `fixed` group — a single changeset co-bumps every publishable package, so if you're on `@astryxdesign/core@0.1.1`, you use `@astryxdesign/theme-neutral@0.1.1`.
+
+---
+
+## Step 0: The Release Gate
+
+`release-gate.yml` runs daily at **07:10 PT**, fifty minutes before the cut, and
+publishes a verdict the release must read before the version bump is merged:
+
+- **Verdict** — <https://facebook.github.io/astryx/visual-gate/latest/release-gate.json>
+- **Report** — <https://facebook.github.io/astryx/visual-gate/latest/> (before / after / diff per changed shot)
+
+It runs two checks: **visual regression** across every theming target the system
+claims to support (see [`.github/scripts/visual-gate/README.md`](https://github.com/facebook/astryx/blob/main/.github/scripts/visual-gate/README.md)) and the **full-suite
+accessibility audit** against `.github/a11y-baseline.json`.
+
+**A broken gate blocks the release.**
+
+| verdict | what the release does |
+|---------|----------------------|
+| visual `pass`, a11y clean | proceed |
+| visual `changed` | open the report and judge each change. Intentional → promote those shots and proceed, naming them in the release note. Not intentional, or unclear → **hold** and fix |
+| visual `failed` / `crashed` | **hold** — a gate that could not run is not a green gate |
+| a11y violations new against the baseline | **hold** — fix, or baseline the violation deliberately with a reason |
+| no gate run in the last 24 hours | **hold** and dispatch one; never cut blind |
+
+A visual `changed` is a question, not a failure: a deliberate restyle *should* move
+pixels. Answering "the after is correct" is done by promoting those shots, which is
+the only thing that writes the baseline:
+
+```bash
+gh workflow run visual-baseline.yml --ref main \
+  -f run_id=<gate run id> \
+  -f keys='core-button--all-variants__y2k-light,core-button--all-variants__y2k-dark' \
+  -f reason='Y2K button radius went square on purpose (#5123)'
+```
+
+Every promotion is recorded in the baseline's decision log with who, when, which
+run and why. **Never promote a baseline merely to turn the gate green** — if you
+cannot say why the new rendering is correct, it is a regression.
+
+`keys=all` is reserved for a deliberate system-wide restyle, or a Playwright
+chromium bump (which the gate detects and reports as such, rather than as hundreds
+of regressions).
 
 ---
 
@@ -459,6 +503,7 @@ Both stable and canary publishes attach **provenance** — a signed, cryptograph
 
 ## Pre-Release Checklist
 
+- [ ] **Release gate clear** (Step 0): visual `pass` (or every `changed` shot judged and the intentional ones promoted with a reason), a11y clean, and the run is from the last 24 hours
 - [ ] Attribution coverage verified: pending changesets account for every published change since `vPREV`, each with a correct `@handle` (missing/incorrect ones fixed via PR before the bump)
 - [ ] All breaking changes have codemods with tests
 - [ ] CHANGELOGs follow the standard format
