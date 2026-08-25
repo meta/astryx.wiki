@@ -1375,122 +1375,123 @@
       "component": "Calendar",
       "package": "core",
       "status": "audited",
-      "score": 78.6,
-      "grade": "C",
+      "score": 87.3,
+      "grade": "B",
       "sections": {
         "a11y": {
-          "score": 4,
+          "score": 4.5,
           "state": "scored",
           "weight": 16,
-          "note": "Strong operable surface: a real APG grid (one role=grid per month, a columnheader row, rowheader week numbers, gridcell wrappers), useGridFocus for arrows/Home/End/PageUp/PageDown with RTL auto-detection, aria-current='date' on today, aria-selected on the cell and the selection state folded into the day button's accessible name because aria-selected is invalid on role=button. axe is green over all 19 stories with 0 new baseline entries. A10 measured in Chromium: the day button is 28x28 inside a 32x32 cell with a 2px ::before bleed, over the 24px floor. A20/A21 pass from source — the hover is guarded ':hover:where(:not(:disabled,[aria-disabled=\"true\"]))' and the disabled cursor is 'default'. Two open FIXes hold it at 4. A14: under forced-colors: active the selected day loses its paint entirely — measured in Chromium with forcedColors:'active', the selected button reads backgroundColor rgb(255,255,255) / color rgb(0,0,0) / forced-color-adjust auto, identical to every unselected day, so a Windows High Contrast user cannot see which date is selected. A8/A9: the range preview band is driven only by onMouseEnter/onMouseLeave, so a keyboard user arrowing toward the second endpoint sees no preview of the range they are about to commit."
+          "note": "A14 closed. Under forced-colors: active the selected day was measured before the fix at backgroundColor rgb(255,255,255) / color rgb(0,0,0) / forced-color-adjust auto — indistinguishable from every other day in the month — and reads Highlight / HighlightText / forced-color-adjust none after it, confirmed in a Chromium capture and guarded by a compiled-rule test in the same shape as the CheckboxInput, Skeleton and ToggleButton ones. The review pass re-measured it independently, including killing a candidate block that Highlight resolves to the same rgba as --color-accent and the branch was therefore dead: it does not, the paint differs. Everything already right is unchanged: a real APG grid, useGridFocus with RTL auto-detection, aria-current='date', selection state folded into the day button's name because aria-selected is invalid on role=button, axe green over 20 stories with the baseline untouched. Two open, neither fixable as a correction. A8/A9: the range preview is wired to onMouseEnter/onMouseLeave only, so a keyboard user arrowing toward the second endpoint sees no preview of the range they are about to commit — wiring it to focus is a behaviour change. A10 (NIT): the day button is 28x28 in a 32x32 cell, over the 24px floor; expanding to ~44px on coarse pointers would overlap the neighbouring days at a 32px pitch, which is worse, so it is recorded with that reason rather than as a gap. Not verified: the focus ring on a selected day under forced colors, where forced-color-adjust: none also reaches the outline — the review pass could not make :focus-visible stick there and says so rather than claiming it."
         },
         "theming": {
-          "score": 4,
+          "score": 4.5,
           "state": "scored",
           "weight": 14,
-          "note": "Three targets (calendar, calendar-nav, calendar-day), all on painting elements, all documented in theming.targets[], and the two Vitest guards pass unmodified. calendar-day carries a compound 'marker' state ('today-only' | 'today-in-range') so a theme can reach exactly the conditions the ring is drawn under without :not() in the theme key — that is the shape T26 asks for. Every colour is a token; the nav chevron mirrors through rtlStyles.mirror on its own wrapper span rather than on Icon, with a comment saying why (Icon's string mode clobbers caller classNames). Verified rendered in light, dark and the matcha custom theme — 66 captures. Held at 4 rather than 5 on two counts from the 5/5 anchor: MediaTheme was never rendered, and the today ring is a boxShadow template with only the colour tokenized (inset 0 0 0 1px <token>) rather than a whole shadowVars tier — T3's letter, though no --shadow-* tier expresses a 1px inset ring, so it is carried as a NIT rather than scored as a defect."
+          "note": "Up from 4. The day button's borderRadius was the literal '50%', which ignored the theme; it is radiusVars['--radius-full'] now, and that turned out to do more than tidy a value. y2k sets --radius-full to 0px, so before the change the range endpoints rendered as hard-coded circles poking out of y2k's square band and after it they are square and flush — captured both ways in a real browser after a rebuild, not inferred. The rest is unchanged and was already strong: three targets (calendar, calendar-nav, calendar-day) all on painting elements and all documented, a compound 'marker' state so a theme can reach exactly the conditions the today ring is drawn under, the nav chevron mirroring through rtlStyles.mirror on its own wrapper. Verified rendered in light, dark, matcha and y2k. Held off 5 on the two counts from the 5/5 anchor that still hold: MediaTheme was never rendered, and the today ring is a boxShadow template with only the colour tokenized rather than a whole shadowVars tier (no --shadow-* tier expresses a 1px inset ring, so it stays a NIT). Noted and deliberately not acted on: y2k's --radius-full: 0px is the only override of a token six other themes and expandRadiusScale's own docblock treat as fixed at 9999px. That reads like a theme-package question and the ledger has routed it out twice already; it is not this component's to settle."
         },
         "api": {
           "score": 4,
           "state": "scored",
           "weight": 14,
-          "note": "The shape is right: CalendarProps is a discriminated union on mode, props extend BaseProps via Omit, ...rest spreads on the primary element with themeProps, className/style merged through mergeProps and onKeyDown composed through composeEventHandlers, booleans all has*/is*, defaultValue for the uncontrolled path with the controlled prop winning, ref plus a separate handleRef for the imperative navigateTo, displayName set, exports complete. numberOfMonths is defensively clamped at runtime past its 1|2 type, with a test for 0 and for 1000. Two open FIXes, both of which would add public API and so are carried rather than fixed: P30 — there is no `label` prop, so a consumer cannot name the widget for its purpose ('Departure date'); the grid's only accessible name is the month it happens to be showing. P25 — no changeAction async twin, where the convention says all async-capable core components ship one."
+          "note": "Unchanged — no API was added or altered, which was a constraint on this pass rather than an outcome. CalendarProps is a discriminated union on mode, props extend BaseProps via Omit, ...rest spreads on the primary element carrying themeProps, className/style merged through mergeProps and onKeyDown composed through composeEventHandlers, booleans all has*/is*, defaultValue for the uncontrolled path with the controlled prop winning, ref plus a separate handleRef for the imperative navigateTo, displayName set, exports complete, numberOfMonths defensively clamped past its 1|2 type with tests for 0 and for 1000. Two open FIXes, both of which would add public surface and so are carried: P30, no `label` prop, so a consumer cannot name the widget for its purpose and the grid's only accessible name is the month it happens to be showing; P25, no changeAction async twin where the convention says async-capable core components ship one."
         },
         "behavior": {
           "score": 4,
           "state": "scored",
           "weight": 12,
-          "note": "Every state the API promises renders, and the adversarial pass found nothing new — clicking the range anchor again clears it (the documented escape hatch when minRangeSpan disables the days around it), a reverse pick swaps into chronological order, a controlled range wider than maxRangeSpan is preserved rather than clipped, range highlight caps next to a disabled mid-range day (#2715) and does not spill across the month boundary in the two-month view. All of it is under test. One open FIX: B4, no pressed representation. Measured on a day button in Chromium — rest backgroundImage 'none', hover 'linear-gradient(rgba(0,0,0,0.05), rgba(0,0,0,0.05))', and active byte-identical to hover, with transform 'none' throughout. Pressing a date gives no feedback distinct from hovering it."
+          "note": "Unchanged. Every state the API promises renders, and the adversarial pass found nothing new — the anchor click clears an in-progress range (the documented escape hatch when minRangeSpan disables the days around it), a reverse pick swaps into chronological order, a controlled range wider than maxRangeSpan is preserved rather than clipped, the highlight caps next to a disabled mid-range day and does not spill across the month boundary in the two-month view, all under test. B4 stays open and is now known not to be Calendar's to close: pressing a day gives no feedback distinct from hovering it (rest backgroundImage 'none', hover and active byte-identical at rgba(0,0,0,0.05), transform 'none' throughout). Adding the house :active overlay was tried and measured dead — StyleX puts a @media-nested :hover in a higher priority bucket than a bare :active, so the compiled hover selector out-specifies the pressed one (3,4,0) against (3,3,0) and wins for exactly as long as the pointer is down. Backed out rather than shipped as dead CSS, and filed as #5451, which also covers Button's four variants and AvatarGroupOverflow."
         },
         "design_objective": {
-          "score": 4,
+          "score": 5,
           "state": "scored",
           "weight": 6,
-          "note": "Heights come from --size-element-sm/md, type from typeScaleVars role tokens, the hover tint is an alpha overlay rather than an opaque fill, motion is background-color/color only on --duration-fast with --ease-standard and collapses to none under prefers-reduced-motion. Two open FIXes. D4: the day button's borderRadius is the literal '50%' rather than radiusVars['--radius-full'] — equivalent only while the box stays square, which is exactly the caveat the radius convention names. D1: ten raw '2px' inset/offset literals across the range and preview backgrounds and the day's ::before hit-target bleed, all of which are --spacing-0-5 (2px) on the resolved scale."
+          "note": "Up from 4, and one of the two findings that got it there was withdrawn rather than fixed. D4 is genuinely closed — the '50%' literal is now --radius-full, which the y2k captures show was a real theming defect and not hygiene. D1 was a FALSE POSITIVE and the review pass caught it: the ten raw '2px' insets are (--size-element-md minus --size-element-sm) / 2, the gap between the day button and its cell, not a step on the spacing scale, and the two coincide only on the neutral theme. Tokenising them to --spacing-0-5 shipped a real bug on matcha, which sets that step to 3px against 36/40px element sizes: the day's hit target grew to 42px inside a 40px cell and overlapped each neighbour by 2px. Reverted to the literal with the geometry recorded in a comment. An absolute inset is a layout value and T2b sanctions it as-is, so §5a now has no open findings. Deriving it with calc() from the two size tokens would be better than either and would also close butter's pre-existing 4px dead gap between adjacent day hit targets; that wants its own measured change and is carried, not counted against this score. Everything else was already clean: heights from --size-element-*, type from typeScaleVars role tokens, an alpha hover overlay rather than an opaque fill, motion on --duration-fast with --ease-standard collapsing to none under prefers-reduced-motion."
         },
         "design_rendered": {
           "score": 4,
           "state": "scored",
           "weight": 4,
-          "note": "Measured, not inferred: 66 Chromium captures over 15 stories in light and dark plus the matcha custom theme, including driven hover, focus-visible, active, a mid-flight range preview, disabled days, disabled nav, RTL, forced colors and a 320px viewport. Conformance matrix — rest: pass. Hover (Overlay style): pass, an alpha tint composited over the day's own base rather than an opaque fill. Focus-visible (Outline style): pass, a distinct heavier ring outside the today ring, legible in light, dark and matcha. Selected (Filled style): pass, --color-accent fill backed by aria-selected on the gridcell and the state word in the button's name; flips correctly to a white fill in dark. Disabled: pass, native disabled plus a muted opacity and no hover paint. Today (current): pass, an inset ring plus aria-current='date'. Range/in-range: pass, rounded end caps with the band broken at a disabled neighbour. Pressed: FAIL — no representation at all, which is B4. No AI tells, no monotonous spacing, the squint test passes. Held at 4 for the failed Pressed row."
+          "note": "94 Chromium captures over 16 stories in light and dark plus the matcha and y2k custom themes, all opened and looked at, with driven hover, focus-visible, active, a mid-flight range preview, disabled days, disabled nav, RTL, forced colors, 320px and 320x568 inside a DateInput popover. Conformance matrix — rest, hover (Overlay style, an alpha tint over the day's own base), focus-visible (Outline style, a distinct heavier ring outside the today ring, legible in every theme captured), selected (Filled style, backed by aria-selected and the state word in the button's name, and now surviving forced colors), disabled (native disabled plus a muted opacity, no hover paint), today (inset ring plus aria-current='date'), range and in-range (rounded end caps, band broken at a disabled neighbour): all pass. Pressed: FAIL, no representation at all, held at 4 for that row and tracked in #5451 rather than against the component. No AI tells, no monotonous spacing, the squint test passes. One capture bug worth recording so the next run does not repeat it: the first dark pass used a Storybook global named `theme`, which does not exist — the globals are `colorMode` and `astryxTheme` — and it silently rendered light in both passes, which reads exactly like a component that ignores dark mode."
         },
         "testing": {
           "score": 5,
           "state": "scored",
           "weight": 8,
-          "note": "146 tests over 4 files, all green, and they read as a contract spec rather than coverage: controlled and uncontrolled, both callback signatures, the full APG keyboard pattern through user-event (ArrowDown lands +7 days rather than the same day next month, ArrowUp skips a disabled cell to the next enabled row, cross-month arrow nav resolves the focused date from data-date so it stays correct in non-English locales), announcements asserted through the live region rather than by text query, aria-multiselectable in both modes and in the two-month view, RTL month navigation, and the named regressions (#2715, complex-2, complex-4) each with their own case. Edge cases are demonstrated rather than argued. a11y:audit 0 violations over 19 stories, baseline unchanged; rtl:audit measured (D1 auto-pass on 2 icons, curated D2 pass), not an all-N-A rollup; check-use-client clean over 264 files; lint at CI severity clean over the whole component. The one gap this audit found — no case pins the provider locale on the range-cleared announcement, which is how the §9 BLOCK survived — is named against §9 where the defect lives, not scored twice here."
+          "note": "148 tests over 4 files, up from 146, and both new ones were demonstrated red before the fix and green after rather than asserted to be. The locale case renders under an InternationalizationProvider on ja-JP, reads the day button's own already-localized accessible name, and requires the announcement to contain it; against the unfixed source it fails with 'expected \"Cleared start date Saturday, January 10, 2026…\" to contain \"2026年1月10日土曜日\"', which is the defect stated in one line. The forced-colors case asserts the compiled rule, the only thing jsdom can see, in the same shape as its three siblings. The review pass re-ran the red-before claim rather than trusting it and reproduced it exactly. The suite was already at the 5 anchor and stays there: controlled and uncontrolled paths, both callback signatures, the full APG keyboard pattern through user-event (ArrowDown lands +7 days rather than the same day next month, ArrowUp skips a disabled cell to the next enabled row, cross-month arrow nav resolves from data-date so it survives a non-English locale), announcements read through the live region, aria-multiselectable in both modes and in the two-month view, RTL month navigation, and the named regressions each with their own case. a11y:audit 0 violations over 20 stories with 0 new baseline entries; rtl:audit measured, not N-A'd."
         },
         "code_health": {
           "score": 4,
           "state": "scored",
           "weight": 8,
-          "note": "State is minimal and derived where it can be, nothing is read from a ref during render, the weekday-name map is generated rather than hand-authored (C15), and the comments are uniformly about why rather than what. Two Effects, scored as one defect (imperative work in an Effect) and carried rather than changed: the month announcement fires from an Effect keyed on the derived month label, and the post-navigation focus move fires from an Effect keyed on pendingFocus. C3's bright line is announcing or focusing from an Effect, so both are on it — but the harm the rule guards, a double fire, is provably absent and under test ('does not announce on initial render', 'does not announce when selecting a date leaves the visible month unchanged'), and neither has an obvious handler to move to: a month change can originate in a controlled focusDate prop, which has no callback, and the focus target does not exist until the new grid has rendered. Removing them is a behaviour-risk refactor, not a correction. One NIT: dead style — an unused srOnly block that hand-rolls VisuallyHidden (A17) with a deprecated clip: rect(), plus three empty style objects."
+          "note": "The dead srOnly style is gone — it hand-rolled VisuallyHidden with a deprecated clip: rect() and nothing referenced it, confirmed by a grep across packages and apps. The two Effects remain and are carried rather than changed, scored as one defect (imperative work in an Effect): the month announcement fires from an Effect keyed on the derived month label, and the post-navigation focus move fires from an Effect keyed on pendingFocus. Both are on C3's bright line, but the harm the rule guards — a double fire — is provably absent and under test, and neither has an obvious handler to move to, since a month change can originate in a controlled focusDate prop that has no callback and the focus target does not exist until the new grid has rendered. Held at 4 for that. State is otherwise minimal and derived, nothing is read from a ref during render, the weekday-name map is generated rather than hand-authored, and the comments are uniformly about why rather than what."
         },
         "docs": {
           "score": 4,
           "state": "scored",
           "weight": 8,
-          "note": "A full .doc.mjs with description, 4 do's and 2 don'ts, a props table, theming.targets[] in sync with source, and a zh translation; a hero showcase block plus 4 example blocks; 19 stories with autodocs, covering both modes, span bounds, constraints, week numbers, week start, two months, min/max edges, RTL, and two theming demonstrations. Two open FIXes. X16: no accessibility guidance in bestPractices and the APG grid pattern the component implements is named only in source comments, not in the docs. Story quality: both themed stories pin mode=\"light\" on their <Theme>, so under the dark toolbar global they render light-mode tokens against a dark page and are close to illegible — captured in the contact sheet."
+          "note": "Unchanged apart from the new TwoMonthsNarrowContainer story, which closes R11 and is what let the reflow be measured at all. The base was already solid: a full .doc.mjs with description, 4 do's and 2 don'ts, a props table, theming.targets[] in sync with source and a zh translation; a hero showcase block plus 4 example blocks; 20 stories with autodocs covering both modes, span bounds, constraints, week numbers, week start, two months, min/max edges, RTL and two theming demonstrations. Two open FIXes. X16: no accessibility guidance in bestPractices, and the APG grid pattern the component implements is named only in source comments. Story quality: both themed stories pin mode=\"light\" on their <Theme>, so under the dark toolbar global they render light-mode tokens against a dark page and are close to illegible — visible in the contact sheet, and left alone because <Theme>'s nested-mode semantics are subtle enough to be worth a deliberate change rather than a guess."
         },
         "i18n_rtl": {
-          "score": 3,
+          "score": 5,
           "state": "scored",
           "weight": 5,
-          "note": "Everything else here is right: 11 keys, all @astryx.calendar.* with descriptions in en.json, ICU params rather than concatenation, logical properties throughout, the chevron mirrored exactly once (a wrapper span carrying rtlStyles.mirror, not the Icon and not both), arrow-key direction resolved lazily by the shared grid hook and tested in RTL, and rtl:audit measured rather than N-A'd. One BLOCK, I21, holds the section at the 1-BLOCK ceiling: Calendar.tsx:465 formats the range-cleared announcement with plainDateFormat(date, DATE_FORMAT_WITH_WEEKDAY) and omits the locale argument that all nine sibling call sites pass, so Intl.DateTimeFormat falls back to the host locale and that one announcement is spoken to a screen-reader user in the browser's language and date order rather than the provider's."
+          "note": "I21 closed, and it was the section's only defect. Calendar.tsx:465 formatted the range-cleared announcement with plainDateFormat(date, DATE_FORMAT_WITH_WEEKDAY) and omitted the locale argument that all nine sibling call sites pass, so Intl.DateTimeFormat fell back to the host locale and that one announcement reached a screen-reader user in the browser's language and date order rather than the provider's. Everything else was already at the anchor: 11 keys, all @astryx.calendar.* with descriptions in en.json, ICU params rather than concatenation, logical properties throughout, the chevron mirrored exactly once through a wrapper span carrying rtlStyles.mirror, arrow-key direction resolved lazily by the shared grid hook and tested in RTL, and rtl:audit measured (D1 auto-pass on 2 icons, curated D2 pass, 0 fail, 0 surprise). Recorded because it changes what the next pass should do rather than what this one scored: #5296 fixes this at the root by defaulting plainDateFormat's locale and has been approved since 2026-08-24, and #5303 threads the provider locale through all twelve call sites and adds a lint that makes the class unrepresentable. The one-line fix here closes the bug now and its test survives either of them; #5296 should land first, and the two of them conflict with each other on the same changeset filename."
         },
         "responsive": {
-          "score": 2,
+          "score": 4.5,
           "state": "scored",
           "weight": 5,
-          "note": "One BLOCK, R1, measured in Chromium at a 320px viewport. The single-month layout reflows cleanly (scrollWidth 320 against clientWidth 320, calendar 248px, next-month button fully inside the viewport). numberOfMonths={2} does not: scrollWidth 504 against clientWidth 320, the calendar itself 488px wide, and the next-month button's right edge at 492px — outside the viewport, reachable only by scrolling the document sideways, which is the WCAG 1.4.10 failure the check exists for. The second month's trailing columns are clipped in the capture. The docs actively recommend the two-month layout ('Show two months side by side when the user frequently selects dates that span a month boundary'), so the configuration that fails is one the component tells people to use. Also open as a FIX: R11, no narrow-container story, which is why nothing had looked."
+          "note": "Up from 2 — R1 closed, and the review pass showed the defect was worse than this audit first graded it. Measured at a 320px viewport before the fix: numberOfMonths={2} produced scrollWidth 504 against clientWidth 320, a calendar 488px wide, and the next-month button's right edge at 492px, outside the viewport. Inside DateInput's popover at 320x568 the second month was not merely off to the side but clipped by the popover's own edge and unreachable — which is R1's unreachable-control condition outright, not the cosmetic-overflow one. After: scrollWidth 320 against clientWidth 320, calendar 288px, next button at 292px, and both months stacked and complete inside the popover. The fix is one line, flexWrap on monthsContainer, and the 488px threshold in its comment was bisected and confirmed exact, so nothing moves at desktop widths. R11 closed too: a narrow-container story exists now, which is why anything looked. Held off 5 by one nit the review pass found and this audit had not: the wrapped layout wants 544px of height, so at 320x480 the second month's tail falls below the fold. Strictly better than a month that could not be reached at all, and carried rather than fixed."
         }
       },
       "blocks": {
-        "count": 2,
-        "open": [
-          {
-            "id": "I21",
-            "summary": "Calendar.tsx:465 — the range-cleared announcement omits the locale argument, so Intl falls back to the host locale instead of InternationalizationProvider.locale. Nine sibling call sites pass it.",
-            "issue": null
-          },
-          {
-            "id": "R1",
-            "summary": "numberOfMonths={2} overflows a 320px viewport (scrollWidth 504 vs clientWidth 320); the next-month button sits at x=492, off-viewport. WCAG 1.4.10 reflow failure in a configuration the docs recommend.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 9,
-      "fixes": 6,
-      "nits": 3,
+      "distinct_defects": 6,
+      "fixes": 5,
+      "nits": 4,
       "lastAudited": "2026-08-24",
       "rubricVersion": "1.8",
       "mode": "N",
-      "commit": "cd1a2daa59a",
+      "commit": "8d45788605c",
       "evidence": [
         {
+          "label": "Audit PR",
+          "note": "https://github.com/facebook/astryx/pull/5453 — before 78.6 C with 2 BLOCKs, after 87.3 B with none. Merged as 8d45788605c."
+        },
+        {
+          "label": "Review loop — two full passes, six drafts, five gates",
+          "note": "Pass 1 requested changes and was right to: the ten spacing-token insets were a defect this audit introduced, not a fix. Pass 2 came back MERGE: auto. Artifacts in ~/astryx/review-artifacts/pr-5453/. Two candidate blocks died on measurement in pass 2 and one in pass 1, which is the instrument working."
+        },
+        {
+          "label": "Before and after: the popover clip",
+          "note": "https://github.com/facebook/astryx/tree/assets/pr-5453 — DateInput's popover at 320x568. Before, September is cut off at the popover's edge and unreachable; after, both months stack complete."
+        },
+        {
+          "label": "Before and after: y2k radius",
+          "note": "Same branch. y2k sets --radius-full: 0px; the old '50%' literal ignored it, so range endpoints were circles poking out of a square band. Now square and flush."
+        },
+        {
+          "label": "Before and after: forced colors",
+          "note": "Chromium forcedColors:'active' on core-calendar--with-selected-date. Before: bg rgb(255,255,255) / color rgb(0,0,0) / forced-color-adjust auto, indistinguishable from an unselected day. After: Highlight / HighlightText / none."
+        },
+        {
+          "label": "The matcha measurement that killed this audit's own fix",
+          "note": "matcha sets --spacing-0-5: 3px with --size-element-sm/md at 36/40px. The 2px inset is (40-36)/2, so tokenising it grew the day's hit target to 42px inside a 40px cell and overlapped adjacent days by 2px. Reverted; the finding was a false positive and T2b sanctions an absolute inset as a layout value."
+        },
+        {
           "label": "Contact sheet",
-          "note": "66 Chromium captures over 15 stories, light and dark plus the matcha custom theme, with driven hover / focus-visible / active / mid-flight range preview / forced-colors / 320px states. Storybook built from this commit so dist/ is not stale."
-        },
-        {
-          "label": "Forced-colors measurement",
-          "note": "chromium forcedColors:'active' on core-calendar--with-selected-date: the selected day button reads backgroundColor rgb(255,255,255), color rgb(0,0,0), forced-color-adjust auto — indistinguishable from an unselected day. ToggleButton.tsx:56 is the house pattern for the fix (Highlight / HighlightText plus forcedColorAdjust:'none', which a <button> needs because the UA otherwise keeps ButtonFace)."
-        },
-        {
-          "label": "320px reflow measurement",
-          "note": "1 month: scrollWidth 320 / clientWidth 320, next button right edge 252, inside the viewport. 2 months: scrollWidth 504 / clientWidth 320, calendar 488px, next button right edge 492, outside the viewport."
-        },
-        {
-          "label": "Pressed-state measurement",
-          "note": "Same day button, three reads: rest backgroundImage 'none'; hover 'linear-gradient(rgba(0,0,0,0.05), rgba(0,0,0,0.05))'; active identical to hover; transform 'none' in all three."
+          "note": "94 Chromium captures over 16 stories in light and dark plus matcha and y2k, on the assets/pr-5453 branch, plus the review pass's own frames under review-pass2/."
         },
         {
           "label": "Audits",
           "path": "packages/core/src/Calendar/Calendar.tsx",
-          "note": "146 tests green over 4 files; a11y:audit 0 violations over 19 stories with 0 new baseline entries; rtl:audit AUTO 1 pass / 0 fail / 0 N-A plus curated D2 pass; check-use-client clean; eslint at CI severity clean over packages/core/src/Calendar."
+          "note": "148 tests green over 4 files (146 + 2, both red before the fix); a11y:audit 0 violations over 20 stories with 0 new baseline entries and the baseline file untouched; rtl:audit AUTO 1 pass / 0 fail / 0 surprise plus curated D2 pass; check-use-client, check:sync, check:changesets, typecheck:docs and lint at CI severity all clean; pnpm build green."
         }
       ],
-      "notes": "Pre-fix score for the 2026-08-24 nightly audit, graded under rubric 1.8. 78.6 = (4x16 + 4x14 + 4x14 + 4x12 + 4x6 + 4x4 + 5x8 + 4x8 + 4x8 + 3x5 + 2x5) / 5. Two open BLOCKs cap the grade at C independently of the arithmetic. Calendar is a heavily hardened component — 146 contract tests, a genuine APG grid, a compound theme marker state, named regressions each with their own case — and both BLOCKs are in the two lightest sections, which is why the number reads lower than the component does. SENSITIVITY: close I21 and R1 and change nothing else -> 82.6 / B. Recorded before any fix, per the standing amendment; the post-fix score follows once the PR is on main."
+      "notes": "Post-fix score for the 2026-08-24 nightly audit, graded under rubric 1.8, recorded after the PR merged. 87.3 = (4.5x16 + 4.5x14 + 4x14 + 4x12 + 5x6 + 4x4 + 5x8 + 4x8 + 4x8 + 5x5 + 4.5x5) / 5, up from 78.6 C. Both BLOCKs closed: I21 (an announcement formatted in the host locale) and R1 (the two-month layout unreachable inside a popover at 320px). Three FIXes closed: A14 (forced-colors selection), D4 (a literal radius that ignored y2k), and a dead srOnly style. One recorded finding was WITHDRAWN as a false positive after review — the ten '2px' insets are geometry, not spacing, and this audit's own fix for them shipped a 2px hit-target overlap on matcha before the loop caught it; that is the honest reason §5a reaches 5. B4 is open and is not Calendar's to close: the pressed overlay is masked library-wide by StyleX's priority buckets, filed as #5451 with the compiled-CSS evidence, and Button and AvatarGroupOverflow have the same hole. Carried, each needing a decision rather than a correction: A8/A9 (the range preview is hover-only, so keyboard users get none), P30 (no label prop) and P25 (no changeAction), both new surface; A10's coarse-pointer expansion, impossible at a 32px pitch without overlapping neighbours; the two Effects that announce and move focus; the today ring, which still disappears under forced colors and whose fix would collide with the focus outline; and both themed stories pinning mode=\"light\" so they are illegible under the dark global. Follow-ups outside this component: #5296 should land before anyone patches another plainDateFormat call site, and it conflicts with #5303 on the same changeset filename."
     },
     {
       "component": "Indicator",
