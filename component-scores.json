@@ -1494,6 +1494,136 @@
       "notes": "Post-fix score for the 2026-08-24 nightly audit, graded under rubric 1.8, recorded after the PR merged. 87.3 = (4.5x16 + 4.5x14 + 4x14 + 4x12 + 5x6 + 4x4 + 5x8 + 4x8 + 4x8 + 5x5 + 4.5x5) / 5, up from 78.6 C. Both BLOCKs closed: I21 (an announcement formatted in the host locale) and R1 (the two-month layout unreachable inside a popover at 320px). Three FIXes closed: A14 (forced-colors selection), D4 (a literal radius that ignored y2k), and a dead srOnly style. One recorded finding was WITHDRAWN as a false positive after review — the ten '2px' insets are geometry, not spacing, and this audit's own fix for them shipped a 2px hit-target overlap on matcha before the loop caught it; that is the honest reason §5a reaches 5. B4 is open and is not Calendar's to close: the pressed overlay is masked library-wide by StyleX's priority buckets, filed as #5451 with the compiled-CSS evidence, and Button and AvatarGroupOverflow have the same hole. Carried, each needing a decision rather than a correction: A8/A9 (the range preview is hover-only, so keyboard users get none), P30 (no label prop) and P25 (no changeAction), both new surface; A10's coarse-pointer expansion, impossible at a 32px pitch without overlapping neighbours; the two Effects that announce and move focus; the today ring, which still disappears under forced colors and whose fix would collide with the focus outline; and both themed stories pinning mode=\"light\" so they are illegible under the dark global. Follow-ups outside this component: #5296 should land before anyone patches another plainDateFormat call site, and it conflicts with #5303 on the same changeset filename."
     },
     {
+      "component": "Card",
+      "package": "core",
+      "status": "audited",
+      "score": 65.1,
+      "grade": "D",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "Card is a non-interactive container, so most of §1 is genuinely N/A (no APG pattern, no keyboard model, no ARIA state, no disabled/hover/focus treatment, no strings). Not marked `limited`: the section produced two real verdicts and one of them is a BLOCK, so it is measuring the component. axe clean on all 14 stories (0 violations). BLOCK: a fixed `height` puts `overflow: auto` on the card root, and with content taller than the box the card becomes a scroll container that a keyboard-only user cannot reach — measured in Chromium, scrollHeight 442 vs clientHeight 118, no `tabindex` attribute, zero focusable descendants, so Tab never lands on it (WCAG 2.1.1). No story exercises real overflow, which is why axe has never seen it (V10). FIX A18: eight resolved Card entries still sit in .github/a11y-baseline.json."
+        },
+        "theming": {
+          "score": 2.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "The token discipline itself is clean: no hex/rgb/hsl anywhere, every colour a semantic token, radius via --radius-container, shadows whole shadowVars, logical properties only, no inline svg, no defaultMarker, `themeProps` on the single painting element, three private vars documented with `private: true`, and both theming guards plus strict lint green. Verified rendering in neutral and matcha, light and dark, from screenshots. Two BLOCKs cap it at 2.5. T6: `elevationStyles[elevation]` selects between StyleX objects inside `stylex.props()` but `elevation` is missing from the sibling `themeProps('card', {variant})`, so no `data-elevation` renders — measured in Chromium across all four values, data-elevation null every time — and a theme cannot reach the elevation axis at all. T19: `CardVariant` is a closed union backed by a `Record<CardVariant, Style>`, with no `CardVariantMap` interface in the subpath barrel; sixteen core components (Button, Section, Badge, Dialog, Divider ...) ship one and Card does not, so a theme cannot add a card variant."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "Convention-clean where it counts: extends BaseProps<HTMLDivElement>, `...rest` captured and spread on the primary rendered element, `ref` on the props interface and forwarded, displayName set, no directional props, no booleans to misname, no callbacks, xstyle/className/style merged through mergeProps, doc prop literals inlined (docPropLiterals + docPropReferences + typecheck:docs all green). Two FIXes. P27: `className` and `style` are re-declared on CardProps although BaseProps already supplies both (one of only five core components that do this). P31: the documented default is wrong — JSDoc says `@default 4 (16px)` and the doc.mjs says `default: '4'`, but with the prop unset the card reads the theme's card padding chain and renders 12px in the shipped neutral theme, while `padding={4}` renders 16px. A consumer who writes the documented default explicitly gets a different card. Not 5: `CardVariant` is a hand-maintained union rather than a derived one (cross-ref T19, scored in theming)."
+        },
+        "behavior": {
+          "score": 3,
+          "weight": 12,
+          "state": "scored",
+          "note": "Rest renders correctly with only required props, all 13 variants and 4 elevations paint distinctly in light and dark, and composition inside Layout, Section and a parent Card is demonstrated and works. Adversarial pass found two things. FIX B10 (overflow): the root is `overflow: clip` with no wrap policy, so a single long unbroken string is silently cut off mid-word — measured scrollWidth 643 against clientWidth 300, no scrollbar, no ellipsis, no wrap; the content simply vanishes. The keyboard-unreachable scroll container found in the same pass is rooted in §1. No story covers empty, overflow, or a narrow container, so these states were argued from probes rather than demonstrated."
+        },
+        "design_objective": {
+          "score": 4.5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Every objective row passes from source: padding and gaps from spacingVars on the scale, radius from the --radius-container role token (never a literal), elevation from the shadow token tiers in the right semantic order with no magic z-index, no pure black or white, no motion at all so D12 and reduced-motion are N/A, alpha handled at the token layer. NIT only: two nested Cards both render 12px radius with 11px between them, so the pair is not concentric (r_inner should trend toward r_outer - gap). Card cannot detect that it is nested, and the doc's own don't-list already discourages nesting, so this is noted rather than charged."
+        },
+        "design_rendered": {
+          "score": 3,
+          "weight": 4,
+          "state": "scored",
+          "note": "MEASURED — 40 screenshots from real Chromium (Playwright against the built Storybook, deviceScaleFactor 2-3): all 14 stories in neutral light and dark, four of them additionally in matcha light and dark, plus 320px reflow, RTL, forced overflow and a long-word case. Rest is the only state a container has and it conforms: `default` reads as a surface (white on wash, tinted neutral in dark, 1px alpha border), the four elevation tiers are visibly and correctly ordered, the colour variants are alpha tints not opaque fills, dark is a tinted neutral not black, no AI tells, spacing varied. Held at 3 by one thing you can only see by looking: `variant=\"muted\"` is invisible. --color-background-muted and --color-background-body are the same value in both modes (light-dark(#f1f1f1, #1b1b1b)) and the muted variant paints no border and no shadow, so on the default page background a muted card has no boundary at all — and the Callout story recommends exactly that use, rendering two callouts as bare text while its own copy claims the muted background 'provides visual contrast'. Escalated rather than fixed: the answer is a token or design decision."
+        },
+        "testing": {
+          "score": 2,
+          "weight": 8,
+          "state": "scored",
+          "note": "Five colocated tests, and they do not test the contract. BLOCK V3: nothing asserts `...rest` passthrough, `ref` forwarding, xstyle/className merging, the padding contract, or that a variant reaches the DOM as a data attribute — the public surface consumers depend on is unasserted. FIX V4 (slop): three of the five assert generated StyleX class names (`className` contains 'transparent', a Set of four distinct className strings across elevations). The elevation test is the sharpest illustration — it passes on four distinct hashed class strings and would keep passing if the elevation axis rendered nothing themeable, which is precisely the T6 defect it sits next to and never noticed. V1, V10 and V13 pass; the absence of a visual-regression suite is not deducted."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "`limited` — fewer than a third of §7's items produce a non-vacuous verdict. Card is a pure function component: no effects, no state, no refs read in render, no observers, no listeners, no timers, no derived data to re-derive, no hand-authored lookup map of its own. Most of this section passes by absence rather than by achievement, so the score is reported for information and the weight redistributed. What is non-vacuous is right: presentational and hook-free (C18 enforced), no magic numbers, and the four comments in the file all record why (why the border width is subtracted from the padding, why elevation goes through a private var instead of boxShadow, why withBorder is applied last) rather than narrating what."
+        },
+        "docs": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "Genuinely strong docs: description, 5 do's and 5 don'ts, anatomy, all 8 props documented with types and defaults, a hero showcase plus five example blocks, 14 stories with autodocs and real composition, bare-fence @examples, theming inventory in sync. Four FIXes. X5b: docsZh drops `variant` from props[] while its own theming target lists it as a visualProp, and drops two of the three documented vars; its usage prose is also still English while the prop descriptions are Chinese. X12: no story for empty, overflow, or a narrow container — the states the audits and the a11y sweep can only see if a story renders them. X16: no accessibility guidance in bestPractices, and the fixed-height scroll trap is exactly the guidance this component's docs should carry. Consistency: the NestedCards story demonstrates, approvingly, the nesting the doc's own don't-list forbids."
+        },
+        "i18n_rtl": {
+          "score": 3.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Card renders no strings of its own, so I1-I7 are genuinely N/A, and the CSS half is clean: logical properties and values throughout, no physical left/right, no directional glyph, verified by grep and by the autofixable lint rule at strict tier, and confirmed by an RTL screenshot of the Layout composition. Two FIXes, both evidence rather than defect (per the §9 severity note). I17: `pnpm rtl:audit -- --filter Card` returns AUTO 0 pass / 0 fail / 1 N-A and PM 0 pass / 0 fail / 14 N-A, and there is no `core/Card` entry in apps/storybook/rtl-audit/verified-not-applicable.json — under v1.8 an unexplained all-N-A result is a coverage gap, not a clean scorecard. I18: text expansion is unverified and the long-word probe shows content being clipped rather than wrapped (cross-ref B10)."
+        },
+        "responsive": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "R1 measured and clean: at a 320px viewport a Card with no fixed width reflows to 240px with no horizontal scroll and no clipped control (the 320px overflow visible in the story screenshots comes from the stories' own hardcoded pixel widths, not from the component). No ResizeObserver and no media query — the component adapts by being fluid, which is the cheapest correct answer (R2 ok). R7 is actively right: `overflow: clip` is used for the non-scrolling case rather than `hidden`. FIX R11: no narrow-container, long-text or empty story exists, so none of this is demonstrated in Storybook where the sweeps can see it."
+        }
+      },
+      "blocks": {
+        "count": 4,
+        "open": [
+          {
+            "id": "A-scroll",
+            "summary": "A fixed `height` makes the card root a scroll container (overflow: auto) with no way for a keyboard-only user to reach it. Measured in Chromium at 300x120 with taller content: scrollHeight 442, clientHeight 118, overflow-y auto, no tabindex attribute, zero focusable descendants — so Tab never stops on the card and its content below the fold is unreachable without a pointer (WCAG 2.1.1). No story renders real overflow, so the pr-a11y sweep has never had the chance to fire scrollable-region-focusable. Not fixed here: every candidate fix is a decision — an unconditional tabIndex={0} whenever height is set adds a tab stop for consumers who are not overflowing, gating it on real overflow needs an observer (C7/C8), and the third option is that Card should not be a scroll container at all and Layout should own it.",
+            "issue": null
+          },
+          {
+            "id": "T6",
+            "summary": "`elevation` selects between StyleX style objects (`elevationStyles[elevation]` inside `stylex.props()`) but is absent from the sibling `themeProps('card', {variant})`, so the axis never reaches the DOM. Measured across all four values in Chromium: the box-shadow changes, data-elevation is null every time. A theme can restyle a card by variant and cannot touch its elevation. Historically the single most frequent finding in this rubric, and there is no lint rule for it.",
+            "issue": null
+          },
+          {
+            "id": "T19",
+            "summary": "`CardVariant` is a closed 13-member union and `variantStyles` is a closed `Record<CardVariant, Style>`; there is no `CardVariantMap` interface in packages/core/src/Card/index.ts. Sixteen core components ship the extensible map (Button, Section, Badge, Dialog, Divider, Pagination, ProgressBar, StatusDot, TreeList, ...) and Card, whose whole variant axis is background colour, does not — so a theme cannot add one. Not fixed here: adding the map is new exported API and widens the type, and it ripples through ClickableCard and SelectableCard, which import CardVariant and switch on it.",
+            "issue": null
+          },
+          {
+            "id": "V3",
+            "summary": "The five colocated tests do not assert the public contract. Nothing covers `...rest` passthrough to the primary element, `ref` forwarding, xstyle/className/style merging, the padding contract, or the variant reaching the DOM as a data attribute; three of the five assert generated StyleX class names instead. The elevation test asserts only that four hashed class strings differ, which is why it sat beside the T6 defect without noticing it.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 4,
+      "fixes": 10,
+      "nits": 1,
+      "lastAudited": "2026-08-25",
+      "rubricVersion": "1.8",
+      "mode": "N",
+      "commit": "8985bb93276",
+      "evidence": [
+        {
+          "label": "40 screenshots from real Chromium (Playwright against the built Storybook, deviceScaleFactor 2-3): all 14 Card stories in neutral light and dark; default, elevations, colour-variants and with-inner-layout additionally in matcha light and dark; plus 320px reflow (fixed-width and fluid), RTL, a forced fixed-height overflow, and a long unbroken word",
+          "note": "captured at commit 8985bb93276 on 2026-08-25, before any fix; on the Mac node at ~/astryx/nw-card-20260825/before/"
+        },
+        {
+          "label": "Chromium measurements: default padding 11px (theme chain resolves --astryx-card-padding to 12px, less the 1px border) against 15px for an explicit padding={4}; radius 12px; border 1px solid rgba(0,0,0,0.08) light / rgba(255,255,255,0.1) dark; background #ffffff light / #1b1b1b dark; overflow clip",
+          "note": "padding sweep over unset/0/1/2/4/6/8 driven through the Storybook args channel, each step asserted to change the DOM"
+        },
+        {
+          "label": "Elevation sweep in Chromium: box-shadow changes across none/low/med/high, data-elevation is null for all four (T6 evidence)",
+          "note": "same args-channel sweep on core-card--default"
+        },
+        {
+          "label": "Token evidence for the invisible muted variant: --color-background-muted and --color-background-body both resolve to light-dark(#f1f1f1, #1b1b1b); the muted card paints 0px border and a transparent shadow, so it has no boundary against the default page background in either mode",
+          "note": "read from the computed styles of the Callout story, which recommends variant=\"muted\" for callouts"
+        },
+        {
+          "label": "Automated gates at commit 8985bb93276: 791 tests pass; check:sync clean; check-use-client 264 files clean; sync-exports --check up to date; verify-exports 10 packages / 31 ESM targets clean; check:changesets 16 valid; typecheck:docs clean; docsite generate + 403 tests pass; a11y:audit --components Card 0 violations across 14 stories, 0 new, 8 resolved baseline entries; rtl:audit --filter Card AUTO 0/0/1 N-A, PM 0/0/14 N-A",
+          "note": "storybook:build green; §11 lifecycle rider not run — existing core component, not a promotion"
+        }
+      ],
+      "notes": "Night Watch nightly pass (mode N), first ever audit of core/Card, rubric v1.8. §5b was MEASURED, not skipped. This is the BEFORE score, recorded the same night the audit ran and before any fix, per the standing instruction that the pre-fix number is banked with its open BLOCKs rather than held. 4 open BLOCKs cap the grade at C; the arithmetic total 65.1 is D on its own. §7 is `limited` (a pure function component passes most of code health by absence) and its weight is redistributed proportionally across the ten measured sections. SENSITIVITY: fix the 4 open BLOCKs and change nothing else -> projected 78.2 / C. Of the four, T6 and V3 have a clear right answer and are being fixed tonight; the keyboard-unreachable scroll container and the closed variant map are decisions and are escalated to the maintainer instead. §11 not run — existing core component."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
