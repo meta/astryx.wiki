@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-08-24",
+  "updated": "2026-08-25",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -2427,118 +2427,139 @@
       "component": "TransferList",
       "package": "lab",
       "status": "audited",
-      "score": 75.9,
+      "score": 76,
       "grade": "C",
       "sections": {
         "a11y": {
-          "score": 3,
+          "score": 2.5,
           "weight": 16,
           "state": "scored",
-          "note": "1 BLOCK caps at 3. A11 busy-disables (fieldset disabled while ComplexSelector isBusy drops focus) is the component's own code. Otherwise sound: role=group widget + nested role=group panels + role=list lists; full keyboard reorder (Arrow/Home/End/Enter/Space/Escape) with useAnnounce from callbacks; aria-pressed/aria-disabled/aria-busy exposed; focus retained on reorder (verified in screenshots); interactive targets measured at 28x28px (>=24px floor). A16 (untranslated AT strings) cross-ref to §9. A10 no coarse-pointer 44px expansion is IconButton primitive (advisory). axe clean across 6 states (light+dark)."
+          "note": "Strong operable surface underneath: axe clean across all 13 stories (0 violations), correct roles (group + labelled panels + searchbox), full keyboard reorder (Space/Enter pick-up, arrows/Home/End, Escape cancel) with useAnnounce fired from callbacks not effects (A7 ok), VisuallyHidden reorder instructions, focus moved to a real control after transfer, shared primitives composed (useAnnounce, VisuallyHidden, focusOutlineStyles, mergeProps/mergeRefs). TWO open BLOCKs cap this at 2.5: A11 (fieldset disabled while state.isBusy drops focus in immediate mode) and A10 ('Clear'/'Add all' measured 20px tall < 24px, no coarse expansion). A2: APG pattern not named in the docs (FIX). A16 hardcoded labels/announcements scored in §9 (I1) to avoid double count."
         },
         "theming": {
           "score": 3,
           "weight": 14,
           "state": "scored",
-          "note": "1 BLOCK (T4, no theming block) caps at 3. Token integrity is otherwise strong: zero hardcoded hex/rgb/hsl, all spacing/radius/border via tokens, logical properties throughout (no physical), semantic typeScaleVars, motion tokenized + reduced-motion honored, renders correctly in light/dark/stone (screenshots). FIX: 3 inline <svg> (Plus/Remove/Grip) bypass the Icon registry — plus/grip have no registry entry (FIX), the X duplicates the existing 'close' glyph (T17). FIX: transfer-list-collection target sits on a purely structural grid wrapper (T7)."
+          "note": "No raw hex/rgb/hsl anywhere; spacing/border/color all semantic tokens; panel min/max sizes tokenized via transferListVars; themeProps on the painting elements (root, collection, panel[side], item[side,state]); doc theming.targets NOW match the four themeProps() calls exactly (the prior v1.3 T4 'no theming block' BLOCK has been fixed — verified present with all 4 targets + transferListVars); strict lint clean; no defaultMarker; logical properties throughout; light/dark/stone/gothic + nested MediaTheme render correctly (screenshots). BLOCK T17: three inline functional-glyph <svg> bypass the icon registry, and RemoveIcon (X) shadows the 'close' registry glyph. Ceiling 3. themingTargets.test.ts scans core/src only, so the docs<->source match here was verified by hand."
         },
         "api": {
-          "score": 4.5,
+          "score": 5,
           "weight": 14,
           "state": "scored",
-          "note": "Clean, sibling-aligned surface. extends Omit<BaseProps>, ...restProps forwarded to the primary root element carrying themeProps+role, mergeProps precedence, is/has booleans, onChange primary, start/end directional via Item, generic <T extends string>, derived closed size union (correct per P18), changeAction (not onChangeAction), JSDoc bare @example fences. FIX: TransferListSelector declares/forwards no ref (P15). The async busy-disable is scored at root in §1 (P25 cross-ref)."
+          "note": "Indistinguishable in shape from a strong sibling. Extends Omit<BaseProps,'onChange'>; ...rest captured and spread on the primary rendered element; controlled value + onChange single owner; is/has booleans (isReorderable, hasSearch, hasSelectAll, hasClear, isLabelHidden); onChange primary (not onValueChange); TransferListSelector uses the layer onOpenChange contract via ComplexSelector, changeAction async twin, commitBehavior enum; start/end directional (startContent/endContent, startIcon); standard field surface (label required, description, isDisabled, isLoading, status, size...); literal-union types, docs<->source defaults agree; displayName set, ref on props interface. Lab is unreleased (private+canaryOnly, npm 0.0.0-bootstrap.0) so P11/P12 migration rules do not bind. typecheck:docs clean."
         },
         "behavior": {
           "score": 4.5,
           "weight": 12,
           "state": "scored",
-          "note": "Every promised state renders correctly and distinctly in light+dark (screenshots): rest, hover (overlay tint), focus ring, disabled+tooltip, reorder grabbed/moved with tokenized insertion line, empty, search/no-results, narrow-stacked. Adversarial paths covered by tests (pointer cancel, horizontal-only gesture, reorder barriers, single item). Composition verified inside ComplexSelector+Table+Popover. FIX: unguarded :hover on headerAction (backgroundImage/textDecoration underline) — sticky on touch (B2). busy-disable cross-ref §1 (B6)."
+          "note": "Every promised state verified in light and dark from screenshots: rest, hover (overlay tint), focus-visible (ring on grip and actions), active, disabled (muted, non-interactive, tooltip via disabledMessage), keyboard 'grabbed' reorder (muted fill + focus pill), pointer drag preview (ghost layer, 50% opacity, no raised shadow — D14 ok), search results/no-results, empty (custom copy, Clear correctly disabled), grouped available, 320px stacked. Composition inside ComplexSelector (immediate + staged footer) works; 37 tests incl. adversarial paths (reorder-disabled barrier, rapid clicks, single item, staged draft reset). FIX: styles.headerAction ':hover' underline is not wrapped in @media (hover: hover), so it can stick on touch — cosmetic (underline only; the A20 disabled-guard IS present and strict lint passed). No BLOCK. (The busy-disables interaction failure is rooted in §1 A11.)"
         },
         "design_objective": {
-          "score": 5,
+          "score": 4,
           "weight": 6,
           "state": "scored",
-          "note": "All objective rows pass from source: on-scale spacing (spacingVars), concentric role-token radius, on-scale heights via Item/IconButton primitives, typeScaleVars hierarchy, alpha overlays (--color-accent-muted), no magic z-index (only local zIndex:2 on the shared insertion indicator), motion transform/opacity-only + reduced-motion. Textbook reorder contract (D14): dedicated grip, 50% ghost opacity, no raised shadow, tokenized insertion cue, one mutation on drop, keyboard cue+announcements."
+          "note": "On-scale spacing from spacingVars, concentric/role-token radius, tokenized panel sizes, semantic typeScaleVars type roles, alpha overlay interaction tints, container-query responsive (not an observer), reduced-motion honored in shared reorderStyles. FIX: inline functional-glyph <svg> (cross-ref T17, scored in theming); minor: the 40rem stacking threshold is a one-off container-query value rather than a shared system breakpoint (cross-ref R3)."
         },
         "design_rendered": {
-          "score": 4.5,
+          "score": 4,
           "weight": 4,
           "state": "scored",
-          "note": "34 screenshots via real Chromium (Playwright) against local Storybook with dist rebuilt, light+dark + stone theme + 320px, viewed by eye. State-visual conformance holds: hover = alpha overlay over ghost base; focus = offset accent outline visible both modes; reorder-grabbed = --color-accent-muted fill + active grip outline, grip keeps focus, no raised shadow; drop = accent insertion line; disabled = muted + tooltip; empty graceful. No AI tells (no gradient text, side stripes, colored glow, everything-primary). Squint test passes; contrast axe-clean. Not 5: live pointer drag-ghost verified from source (headless pointer-capture) rather than a captured image; pressed/loading are inherited-primitive states (IconButton/ComplexSelector), N/A to TransferList's own surface."
+          "note": "MEASURED — 47 screenshots via real Chromium (Playwright, @sparticuz/chromium 149 since the Playwright CDN is blocked in-sandbox) against local Storybook with @astryxdesign/build+core rebuilt: every applicable state x light+dark, plus stone and gothic custom themes, 320px reflow, RTL, and coarse pointer. State-visual conformance: hover = overlay alpha over base (ok), focus = accent outline/ring on owner element in both themes (ok), disabled = native + muted, no hover paint (A20 ok), 'grabbed' = muted fill + focus pill (distinct, reused), drag ghost = 50% opacity no shadow (ok), empty = centered copy, no collapse. Squint test passes; no AI tells; dark uses tinted neutrals not pure black; RTL fully mirrors. Held at 4: the header-action text links read slightly cramped/small (ties to the 20px A10 target)."
         },
         "testing": {
-          "score": 4.5,
+          "score": 5,
           "weight": 8,
           "state": "scored",
-          "note": "37 tests across 3 colocated files, all green locally. Contract-focused: add/remove/bulk/reorder, controlled path, callback args, constraints; full APG keyboard via user-event (arrows/Home/End/Escape/Enter); ARIA roles/names asserted (~59 role/aria assertions); pointer reorder incl. cancel and horizontal-only; ComplexSelector composition (4 cases). NIT: no story play: functions (V14). SSR test N/A (client component)."
+          "note": "37 colocated tests pass (24 TransferList + 9 Selector + 4 composition), asserting the public contract: controlled add/remove/bulk/reorder, immediate vs staged commit, draft reset on close/dismiss/behavior-change, reorder-disabled barrier, pointer drag commit-once, keyboard reorder + Escape cancel, ARIA (getByRole), announcements via the live region, focus after transfer. axe clean across 13 stories (0 violations); a11y baseline carries no TransferList entries. Stories exist for every swept state. No test slop. The absence of a repo-wide visual-regression suite is not deducted (§6 rule)."
         },
         "code_health": {
-          "score": 3.5,
+          "score": 4,
           "weight": 8,
           "state": "scored",
-          "note": "TransferList.tsx is excellent — zero prop→state Effects; the one useLayoutEffect synchronizes a real external system (clones a DOM row into a portal for the drag ghost, one-way, cleaned up, no focus/announce). FIX: TransferListSelector uses 3 Effects to mirror props into draft state (resetDraft on value change, on commitBehavior change, ResetDraftAfterClose) — props→state mirroring that should be derived/reset-by-key (C1/C16). FIX: transferItem reads currentValueRef.current during render for orderedIndex where the value prop is in scope (C11; deterministic, no correctness impact). No DOM held in state; listeners/pointer-capture cleaned up."
+          "note": "The drag-preview useEffect syncs the native top-layer (useLayer show/hide) — the sanctioned external-system exception (one-way, self-guarding, no focus/announce, owned by the primitive). currentValueRef avoids stale-closure commits. TransferListSelector's two draft-sync useEffects + ResetDraftAfterClose implement a hand-rolled controllable value (no useControllableState on main) with ref guards — defensible but the props->state sync the house style discourages; that plus focus-via-requestAnimationFrame keeps it off 5. No refs read in render, listeners cleaned up, no per-row observers. check-use-client clean."
         },
         "docs": {
-          "score": 3.5,
+          "score": 4,
           "weight": 8,
           "state": "scored",
-          "note": "Rich .doc.mjs: usage.description, 6 do's + 2 don'ts, 8-part anatomy, full prop tables for selector + TransferList sub-doc, dense docs, 4 code examples, bare @example fences. 7 Storybook stories with autodocs showing variants, grouped/locked, unordered, narrow, large-pool search, and an advanced Table-column-settings composition. FIX: no docsite block directory (hero showcase + example blocks, X6/X7) — the lab norm, needed before promotion. FIX: no theming block (X17, cross-ref T4/§2). FIX: prop→story coverage ~50-60% (renderOption/status/size/isLoading/etc. unexercised, X10)."
+          "note": "Rich .doc.mjs: description, 5 do / 2 don't best practices, full anatomy, 37+19 documented props with types/defaults, theming inventory matching source, 4 worked examples, docsDense translation doc. Story file exists with autodocs. X6/X7 hero+example BLOCKS are n/a — no lab component ships template blocks (blocks are a core concern; the docsite Overview for lab reads .doc.mjs). FIX X10: the TransferListSelector story exercises only ~46% of documented props (measured) — never shows isDisabled, isLoading, status, statusVariant, size, isOptional/isRequired, labelTooltip, changeAction, renderOption; the TransferList primitive story is strong at ~95%. @example uses bare fences (X14 ok). A2 APG pattern not named."
         },
         "i18n_rtl": {
           "score": 2,
           "weight": 5,
           "state": "scored",
-          "note": "i18n dimension fails comprehensively (BLOCK, scored here as root, cross-ref A16): 100% of visible and AT-facing strings are hardcoded English, announcements use literal args, and itemCount hardcodes plural word order (I1/I2/I3/I6). RTL dimension is genuinely clean and pulls the score up off 1: logical properties/values throughout, direction-neutral glyphs (X/plus/grip need no mirror), and the drag preview reads getComputedStyle(sourceRow).direction to stay RTL-correct. Vertical-only reorder needs no arrow flipping. FIX(evidence): no rtl:audit scorecard pasted (I17)."
+          "note": "Split verdict. i18n absent: every visible and AT-facing string is a hardcoded English literal (headings, `Add ${label}`/Clear/Add all, placeholder, empty copy, all announcements), no useTranslator()/catalog; announcements concatenated and use a JS-side plural (I6 defect); @astryx/no-hardcoded-i18n-string is scoped to packages/core/src so lab is lint-exempt (green != translated). That is the I1/I3/I6/A16 BLOCK. RTL, by contrast, is exemplary and verified from a screenshot: full layout mirror (logical properties throughout, no physical left/right), direction-neutral +/x glyphs, grips/actions mirrored, panel divider flips. Score reflects the i18n floor tempered by strong RTL; ceiling 3 from the one BLOCK, set to 2."
         },
         "responsive": {
-          "score": 4.5,
+          "score": 4,
           "weight": 5,
           "state": "scored",
-          "note": "Reflows cleanly at 320px — panels stack, no horizontal scroll, all controls reachable (screenshot). Adapts to the container via real @container (max-width: 40rem) queries, not a ResizeObserver (R2). CSS-only responsive swap, no useMediaQuery (R4). panelBody scrolls with overscroll-contain + stable scrollbar-gutter; overlay scrolls at mobile sizes (R5). Narrow/large-pool/empty stories exist. NIT: panel uses overflow:hidden where clip is preferred (R7)."
+          "note": "Clean 320px reflow verified in light and dark: panels stack via @container (max-width: 40rem), header bands pick up the body background, no horizontal scroll, no clipped control, overflow delegated to one scroll owner. Adapts to the container (container query) not the viewport (R2 ok). Narrow-container and large-pool stories exist. FIX R3: 40rem is a one-off breakpoint rather than a reused system value. The coarse-pointer header-action target size is the A10 BLOCK, scored in §1."
         }
       },
       "blocks": {
-        "count": 3,
+        "count": 4,
         "open": [
           {
             "id": "A11",
-            "summary": "TransferListSelector disables the whole <fieldset disabled={isDisabled || state.isBusy}> while an async changeAction is pending; busy must never disable — disabling the fieldset around the focused Add/Remove button drops focus to <body>. Use aria-busy + visual treatment only.",
+            "summary": "TransferListSelector wraps the TransferList in <fieldset disabled={isDisabled || state.isBusy}>. Busy must never disable (A11): in immediate mode a click on an Add/Remove control triggers commit -> changeAction -> state.isBusy=true, which disables the just-clicked control and drops focus to <body>. Use aria-busy + non-disabling visual treatment. The surface already sets aria-busy; the fieldset disable is the defect. (The Apply button disabling with its own isLoading is the correct button-busy pattern and is fine.)",
+            "issue": null
+          },
+          {
+            "id": "A10",
+            "summary": "The 'Clear' and 'Add all' header actions render at 20px tall (measured in Chromium: height:20px, paddingBlock:0, minHeight:auto, no coarse-pointer expansion), below the WCAG 2.5.8 24px target-size floor. styles.headerAction overrides the sm Button's 28px height with height:auto + padding 0 to style it as an inline text link. Row icon buttons are fine at 28x28.",
+            "issue": null
+          },
+          {
+            "id": "T17",
+            "summary": "Three functional glyphs (PlusIcon, RemoveIcon, GripVerticalIcon) are inline <svg> passed to IconButton icon= instead of the icon registry. RemoveIcon (an X) shadows the existing 'close' registry glyph — the shadow case T17 marks BLOCK; 'add'/'grip' are genuinely absent from the registry and should be added there. Single root cause (registry bypass), scored once in theming.",
             "issue": null
           },
           {
             "id": "I1",
-            "summary": "No i18n: every user- and AT-facing string is a hardcoded English literal — aria-labels (Add/Remove/Reorder ${label}), all useAnnounce() messages, the reorder-instructions VisuallyHidden text, default disabledMessage, and default props (Selected/Available/No results/No selected options/Search…). itemCount() also hardcodes plural logic. None go through useTranslator(); the @astryx/no-hardcoded-i18n-string rule is scoped to core so it never fires on lab.",
-            "issue": null
-          },
-          {
-            "id": "T4",
-            "summary": "No theming block in TransferList.doc.mjs: the component renders 4 stable theme targets (transfer-list, transfer-list-collection, transfer-list-panel, transfer-list-item) plus 2 public vars (transferListVars) with zero documentation, so a theme author cannot discover the themeable surface. themingTargets.test.ts only scans core, so the gap is unguarded on lab. (cross-ref X17)",
+            "summary": "Every user-visible and AT-facing string is a hardcoded English literal — panel headings, action labels (`Add ${label}`, Clear, Add all), search placeholder, empty copy, and all useAnnounce() messages. No useTranslator()/catalog. Announcements assemble sentences by concatenation and use a JS-side plural (itemCount: `${n} item(s)`), which I6 calls a defect. The @astryx/no-hardcoded-i18n-string rule is scoped to packages/core/src so lab is lint-exempt (green != translated). Cross-refs I3/I6/A16.",
             "issue": null
           }
         ]
       },
-      "distinct_defects": 11,
-      "fixes": 8,
+      "distinct_defects": 4,
+      "fixes": 6,
       "nits": 2,
-      "lastAudited": "2026-08-12",
-      "rubricVersion": "1.3",
+      "lastAudited": "2026-08-24",
+      "rubricVersion": "1.8",
       "mode": "O",
-      "commit": "46a9e6aeb5",
+      "commit": "cd1a2daa59a",
       "evidence": [
         {
-          "label": "34 screenshots via real Chromium (Playwright, @sparticuz/chromium 149 — Playwright CDN blocked in sandbox) against local Storybook :6006 with @astryxdesign/build+core+lab rebuilt to dist first. States: trigger rest/hover/focus, open both-panels, row-action hover/focus-visible, reorder grabbed + moved(insertion line), grouped/locked disabled + disabled-tooltip, search results/no-results, selected-empty, staged Apply/Cancel footer, narrow-stacked — each in light + dark; plus stone custom theme and a 320px reflow. Contact sheet at /tmp/tl-shots on the xds node."
+          "label": "47 screenshots, real Chromium via Playwright (@sparticuz/chromium 149 — Playwright browser CDN blocked in sandbox) against local Storybook (aliased to source; @astryxdesign/build+core rebuilt): rest/hover/focus-visible/active/disabled/reorder-grabbed/reorder-moved/search-results/no-results/empty/grouped/unordered/selector-open/staged-footer, each in neutral light and dark, plus stone light+dark and gothic dark custom themes, 320px reflow (light+dark), RTL, and coarse pointer",
+          "note": "captured at commit cd1a2daa59a on 2026-08-24; contact sheet on the xds node at /tmp/tl-contact-sheet.png"
         },
         {
-          "label": "axe (@axe-core/playwright, wcag2a/2aa/21a/21aa) CLEAN across default/grouped/large-pool in both light and dark — 6 runs, 0 violations incl. color-contrast."
+          "label": "axe-core scan of all 13 TransferList/TransferListSelector stories: 0 violations",
+          "note": "resultTypes violations; document-title/region/landmark disabled (iframe-level, not component)"
         },
         {
-          "label": "Tooling actually run on commit 46a9e6aeb5: pnpm build (all packages) green; 37 TransferList tests green (3 files); eslint strict tier (CI=true) 0 errors on TransferList.tsx/TransferListSelector.tsx/reorderStyles.ts; interactive target sizes measured live (28x28px). Note: @astryx/no-hardcoded-i18n-string, no-physical-properties, no-hardcoded-styles etc. are scoped to packages/core/src in eslint.config.js and do NOT run on lab — the i18n BLOCK is invisible to lint here."
+          "label": "Measured interactive hit areas in Chromium: row add/remove/reorder IconButtons 28x28px (>=24 ok); 'Clear' 34x20px and 'Add all' 45x20px (<24px, A10 BLOCK); confirmed unchanged under coarse-pointer emulation",
+          "note": "getBoundingClientRect + getComputedStyle: headerAction height:20px, paddingBlock:0, minHeight:auto"
         },
         {
-          "label": "§11 lifecycle rider: n/a — grading pass on an existing lab component (not a promotion); spec/arbitration/vibe/hardening evidence not required and not reported as findings."
+          "label": "Automated gates run at commit: 37/37 tests pass; ASTRYX_STRICT_LINT eslint on TransferList EXIT 0; typecheck:docs (lab) EXIT 0; check-sync clean; check-use-client 264 files clean; sync-exports --check up to date",
+          "note": "verify-exports reported repo-wide broken dist paths (unbuilt packages) with no TransferList-specific entry"
+        },
+        {
+          "label": "Re-audit note vs the prior v1.3 entry (2026-08-12, commit 46a9e6aeb5, 75.9/C): T4 (undocumented theme targets) is now FIXED — the doc.mjs carries a complete theming.targets block. A11 (busy disables the fieldset) and I1 (no i18n) remain open and are re-confirmed. A10 (target size) and T17 (registry-shadowing icons) are additionally recorded under v1.8. Scores under different rubric versions are incomparable by design.",
+          "note": "release status: packages/lab is private:true + astryx.canaryOnly:true (npm @astryxdesign/lab@latest = 0.0.0-bootstrap.0), so migration rules P11/P12/T33/X20/I7 do not bind and §11 promotion evidence is n/a"
         }
       ],
-      "notes": "First audit / first ledger entry for lab/TransferList. Full grading pass (mode O) under rubric v1.3, every section measured incl. §5b from rendered pixels. Score 75.9 = C; 3 open BLOCKs also cap the overall at C. SENSITIVITY: fix the 3 open BLOCKs (add useTranslator i18n incl. ICU plurals; add the theming block documenting the 4 targets + transferListVars; replace the busy-disable fieldset with aria-busy + non-disabling visual treatment) and change nothing else → §1 ~4.5, §2 ~4.5, §9 ~4.5 → projected ~87 (B). RTL, responsive/@container adaptation, the reorder contract, the test suite and the API shape are already strong. Distinct BLOCK roots: A11 busy-disables focus drop; I1 no i18n (all strings hardcoded); T4 undocumented theme targets. Icons: 3 inline <svg> bypass the Icon registry (T17 FIX). Screenshots + axe + tests reproducible on the xds node worktree."
+      "notes": "Mode O (on-demand full grading) of the whole TransferList component (packages/lab: TransferList primitive + TransferListSelector), under rubric v1.8. Re-audit of the existing v1.3 entry (incomparable versions). §5b was MEASURED (47 screenshots), not skipped. 4 open BLOCKs (A11 busy-disables focus drop, A10 target size, T17 registry-shadowing icons, I1 hardcoded strings) cap the grade at C; arithmetic total 76.0 is also C. Sensitivity: fix the 4 BLOCKs (aria-busy without disabling the fieldset; a >=24px hit target for Clear/Add all; move the 3 glyphs into the icon registry; route strings through useTranslator with ICU plurals) and change nothing else -> projected ~89 (B). API shape, tests, RTL, container-query responsive and the reorder contract are already strong. §11 lifecycle not run — existing unreleased lab component, not a promotion. distinct_defects=4 (root-caused; raw finding count is higher, deduplicated per 'one defect, one score').",
+      "regression": {
+        "reason": "Re-audit under rubric v1.8 (prior entry was v1.3 — incomparable by design). Component did not regress: T4 was fixed since the prior audit; the higher BLOCK count reflects v1.8's browser-measured A10 target-size check and T17 registry-shadowing, plus root-cause dedup, not new breakage. A11 and I1 are re-confirmed from the prior audit.",
+        "from": {
+          "score": 75.9,
+          "blocks": 3
+        },
+        "recordedAt": "2026-08-25"
+      }
     }
   ]
 }
