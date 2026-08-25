@@ -2673,15 +2673,7 @@
           "note": "PR #5457 'localize all strings and stop disabling on busy'"
         }
       ],
-      "notes": "Mode O (on-demand full grading) of the whole TransferList component (packages/lab: TransferList primitive + TransferListSelector) under rubric v1.8, at HEAD commit e3259c94696 (PR #5457). Re-audit of the prior v1.8 entry at commit cd1a2daa59a; same rubric so directly comparable. 3 open BLOCKs (A10 header-action target size <24px, T17 registry-shadowing inline icons, I1 residual 'Other' hardcoded heading) cap the grade at C; arithmetic total 78.6 is also C. Every section was scored from measured evidence - section 5b was MEASURED (33 screenshots, states looked at, hit areas measured in-browser), not skipped. Sensitivity: fix the 3 BLOCKs (>=24px hit target for Clear/Add all; move the X glyph to the registry and add plus/grip; route the 'Other' heading through useTranslator) and change nothing else -> projected ~89 (B): the ceilings lift on section 1, 2 and 9, which are otherwise strong. API shape, tests, RTL, container-query responsive and the reorder contract are already strong (section 3 and 6 at 5). distinct_defects=3 (root-caused, deduplicated per 'one defect, one score'; raw finding count is higher). Section 11 lifecycle not run - existing unreleased lab component, not a promotion.",
-      "regression": {
-        "reason": "Re-audit under rubric v1.8 (prior entry was v1.3 — incomparable by design). Component did not regress: T4 was fixed since the prior audit; the higher BLOCK count reflects v1.8's browser-measured A10 target-size check and T17 registry-shadowing, plus root-cause dedup, not new breakage. A11 and I1 are re-confirmed from the prior audit.",
-        "from": {
-          "score": 75.9,
-          "blocks": 3
-        },
-        "recordedAt": "2026-08-25"
-      }
+      "notes": "Mode O (on-demand full grading) of the whole TransferList component (packages/lab: TransferList primitive + TransferListSelector) under rubric v1.8, at HEAD commit e3259c94696 (PR #5457). Re-audit of the prior v1.8 entry at commit cd1a2daa59a; same rubric so directly comparable. 3 open BLOCKs (A10 header-action target size <24px, T17 registry-shadowing inline icons, I1 residual 'Other' hardcoded heading) cap the grade at C; arithmetic total 78.6 is also C. Every section was scored from measured evidence - section 5b was MEASURED (33 screenshots, states looked at, hit areas measured in-browser), not skipped. Sensitivity: fix the 3 BLOCKs (>=24px hit target for Clear/Add all; move the X glyph to the registry and add plus/grip; route the 'Other' heading through useTranslator) and change nothing else -> projected ~89 (B): the ceilings lift on section 1, 2 and 9, which are otherwise strong. API shape, tests, RTL, container-query responsive and the reorder contract are already strong (section 3 and 6 at 5). distinct_defects=3 (root-caused, deduplicated per 'one defect, one score'; raw finding count is higher). Section 11 lifecycle not run - existing unreleased lab component, not a promotion."
     }
   ]
 }
