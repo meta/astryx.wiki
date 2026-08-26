@@ -154,8 +154,7 @@ Before releasing, audit all changesets for breaking API changes that need codemo
 **Only published packages need codemods.** `@astryxdesign/lab` (and `vega`, and
 anything else private) is never published, so it has no consumers to migrate and
 **is allowed to break freely** — a breaking change confined to lab needs no
-codemod, and reviewers should not ask for one. See [[Contributing with AI
-Assistants]]: not being importable is exactly what buys lab that freedom.
+codemod, and reviewers should not ask for one. See [[Contributing with AI Assistants]]: not being importable is exactly what buys lab that freedom.
 
 Promoting a component **out** of lab into core is additive from the published
 side — core gains a component, and no published API changed — so it needs no

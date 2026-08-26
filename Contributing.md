@@ -151,3 +151,5 @@ If you're unsure whether something is worth an RFC, [open a discussion](https://
 - [[Component Lifecycle]] — Specify → build → harden
 - [[Contributing with AI Assistants]] — Detailed AI contribution guide
 - [[Contributing Templates]] — Page and block templates
+- [[Blog Review Rubric]] — How docsite blog posts are reviewed
+- [[Testing Example Apps]] — Testing the example apps as an external consumer

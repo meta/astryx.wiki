@@ -313,3 +313,4 @@ This routing keeps quality work focused while ensuring feature work goes through
 | Evaluating API decisions with LLM testing | [[Vibe Tests]] |
 | Contribution workflow with AI assistants | [[Contributing with AI Assistants]] |
 | Creating a new component (redirect) | [[Creating New Components]] |
+| Design-quality audit and filing issues | [[Hardening Audit Guide]] |
