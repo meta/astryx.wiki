@@ -380,6 +380,8 @@ const resizeProps = useResizable({ onWidthChange, defaultWidth: 260 });
 
 ## Use the System
 
+Start with the [[Architecture Cheat Sheet]] for the minimal component template and a concise lookup of the shared systems that may apply.
+
 When building a component, use existing Astryx primitives for everything they cover. Don't reimplement behavior that already exists in the system.
 
 ### Rules

@@ -1,6 +1,6 @@
 # Component Authoring Guide
 
-> **Building a new component end-to-end?** See [[Component Lifecycle]] for the full lifecycle. This page is the practical reference for implementation conventions.
+> **Building a new component end-to-end?** See [[Component Lifecycle]] for the full lifecycle. Start implementation and architecture review with the [[Architecture Cheat Sheet]], then use this page for the detailed conventions.
 
 The practical reference for building new Astryx components. Covers file structure, StyleX patterns, token usage, and conventions.
 
@@ -605,7 +605,7 @@ Use transition tokens (`durationVars['--duration-fast']`, `durationVars['--durat
 
 ### Container Padding (Bleed Components)
 
-If your component needs to escape container padding (like Table or Divider), read `--container-padding-inline`, `--container-padding-block-start` and/or `--container-padding-block-end` and apply negative margins. There is no isotropic `--container-padding` and no `--container-padding-block` — block padding is split so `:first-child` and `:last-child` can bleed independently. If your component creates a new container context, reset all three for descendants. See [[Container Padding System]] for the full reference and patterns.
+If your component needs to escape container padding (like Table or Divider), read the matching edge from `--container-padding-inline-start`, `--container-padding-inline-end`, `--container-padding-block-start`, and `--container-padding-block-end`, then apply the corresponding negative margin. There is no isotropic `--container-padding`, `--container-padding-inline`, or `--container-padding-block`. If your component creates a new container context, reset all four for descendants. See [[Container Padding System]] for the full reference and patterns.
 
 ### themeProps — Theme Targeting
 

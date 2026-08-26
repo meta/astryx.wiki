@@ -2,6 +2,8 @@
 
 Astryx is a design system for building internal tools and products. It serves three audiences: product builders constructing UIs, theme authors defining visual identity, and AI assistants generating code. This page describes the system as it exists today.
 
+> **Authoring / architecture review:** start with the [[Architecture Cheat Sheet]] for the minimal component template and the system lookup.
+
 ---
 
 ## What Astryx Is
@@ -172,7 +174,7 @@ Components must use tokens — never hardcoded values. This is enforced at compi
 
 Beyond design tokens, containers (Card, Section, Layout areas) set CSS custom properties that communicate their padding to children. This enables automatic edge-to-edge bleed — Table, Divider, and Section read these variables and apply negative margins to escape container padding.
 
-Three directional variables: `--container-padding-inline` (horizontal), `--container-padding-block-start` and `--container-padding-block-end` (vertical, split so the two edges can differ). See [[Container Padding System]] for the full reference.
+Four directional variables publish the actual painted edge: `--container-padding-inline-start`, `--container-padding-inline-end`, `--container-padding-block-start`, and `--container-padding-block-end`. See [[Container Padding System]] for the full reference.
 
 ---
 

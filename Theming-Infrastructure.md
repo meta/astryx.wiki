@@ -158,6 +158,8 @@ Every theming decision should be evaluated against this model. A mechanism that 
 
 ## Component Theming
 
+Use the [[Architecture Cheat Sheet]] for the component-side golden path; this section owns the detailed theming rules.
+
 Astryx provides three mechanisms for per-component theming, each for a different use case.
 
 ### 1. Class targeting via `themeProps` (primary)

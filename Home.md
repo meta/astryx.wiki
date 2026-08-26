@@ -8,6 +8,7 @@ Astryx is a design system for building internal tools. This wiki documents archi
 
 - [[Astryx Philosophy]] — Why Astryx exists, what we learned, and the principles that emerged
 - [[System Architecture]] — Technical architecture: customization layers, tokens, AI-native design
+- [[Architecture Cheat Sheet]] — Minimal component template and shared-system lookup for authors and reviewers
 - [[Container Padding System]] — How containers communicate padding to bleed children (Table, Divider, Section)
 - [[Theming Infrastructure]] — Theme system internals: defineTheme, CSS custom properties, layer ordering, subcomponent overrides
 - [[Chart System Architecture]] — Data visualization architecture: correctness guarantees, composition patterns, and design choices
