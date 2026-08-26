@@ -54,7 +54,14 @@ Ten items. Each has its own section below so a review or an audit can cite it pr
 
 ### Target size
 
-- [ ] Interactive targets are at least 24×24 px ([WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html)).
+- [ ] Interactive targets meet [WCAG 2.5.8](https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html) (AA): a 24×24 CSS-px square fits inside the target — **or** one of the five exceptions holds. Under 24px is not an automatic fail.
+  - **Spacing** — an undersized target passes if a 24px-diameter circle centered on its bounding box clears every neighboring target and every other undersized target's circle (two 20×20 targets 4px apart pass; touching, they fail; equal targets of side `s` need `24 − s` px of clearance).
+  - **Inline** — the target sits in a sentence or is sized by surrounding line-height (prose links); reflow makes its position unknowable, so it is exempt.
+  - **Equivalent** — the same function is reachable through a ≥24px control on the same page.
+  - **User-agent** — native rendering the author has not resized (native date picker, scrollbars, number spin buttons).
+  - **Essential** — the presentation is required or legally mandated (dense data-viz points, map pins).
+- [ ] The rule does not apply to a target while it is obscured by interaction-triggered content (open dropdown, modal, cookie banner); a spatially-selected control (Slider thumb, color-picker gradient, cursor-positioning area) counts as **one** target.
+- [ ] Beyond the AA floor, a compact visual still expands to a ~44px hit area on coarse pointers — that is [2.5.5 Target Size (Enhanced), AAA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) / platform HIGs, a house best-practice, not 2.5.8.
 
 ## What CI enforces (and what it can't)
 
