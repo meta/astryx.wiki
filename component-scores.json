@@ -1145,7 +1145,7 @@
       "component": "Button",
       "package": "core",
       "status": "audited",
-      "score": 73.9,
+      "score": 78.3,
       "grade": "C",
       "sections": {
         "a11y": {
@@ -1155,10 +1155,10 @@
           "note": "One BLOCK (A11): busy sets native disabled, so focus falls to <body> mid-action. Everything else holds — required label, native button semantics, aria-busy, a persistent role=status mirror that is not born with content, guarded hover so a disabled control paints none (A20), and cursor: default on disabled (A21). A2 withdrawn: the implemented APG pattern is the native button element."
         },
         "theming": {
-          "score": 3,
+          "score": 4.5,
           "weight": 14,
           "state": "scored",
-          "note": "One BLOCK (T6): elevation selects between four StyleX style objects and is absent from the sibling themeProps('button') call. Otherwise clean — no raw colour anywhere, whole shadow tokens, logical properties only, themeProps on the painting element, ButtonVariantMap, both Vitest theming guards green."
+          "note": "T6 closed on main in #5552: elevation now rides themeProps('button') and a grouped member reports none. No BLOCK left. Every visual value is a token or token-derived, both Vitest theming guards pass unmodified, themeProps sits on the painting element carrying every style-driving prop, and the variant axis is an extensible map. Short of 5 only because MediaTheme was not exercised."
         },
         "api": {
           "score": 4,
@@ -1216,15 +1216,8 @@
         }
       },
       "blocks": {
-        "count": 4,
+        "count": 3,
         "open": [
-          {
-            "id": "T6",
-            "section": "§2 Theming & token integrity",
-            "summary": "elevation selects between four StyleX style objects but is absent from the sibling themeProps('button') call, so data-elevation never reaches the DOM and no theme can style the axis",
-            "evidence": "packages/core/src/Button/Button.tsx — elevationStyles[elevation] inside stylex.props(), themeProps('button', {variant, size}) beside it",
-            "issue": null
-          },
           {
             "id": "A11",
             "section": "§1 Accessibility & operable paths",
@@ -1248,13 +1241,13 @@
           }
         ]
       },
-      "distinct_defects": 9,
+      "distinct_defects": 8,
       "fixes": 4,
       "nits": 1,
       "lastAudited": "2026-08-26",
       "rubricVersion": "1.11.1",
       "mode": "N",
-      "commit": "58f95421362",
+      "commit": "9345b268ba6",
       "evidence": [
         {
           "label": "64 Chromium frames with fail-closed sensor receipts — 4 variants x 4 states x neutral light/dark + y2k, plus disabled, loading, sizes, icon-only, overflow, elevations, RTL and 320px",
@@ -1267,9 +1260,13 @@
         {
           "label": "pixel diff of every rest/hover, rest/active and rest/focus pair — share of pixels moved and largest channel delta",
           "note": "decoded in Chromium; no image library on the host"
+        },
+        {
+          "label": "review loop, two independent read-only passes",
+          "note": "gate-2 and gate-3 both PASS/approve; gate 3 caught that the published proof injected the data-attribute selector while the generator emits the class token, and both were then proved on both arms"
         }
       ],
-      "notes": "Fresh full grading under rubric 1.11.1, replacing the 2026-08-10 row: that score was taken under 1.1, scored only 2 of 11 sections (design_objective and design_rendered), and left the other nine unpublished, so 62.6 was derived from a fifth of the checklist and is not comparable. Its blocks.count of 6 was the union of two calibration passes and only 4 entries were ever written down; the other two were never published and cannot be reconstructed, so this audit records the 4 it can stand behind. Sensitivity: close all four open BLOCKs and change nothing else -> 85.1, B. Two of the four are deliberately not touched here — A11 is #4871 and a documented wiki contradiction, and D13 sits on the exact lines open PR #5516 is rewriting."
+      "notes": "Post-fix row for the 2026-08-26 nightly audit; the pre-fix row was 73.9 C on 58f9542, recorded before any code changed. It replaced the 2026-08-10 row, which was taken under rubric 1.1 with only 2 of 11 sections scored — the other nine read unpublished, so 62.6 came from a fifth of the checklist and was never comparable. That row's blocks.count of 6 was the union of two calibration passes and only 4 entries were ever written down; the other two cannot be reconstructed, so this audit stands behind the 4 it verified. T6 is fixed. Three stay open on purpose: A11 is #4871 plus a wiki that contradicts itself on busy-vs-disabled, so it is a ruling; D13 sits on the exact lines open PR #5516 rewrites, and #5516 does not close it — it makes :active out-specify :hover, and does not change how the hover overlay composites against an inverted base; D7 is real and is Button's own token choice, not the palette (the destructive ring clears 3:1 in 13 of 14 shipped theme x mode pairs, the shared accent ring in 14 of 14), but the remedy is a visual decision that would repaint the ring in the 13 pairs that are fine. Sensitivity: close the three and change nothing else -> 85.1, B. Graded under 1.11.1; 1.11.2 landed the same day as a wording and detection patch, which the rubric's own versioning rule says leaves scores comparable. One system-level finding filed as #5556: Banner and ChatComposer still paint elevation with the prop absent from their themeProps call, and no guard covers the class — themingTargets.test.ts is a subset policy and extensibleAxes.test.ts only covers extensible *Map axes, so a closed union falls between them. Reviewed twice by the read-only review loop; both passes approved. The second corrected the PR's proof selector: generateThemeRules emits .astryx-button.high today, not the data-attribute form, and both were re-proved two-sided."
     },
     {
       "component": "ButtonGroup",
