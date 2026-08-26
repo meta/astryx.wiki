@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.11; see [Versions](#versions) for what that means and what changed.*
+*Version 1.11.1; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -116,7 +116,7 @@ Before any of the graded sections are scored on a PR, these must be green. They 
 | Q9 | Stories updated for anything the diff changed or added. | read the story file | FIX — §8 X10–X12 |
 | Q10 | Popover/overlay background and layering still correct where the diff touches a layer component. | read + screenshot | BLOCK — §4 B14 |
 | Q11 | Changeset present for a consumer-visible change. (Presence only — category correctness is P11, released surface only.) | `pnpm check:changesets` | BLOCK — §8 X20 |
-| Q12 | Before/after screenshots attached for any visual change, each with the canonical [screenshot sensor receipt](https://github.com/cixzhang/astryx/wiki/Evidence-Templates#screenshot-sensor-receipt). Before/after receipts match on every sensor except Build. | Playwright + Storybook + `captureWithSensors()` | §5b `not measured` when receipts are absent/failed |
+| Q12 | The review records an evidence-based visual obligation: manual frames for changed/uncovered visible states; exact-head visual gate only when named stories cover both visible endpoints; or N/A with non-rendering path proof. Every manual frame has the canonical [sensor receipt](https://github.com/cixzhang/astryx/wiki/Evidence-Templates#screenshot-sensor-receipt), and before/after match except Build. | visual-gate coverage + Playwright/`captureWithSensors()` when required | §5b `not measured` when the obligation or receipts are unsupported |
 
 **A new component (or a promotion) runs the full 27-item self-review instead of the quick list** — [[Component Build Protocol]] Phase 10 — and then the whole rubric.
 
@@ -979,7 +979,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.11**, last changed 2026-08-26.
+**Current: 1.11.1**, last changed 2026-08-26.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different versions are **not comparable** — the ratchet reports `incomparable` and asks for a re-audit rather than failing on a meaningless delta.
 
@@ -987,6 +987,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.11.1** | 2026-08-26 | Q12 clarifies screenshot necessity without changing severity: behavior-only changes may rely on the exact-head visual gate only when named stories cover both visible endpoints; otherwise manual frames are required. Non-rendering changes may record N/A with path evidence. Same scoring as 1.11; scores remain comparable. |
 | **1.11** | 2026-08-26 | Screenshot evidence now requires a fail-closed sensor receipt (Q12/V15 and §5b capture protocol): build/worktree SHA, story id, rendered theme/mode, computed direction, viewport/media, semantic state, visible geometry, settled render and capture errors. Before/after must match on every sensor except Build; missing or failed receipts make §5b `not measured`. This changes what counts as visual evidence, so §5 and §6 scores under ≤1.10 are not comparable where screenshots were used. Weights, floors and ceilings are unchanged. |
 | **1.10** | 2026-08-25 | **New C22 (§7):** complex, separately nameable behavior gets a coherent hook/utility test boundary, while lifecycle ownership is graded independently; extracting wrong-layer behavior does not make it correctly placed. New behavior components must justify the semantic DOM/provider/portal/descendant-order boundary they own rather than adding nesting by default. `useMenuHover` plus its focused tests is the positive calibration; Toast swipe #5375 is the counterexample—a gesture state machine embedded in the replaceable card surface. C22 is normally FIX but can BLOCK when behavior is lost at a documented seam or the missing boundary prevents focused testing of important paths. This changes what §7 can find, so scores under ≤1.9 are not comparable in §7. Weights, floors and ceilings are unchanged. |
 | **1.9** | 2026-08-25 | Architecture crosswalk: T1 now records the enforced theme-layer ownership of `light-dark()`; T7/T23/T29 and C14 tighten painting-surface, public-var, reuse, and React/DOM boundaries; P39–P42 add data-attribute, component-substitution, size-cascade, and status-protocol checks. T24 is corrected to the four current per-edge container variables. New BLOCK-capable coverage changes what §2, §3, and §7 can find, so scores under ≤1.8 are not comparable in those sections. Weights, floors, and ceilings are unchanged. |
