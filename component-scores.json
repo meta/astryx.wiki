@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-08-25",
+  "updated": "2026-08-26",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -1145,113 +1145,131 @@
       "component": "Button",
       "package": "core",
       "status": "audited",
-      "score": 62.6,
-      "grade": "D",
+      "score": 73.9,
+      "grade": "C",
       "sections": {
         "a11y": {
-          "score": null,
+          "score": 3,
           "weight": 16,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "One BLOCK (A11): busy sets native disabled, so focus falls to <body> mid-action. Everything else holds — required label, native button semantics, aria-busy, a persistent role=status mirror that is not born with content, guarded hover so a disabled control paints none (A20), and cursor: default on disabled (A21). A2 withdrawn: the implemented APG pattern is the native button element."
         },
         "theming": {
-          "score": null,
+          "score": 3,
           "weight": 14,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "One BLOCK (T6): elevation selects between four StyleX style objects and is absent from the sibling themeProps('button') call. Otherwise clean — no raw colour anywhere, whole shadow tokens, logical properties only, themeProps on the painting element, ButtonVariantMap, both Vitest theming guards green."
         },
         "api": {
-          "score": null,
+          "score": 4,
           "weight": 14,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "No blocking convention violation. ...rest is captured and spread on the primary element with role/aria/id set after it; booleans are is-prefixed; variant derives from ButtonVariantMap and size from a deliberately closed axis; docs and JSDoc defaults agree with source. Untidy: onClick is left in rest and composed by hand rather than destructured and run through composeEventHandlers()."
         },
         "behavior": {
-          "score": null,
+          "score": 4,
           "weight": 12,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "Every promised state renders. Two FIXes, both cross-referenced elsewhere: the pressed overlay never paints (measured — under simultaneous hover+active the computed backgroundImage is the hover token; library-wide root, tracked in #5451 with #5516 open), and B3's focus ring fails in one theme (scored at D7). The scale(0.98) press transform still lands, so press feedback is weakened rather than absent."
         },
         "design_objective": {
-          "score": 2,
+          "score": 4.5,
           "weight": 6,
           "state": "scored",
-          "note": "The rendered-pixel pass produced one §5 grade; it predates the §5a/§5b split, so the same number sits on both halves."
+          "note": "Spacing, radius, heights and type all role tokens; alpha overlays not opaque fills; elevation tiers map to the shadow scale; transitions animate only composited properties and collapse to 0s under reduced motion. The raw 16/20px icon box is not a finding — Icon itself has no size token to reach for."
         },
         "design_rendered": {
-          "score": 2,
+          "score": 2.5,
           "weight": 4,
-          "state": "scored"
+          "state": "scored",
+          "note": "64 frames captured in real Chromium with sensor receipts — four variants x rest/hover/active/focus-visible x neutral light, neutral dark and y2k, plus disabled, loading, sizes, icon-only, overflow, elevations, RTL and 320px. Two BLOCKs: D7 (destructive focus ring 1.5:1 in y2k light) and D13 (the primary hover overlay is below the just-noticeable difference)."
         },
         "testing": {
-          "score": null,
+          "score": 4,
           "weight": 8,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "40 colocated cases asserting the public contract — controlled and uncontrolled paths, callback arguments, the same-tick dedupe, the interruptible opt-out, aria-busy timing, ref merging, the i18n catalog. One FIX: the two elevation cases assert generated StyleX class names rather than the reflected theme attribute (V4)."
         },
         "code_health": {
-          "score": null,
+          "score": 4.5,
           "weight": 8,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "Zero Effects in an 819-line component. The in-flight guard is a ref, the async path is useTransition, no observers, no DOM held in state, no ref read during render. Comments record why, not what."
         },
         "docs": {
-          "score": null,
+          "score": 4,
           "weight": 8,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "doc.mjs complete and type-checking, 5 do / 3 don't, anatomy named, no phantom props, bare @example fences, theming targets and vars in sync. One FIX: X10 — nine documented props (type, name, value, form, isInterruptible, tooltip, as, clickAction, children) appear in no story, so neither the a11y nor the RTL sweep ever reaches them."
         },
         "i18n_rtl": {
-          "score": null,
+          "score": 4,
           "weight": 5,
-          "state": "unpublished"
+          "state": "scored",
+          "note": "The one user-visible string goes through the @astryx catalog; logical properties throughout; RTL frame shows icon, label and endContent reordering correctly. One FIX on evidence, not behaviour: rtl:audit reports 0 pass / 0 fail / all N-A and the verified-not-applicable.json the protocol names does not exist on main — a harness coverage gap, #5364."
         },
         "responsive": {
-          "score": null,
+          "score": 4.5,
           "weight": 5,
-          "state": "unpublished"
+          "state": "limited",
+          "note": "Only 3 of 11 items give a non-vacuous verdict (R1, R7, R11) — Button has no responsive machinery for the rest to grade. Reflow at 320px measured clean with no clipping; long-text and narrow-container stories exist. Reported for information; weight redistributed."
         }
       },
       "blocks": {
-        "count": 6,
+        "count": 4,
         "open": [
           {
             "id": "T6",
             "section": "§2 Theming & token integrity",
-            "summary": "`elevation` selects between StyleX style objects but is absent from the sibling themeProps() call — the whole axis is unthemeable",
-            "evidence": "packages/core/src/Button/Button.tsx",
+            "summary": "elevation selects between four StyleX style objects but is absent from the sibling themeProps('button') call, so data-elevation never reaches the DOM and no theme can style the axis",
+            "evidence": "packages/core/src/Button/Button.tsx — elevationStyles[elevation] inside stylex.props(), themeProps('button', {variant, size}) beside it",
             "issue": null
           },
           {
             "id": "A11",
             "section": "§1 Accessibility & operable paths",
-            "summary": "busy sets native `disabled`, so focus is dropped mid-async (note: the wiki contradicts itself on busy-vs-disabled — rubric decision #21)",
-            "evidence": "packages/core/src/Button/Button.tsx",
-            "issue": null
+            "summary": "busy sets native disabled, so focus drops to <body> mid-action and is not restored; open issue #4871, and the wiki contradicts itself on busy-vs-disabled, so this is a decision rather than a correction",
+            "evidence": "packages/core/src/Button/Button.tsx — buttonDisabled includes isLoadingState unless isInterruptible",
+            "issue": 4871
           },
           {
             "id": "D13",
             "section": "§5b Design conventions — rendered",
-            "summary": "`primary` hover is a mathematical no-op — the 5% overlay composites against an inverted base, so 0.00% of pixels change in light, dark and y2k",
-            "evidence": "Button__primary__{rest,hover}__{light,dark,y2k}.png",
+            "summary": "the primary hover overlay is below the just-noticeable difference — a 5% black tint over a near-black accent moves the largest channel by 2 of 255 in neutral light, 2 in neutral dark and 1 in y2k, against 10-25 for the other three variants",
+            "evidence": "Button__primary__{rest,hover}__{neutral-light,neutral-dark,y2k-light}.png plus pixel-diff.json; corrects the 2026-08-10 row, which recorded 0.00% of pixels changing",
             "issue": null
           },
           {
             "id": "D7",
             "section": "§5b Design conventions — rendered",
-            "summary": "`destructive` focus ring is 1.5:1 against the page in the y2k theme — WCAG 2.4.11 needs 3:1",
-            "evidence": "Button__destructive__focusvisible__y2k.png",
+            "summary": "the destructive variant opts out of the shared focus ring and pins it to --color-error, a status token whose role differs per theme; in y2k light that resolves to a pale tint and the ring measures 1.5:1 against the page where WCAG 2.4.11 wants 3:1. Component token choice, not the palette: the shared accent ring clears 3:1 in 14 of 14 shipped theme x mode pairs, the destructive ring in 13",
+            "evidence": "focus-ring-contrast.json — 7 themes x light/dark measured under real :focus-visible; Button__destructive__focusvisible__y2k-light.png",
             "issue": null
           }
         ]
       },
-      "distinct_defects": 30,
-      "fixes": null,
-      "nits": null,
-      "lastAudited": "2026-08-10",
-      "rubricVersion": "1.1",
-      "mode": "O",
-      "commit": "dccdabea0b",
+      "distinct_defects": 9,
+      "fixes": 4,
+      "nits": 1,
+      "lastAudited": "2026-08-26",
+      "rubricVersion": "1.11.1",
+      "mode": "N",
+      "commit": "58f95421362",
       "evidence": [
         {
-          "label": "§5 rendered-pixel pass — 256 screenshots, real Chromium via Playwright, neutral light/dark + y2k/y2kdark",
-          "note": "local capture set with a §5 report; not published to a durable location yet"
+          "label": "64 Chromium frames with fail-closed sensor receipts — 4 variants x 4 states x neutral light/dark + y2k, plus disabled, loading, sizes, icon-only, overflow, elevations, RTL and 320px",
+          "note": "captured against storybook dev at 58f95421362; each frame carries <shot>.png.sensors.json"
+        },
+        {
+          "label": "focus-ring contrast measured under real :focus-visible across all 7 shipped themes in both modes",
+          "note": "destructive ring vs page and the shared accent ring vs page, side by side"
+        },
+        {
+          "label": "pixel diff of every rest/hover, rest/active and rest/focus pair — share of pixels moved and largest channel delta",
+          "note": "decoded in Chromium; no image library on the host"
         }
       ],
-      "notes": "Zero Effects in an 832-line component. The dark-mode primary label contrast (3.11:1) is token-inherited and deliberately not scored against the component while the system-wide fix is open."
+      "notes": "Fresh full grading under rubric 1.11.1, replacing the 2026-08-10 row: that score was taken under 1.1, scored only 2 of 11 sections (design_objective and design_rendered), and left the other nine unpublished, so 62.6 was derived from a fifth of the checklist and is not comparable. Its blocks.count of 6 was the union of two calibration passes and only 4 entries were ever written down; the other two were never published and cannot be reconstructed, so this audit records the 4 it can stand behind. Sensitivity: close all four open BLOCKs and change nothing else -> 85.1, B. Two of the four are deliberately not touched here — A11 is #4871 and a documented wiki contradiction, and D13 sits on the exact lines open PR #5516 is rewriting."
     },
     {
       "component": "ButtonGroup",
