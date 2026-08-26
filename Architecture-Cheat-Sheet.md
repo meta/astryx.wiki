@@ -1,6 +1,6 @@
 # Astryx Architecture Cheat Sheet
 
-> Operational routing guide, not an audit rubric. Verified against `origin/main` at `e3259c94696e9730d11d4c97e0adca5af1b14cf3` (2026-08-25). Use the linked owner API and route detailed checks to the existing docs.
+> Operational routing guide, not an audit rubric. Verified against `origin/main` at `baa01b1c25355a85f26c7363f5c98b4d6e806c6b` (2026-08-25). Use the linked owner API and route detailed checks to the existing docs.
 
 ## Golden template: a simple component
 
@@ -89,145 +89,205 @@ This order is the current `Badge` pattern: `themeProps` → one `stylex.props(ba
 
 ### Layer protocol suite
 
-Floating and modal UI shares one protocol for host/portal placement, anchoring, dismissal ordering, nesting depth, focus, and lifecycle. Prefer an existing layer family; a new primitive must join all applicable Layer owners rather than rebuilding one concern locally.
+Prefer an existing layer family: it already owns portal placement, dismissal, nesting, focus, and lifecycle. `useLayer` is low-level **component-author infrastructure**, not the consumer starting point.
 
 ```tsx
-import {useLayer, useLayerDismissal, LayerDepthProvider} from '@astryxdesign/core/Layer';
-import {useFocusTrap} from '@astryxdesign/core/hooks';
+import {Button, Popover} from '@astryxdesign/core';
+
+<Popover label="Settings" content={<div>Settings</div>}>
+  <Button label="Settings" />
+</Popover>
 ```
 
 Route: `packages/core/src/Layer/`; [Component Audit Rubric §1 and Q10](Component-Audit-Rubric).
 
 ### Field/input anatomy
 
-A form control uses the shared label, description, required/optional, status, clear-control, group-ID, and input-chrome contracts. Do not assemble a private field wrapper.
+Consumers start with a finished input and its standard controlled API. Choose one of `isRequired` or `isOptional`; `TextInput` also supports `isDisabled`, `isReadOnly`, and `isLoading`—there is no `busy` prop.
 
 ```tsx
-import {
-  Field,
-  FieldLabel,
-  FieldStatus,
-  InputClearButton,
-  inputWrapperStyles,
-} from '@astryxdesign/core/Field';
-import {useInputContainer} from '@astryxdesign/core/hooks';
+import {TextInput, type TextInputStatus} from '@astryxdesign/core/TextInput';
+
+const status: TextInputStatus | undefined = isInvalid
+  ? {type: 'error', message: validationMessage}
+  : undefined;
+
+<TextInput
+  label="Email"
+  description="Used for account notifications"
+  value={email}
+  onChange={setEmail}
+  changeAction={saveEmail}
+  status={status}
+  isRequired
+  isDisabled={isDisabled}
+  disabledMessage={disabledMessage}
+  isReadOnly={isReadOnly}
+  isLoading={isSaving}
+  hasClear
+/>
+```
+
+When building a system input, compose the public author primitives rather than rebuilding the anatomy:
+
+```tsx
+import {Field} from '@astryxdesign/core/Field';
 import {getInputARIA} from '@astryxdesign/core/utils';
+
+const {ariaLabelledBy, ariaDescribedBy} = getInputARIA(labelID, [
+  description ? descriptionID : null,
+]);
+
+<Field label={label} inputID={inputID} labelID={labelID}
+  description={description}
+  descriptionID={description ? descriptionID : undefined}>
+  <input id={inputID} aria-labelledby={ariaLabelledBy}
+    aria-describedby={ariaDescribedBy} />
+</Field>
 ```
 
 Route: [API Conventions — Input Component Props](API-Conventions#input-component-props) and audit §§1, 3, 4.
 
 ### Theming / visual state
 
-Paint with semantic tokens, put `themeProps` only on stable painting elements, and reflect style-driving props/state through that target. Theme targets are public API; structural wrappers stay private.
+Theme authors configure stable targets; component authors put `themeProps` on the element that paints and reflect style-driving state there. Structural wrappers stay private.
 
 ```tsx
-<span
-  {...mergeProps(
-    themeProps('component-name', {
-      variant,
-      disabled: isDisabled ? 'disabled' : null,
-    }),
-    stylex.props(styles.root, variants[variant], xstyle),
-    className,
-    style,
-  )}
-/>
+import {defineTheme} from '@astryxdesign/core/theme';
+import {mergeProps, themeProps} from '@astryxdesign/core/utils';
+
+const brandTheme = defineTheme({
+  name: 'brand',
+  components: {
+    button: {'variant:secondary': {fontWeight: '600'}},
+  },
+});
+
+<span {...mergeProps(
+  themeProps('choice', {selected: isSelected ? 'selected' : null}),
+  stylex.props(styles.root, xstyle),
+)} />
 ```
 
 Route: [Theming Infrastructure — Component Theming](Theming-Infrastructure#component-theming) and audit §2.
 
 ### Accessibility primitives
 
-Compose the shared primitive for the interaction class. `useAnnounce` owns transient announcements; `VisuallyHidden` owns persistent hidden content—it is not a replacement live-region implementation.
+Compose the shared primitive for the interaction class. Announce translated text in the real transition handler; use the focus primitive only when the surface owns a trap.
 
 ```tsx
-import {
-  useAnnounce,
-  useClickableContainer,
-  useContainerReveal,
-  useFocusTrap,
-  useInputContainer,
-} from '@astryxdesign/core/hooks';
-import {VisuallyHidden} from '@astryxdesign/core/VisuallyHidden';
+import {useAnnounce, useFocusTrap} from '@astryxdesign/core/hooks';
 
 const announce = useAnnounce();
-// In the real transition handler: announce(translatedMessage, 'polite');
+const {containerRef} = useFocusTrap<HTMLDivElement>({
+  isActive: isOpen,
+  onEscape: close,
+});
+const handleSave = () => {
+  onSave();
+  announce(savedMessage); // Pass a translated message.
+};
+
+<div ref={containerRef}><button onClick={handleSave}>Save</button></div>
 ```
 
-Route: audit A6/A7/A16/A17 and the component/hook docs emitted by `astryx component` / `astryx docs`.
+Route: audit A6/A7/A16/A17 and the hook docs emitted by `astryx docs`.
 
 ### Collection/selection
 
-Use one semantic/focus owner per row, `Item` anatomy where it fits, the focus hook matching the collection shape, and shared Indicator primitives. Do not add a local arrow-key switch or private selection row.
+The collection owns keyboard navigation; each row owns its semantic role, tab stop, and activation. Use the focus hook that matches the collection shape instead of a local key switch.
 
 ```tsx
 import {Item} from '@astryxdesign/core/Item';
-import {
-  useGridFocus,
-  useListFocus,
-  useTreeFocus,
-  useTypeahead,
-} from '@astryxdesign/core/hooks';
-import {CheckIndicator, useIndicator} from '@astryxdesign/core/Indicator';
+import {useListFocus} from '@astryxdesign/core/hooks';
+
+const {listRef, handleKeyDown} = useListFocus<HTMLDivElement>({
+  itemSelector: '[role="menuitem"]',
+});
+
+<div ref={listRef} role="menu" onKeyDown={handleKeyDown}>
+  {items.map((item, index) => (
+    <Item key={item.id} role="menuitem"
+      tabIndex={index === 0 ? 0 : -1}
+      label={item.label} onClick={item.select} />
+  ))}
+</div>
 ```
 
 Route: `packages/core/src/Item/`, `hooks/use*Focus.ts`, `Indicator/`; audit A17.
 
 ### Container padding/bleed
 
-Containers publish the padding they actually paint; bleed consumers read the matching logical edge with a `0px` fallback, and nested container owners reset then republish. Use the owner utility instead of hardcoded negative spacing.
+A container publishes the padding it paints; a bleed consumer reads the matching logical edge with a `0px` fallback. These per-edge variables are **component-author internals**—themes set normal padding properties.
 
 ```tsx
-import {container, edgeCompSlot, EDGE_COMP_ATTR} from '@astryxdesign/core/Layout';
+import * as stylex from '@stylexjs/stylex';
+import {container} from '@astryxdesign/core/Layout';
 
-const containerVars = [
-  '--container-padding-inline-start',
-  '--container-padding-inline-end',
-  '--container-padding-block-start',
-  '--container-padding-block-end',
-] as const;
+const bleed = stylex.create({
+  root: {
+    marginInlineStart: 'calc(-1 * var(--container-padding-inline-start, 0px))',
+    marginInlineEnd: 'calc(-1 * var(--container-padding-inline-end, 0px))',
+  },
+});
+
+<div {...stylex.props(...container({padding: 'spacing3'}))}>
+  <div {...stylex.props(bleed.root)}>{content}</div>
+</div>
 ```
 
 Route: `Layout/container.stylex.ts`, `Layout/padding.stylex.ts`, and [Container Padding System](Container-Padding-System).
 
 ### Text/i18n/direction
 
-One owner supplies the whole utterance or the semantic values needed to translate it. Visible and assistive text share the catalog/provider locale; direction comes from the i18n system and CSS logical properties.
+One owner supplies the whole utterance or the semantic values needed to translate it. Use provider direction only when JavaScript needs it; layout uses CSS logical properties.
 
 ```tsx
 import {useDirection, useTranslator} from '@astryxdesign/core/i18n';
-import {useAnnounce} from '@astryxdesign/core/hooks';
 
 const t = useTranslator();
 const direction = useDirection();
+
+<output dir={direction}>
+  {t('@astryx.pagination.pageAnnounce', {current})}
+</output>
 ```
 
 Route: audit §9 plus A7/A16; [API Conventions](API-Conventions).
 
 ### Link/router
 
-Every link-capable component resolves explicit `as` → `LinkProvider` → native anchor and preserves router props/ref plus safe target/rel handling. Never hardcode `<a>` for a public navigation path.
+Resolve explicit `as` → `LinkProvider` → native anchor through `useLinkComponent`. Render `href`; the adapter keeps it for native links and also maps it to `to` for custom router components.
 
 ```tsx
 import {
-  LinkProvider,
   useLinkComponent,
   type LinkComponentType,
 } from '@astryxdesign/core/Link';
 
-const LinkComponent = useLinkComponent(as);
+function RoutedLink({as, href}: {as?: LinkComponentType; href: string}) {
+  const LinkComponent = useLinkComponent(as);
+  return <LinkComponent href={href}>Open</LinkComponent>;
+}
 ```
 
 Route: `packages/core/src/Link/` and [API Conventions — Use the System](API-Conventions#use-the-system).
 
 ### Public DOM/style/event/ref composition
 
-`BaseProps`, the React 19 `ref` prop, `mergeProps`, and `composeEventHandlers` preserve the public DOM contract. Combine styles, forward neutral props, place component-owned semantics after `rest`, and compose collisions explicitly—normally consumer first so `preventDefault()` cancels built-in behavior.
+`BaseProps`, React 19 refs, `mergeProps`, and `composeEventHandlers` preserve the public DOM contract. Consumer handlers normally run first so `preventDefault()` can cancel built-in behavior.
 
 ```tsx
+import {composeEventHandlers, mergeProps, themeProps} from '@astryxdesign/core/utils';
+
 <button
   ref={ref}
-  {...mergeProps(themeProps('choice'), stylex.props(styles.root, xstyle), className, style)}
+  {...mergeProps(
+    themeProps('choice'),
+    stylex.props(styles.root, xstyle),
+    className,
+    style,
+  )}
   {...rest}
   role="radio"
   aria-checked={isSelected}
@@ -241,49 +301,65 @@ Route: [API Conventions — BaseProps and precedence](API-Conventions#prop-surfa
 
 ### Size cascade
 
-When a component accepts size, resolve **explicit prop → inherited context → default**. A grouping component that owns density provides the resolved size to eligible descendants.
+Resolve **explicit prop → inherited context → default** through `useSize`. A grouping component that owns density provides its resolved size to eligible descendants.
 
 ```tsx
-import {SizeProvider, useSize} from '@astryxdesign/core/SizeContext';
+import {
+  SizeProvider,
+  useSize,
+  type ElementSize,
+} from '@astryxdesign/core/SizeContext';
 
-const size = useSize(sizeProp, 'md');
-// <SizeProvider value={size}>{children}</SizeProvider>
+function Control({size}: {size?: ElementSize}) {
+  const resolvedSize = useSize(size, 'md');
+  return <button data-size={resolvedSize}>Action</button>;
+}
+
+<SizeProvider value="sm"><Control /><Control size="lg" /></SizeProvider>
 ```
 
 Route: `SizeContext/SizeContext.ts`; [API Conventions — Size Variants](API-Conventions#size-variants).
 
 ### Semantic icons / indicator maps
 
-Component-owned glyphs resolve by semantic name through the Icon registry; shared selection/control visuals resolve through Indicator. Use a narrow content slot only for consumer-owned content, not as a component-replacement registry.
+Consumers render semantic glyph names through `Icon`; component authors resolve shared control visuals through Indicator. Indicators stay decorative—the owning control keeps role, state, focus, and keyboard behavior.
 
 ```tsx
-import {Icon, useIcon} from '@astryxdesign/core/Icon';
-import {CheckIndicator, RadioIndicator, useIndicator} from '@astryxdesign/core/Indicator';
+import {Icon} from '@astryxdesign/core/Icon';
+import {useIndicator} from '@astryxdesign/core/Indicator';
+
+const CheckboxIndicator = useIndicator('checkbox');
+
+<>
+  <Icon icon="success" label="Completed" />
+  <CheckboxIndicator
+    state={checked ? 'checked' : 'unchecked'}
+    size="sm"
+  />
+</>
 ```
 
 Route: `packages/core/src/Icon/`, `Indicator/`; audit Q4/T17/I10.
 
 ### Status/feedback
 
-When adding status, use the canonical feedback values **`info | success | warning | error`**. Input validation intentionally uses the subset **`success | warning | error`**; `busy` / `loading` is operational state, not another status. Field-like controls use Field status anatomy; general feedback uses Banner; transition announcements use translated text through `useAnnounce`.
+General feedback uses **`info | success | warning | error`**; input validation uses **`success | warning | error`**. Busy/loading is separate operational state.
 
 ```tsx
-import type {BannerStatus} from '@astryxdesign/core/Banner';
-import type {InputStatus, InputStatusType} from '@astryxdesign/core/Field';
-import {useAnnounce} from '@astryxdesign/core/hooks';
-import {useTranslator} from '@astryxdesign/core/i18n';
+import {Banner, type BannerStatus} from '@astryxdesign/core/Banner';
+import {TextInput, type TextInputStatus} from '@astryxdesign/core/TextInput';
 
-const t = useTranslator();
-const announce = useAnnounce();
 const feedback: BannerStatus = 'info';
-const validationType: InputStatusType = 'error';
-const validation: InputStatus = {
-  type: validationType,
-  // Placeholder: add this key to your component's catalog before use.
-  message: t('@astryx.yourComponent.invalid'),
+const validation: TextInputStatus = {
+  type: 'error',
+  message: validationMessage,
 };
 
-// In the transition handler: announce(validation.message ?? '', 'polite');
+<>
+  <Banner status={feedback} title="Profile saved" />
+  <TextInput label="Email" value={email}
+    onChange={setEmail} status={validation} />
+</>
 ```
 
 Do not introduce parallel values such as `danger`, `critical`, `positive`, `negative`, `severity`, or `tone`. Components select the status; the status system owns the matching surface, text, border, and icon token family.
@@ -292,14 +368,28 @@ Route: [API Conventions — Status / Validation](API-Conventions#status--validat
 
 ## Behavior units
 
-Give a separately nameable state machine, gesture, timing protocol, or interaction algorithm a focused test boundary. Use a pure utility for deterministic calculation and a hook for React lifecycle, refs, timers, and handlers. Keep small render-bound behavior inline—do not extract a hook per callback.
+Give a separately nameable state machine, gesture, timing protocol, or interaction algorithm a focused test boundary. `useMenuHover` is a shipped source precedent but **component-author internal**, with no supported package import.
 
-```text
-BEHAVIOR UNIT: useToastGesture — state, threshold, direction, timer handoff
-LIFECYCLE OWNER: per-toast transport — survives a replaceable toast surface
+```tsx
+import {useMenuHover} from '../hooks/useMenuHover'; // Core source only.
+
+const hover = useMenuHover({
+  show: layer.show,
+  hide: layer.hide,
+  isOpen: layer.isOpen,
+  isEnabled: true,
+  popoverId: layer.id,
+});
+
+<>
+  <button ref={hover.setTriggerEl} {...hover.triggerProps}>Menu</button>
+  <div ref={hover.menuRef} {...hover.contentProps} role="menu" tabIndex={-1}>
+    {items}
+  </div>
+</>
 ```
 
-Extraction does not prove placement: a well-tested hook invoked from the wrong component still loses behavior at the same seam. A new behavior component needs a real boundary to own—semantic DOM, provider lifetime, portal/top-layer host, descendant ordering/registration, or a rendered affordance; otherwise prefer a hook and avoid another wrapper.
+Extraction does not prove placement: the hook must run at the lifecycle owner and survive every documented composition seam. Add a behavior component only when it owns necessary semantic DOM, provider lifetime, a portal/top-layer host, descendant registration/order, or a rendered affordance.
 
 Route: audit C22 and the ARCHITECTURE slot's `BEHAVIOR UNIT` / `SEAMS` lines.
 
