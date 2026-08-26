@@ -290,8 +290,22 @@ Do not introduce parallel values such as `danger`, `critical`, `positive`, `nega
 
 Route: [API Conventions — Status / Validation](API-Conventions#status--validation), audit field behavior plus A3/A7/A11/A12/A16/I1, and [Theming Infrastructure](Theming-Infrastructure) for semantic token roles.
 
+## Behavior units
+
+Give a separately nameable state machine, gesture, timing protocol, or interaction algorithm a focused test boundary. Use a pure utility for deterministic calculation and a hook for React lifecycle, refs, timers, and handlers. Keep small render-bound behavior inline—do not extract a hook per callback.
+
+```text
+BEHAVIOR UNIT: useToastGesture — state, threshold, direction, timer handoff
+LIFECYCLE OWNER: per-toast transport — survives a replaceable toast surface
+```
+
+Extraction does not prove placement: a well-tested hook invoked from the wrong component still loses behavior at the same seam. A new behavior component needs a real boundary to own—semantic DOM, provider lifetime, portal/top-layer host, descendant ordering/registration, or a rendered affordance; otherwise prefer a hook and avoid another wrapper.
+
+Route: audit C22 and the ARCHITECTURE slot's `BEHAVIOR UNIT` / `SEAMS` lines.
+
 ## Global guardrails
 
 - **React first:** escape to the DOM only for a named performance/accessibility requirement; never read data React already knows.
 - **Reuse contracts:** compose the existing component or owner primitive instead of rebuilding its behavior and appearance.
+- **Behavior defaults to a hook/utility:** add a component only when it owns a necessary semantic/provider/portal/registration/rendered boundary.
 - **Data attributes are rare external contracts:** never use them for component communication; theming state flows through `themeProps`.

@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.9; see [Versions](#versions) for what that means and what changed.*
+*Version 1.10; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -678,10 +678,11 @@ Mined from ~950 PR review comments plus `packages.instructions.md`. The house po
 | C19 | Clean up every listener, timer, interval, observer, and fetch. | auto — `@eslint-react/web-api-no-leaked-*` | BLOCK | | eslint.config.js |
 | C20 | No magic numbers in layout/interaction math — derive from a token or name the constant with its provenance. | semi | FIX | | PR #1876 |
 | C21 | Comment *why*, not *what* — no narration comments, commented-out code, or changelog-in-code. | manual | NIT | | copilot-instructions |
+| C22 | Give a separately nameable state machine, gesture, timing protocol, or interaction algorithm a coherent test boundary: a pure utility for deterministic calculation, or a named hook for React lifecycle/refs/timers/handlers. Keep behavior inline when it is small and inseparable from rendering—do not extract a hook per callback. **Grade lifecycle ownership separately:** the hook must be invoked by the component/primitive that owns the behavior and survive every documented composition seam; moving the same wrong-layer behavior into a hook does not fix it. A new behavior *component* must justify semantic DOM, provider lifetime, a portal/top-layer host, descendant registration/order, or an actual rendered affordance; otherwise use a hook to avoid permanent wrapper/nesting cost. | manual | FIX; BLOCK when the missing boundary prevents focused testing of important paths, duplicates a shared state machine, loses behavior at a documented seam, or adds a wrapper with a named DOM/layout/focus/event defect | | `useMenuHover` + focused hook tests (positive); Toast swipe #5375 architecture calibration (counterexample); Architecture Cheat Sheet |
 
-**5/5** — zero Effects, or every Effect synchronizes a genuinely external system and says so; interaction logic lives in handlers and callback refs; state is only what cannot be derived; sizing uses the shared observer pool with matched unobserve; behavior is composed from existing hooks and data is derived from the existing registry rather than re-typed as a literal map; nothing read from refs in render; `react-compiler` and purity clean at `lint:strict`.
-**3/5** — one or two defensible-but-undocumented Effects, a redundant `useState`, an own-instance `ResizeObserver` outside a hot path (correctly cleaned up), or one modest hand-authored map that duplicates data an existing source already holds. No correctness impact.
-**1/5** — Effect chains syncing props→state; an Effect that announces or focuses; controlled-open props kept in sync by Effects; elements or collections held in state; per-row observers; a hand-rolled a11y primitive; a large literal map shadowing the icon registry, a token map, or a themeable variant axis; refs read in render.
+**5/5** — zero Effects, or every Effect synchronizes a genuinely external system and says so; interaction logic lives in handlers and callback refs; complex independently nameable behavior has a focused hook/utility test boundary owned at the correct lifecycle seam; state is only what cannot be derived; sizing uses the shared observer pool with matched unobserve; behavior is composed from existing hooks and data is derived from the existing registry rather than re-typed as a literal map; nothing read from refs in render; `react-compiler` and purity clean at `lint:strict`.
+**3/5** — one or two defensible-but-undocumented Effects, a redundant `useState`, an own-instance `ResizeObserver` outside a hot path (correctly cleaned up), one complex behavior buried in a component but still covered through integration tests, or one modest hand-authored map that duplicates data an existing source already holds. No correctness impact.
+**1/5** — Effect chains syncing props→state; an Effect that announces or focuses; controlled-open props kept in sync by Effects; elements or collections held in state; per-row observers; a hand-rolled a11y primitive; a complex interaction state machine embedded in a replaceable/wrong lifecycle owner and only testable through the full component; a behavior component adding unjustified nesting; a large literal map shadowing the icon registry, a token map, or a themeable variant axis; refs read in render.
 
 ---
 
@@ -978,7 +979,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.9**, last changed 2026-08-25.
+**Current: 1.10**, last changed 2026-08-25.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different versions are **not comparable** — the ratchet reports `incomparable` and asks for a re-audit rather than failing on a meaningless delta.
 
@@ -986,6 +987,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.10** | 2026-08-25 | **New C22 (§7):** complex, separately nameable behavior gets a coherent hook/utility test boundary, while lifecycle ownership is graded independently; extracting wrong-layer behavior does not make it correctly placed. New behavior components must justify the semantic DOM/provider/portal/descendant-order boundary they own rather than adding nesting by default. `useMenuHover` plus its focused tests is the positive calibration; Toast swipe #5375 is the counterexample—a gesture state machine embedded in the replaceable card surface. C22 is normally FIX but can BLOCK when behavior is lost at a documented seam or the missing boundary prevents focused testing of important paths. This changes what §7 can find, so scores under ≤1.9 are not comparable in §7. Weights, floors and ceilings are unchanged. |
 | **1.9** | 2026-08-25 | Architecture crosswalk: T1 now records the enforced theme-layer ownership of `light-dark()`; T7/T23/T29 and C14 tighten painting-surface, public-var, reuse, and React/DOM boundaries; P39–P42 add data-attribute, component-substitution, size-cascade, and status-protocol checks. T24 is corrected to the four current per-edge container variables. New BLOCK-capable coverage changes what §2, §3, and §7 can find, so scores under ≤1.8 are not comparable in those sections. Weights, floors, and ceilings are unchanged. |
 | **1.8** | 2026-08-23 | **RTL applicability is now explicit for every component, new or existing.** I10 adds contextual text decorations to the rendered RTL contract: role determines whether a glyph is directional, so `/` in prose remains neutral while an `aria-hidden` slash between repeated breadcrumb items must mirror; Unicode-mirrored angle quotes must not be flipped twice. I17 no longer accepts an unexplained all-N-A scorecard as clean: each component must be measured, carry a specific checked-in verified-N-A reason, or remain a coverage gap. This changes what counts as evidence in §9, so scores taken under ≤1.7.1 are not comparable. The executable contract is in #5365 and tracked by #5364. |
 | **1.7.1** | 2026-08-22 | **A21's expected value is `default`, not `not-allowed`** (PR #5335). Same check, different target: a disabled control sealed behind `pointer-events: none` is never hit-tested, so it shows whatever its ancestor shows and no declaration on it can change that — 75 of 635 disabled elements in the story set are sealed. A cursor the library can only paint on part of itself is not a guarantee, and the disabled state already carries its own visual treatment; `default` also matches the internal XDS convention. A patch, not a minor: **no component was audited under 1.7**, so no score is invalidated. |
