@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.10; see [Versions](#versions) for what that means and what changed.*
+*Version 1.11; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -116,7 +116,7 @@ Before any of the graded sections are scored on a PR, these must be green. They 
 | Q9 | Stories updated for anything the diff changed or added. | read the story file | FIX — §8 X10–X12 |
 | Q10 | Popover/overlay background and layering still correct where the diff touches a layer component. | read + screenshot | BLOCK — §4 B14 |
 | Q11 | Changeset present for a consumer-visible change. (Presence only — category correctness is P11, released surface only.) | `pnpm check:changesets` | BLOCK — §8 X20 |
-| Q12 | Before/after screenshots attached for any visual change. | Playwright + Storybook | §5 capped at 3/5 without them |
+| Q12 | Before/after screenshots attached for any visual change, each with the canonical [screenshot sensor receipt](https://github.com/cixzhang/astryx/wiki/Evidence-Templates#screenshot-sensor-receipt). Before/after receipts match on every sensor except Build. | Playwright + Storybook + `captureWithSensors()` | §5b `not measured` when receipts are absent/failed |
 
 **A new component (or a promotion) runs the full 27-item self-review instead of the quick list** — [[Component Build Protocol]] Phase 10 — and then the whole rubric.
 
@@ -507,7 +507,7 @@ From [[Design Conventions]]. That page marks each convention 🟢 objective (aud
 >
 > **What must be captured.** One screenshot per **applicable state** — rest, hover, focus-visible, active/pressed, disabled, loading, each `status` value, selected/current, empty, and overflow (long text) — **in both light and dark**, plus at least one non-default theme (`packages/themes/*`) for modes P and O. Every variant and size the component ships gets its own rest capture. If a state exists in the API, it needs an image; "N/A" must name why the component has no such state.
 >
-> **How to capture.** Drive real Chrome/Chromium with Playwright against the local Storybook (or the Vercel preview) and screenshot the actual component. Rebuild `@astryxdesign/core` before capturing — Storybook resolves it to `dist/`, so a stale build measures stale code. `getComputedStyle` readings (exact hex, px, line-height, radius) are **supporting** evidence to be pasted alongside the image — never a substitute for it.
+> **How to capture.** Drive real Chrome/Chromium with Playwright against the local Storybook (or the Vercel preview) and screenshot the actual component. Every frame carries the canonical [screenshot sensor receipt](https://github.com/cixzhang/astryx/wiki/Evidence-Templates#screenshot-sensor-receipt) proving the build/worktree SHA, exact story id, rendered theme and color mode, computed direction, viewport/DPR/media, semantic state, visible subject geometry, settled fonts/animation state, and absence of page/Storybook errors. Use `captureWithSensors()` from the review probe kit. Before/after receipts must match on every sensor except Build; absent or failed receipts make §5b `not measured`. `getComputedStyle` readings (exact hex, px, line-height, radius) are **supporting** evidence alongside the image — never a substitute for it.
 >
 > **Then look at the images.** The 🟡/🔴 rows below (D3, D13, D15, D16) are judged by eye from the screenshot. Do not infer appearance from CSS source or reason about what the code "should" render.
 >
@@ -621,7 +621,7 @@ Harness ground truth: Vitest 4 + `@testing-library/react` 16 + `user-event`. **T
 | V12 | Server-safe utilities have an actual SSR/RSC render test where they claim RSC callability. | manual — only 2 files repo-wide use `react-dom/server` today | FIX | | [[RSC Compatibility]] (#3466) |
 | V13 | Export/package surface verified: `sync:exports:check`, `verify-exports.mjs`, types exported. | auto | BLOCK | | ci.yml |
 | V14 | Story `play:` functions exercise the interactive flows (104/165 top-level story files have them). | semi | NIT | | [[Component Hardening Protocol]] §Automation targets |
-| V15 | A visual change ships **before/after screenshots** in the relevant states, variants and themes — captured by driving a real browser, then **compared against [[Design Conventions]]** via §5b's state-visual conformance matrix. That comparison is the check; **§5b scores it**, and this row exists so a testing review does not skip it. Do not deduct here for the absence of a visual-regression suite — see the note below. | manual | FIX | POR | [[Design Conventions]]; §5b |
+| V15 | A visual change ships **before/after screenshots** in the relevant states, variants and themes, each with a passing [[Evidence Templates#Screenshot sensor receipt|sensor receipt]]; the images are then compared against [[Design Conventions]] via §5b's state-visual conformance matrix. A URL/global request is not proof it rendered; generic readiness selectors do not count. Do not deduct for the absence of a visual-regression suite. | semi — `captureWithSensors()` + manual visual judgement | FIX; §5b `not measured` if receipts fail | POR | [Evidence Templates](https://github.com/cixzhang/astryx/wiki/Evidence-Templates#screenshot-sensor-receipt); [[Design Conventions]]; §5b |
 | V16 | Coverage read as a signal, not a gate — name the untested branch; do not quote a threshold that does not exist. | semi — `pnpm test:coverage` | NIT | | `vitest.config.ts` (no thresholds) |
 
 **5/5** — tests read as a contract spec: controlled and uncontrolled, every callback's arguments, documented edge cases, full APG keyboard coverage via `user-event`, focus trap/restore assertions, role/name/ARIA state assertions; `pr-a11y` green with a shrinking baseline; RTL audit clean; `check-use-client` clean; SSR-callable utilities actually server-rendered in a test; before/after screenshots on any visual change. **A component that does all of this scores 5** — the absence of a visual-regression suite, or of any other tooling the repo has not built, never holds a section off full marks. *(Non-normative: `Button.test.tsx`, 39 cases, was the closest example as of 2026-08-10.)*
@@ -979,7 +979,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.10**, last changed 2026-08-25.
+**Current: 1.11**, last changed 2026-08-26.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different versions are **not comparable** — the ratchet reports `incomparable` and asks for a re-audit rather than failing on a meaningless delta.
 
@@ -987,6 +987,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.11** | 2026-08-26 | Screenshot evidence now requires a fail-closed sensor receipt (Q12/V15 and §5b capture protocol): build/worktree SHA, story id, rendered theme/mode, computed direction, viewport/media, semantic state, visible geometry, settled render and capture errors. Before/after must match on every sensor except Build; missing or failed receipts make §5b `not measured`. This changes what counts as visual evidence, so §5 and §6 scores under ≤1.10 are not comparable where screenshots were used. Weights, floors and ceilings are unchanged. |
 | **1.10** | 2026-08-25 | **New C22 (§7):** complex, separately nameable behavior gets a coherent hook/utility test boundary, while lifecycle ownership is graded independently; extracting wrong-layer behavior does not make it correctly placed. New behavior components must justify the semantic DOM/provider/portal/descendant-order boundary they own rather than adding nesting by default. `useMenuHover` plus its focused tests is the positive calibration; Toast swipe #5375 is the counterexample—a gesture state machine embedded in the replaceable card surface. C22 is normally FIX but can BLOCK when behavior is lost at a documented seam or the missing boundary prevents focused testing of important paths. This changes what §7 can find, so scores under ≤1.9 are not comparable in §7. Weights, floors and ceilings are unchanged. |
 | **1.9** | 2026-08-25 | Architecture crosswalk: T1 now records the enforced theme-layer ownership of `light-dark()`; T7/T23/T29 and C14 tighten painting-surface, public-var, reuse, and React/DOM boundaries; P39–P42 add data-attribute, component-substitution, size-cascade, and status-protocol checks. T24 is corrected to the four current per-edge container variables. New BLOCK-capable coverage changes what §2, §3, and §7 can find, so scores under ≤1.8 are not comparable in those sections. Weights, floors, and ceilings are unchanged. |
 | **1.8** | 2026-08-23 | **RTL applicability is now explicit for every component, new or existing.** I10 adds contextual text decorations to the rendered RTL contract: role determines whether a glyph is directional, so `/` in prose remains neutral while an `aria-hidden` slash between repeated breadcrumb items must mirror; Unicode-mirrored angle quotes must not be flipped twice. I17 no longer accepts an unexplained all-N-A scorecard as clean: each component must be measured, carry a specific checked-in verified-N-A reason, or remain a coverage gap. This changes what counts as evidence in §9, so scores taken under ≤1.7.1 are not comparable. The executable contract is in #5365 and tracked by #5364. |
