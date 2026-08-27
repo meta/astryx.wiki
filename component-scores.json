@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-08-26",
+  "updated": "2026-08-27",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -1628,6 +1628,132 @@
         }
       ],
       "notes": "Night Watch nightly pass (mode N), first audit of core/Card, rubric v1.8, recorded after the fix PR #5491 merged as cac77bcd963 so the commit is a real main commit. UPDATED 2026-08-26 after PR #5551 merged (408cef2192f): T19 closed, theming 3 -> 4, total 74.3 -> 79.2. One BLOCK remains (A-scroll), so the grade stays capped at C regardless of arithmetic. The A-scroll mechanism is now built and reviewed as useScrollableTabStop (#5553) and is NOT adopted by Card, pending a maintainer decision on whether Card may become a client component; the row is open on that decision, not on nobody having looked."
+    },
+    {
+      "component": "Carousel",
+      "package": "core",
+      "status": "audited",
+      "score": 69.2,
+      "grade": "D",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "One BLOCK (A5): the edge nav button is disabled the moment its direction runs out, and the browser drops focus to <body>. Measured in Chromium: focus 'Scroll right' on the default story, press Enter once, activeElement is BODY. The hasLoop story never disables and never drops focus, which isolates the cause. Everything else holds: region + aria-roledescription='carousel', each slide a group named 'Slide N of M', the scroll container is a tab stop, 28x28 targets clear WCAG 2.5.8, the focus ring is a 2px --color-accent outline at 3px offset in light and dark, a disabled control paints nothing and answers the pointer with default, and axe is green with eight resolved baseline entries to delete."
+        },
+        "theming": {
+          "score": 2.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One BLOCK (T6/T7). All four style-driving props (gap, padding, hasSnap, hasEdgeFade) select StyleX style objects applied to the scroll container, and that element carries no theme target; themeProps('carousel') sits on the outer positioning div, which paints nothing, and passes no props. The button pill (background, radius, --shadow-med) has no target either. Net effect: a theme can select .astryx-carousel and reach none of the component's spacing, padding, edge-fade or floating-control paint. The sibling with the same anatomy, TabList, exposes astryx-tab-list{size} plus astryx-tab-strip plus astryx-tab-scroll-button. Everything else is clean: tokens throughout, logical properties, no inline svg, no defaultMarker, 'use client' present, both theming guards green. Writing --_button-radius onto the child Button is sanctioned (derivedVarRegistry.test.ts lists Carousel explicitly)."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "No blocking convention violation. ...rest is captured and spread on the primary rendered element with role and aria set after it; className/style/xstyle merge through mergeProps; booleans are has-prefixed; handleRef matches the imperative-handle name eight other core components use; ref is declared and forwarded, displayName set; documented literals inline and agree with source defaults. Children.toArray plus child.key is covered by the P14 allowlist. Short of 5 because padding types as SpacingStep while gap inlines its union, so the two spacing axes read differently at the call site."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "Every promised state renders and was driven in a browser: rest, mid-scroll, end, no-overflow, snap, loop wrap-around in both directions, hasButtons=false, and the imperative handle. B14 verified rather than assumed: the buttons ride a popover='manual' layer, so they escape parent clipping and survive both Escape and another popover opening. Emptying the carousel through the remove story collapses cleanly and the overflow state follows. The focus drop found in the adversarial pass is scored once, at A5. Short of 5 because overflow of long text inside an item has no story and was not exercised."
+        },
+        "design_objective": {
+          "score": 4,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing, radius and motion are role tokens; the pill is --radius-full and --shadow-med; no pure black or white in painted styling. One FIX (D12): the scroller declares transitionProperty: 'mask-image' with a --duration-medium, but mask-image interpolates discretely between none and a gradient, so the transition never runs. It is paint, not layout, and reduced motion is honoured, so it is a dead declaration rather than jank. The 1px scroll bleed carries its provenance in a comment."
+        },
+        "design_rendered": {
+          "score": 4,
+          "weight": 4,
+          "state": "scored",
+          "note": "18 frames captured in real Chromium with passing sensor receipts: rest/mid/end, hover, focus-visible, pressed, disabled, no-overflow, snap, loop, swatches, large gap, RTL, 320px, matcha, in neutral light and dark. Light and dark verified byte-different before use. State matrix holds: hover is an alpha --color-overlay-hover tint over the button's own base, focus is the offset accent outline, pressed is scale(0.98) on a button archetype, disabled is native. One soft finding left open: the edge fade is --spacing-1 wide, about 4px, which is close to invisible at rest and undercuts the affordance the docs describe. That is visual taste, so it goes to Needs Review rather than a fix."
+        },
+        "testing": {
+          "score": 3,
+          "weight": 8,
+          "state": "scored",
+          "note": "23 colocated cases that read as a contract spec for the parts they cover: slide semantics and count, the Shift+wheel mapping including its three negative cases, loop wrap in both directions, and the whole handleRef surface. The gap is keyboard and focus: every interaction is driven with fireEvent.click or fireEvent.wheel, there is no user-event anywhere, and the one test that touches the edge buttons asserts that they disable without ever asking where focus went. That is the exact blind spot A5 fell through. No play: functions on any story."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect chains, no state that could be derived, no per-instance ResizeObserver (useScrollOverflow uses the shared pool with a matched unobserve), no ref read during render, and the component composes useLayer, useScrollOverflow, Button and Icon rather than reimplementing them. One FIX, and it is the Tooltip case the rubric already worked: the mount Effect that pushes hasButtons into layer.show()/hide() satisfies six of the seven sanctioned conditions and fails only (7), because useLayer has no declarative initial-open option, so the same three lines get re-implemented per consumer. Routed to useLayer, not held against Carousel. NIT: the 0.5 item-overlap factor in the scroll amount has no named provenance."
+        },
+        "docs": {
+          "score": 3.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Genuinely rich for its size: description, five do's and three don'ts, full anatomy, a hero block plus two examples that render, playground defaults, and both zh and dense translations. Three FIXes. The padding prop is documented but no story exercises it, and there is no narrow-container, long-text or single-item story, so the a11y and RTL sweeps cannot see those states. The story file's own argTypes says hasButtons means 'Show navigation buttons on hover', which the component does not do; they appear whenever the content can scroll. And the implemented APG carousel pattern is named only in a source file header, not anywhere a reader of the docs would find it (X16)."
+        },
+        "i18n_rtl": {
+          "score": 3,
+          "weight": 5,
+          "state": "scored",
+          "note": "One BLOCK (I10/I15). The two nav buttons are hard-wired to @astryx.carousel.scrollLeft and .scrollRight, so their accessible names never follow direction. Proved from the RTL raster: at rest under dir=rtl the visible pill sits on the left, its chevron points left and it scrolls left, and its accessible name is 'Scroll right'. Both shipped RTL locales carry the physical wording (ar-SA, he-IL: 2 of 30 locales), and the catalog description asks translators to swap them, which neither has done. Everything else is right: every string and AT-facing label goes through useTranslator with well-formed keys and ICU interpolation, logical properties only, the icons mirror exactly once through rtlStyles.mirror, control order swaps by flex direction, the scroll math inverts through isRtlElement, and rtl:audit reports the component measured rather than all-N/A."
+        },
+        "responsive": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "Measured at 320px: no horizontal document scroll, and the trailing nav pill lands inside the viewport rather than off its edge. The root uses overflow: clip rather than hidden, so it is not a stray scroll target. The buttons are shown whenever content can scroll rather than on hover, so nothing is touch-unreachable. One FIX: no narrow-container, long-text or empty story exists (R11), which is the same coverage hole as X12."
+        }
+      },
+      "blocks": {
+        "count": 3,
+        "open": [
+          {
+            "id": "A5",
+            "summary": "Pressing the trailing nav button at the last slide disables it under the user and drops focus to <body>; measured in Chromium, and hasLoop does not reproduce.",
+            "issue": null
+          },
+          {
+            "id": "T6",
+            "summary": "gap, padding, hasSnap and hasEdgeFade select StyleX styles on the scroll container, which carries no theme target, while themeProps('carousel') sits on the non-painting root and passes no props.",
+            "issue": null
+          },
+          {
+            "id": "I10",
+            "summary": "Nav button names are fixed physical directions, so in both shipped RTL locales the left-hand button announces 'Scroll right'.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 3,
+      "fixes": 7,
+      "nits": 2,
+      "lastAudited": "2026-08-27",
+      "rubricVersion": "1.13",
+      "mode": "nightly",
+      "commit": "9fb6144691f",
+      "evidence": [
+        {
+          "label": "18 sensor-receipted frames, neutral light/dark + matcha + RTL + 320px",
+          "note": "captured in real Chromium against the storybook build at 9fb6144691f; light/dark verified byte-different"
+        },
+        {
+          "label": "A5 focus-drop probe",
+          "note": "focus 'Scroll right' on core-carousel--default, one Enter, activeElement becomes BODY; core-carousel--loop keeps focus across four presses"
+        },
+        {
+          "label": "RTL raster",
+          "path": "Carousel__default__rtl-rest__light.png",
+          "note": "left-hand pill, chevron pointing left, accessible name 'Scroll right'"
+        },
+        {
+          "label": "a11y:audit --components Carousel",
+          "note": "0 violations, 8 baseline color-contrast entries reported resolved"
+        },
+        {
+          "label": "rtl:audit --filter Carousel",
+          "note": "AUTO 1 pass / 0 fail / 0 N-A; curated D3 pass; measured, not all-N/A"
+        }
+      ],
+      "notes": "Pre-fix score, recorded before any change per the nightly amendment. Sensitivity: fix the 3 open BLOCKs and change nothing else -> projected 81.4 / B. Considered and withdrawn: the rgba()/black stops inside the edge-fade mask gradients are mask alpha channels, not themeable colour (T1's own test); useScrollOverflow going stale on content growth (the scroller's own box tracks content until it hits max, so the observer does fire); the popover overlay being dismissed by Escape or another popover (it is popover='manual'); and Carousel writing --_button-radius (sanctioned in derivedVarRegistry.test.ts). The pressed overlay never painting under simultaneous hover is the library-wide root already tracked in #5451/#5516, not scored here."
     },
     {
       "component": "Indicator",
