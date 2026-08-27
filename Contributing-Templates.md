@@ -108,14 +108,18 @@ export const doc = {
 - **Give every page a specific, non-empty `category`.** It is the strongest
   keyword signal a page has, and an empty category forfeits it. Prefer a
   `{Domain} - {Pattern}` shape (`Dashboard - Analytics`, `Table - Records`).
-- **Keep the slug to 16 characters or fewer.** `build` only substring-matches a
-  name when the shorter of (query word, slug) is at least 4 characters *and*
-  covers at least 50% of the longer one (`scoreCandidate`,
+- **Prefer a short slug — but never break up a family to get one.** `build` only
+  substring-matches a name when the shorter of (query word, slug) is at least 4
+  characters *and* covers at least 50% of the longer one (`scoreCandidate`,
   `packages/cli/api/search/search.mjs`). A slug of length *L* therefore needs a
-  query word of *L*/2 characters to match at all: at 16 chars that is an
-  8-letter word, and at 27 (`multi-column-layout-sidebar`) the name is
-  unreachable by anything a person would type. 10 of today's 51 page slugs are
-  already past the line.
+  query word of *L*/2 characters to match at all, so at 27 characters
+  (`multi-column-layout-sidebar`) the name is unreachable by anything a person
+  would type. That cost is real but small, because the name axis contributes
+  almost nothing to natural-language retrieval in the first place — ablating
+  `name` entirely changed 0 of 36 battery results. A shared prefix that groups a
+  family in `template --list` (`dashboard-*`, `documentation-*`) is worth more
+  than the substring reach it gives up. Length is guidance here, not a scored
+  rule.
 - **Write the `description` to the four-slot shape below.** It is the only
   metadata field whose removal measurably degrades retrieval, and the one place
   domain vocabulary earns its keep.
@@ -686,7 +690,7 @@ Check the scaffolded form too, since that is what a consumer gets: `stripTemplat
 
 ## Template Grading Rubric
 
-*Version 1.2 — see [Versions](#versions) for what that means and what changed.*
+*Version 1.3 — see [Versions](#versions) for what that means and what changed.*
 
 Quality rubric for grading templates. Use this to evaluate any template (page or block) against the guidelines above. Every template in the gallery should score **B or above**.
 
@@ -901,12 +905,15 @@ retrieval — it is scored for legibility, self-retrieval, and the
 
 | Condition | Points |
 |-----------|--------|
-| **Page:** kebab-case pattern slug, 16 characters or fewer, no `-page`/`-app`/`-view`/`-screen` suffix, and a specific non-empty `{Domain} - {Pattern}` category. **Block:** PascalCase `{Component}{Variant}`, with `{Component}` matching a real Astryx component | 1 |
-| Any miss — stopword suffix, page slug over 16 characters, data-shape or verb-phrase slug, a vague or empty `category`, or a block name that doesn't lead with its component | 0 |
+| **Page:** kebab-case pattern slug, no `-page`/`-app`/`-view`/`-screen` suffix, and a specific non-empty `{Domain} - {Pattern}` category. **Block:** PascalCase `{Component}{Variant}`, with `{Component}` matching a real Astryx component | 1 |
+| Any miss — stopword suffix, data-shape or verb-phrase slug, a vague or empty `category`, or a block name that doesn't lead with its component | 0 |
 
-The 16-character ceiling is a **page** rule. Block names are compositional by
-convention and are reached through their component association rather than by
-being typed into `build`, so length is not scored for them.
+**Slug length is not scored.** A long slug does forfeit substring reach, but the
+name axis measured inert for natural-language retrieval, and a shared family
+prefix buys more legibility than the reach it costs. Renaming is also a genuine
+breaking change — resolution is exact-match on the directory name with no alias
+mechanism — so the rubric should not push anyone toward one for a signal that
+does not move.
 
 #### 6. Image Handling (5 pts)
 
@@ -1032,7 +1039,7 @@ Save only the audit payload. Do **not** add `id` or `status`; the tool owns thos
   "score": 88,
   "lastAudited": "2026-08-12",
   "commit": "<audited-git-sha>",
-  "rubricVersion": "1.2",
+  "rubricVersion": "1.3",
   "categories": {
     "component_purity": {"score": 25, "status": "published"},
     "icon_purity": {"score": 15, "status": "published"},
@@ -1083,7 +1090,7 @@ The template ledger supports `--stats`, `--queue`, and `--record`. It does not h
 
 ### Versions
 
-**Current: 1.2**, last changed 2026-08-27.
+**Current: 1.3**, last changed 2026-08-27.
 
 **Cite this version in every audit.** Every new audit scorecard and every current ledger row must carry the exact current value in its `rubricVersion` field. Scores taken under different rubric versions are not directly comparable; re-audit under the current version before interpreting a score delta. Recovered historical rows remain unversioned, as noted below.
 
@@ -1095,6 +1102,7 @@ The rubric was introduced on 2026-06-23, followed by a Shell-category scoring ch
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.3** | 2026-08-27 | Lifted the 16-character page slug ceiling added in 1.1. §5c no longer scores slug length, so a long slug can now earn the naming point; length survives as guidance in [Naming a Template](#naming-a-template). Two reasons: the same vibe test that motivated the ceiling also found the name axis inert for natural-language retrieval (ablating `name` changed 0 of 36 results), and every slug over the line belonged to a `dashboard-*` or `documentation-*` family whose shared prefix groups it in `template --list` — legibility worth more than the substring reach it forfeits. Renaming is also breaking (exact-match resolution, no alias mechanism), so the rubric should not push toward one for a signal that does not move. Point values, category maxima and the 100-point total are unchanged. |
 | **1.2** | 2026-08-27 | Changed what a description must differentiate on. [Writing the description](#writing-the-description) now asks for layout, container, data shape and behavior, because the sample data a template ships with is interchangeable and therefore cannot be what distinguishes it; domain nouns are demoted to interchangeable examples. §5b caps a description at **2** when sample-data nouns are doing the separating, so this can change a score and takes a minor bump. Also documents that `-able` adjectives and verb forms never match each other under the stemmer. Point values, category maxima and the 100-point total are unchanged. Measured: structure-led descriptions scored 32/36 top-1 against 23/36 noun-led over the same battery. |
 | **1.1** | 2026-08-27 | Scored the naming and description conventions. Doc Metadata (10) now splits into fields present and accurate (6), description convention (3), and naming convention (1); previously all 10 graded field presence and naming was an explicit non-scored soft signal. Added the 16-character slug ceiling and the four-slot description shape to [Naming a Template](#naming-a-template). Category set, category maxima, and the 100-point total are unchanged, so ledger rows stay schema-valid — but Doc Metadata subscores are not comparable across 1 and 1.1. Sourced from the template-naming vibe test (`internal/vibe-tests/template-naming-test/PLAN.md`), which found `description` the only metadata field whose removal degrades retrieval and the name axis inert. |
 | **1** | 2026-08-12 | Established the current seven-category, 100-point template rubric as the tracked baseline. Recovered historical audits remain explicitly unversioned. |
