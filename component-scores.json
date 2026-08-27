@@ -1708,12 +1708,12 @@
         "open": [
           {
             "id": "A5",
-            "summary": "Pressing the trailing nav button at the last slide disables it under the user and drops focus to <body>; measured in Chromium, and hasLoop does not reproduce.",
+            "summary": "Pressing the trailing nav button at the last slide disables it under the user and drops focus to <body>; measured in Chromium, and hasLoop does not reproduce. Fixed in PR #5601, which is open and blocked on a ruling, so this stays open until it lands.",
             "issue": null
           },
           {
             "id": "T6",
-            "summary": "gap, padding, hasSnap and hasEdgeFade select StyleX styles on the scroll container, which carries no theme target, while themeProps('carousel') sits on the non-painting root and passes no props.",
+            "summary": "gap, padding, hasSnap and hasEdgeFade select StyleX styles on the scroll container, which carries no theme target, while themeProps('carousel') sits on the non-painting root and passes no props. Fixed in PR #5601, which is open and blocked on a ruling, so this stays open until it lands.",
             "issue": null
           },
           {
@@ -1753,7 +1753,7 @@
           "note": "AUTO 1 pass / 0 fail / 0 N-A; curated D3 pass; measured, not all-N/A"
         }
       ],
-      "notes": "Pre-fix score, recorded before any change per the nightly amendment. Sensitivity: fix the 3 open BLOCKs and change nothing else -> projected 81.4 / B. Considered and withdrawn: the rgba()/black stops inside the edge-fade mask gradients are mask alpha channels, not themeable colour (T1's own test); useScrollOverflow going stale on content growth (the scroller's own box tracks content until it hits max, so the observer does fire); the popover overlay being dismissed by Escape or another popover (it is popover='manual'); and Carousel writing --_button-radius (sanctioned in derivedVarRegistry.test.ts). The pressed overlay never painting under simultaneous hover is the library-wide root already tracked in #5451/#5516, not scored here."
+      "notes": "Pre-fix score, recorded before any change per the nightly amendment. The post-fix score is HELD: PR #5601 is open and was NOT merged. The review loop ran three times and blocked three times, which is the cap, so it was escalated rather than looped again. A5 and T6 are fixed in that PR and verified in Chromium on every shipped story; the third block is that the hand-off waits on scrollend, so on a browser that does not fire it focus sits on <body> for the 1200ms fallback instead of the 194ms the button's own disable takes. The remedy wants a state-transition watcher, which means an Effect, and moving focus from an Effect is a house block, so the remaining step is a ruling for Cindy rather than a correction. Review record: https://github.com/cixzhang/astryx/wiki/Review-5601 . System-level finding filed once as #5602 (the same disable-under-focus shape drops focus in Calendar, Lightbox and Pagination, all driven). Also found and left open: A15, the scroll container's focus ring is the browser default rather than --color-accent (a themed ring was tried and backed out, because the root clips to a 1px bleed so it has to be inset, and inset it paints under the slides). Sensitivity: fix the 3 open BLOCKs and change nothing else -> projected 81.4 / B. Considered and withdrawn: the rgba()/black stops inside the edge-fade mask gradients are mask alpha channels, not themeable colour (T1's own test); useScrollOverflow going stale on content growth (the scroller's own box tracks content until it hits max, so the observer does fire); the popover overlay being dismissed by Escape or another popover (it is popover='manual'); and Carousel writing --_button-radius (sanctioned in derivedVarRegistry.test.ts). The pressed overlay never painting under simultaneous hover is the library-wide root already tracked in #5451/#5516, not scored here."
     },
     {
       "component": "Indicator",
