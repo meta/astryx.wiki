@@ -140,7 +140,7 @@ order vocabulary. Differentiate on four structural lenses instead:
 | Layout | split, centered, two-column, rail, stacked, masonry, asymmetric |
 | Container | modal, panel, card, drawer, inline, full-bleed |
 | Data shape | flat rows, grouped, hierarchical, time series, single record |
-| Behaviour | drag, resize, collapse, filter, drill down, step through |
+| Behavior | drag, resize, collapse, filter, drill down, step through |
 
 Domain nouns still belong in the description, but as **interchangeable examples**
 rather than the identity — and list several, which itself signals that none of
