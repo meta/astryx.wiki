@@ -128,14 +128,35 @@ top-3 25→18); removing `name` changed nothing, and removing auto-extracted
 keywords or `category` *improved* precision. Every constraint below is forced by
 `scoreCandidate`, not a style preference.
 
-**The shape** — four slots, roughly 6–10 distinct content words:
+**Describe the shape, not the fixture.** The sample data a template ships with is
+interchangeable — swap customers for invoices and it is the same template — so the
+data cannot be the thing that distinguishes it. A description built on content-type
+nouns describes the fixture and locks the template to it: someone building an
+invoice or a job record needs `detail-page` exactly and matches none of its
+order vocabulary. Differentiate on four structural lenses instead:
+
+| Lens | Vocabulary |
+|---|---|
+| Layout | split, centered, two-column, rail, stacked, masonry, asymmetric |
+| Container | modal, panel, card, drawer, inline, full-bleed |
+| Data shape | flat rows, grouped, hierarchical, time series, single record |
+| Behaviour | drag, resize, collapse, filter, drill down, step through |
+
+Domain nouns still belong in the description, but as **interchangeable examples**
+rather than the identity — and list several, which itself signals that none of
+them is definitional. Say what a sibling does differently while you are there
+("unlike the uniform gallery", "sits between the bare table and the filtered
+one"); that comparison is usually the most discriminating sentence available.
+
+**The shape** — four slots, and don't be shy about length; nothing penalizes it
+short of becoming a catch-all:
 
 | Slot | What goes in it | Example (`file-explorer`) |
 |---|---|---|
-| Archetype | what kind of screen, in a user's words | "Column browser" |
-| Job | what someone does here — the verb | "for navigating nested folders and files" |
-| Distinctive content | the 3–5 nouns that separate this from its siblings | "with a preview pane for the selected item" |
-| Literal synonym | the alternate word people actually type | "Finder style" |
+| Archetype | what kind of surface, in a builder's words | "Hierarchical browser" |
+| Job | what someone does here — the verb | "that drills through nested levels" |
+| Differentiator | the layout, container, data shape or behavior separating this from its siblings | "as adjacent columns rather than replacing the list each time, with a metadata pane for the selected node" |
+| Synonyms | the alternate words people type, plus a few example domains | "Files, folders, directory, tree, or Finder-style navigator" |
 
 **The rules the scorer forces:**
 
@@ -147,24 +168,52 @@ keywords or `category` *improved* precision. Every constraint below is forced by
 - **Use base forms.** The stemmer strips `ing|ed|ies|es|s`, so "filter" catches
   filters/filtering/filtered. Nominalizations don't survive it: "filtration"
   matches nothing, and "people" never reaches "person".
+- **`-able` adjectives and verbs are different words here.** Because the stemmer
+  strips only those five suffixes, `resizable` never matches a query for
+  "resize", nor `collapsible` for "collapse", nor `draggable` for "drag". Where a
+  behavior is load-bearing, spend the words on both forms — "resizable,
+  collapsible regions… drag a divider to resize or collapse any of them".
 - **Don't spend words on stopwords.** Sixty words are stripped from every query,
   including `page`, `screen`, `app`, `application`, `view`, `side`. "Split view"
   and "side panel" contribute nothing from `view` and `side`.
-- **Don't repeat component names.** They already sit in the keyword pool at 90
-  points, and that pool measures net-negative. Spend the budget on domain
-  language the JSX cannot supply — "drop-off", "retention", "line item",
-  "severity", "on-call".
+- **Don't repeat component names.** They already sit in the keyword pool, and
+  that pool measures net-negative. Spend the budget on structural language the
+  JSX cannot supply — "collapsible sections", "resizable left rail", "drag and
+  drop between lanes", "drills through nested levels", "two-pane split".
 - **Distinctive beats numerous.** Nothing penalizes length, so more words are
   better in isolation — but a long catch-all becomes a noise magnet.
   `dashboard-project-status` runs ~490 characters and wrongly tops both "what a
   customer bought" and "empty starting point". A term earns its place only if it
   discriminates this template from its siblings.
 
-**Worked example.** `table` reads "Data table with actions" today — three content
-words, one of them a component name — and loses to `shell-top-nav` on a records
-query. Restructured to *"Record list with sortable columns, row selection, a bulk
-operations toolbar, and a per-row action menu"*, it matches 4 of 7 terms and
-scores 112.
+**Worked example**, including the wrong turn, because it is the easy mistake.
+`detail-page` shipped:
+
+> Order detail page with timeline and line items
+
+Eight words, three of them stopwords. The first rewrite went long but stayed on
+the fixture:
+
+> Single order record detail for fulfilling a purchase: customer and address
+> summary, line items with quantities, totals with discount, shipping and tax,
+> refund and invoice actions, plus an event timeline.
+
+Better for retrieval, still wrong in kind — every distinguishing noun describes
+the order data it happens to ship. Someone building an invoice, a shipment or a
+job record wants precisely this layout and would match almost none of it. The
+structural version:
+
+> Single-record detail in two columns: a summary header with status and actions,
+> a repeating line-item list, a totals block that sums it, and a chronological
+> activity timeline in the rail. The shape for any record holding children plus a
+> history — a customer order with shipping, an invoice, a transaction, or a job.
+
+Layout (two columns, rail), data shape (one record with repeating children),
+behavior (totals that sum) carry the claim; the nouns are demoted to a list of
+examples. This is not just tidier — across a 36-query battery, structure-led
+descriptions scored **32/36 top-1 against 23/36** for the noun-led pass once
+`build`'s multi-token scoring was fixed, because structural vocabulary is what a
+builder types when they don't know the slug.
 
 > **Why this is the convention.** It was chosen by an [[API Arbitration]] that
 > measured all four naming styles against `build`'s real scoring: a name-only
@@ -637,7 +686,7 @@ Check the scaffolded form too, since that is what a consumer gets: `stripTemplat
 
 ## Template Grading Rubric
 
-*Version 1.1 — see [Versions](#versions) for what that means and what changed.*
+*Version 1.2 — see [Versions](#versions) for what that means and what changed.*
 
 Quality rubric for grading templates. Use this to evaluate any template (page or block) against the guidelines above. Every template in the gallery should score **B or above**.
 
@@ -834,9 +883,9 @@ is already in the keyword pool and earns nothing here.
 
 | Condition | Points |
 |-----------|--------|
-| All four slots present (archetype, job, distinctive content, literal synonym), 6+ distinct content words, base forms, no component names carrying the load | 3 |
-| Names the pattern and 3+ distinctive domain nouns, but one slot is missing or a synonym is left implicit | 2 |
-| Generic or component-name restatement — fewer than 3 distinctive nouns (e.g. "Data table with actions") | 1 |
+| All four slots present (archetype, job, differentiator, synonyms), separating this template from its siblings on layout / container / data shape / behavior, 6+ distinct content words, base forms, no component names carrying the load | 3 |
+| Names the pattern and differentiates, but a slot is missing, a synonym is left implicit, or sample-data nouns are doing the separating | 2 |
+| Generic or component-name restatement, or describes only the fixture it ships with (e.g. "Data table with actions", "Order detail page with timeline and line items") | 1 |
 | Absent, or a verbatim restatement of `name` | 0 |
 
 A description long enough to be a noise magnet is **not** a 3. If it reads as a
@@ -983,7 +1032,7 @@ Save only the audit payload. Do **not** add `id` or `status`; the tool owns thos
   "score": 88,
   "lastAudited": "2026-08-12",
   "commit": "<audited-git-sha>",
-  "rubricVersion": "1.1",
+  "rubricVersion": "1.2",
   "categories": {
     "component_purity": {"score": 25, "status": "published"},
     "icon_purity": {"score": 15, "status": "published"},
@@ -1034,7 +1083,7 @@ The template ledger supports `--stats`, `--queue`, and `--record`. It does not h
 
 ### Versions
 
-**Current: 1.1**, last changed 2026-08-27.
+**Current: 1.2**, last changed 2026-08-27.
 
 **Cite this version in every audit.** Every new audit scorecard and every current ledger row must carry the exact current value in its `rubricVersion` field. Scores taken under different rubric versions are not directly comparable; re-audit under the current version before interpreting a score delta. Recovered historical rows remain unversioned, as noted below.
 
@@ -1046,5 +1095,6 @@ The rubric was introduced on 2026-06-23, followed by a Shell-category scoring ch
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.2** | 2026-08-27 | Changed what a description must differentiate on. [Writing the description](#writing-the-description) now asks for layout, container, data shape and behavior, because the sample data a template ships with is interchangeable and therefore cannot be what distinguishes it; domain nouns are demoted to interchangeable examples. §5b caps a description at **2** when sample-data nouns are doing the separating, so this can change a score and takes a minor bump. Also documents that `-able` adjectives and verb forms never match each other under the stemmer. Point values, category maxima and the 100-point total are unchanged. Measured: structure-led descriptions scored 32/36 top-1 against 23/36 noun-led over the same battery. |
 | **1.1** | 2026-08-27 | Scored the naming and description conventions. Doc Metadata (10) now splits into fields present and accurate (6), description convention (3), and naming convention (1); previously all 10 graded field presence and naming was an explicit non-scored soft signal. Added the 16-character slug ceiling and the four-slot description shape to [Naming a Template](#naming-a-template). Category set, category maxima, and the 100-point total are unchanged, so ledger rows stay schema-valid — but Doc Metadata subscores are not comparable across 1 and 1.1. Sourced from the template-naming vibe test (`internal/vibe-tests/template-naming-test/PLAN.md`), which found `description` the only metadata field whose removal degrades retrieval and the name axis inert. |
 | **1** | 2026-08-12 | Established the current seven-category, 100-point template rubric as the tracked baseline. Recovered historical audits remain explicitly unversioned. |

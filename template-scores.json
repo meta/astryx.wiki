@@ -1,6 +1,6 @@
 {
   "ledgerVersion": 1,
-  "rubricVersion": "1.1",
+  "rubricVersion": "1.2",
   "updated": "2026-08-27",
   "about": "Seed for a central collection of Astryx page and block template audits. Template identity is type/slug, for example page/centered-hero.",
   "caveats": [
