@@ -61,7 +61,7 @@ Ten items. Each has its own section below so a review or an audit can cite it pr
   - **User-agent** — native rendering the author has not resized (native date picker, scrollbars, number spin buttons).
   - **Essential** — the presentation is required or legally mandated (dense data-viz points, map pins).
 - [ ] The rule does not apply to a target while it is obscured by interaction-triggered content (open dropdown, modal, cookie banner); a spatially-selected control (Slider thumb, color-picker gradient, cursor-positioning area) counts as **one** target.
-- [ ] Beyond the AA floor, a compact visual still expands to a ~44px hit area on coarse pointers — that is [2.5.5 Target Size (Enhanced), AAA](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) / platform HIGs, a house best-practice, not 2.5.8.
+Pointer modality does not raise the AA minimum: coarse pointers follow the same 2.5.8 rule. The 44×44 size in [2.5.5 Target Size (Enhanced)](https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html) is AAA, not a requirement here.
 
 ## What CI enforces (and what it can't)
 
