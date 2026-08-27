@@ -108,8 +108,63 @@ export const doc = {
 - **Give every page a specific, non-empty `category`.** It is the strongest
   keyword signal a page has, and an empty category forfeits it. Prefer a
   `{Domain} - {Pattern}` shape (`Dashboard - Analytics`, `Table - Records`).
-- **Keep `description` tight but vocabulary-rich** — one sentence that names the
-  pattern *and* the domain nouns a builder would search for.
+- **Keep the slug to 16 characters or fewer.** `build` only substring-matches a
+  name when the shorter of (query word, slug) is at least 4 characters *and*
+  covers at least 50% of the longer one (`scoreCandidate`,
+  `packages/cli/api/search/search.mjs`). A slug of length *L* therefore needs a
+  query word of *L*/2 characters to match at all: at 16 chars that is an
+  8-letter word, and at 27 (`multi-column-layout-sidebar`) the name is
+  unreachable by anything a person would type. 10 of today's 51 page slugs are
+  already past the line.
+- **Write the `description` to the four-slot shape below.** It is the only
+  metadata field whose removal measurably degrades retrieval, and the one place
+  domain vocabulary earns its keep.
+
+### Writing the description
+
+`description` is the retrieval surface. Field ablation across a 36-query battery
+found it is the **only** field whose removal degrades results (top-1 15→9,
+top-3 25→18); removing `name` changed nothing, and removing auto-extracted
+keywords or `category` *improved* precision. Every constraint below is forced by
+`scoreCandidate`, not a style preference.
+
+**The shape** — four slots, roughly 6–10 distinct content words:
+
+| Slot | What goes in it | Example (`file-explorer`) |
+|---|---|---|
+| Archetype | what kind of screen, in a user's words | "Column browser" |
+| Job | what someone does here — the verb | "for navigating nested folders and files" |
+| Distinctive content | the 3–5 nouns that separate this from its siblings | "with a preview pane for the selected item" |
+| Literal synonym | the alternate word people actually type | "Finder style" |
+
+**The rules the scorer forces:**
+
+- **Spell out synonyms; the `SYNONYMS` map cannot help here.** Synonym hits are
+  multiplied by 0.85, so a description hit becomes `round(50 × 0.85)` = 43 —
+  below the `MIN_TOKEN_SCORE` floor of 50 — and is discarded. The map fires for
+  names and keywords, never for a description in a multi-term query. If
+  "metrics" should find your dashboard, write the word.
+- **Use base forms.** The stemmer strips `ing|ed|ies|es|s`, so "filter" catches
+  filters/filtering/filtered. Nominalizations don't survive it: "filtration"
+  matches nothing, and "people" never reaches "person".
+- **Don't spend words on stopwords.** Sixty words are stripped from every query,
+  including `page`, `screen`, `app`, `application`, `view`, `side`. "Split view"
+  and "side panel" contribute nothing from `view` and `side`.
+- **Don't repeat component names.** They already sit in the keyword pool at 90
+  points, and that pool measures net-negative. Spend the budget on domain
+  language the JSX cannot supply — "drop-off", "retention", "line item",
+  "severity", "on-call".
+- **Distinctive beats numerous.** Nothing penalizes length, so more words are
+  better in isolation — but a long catch-all becomes a noise magnet.
+  `dashboard-project-status` runs ~490 characters and wrongly tops both "what a
+  customer bought" and "empty starting point". A term earns its place only if it
+  discriminates this template from its siblings.
+
+**Worked example.** `table` reads "Data table with actions" today — three content
+words, one of them a component name — and loses to `shell-top-nav` on a records
+query. Restructured to *"Record list with sortable columns, row selection, a bulk
+operations toolbar, and a per-row action menu"*, it matches 4 of 7 terms and
+scores 112.
 
 > **Why this is the convention.** It was chosen by an [[API Arbitration]] that
 > measured all four naming styles against `build`'s real scoring: a name-only
@@ -118,6 +173,17 @@ export const doc = {
 > data-shape names spiked on their own noun and under-served siblings; verb/
 > purpose names ranked worst. The domain vocabulary belongs in metadata, which
 > `build` weights more heavily than the slug anyway.
+>
+> **Refinement (template-naming vibe test, 2026-08).** A 2×2 that renamed all 51
+> page templates to a screen-based taxonomy found the **name axis is a null** on
+> natural-language queries: 35 of 36 queries returned an identical ranking, and
+> ablating `name` entirely changed 0 of 36 results. Pattern slugs still win, but
+> on **self-retrieval and legibility** — a builder typing the template's own
+> label finds it 74% of the time under current names versus 58% under the
+> screen-based ones — not on natural-language retrieval. The practical
+> consequence is the one this section already implies, now measured: authoring
+> effort belongs in `description`. See
+> `internal/vibe-tests/template-naming-test/PLAN.md`.
 
 ## template.doc.mjs
 
@@ -571,7 +637,7 @@ Check the scaffolded form too, since that is what a consumer gets: `stripTemplat
 
 ## Template Grading Rubric
 
-*Version 1 — see [Versions](#versions) for what that means and what changed.*
+*Version 1.1 — see [Versions](#versions) for what that means and what changed.*
 
 Quality rubric for grading templates. Use this to evaluate any template (page or block) against the guidelines above. Every template in the gallery should score **B or above**.
 
@@ -712,22 +778,26 @@ Templates should style through Astryx component props (`gap`, `padding`, `varian
 
 #### 5. Doc Metadata (10 pts)
 
-Read the `.doc.mjs` file and check for required fields.
+Read the `.doc.mjs` file. The 10 points split three ways: fields are **present
+and accurate** (6), the `description` follows the **description convention** (3),
+and the slug and `category` follow the **naming convention** (1).
 
-> **Naming is a soft signal here, not a scored line.** Slugs, `category`, and
-> `description` should follow [Naming a Template](#naming-a-template) — pattern-
-> based slug, specific non-empty `category`, vocabulary-rich `description`. A
-> convention miss (e.g. a `-page` suffix, an empty `category`, or a data-shape
-> slug) is worth a finding and a fix suggestion, but does **not** by itself cost
-> Doc Metadata points; the points below grade field *presence and accuracy*.
+> **Changed in rubric 1.1.** Naming and description conventions used to be an
+> explicit non-scored soft signal here. They are now scored, and weighted by
+> what each is measured to be worth: `description` is the only metadata field
+> whose removal degrades retrieval, while the name axis decided 0 of 36 queries
+> under ablation. A template can no longer score 10/10 on the strength of a
+> three-word description like "Data table with actions".
 
-##### Page templates — required fields:
+##### 5a. Fields present and accurate (6 pts)
+
+**Page templates — required fields:**
 - `type: 'page'`
 - `name: string` — display name
 - `description: string` — one sentence
 - `isReady: boolean`
 
-##### Block templates — required fields:
+**Block templates — required fields:**
 - `type: 'block'`
 - `name: string` — typically `"Component — Variant"`
 - `description: string` — one sentence
@@ -750,10 +820,44 @@ Read the `.doc.mjs` file and check for required fields.
 
 | Condition | Points |
 |-----------|--------|
-| All fields present, aspectRatio correct, componentsUsed accurate, scale where needed | 10 |
-| All fields present but 1 inaccuracy | 7 |
-| Missing 1 required field | 4 |
+| All fields present, aspectRatio correct, componentsUsed accurate, scale where needed | 6 |
+| All fields present but 1 inaccuracy | 4 |
+| Missing 1 required field | 2 |
 | Missing 2+ fields or no .doc.mjs | 0 |
+
+##### 5b. Description convention (3 pts)
+
+Grade `description` against [Writing the description](#writing-the-description).
+Count **distinct content words** — words remaining after you drop stopwords
+(`page`, `screen`, `app`, `view`, `side`, …) and any Astryx component name, which
+is already in the keyword pool and earns nothing here.
+
+| Condition | Points |
+|-----------|--------|
+| All four slots present (archetype, job, distinctive content, literal synonym), 6+ distinct content words, base forms, no component names carrying the load | 3 |
+| Names the pattern and 3+ distinctive domain nouns, but one slot is missing or a synonym is left implicit | 2 |
+| Generic or component-name restatement — fewer than 3 distinctive nouns (e.g. "Data table with actions") | 1 |
+| Absent, or a verbatim restatement of `name` | 0 |
+
+A description long enough to be a noise magnet is **not** a 3. If it reads as a
+catch-all that would plausibly answer queries this template should lose (the
+~490-character `dashboard-project-status` case), cap it at 1 and file a finding.
+
+##### 5c. Naming convention (1 pt)
+
+Grade the slug and `category` against [Naming a Template](#naming-a-template).
+This is 1 point because the name axis is measured inert for natural-language
+retrieval — it is scored for legibility, self-retrieval, and the
+`astryx template <slug>` copy path, not for `build` rank.
+
+| Condition | Points |
+|-----------|--------|
+| **Page:** kebab-case pattern slug, 16 characters or fewer, no `-page`/`-app`/`-view`/`-screen` suffix, and a specific non-empty `{Domain} - {Pattern}` category. **Block:** PascalCase `{Component}{Variant}`, with `{Component}` matching a real Astryx component | 1 |
+| Any miss — stopword suffix, page slug over 16 characters, data-shape or verb-phrase slug, a vague or empty `category`, or a block name that doesn't lead with its component | 0 |
+
+The 16-character ceiling is a **page** rule. Block names are compositional by
+convention and are reached through their component association rather than by
+being typed into `build`, so length is not scored for them.
 
 #### 6. Image Handling (5 pts)
 
@@ -800,7 +904,7 @@ When grading a template, produce this format:
 | Icon Purity | X | 15 | |
 | Custom CSS | X | 15 | |
 | Layout & Structure | X | 15 | |
-| Doc Metadata | X | 10 | |
+| Doc Metadata | X | 10 | fields X/6 · description X/3 · naming X/1 |
 | Image Handling | X | 5 | |
 | Code Quality | X | 10 | |
 | **TOTAL** | **X** | **100** | |
@@ -821,6 +925,13 @@ When grading a template, produce this format:
 
 ### Doc Metadata Issues
 [missing or inaccurate fields]
+
+### Description Convention
+[distinct content word count, which of the four slots are missing, any component
+names or stopwords carrying the load, and the rewritten description you propose]
+
+### Naming Convention
+[slug length, casing, stopword suffix, slug style, and the `category` value]
 
 ### Image Issues
 [problematic URLs]
@@ -872,7 +983,7 @@ Save only the audit payload. Do **not** add `id` or `status`; the tool owns thos
   "score": 88,
   "lastAudited": "2026-08-12",
   "commit": "<audited-git-sha>",
-  "rubricVersion": "1",
+  "rubricVersion": "1.1",
   "categories": {
     "component_purity": {"score": 25, "status": "published"},
     "icon_purity": {"score": 15, "status": "published"},
@@ -923,7 +1034,7 @@ The template ledger supports `--stats`, `--queue`, and `--record`. It does not h
 
 ### Versions
 
-**Current: 1**, last changed 2026-08-12.
+**Current: 1.1**, last changed 2026-08-27.
 
 **Cite this version in every audit.** Every new audit scorecard and every current ledger row must carry the exact current value in its `rubricVersion` field. Scores taken under different rubric versions are not directly comparable; re-audit under the current version before interpreting a score delta. Recovered historical rows remain unversioned, as noted below.
 
@@ -935,4 +1046,5 @@ The rubric was introduced on 2026-06-23, followed by a Shell-category scoring ch
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.1** | 2026-08-27 | Scored the naming and description conventions. Doc Metadata (10) now splits into fields present and accurate (6), description convention (3), and naming convention (1); previously all 10 graded field presence and naming was an explicit non-scored soft signal. Added the 16-character slug ceiling and the four-slot description shape to [Naming a Template](#naming-a-template). Category set, category maxima, and the 100-point total are unchanged, so ledger rows stay schema-valid — but Doc Metadata subscores are not comparable across 1 and 1.1. Sourced from the template-naming vibe test (`internal/vibe-tests/template-naming-test/PLAN.md`), which found `description` the only metadata field whose removal degrades retrieval and the name axis inert. |
 | **1** | 2026-08-12 | Established the current seven-category, 100-point template rubric as the tracked baseline. Recovered historical audits remain explicitly unversioned. |
