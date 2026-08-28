@@ -48,6 +48,7 @@ Eleven items. Each has its own section below so a review or an audit can cite it
 ### Contrast and themes
 
 - [ ] Every meaningful rendered foreground/background pair meets WCAG 2.2 AA in every supported color mode and theme under review: 4.5:1 for normal text, 3:1 for large text, and 3:1 for non-text UI and meaningful graphics.
+- [ ] Decide whether each painted part is meaningful before scoring it: remove the part conceptually and ask whether content, a control, its state, or graphical information becomes harder to identify. Record decorative and conditional decisions with their reason, and reassess them for each state and composition.
 - [ ] Verify every applicable component state — rest, hover, focus-visible, active/pressed, selected/current, loading, read-only, and each status value — including text, placeholders, icons, control boundaries, state indicators, and focus indicators. Do not infer a pass from token names or from one mode; measure the resolved rendered colors and composite alpha colors over their actual backdrop.
 - [ ] Record any WCAG exception explicitly. Incidental or decorative content, logotypes, and genuinely inactive controls may be exempt; a low-contrast pair is never accepted merely because it is subtle, secondary, or inherited from a theme.
 
