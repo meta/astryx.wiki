@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.14; see [Versions](#versions) for what that means and what changed.*
+*Version 1.14.1; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -552,6 +552,8 @@ From [[Design Conventions]]. That page marks each convention 🟢 objective (aud
 >
 > Contrast is measured from rendered pairs, not from isolated tokens. For every applicable screenshot state, record each meaningful foreground, its actual rendered backdrop, the resolved colors, the ratio, the threshold, and pass/fail. Alpha foregrounds are composited over the backdrop before measurement; if the backdrop is translucent, resolve the complete stack. The browser-rendered result is final.
 >
+> **Verify the artifact the consumer actually loaded.** Source-theme math is predictive evidence, not a rendered measurement. Before recording a ratio or claiming a fix is visible: identify the exact import path used by the preview or consumer; rebuild any generated theme CSS, package `dist/`, registry, or other compiled artifact on that path; restart or invalidate the consuming dev server when its module graph may cache the old artifact; then read the foreground, background, overlays, and inherited custom properties from the actual rendered element in every audited state. Calculate contrast from those final computed and composited colors. A successful source test, a generated CSS file on disk, or an HTTP 200 response does not prove the open page loaded that build. If the rendered colors disagree with the source calculation, the rendered result wins and the audit remains failing or `not measured` until the build/cascade discrepancy is explained.
+>
 > **Thresholds — WCAG 2.2 AA:**
 >
 > - Normal text and text in images: **≥4.5:1** (1.4.3).
@@ -997,7 +999,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.14**, last changed 2026-08-28.
+**Current: 1.14.1**, last changed 2026-08-28.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different versions are **not comparable** — the ratchet reports `incomparable` and asks for a re-audit rather than failing on a meaningless delta.
 
@@ -1005,6 +1007,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.14.1** | 2026-08-28 | **D7 now requires verification against the artifact the consumer actually loaded.** A contrast calculation from source tokens is not enough when the preview imports built theme output: rebuild generated CSS/package artifacts, invalidate the consumer's cached module graph, inspect final computed colors in every state, and calculate from the complete rendered composite. Source tests, generated files, and HTTP success are supporting evidence only; a source/rendered disagreement leaves the audit failing or `not measured`. Detection recipe only; scoring, severity, and comparability with 1.14 are unchanged. |
 | **1.14** | 2026-08-28 | **Button evaluation is now an explicit accessibility contract.** A11 distinguishes explicit disabled from busy: `isDisabled` uses native disabled, while loading retains focus and blocks duplicate action through `aria-disabled` plus activation guards unless an interruptible API explicitly keeps it actionable. D7 and the Accessibility Checklist now define the rendered pairs for button labels, meaningful versus redundant icons, optional boundaries, focus, spinner arc versus decorative track, disabled-state exceptions, and badge/custom end content. Requiring the default loading activation guard adds a BLOCK-capable condition to A11, so §1 scores taken under ≤1.13.1 are not comparable where A11 applies. Weights, floors, ceilings, and D7 severity are unchanged. |
 | **1.13.1** | 2026-08-27 | **D7 contrast evidence is now explicit and anchored in the Accessibility Checklist.** The new pair matrix records rendered foreground/background pairs across applicable states, light/dark and the required non-default theme; fixes the exact WCAG 2.2 AA thresholds and large-text definition; requires alpha compositing over the actual backdrop; and records the permitted exceptions. Theme-elevation reviews now state the existing ownership rule directly: the theme owns every unexcepted failing pair and cannot use the component-audit carve-out for systemic token debt. This is an evidence-recipe and ownership clarification, not a new component scoring rule; weights, floors, severities, and comparability with 1.13 are unchanged. |
 | **1.13** | 2026-08-26 | **A10 no longer requires a ~44px hit area on coarse pointers.** Pointer modality does not change WCAG 2.5.8 AA: the 24×24 minimum and its exceptions apply equally, while 44×44 belongs to the separate 2.5.5 AAA criterion. Missing coarse-pointer expansion is therefore neither a BLOCK nor a FIX. This removes a FIX-capable condition from §1, so **§1 scores taken under ≤1.12 that cited missing coarse-pointer expansion are not comparable**. Weights, floors, ceilings, and every other check are unchanged. |
