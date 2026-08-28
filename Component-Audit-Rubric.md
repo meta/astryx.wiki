@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.14.2; see [Versions](#versions) for what that means and what changed.*
+*Version 1.14.3; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -572,6 +572,17 @@ From [[Design Conventions]]. That page marks each convention 🟢 objective (aud
 >
 > **Button/composite-control decisions:** visible normal-size labels are 4.5:1 in rest, hover, and pressed without rounding; large text uses 3:1 only at the WCAG size threshold. Meaningful icons—including icon-only controls—are 3:1, while label-redundant icons are decorative; removal changing the action or state is the test. A boundary is measured only when needed to identify the control because sufficiently contrasting text or an icon can carry that identification. Focus remains a separate 3:1 state check; the two-pixel perimeter-area rule is WCAG 2.2 AAA, not AA. For loading, measure the meaningful spinner arc against the button background at 3:1; a redundant track may be decorative, but the active indicator does not inherit disabled opacity merely because activation is temporarily blocked. For end content, measure visible badge/count text against its composited badge surface at 4.5:1; badge-to-button separation is decorative when the text carries the meaning, while an unlabeled dot or color-only mark is meaningful non-text content. Custom `ReactNode` content is judged from the final rendered result, not exempted by ownership. The inactive-control exception applies to genuine disabled treatment, not to progress information communicating an operation still underway.
 >
+> **Card/container decisions:** use this table to determine whether a painted Card surface is part of the required contrast matrix.
+>
+> | Rendering | Contrast treatment |
+> |---|---|
+> | Static Card whose grouping remains clear from content, spacing, and headings | Background, border, and elevation are decorative; measure the content against the Card surface, not the Card against the page. |
+> | Color variant with a visible category/status label | Surface-to-parent separation is decorative; measure the label and every meaningful icon against the colored surface. |
+> | Color is the only cue whose removal changes understanding | Not decorative: require a non-color identifying cue and measure the meaningful graphical relationship at 3:1. |
+> | ClickableCard | Measure its boundary at 3:1 only when that boundary is required to identify the whole interactive target; always measure focus and meaningful content separately. |
+> | SelectableCard | The selection ring or equivalent visible state indicator is meaningful and needs 3:1 against each adjacent color; selection must also be programmatically exposed. |
+> | Disabled ClickableCard or SelectableCard | The inactive-control exception applies; do not reuse it for busy, selected, or read-only states. |
+>
 > **Ownership and scoring:** for a component audit, a component-specific wrong-token choice is D7; a token-layer failure remains `known systemic — #4652` and is not scored against the component while that carve-out is active. For a theme-elevation review, the theme is the owning layer: every failing pair blocks elevation until fixed or supported by a recorded WCAG exception. Do not add an axe baseline entry as evidence of acceptance.
 
 | # | Check | How | Sev | Mode | Source |
@@ -1005,7 +1016,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.14.2**, last changed 2026-08-28.
+**Current: 1.14.3**, last changed 2026-08-28.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different versions are **not comparable** — the ratchet reports `incomparable` and asks for a re-audit rather than failing on a meaningless delta.
 
@@ -1013,6 +1024,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.14.3** | 2026-08-28 | **D7 now distinguishes decorative Card surfaces from meaningful interactive and selection cues.** Static Card backgrounds, borders, and elevation are exempt when content and spacing already communicate grouping; ClickableCard boundaries are measured only when needed to identify the target; SelectableCard selection indicators remain meaningful and require 3:1 against adjacent colors. The Accessibility Checklist and component profiles carry the same decision table. This clarifies applicability without changing thresholds, severity, or scoring, so scores remain comparable with 1.14.2. |
 | **1.14.2** | 2026-08-28 | **D7 now starts from an explicit per-component contrast profile.** The Accessibility Checklist defines the profile inventory and baseline decisions established while auditing Button, Badge, Token, Banner, FieldStatus, TextInput, Checkbox, Radio, Switch, Spinner, and ProgressBar. The rubric requires auditors to expand that profile into individual rendered pairs, preserve shared semantic relationships without inheriting another component's pass, and keep disabled, busy, and read-only applicability separate. This formalizes the existing complete-pair requirement and adds no new threshold, severity, or scoring rule, so scores remain comparable with 1.14.1. |
 | **1.14.1** | 2026-08-28 | **D7 now requires verification against the artifact the consumer actually loaded.** A contrast calculation from source tokens is not enough when the preview imports built theme output: rebuild generated CSS/package artifacts, invalidate the consumer's cached module graph, inspect final computed colors in every state, and calculate from the complete rendered composite. Source tests, generated files, and HTTP success are supporting evidence only; a source/rendered disagreement leaves the audit failing or `not measured`. Detection recipe only; scoring, severity, and comparability with 1.14 are unchanged. |
 | **1.14** | 2026-08-28 | **Button evaluation is now an explicit accessibility contract.** A11 distinguishes explicit disabled from busy: `isDisabled` uses native disabled, while loading retains focus and blocks duplicate action through `aria-disabled` plus activation guards unless an interruptible API explicitly keeps it actionable. D7 and the Accessibility Checklist now define the rendered pairs for button labels, meaningful versus redundant icons, optional boundaries, focus, spinner arc versus decorative track, disabled-state exceptions, and badge/custom end content. Requiring the default loading activation guard adds a BLOCK-capable condition to A11, so §1 scores taken under ≤1.13.1 are not comparable where A11 applies. Weights, floors, ceilings, and D7 severity are unchanged. |
