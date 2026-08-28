@@ -94,6 +94,17 @@ Use these decisions for Button and for any control that combines text, icons, lo
 - **End content:** measure visible badge/count text against its fully composited badge surface at 4.5:1. The badge surface does not need 3:1 against the button when the visible text carries the meaning; an unlabeled status dot or color-only mark is meaningful and must pass 3:1 as well as the no-color-alone rule. Arbitrary custom content is evaluated from the final rendered result—the fact that a consumer supplied it is not a WCAG exception.
 - **Inactive controls:** genuinely disabled controls are exempt from WCAG 1.4.3 and 1.4.11. Apply that exception only to the inactive control treatment, not to a meaningful graphical progress indicator that communicates an operation is still running. Native `disabled` is an implementation detail, not permission to hide an active status.
 
+#### Cards and card-like containers
+
+Apply these decisions to `Card`, `ClickableCard`, and `SelectableCard` in every background variant and supported color mode:
+
+- **Rendered content:** measure text against the fully rendered Card background at 4.5:1 for normal text or 3:1 for qualifying large text. Meaningful icons and graphics require 3:1 against that same background; label-redundant visuals may be decorative.
+- **Static Card background, border, and elevation:** these are decorative when spacing, headings, and content still communicate the grouping after the surface treatment is removed. Record their ratios for design review, but do not report a WCAG failure merely because the Card does not reach 3:1 against the page. WCAG explicitly allows an optional border or drop shadow to be ignored when it is not required to identify the component.
+- **Color variants:** a tinted background may support categorization, but color cannot be the only identifying cue. Include visible category/status text, an icon with an accessible meaning, or another non-color treatment. If removing the color changes understanding, treat the surface as meaningful graphical information and measure it at 3:1 against adjacent colors.
+- **ClickableCard:** its resting boundary needs 3:1 only when users need that boundary to identify the whole Card as an interactive target. Hover and pressed differences do not need to contrast with the prior state, but the target must remain identifiable in each state. Measure the focus indicator separately against every adjacent color at 3:1.
+- **SelectableCard:** the selection ring, border, or other visible selected-state cue is meaningful and requires 3:1 against every color it touches. Programmatic selected state does not exempt the visual indicator, and using a different hue alone does not satisfy the requirement.
+- **Compositing and disabled state:** resolve alpha backgrounds, borders, overlays, and shadows over the actual parent surface before measuring. Genuinely disabled ClickableCard and SelectableCard treatments are exempt from 1.4.3 and 1.4.11; read-only or selected cards are not.
+
 ### Forced colors
 
 - [ ] Painted state (selection fills, custom checkmarks, focus indicators) has system-color fallbacks so it survives `forced-colors: active`.
