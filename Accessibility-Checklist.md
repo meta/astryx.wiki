@@ -53,6 +53,34 @@ Eleven items. Each has its own section below so a review or an audit can cite it
 
 For a component review, test light and dark plus the non-default theme required by the [[Component Audit Rubric]]. For a theme-elevation review, test the theme's full supported component/state matrix: the theme owns every failing pair and cannot inherit the component-audit carve-out for a known systemic token failure. See D7 for the measurement and evidence protocol.
 
+#### Component contrast profiles
+
+Contrast is component-specific even though the thresholds are universal. Every component that paints text, icons, boundaries, state indicators, progress, or nested content must maintain a **contrast profile** in its component accessibility documentation, surfaced by the CLI's accessibility section. The profile is an inventory of relationships to measure—not a list of theme hex values or a claim that the current theme passes.
+
+Each profile records:
+
+- the rendered part and whether it is meaningful, redundant/decorative, or conditionally meaningful;
+- the foreground and the actual adjacent/composited backdrop it must be measured against;
+- every applicable variant and state, including nested or slotted content;
+- the WCAG threshold, or the exact exception and why removing that visual would not change understanding;
+- whether disabled, busy, or read-only treatment changes applicability; and
+- which shared semantic token relationship the component is expected to reuse.
+
+Use these established profiles as the baseline:
+
+| Component | Required relationships and exceptions |
+|---|---|
+| **Button** | Label in rest/hover/pressed; meaningful and icon-only glyphs; focus; loading arc; badge/count/custom end content. Boundary only when needed for identification. Disabled treatment is exempt; busy progress is not. |
+| **Badge / Token** | Label against the fully composited pill surface; meaningful icons at 3:1. A label-redundant icon and pill-to-parent separation are decorative. Interactive Token states are measured through hover/pressed; disabled is exempt. |
+| **Banner** | Title, description, and action labels against the composited status surface; meaningful dismiss/disclosure/action glyphs; nested action states and focus. A status icon repeated by visible status text may be decorative. Expanded content is measured on its own content surface. |
+| **FieldStatus** | Message text against the composited muted status surface. The detached leading icon is decorative when the message names the status. The attached input border/on-field icon belongs to the owning input profile. Validation supports success/warning/error—not info—and reuses Banner's corresponding semantic surface/foreground families. |
+| **TextInput and shared bordered inputs** | Label, description, optional/required marker, value, read-only value, and placeholder text; default/status boundaries; meaningful start, clear, info, and tooltip-status icons; loading arc; focus indicator. Measure the input surface and every parent surface it can touch. The persistent boundary carries identification when hover uses a supplemental inset. Disabled is exempt; read-only is not. |
+| **Checkbox / Radio / Switch** | Label and description text; unchecked boundary; checked/selected fill and mark; Switch off/on track and thumb; focus indicator; and meaningful loading arc. The indicator may be `aria-hidden` yet remain visually meaningful because it is the visible control/state representation. Measure rest and hover against every supported parent surface. Disabled is exempt; Checkbox read-only is not. Status messages reuse the FieldStatus profile. |
+| **Spinner** | The moving arc against its actual contextual background at 3:1; any visible label at 4.5:1. The static track may be decorative when the arc and status semantics independently communicate loading. `inherit` and `onMedia` are context contracts and must be measured in each real consuming surface, not once in isolation. |
+| **ProgressBar** | Label/value text; fill against track in determinate and indeterminate modes; track against the parent when it defines the visible total range; target marks against either fill or track; and each focusable mark's focus indicator against both possible placements. Disabled/canceled progress may use the inactive-control exception; active indeterminate progress may not. |
+
+If a profile is missing, the audit still derives the complete rendered pair matrix; missing documentation never makes a pair not applicable. Add the derived profile so the next theme or component audit starts from the same decisions instead of rediscovering them.
+
 #### Buttons and composite controls
 
 Use these decisions for Button and for any control that combines text, icons, loading indicators, badges, or other end content:
