@@ -956,7 +956,8 @@ const handleClick = e => {
 };
 ```
 
-- `isBusy` shows a spinner and sets `aria-busy` — it does **not** set native `disabled` (see [Disabled vs Busy](#disabled-vs-busy)). Re-entry is blocked in the click handler, not by the attribute
+- `isBusy` shows a spinner, sets `aria-busy` and `aria-disabled`, and remains focusable (see [Disabled vs Busy](#disabled-vs-busy)). Re-entry is blocked in pointer and keyboard handlers, not with native `disabled`
+- `isInterruptible` is the explicit opt-out: it keeps activation available while loading when another activation is intended to cancel or replace the pending operation
 - When combined with `href`, navigation defers until action completes
 
 ### Naming
@@ -979,17 +980,19 @@ const handleClick = e => {
 | Required state    | `aria-required="true"` when `isRequired`              |
 | Invalid state     | `aria-invalid="true"` when `status.type === 'error'`  |
 | Disabled state    | Native `disabled` attribute (correct semantics). Exception: with `disabledMessage`, the trigger keeps focusability via `aria-disabled="true"` so the reason is discoverable — activation stays blocked |
-| Busy state        | `aria-busy="true"` during async operations            |
+| Busy state        | `aria-busy="true"` during async operations; non-interruptible actions also use guarded `aria-disabled="true"` without native `disabled` |
 | Icon-only buttons | `label` used as `aria-label` when no visible text     |
 
 ### Disabled vs Busy
 
-| State        | Interaction        | Focus | `disabled` attr | Visual                                          |
-| ------------ | ------------------ | ----- | ---------------- | ----------------------------------------------- |
-| `isDisabled` | Blocked            | Lost  | ✓                | 50% opacity, `not-allowed` cursor               |
-| `isBusy`     | Guarded in handler | Kept  | ✗                | Reduced opacity, spinner (buttons), `aria-busy` |
+| State | Interaction | Focus | `disabled` attr | Visual |
+| --- | --- | --- | --- | --- |
+| `isDisabled` | Blocked | Lost by default | ✓ by default | 50% opacity, `default` cursor |
+| Busy input/editing control | Editing remains available | Kept | ✗ | Busy treatment plus `aria-busy` |
+| Busy action/button | Duplicate activation blocked by pointer and keyboard guards | Kept | ✗; guarded `aria-disabled` | Full-contrast spinner plus `aria-busy`; do not inherit disabled opacity |
+| Busy interruptible action | Activation remains available to cancel or replace the operation | Kept | ✗ | Full-contrast spinner plus `aria-busy` |
 
-**Key rule:** Neither inputs nor buttons use native `disabled` for busy state. Busy is visual-only (`aria-busy`, `aria-disabled`, opacity). Buttons guard against re-triggering in the click handler. This prevents focus loss during async operations — a natively disabled element cannot hold focus, so a keyboard user who activates "Save" is dropped to `<body>` for the duration of the action.
+**Key rule:** Busy behavior follows the kind of interaction without using native `disabled`. Inputs and other editing surfaces remain focusable while busy. Actions retain focus but block duplicate activation through `aria-disabled` plus complete pointer and keyboard guards; an explicit API such as `isInterruptible` is required when activation during loading has defined behavior. ARIA communicates state but does not suppress events, so the guards are mandatory. Loading visuals stay distinct from ordinary disabled styling: a meaningful spinner or progress indicator must retain its required contrast.
 
 > **Known deviation:** `Button` currently sets native `disabled` while a `clickAction` is pending (unless `isInterruptible` is set, or a `tooltip` forces the `aria-disabled` path), so it loses focus. The rule above is the intended contract; the Button behavior is tracked in [#4871](https://github.com/facebook/astryx/issues/4871). Do not copy it into new components.
 
@@ -997,7 +1000,7 @@ const handleClick = e => {
 
 ### Focus Preservation
 
-Never remove interactive elements from the DOM when state changes — hide them visually but keep them available for keyboard users.
+Never remove interactive elements from the DOM when state changes — hide them visually but keep them available for keyboard users. Busy controls remain focusable; block an action through `aria-disabled` and guarded activation rather than native `disabled`.
 
 - When a max limit is reached (e.g., max tokens in a tokenizer), keep the input in the DOM so backspace still works.
 - After a state transition (popover close, dialog dismiss), restore focus to the trigger element.
