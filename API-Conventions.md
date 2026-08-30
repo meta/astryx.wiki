@@ -423,6 +423,32 @@ Components in the same family must share visual treatment. When building a new c
 | Radius | Interactive states (hover, selected) use `radiusTokens.content`. Divider mode uses radius 0 |
 | Status borders | Error/warning/success states need a visible border on the input wrapper, not just a field message below |
 
+### Adaptive overlay presentations
+
+When related components can present the same content as either an anchored
+popover or a BottomSheet, share the presentation policy and the stable visual
+frame without merging their domain behavior:
+
+- `BottomSheet` owns dialog lifecycle, focus return, gestures, safe-area
+  treatment, scrolling, animation, and height budgets. A consumer must not
+  reproduce those mechanics.
+- The adaptive `popover | bottom-sheet | adaptive` policy lives in neutral
+  overlay infrastructure, not inside the first component that happens to use
+  it.
+- Components in the same semantic family share one sheet frame for height,
+  padding, and common chrome. For example, DropdownMenu and ContextMenu share
+  the menu sheet frame; MoreMenu inherits it through DropdownMenu.
+- Different semantic families keep separate adapters. Menus, listboxes, and
+  date pickers have different focus, selection, dismissal, and content
+  contracts; do not force them through one universal wrapper.
+- Component controllers retain only behavior specific to their interaction:
+  right-click/long-press targeting, submenu navigation, single-value commit,
+  multi-value toggling, search, or picker state.
+
+The intended shape is one primitive, one adapter per semantic family, and thin
+consumers. If fixing padding or focus requires editing multiple siblings in the
+same family, the shared boundary is in the wrong place.
+
 ### Divider Mode
 
 When a list-like component supports dividers between items:

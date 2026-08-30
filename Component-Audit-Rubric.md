@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.15.1; see [Versions](#versions) for what that means and what changed.*
+*Version 1.16; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -818,9 +818,10 @@ Touch *reachability* is graded in §1 (A8–A10) because it is an accessibility 
 | R9 | Scope consumer style passthrough to one stable responsive surface when the component renders structurally different elements per view. | manual | FIX — API ambiguity | | PR #4528 |
 | R10 | Don't show a mobile affordance for an empty responsive slot (a nav toggle with nothing behind it). | manual | FIX | | PR #1377 |
 | R11 | Ship stories for narrow container, long text, and empty state — the a11y and RTL jobs can only see what a story renders. | semi | FIX (BLOCK for promotion) | | — |
+| R12 | Adaptive overlays use one system primitive and one shared visual frame per **semantic family**. Sibling menus must not duplicate their own `BottomSheet` + spacing/chrome shell; selectors may share a different listbox adapter, and bespoke picker workflows may compose `BottomSheet` directly. Keep trigger, selection, submenu, search, and picker state in the owning component rather than building one universal adaptive wrapper. | manual — inventory every `presentation` prop and direct `BottomSheet` composition; compare siblings before approving | FIX | | [[API Conventions]] §Adaptive overlay presentations; PR #5654 |
 
-**5/5** — clean at 320 px with no horizontal scroll; adaptation via `@container`/`Grid minWidth`; system breakpoints reused with one source of truth; overlays scroll at mobile sizes; narrow/long-text/empty stories exist; screenshots at 320 px and under coarse-pointer emulation attached.
-**3/5** — reflows correctly, but uses `useMediaQuery` where CSS would do, or introduces a one-off breakpoint value; no narrow-viewport screenshot.
+**5/5** — clean at 320 px with no horizontal scroll; adaptation via `@container`/`Grid minWidth`; system breakpoints reused with one source of truth; overlays scroll at mobile sizes; adaptive overlay siblings share policy and one semantic-family frame; narrow/long-text/empty stories exist; screenshots at 320 px and under coarse-pointer emulation attached.
+**3/5** — reflows correctly, but uses `useMediaQuery` where CSS would do, introduces a one-off breakpoint value, duplicates an adaptive sheet frame within one semantic family, or has no narrow-viewport screenshot.
 **1/5** — horizontal scroll or a clipped/unreachable control at 320 px; a `ResizeObserver` doing a container query's job; hardcoded column counts; an unscrollable fullscreen dialog.
 
 ---
@@ -1022,7 +1023,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.15**, last changed 2026-08-28.
+**Current: 1.16**, last changed 2026-08-29.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different **minor** versions are not comparable. Patch versions remain comparable when their history entry explicitly says so; otherwise the ratchet must fail closed and request a re-audit.
 
@@ -1030,6 +1031,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.16** | 2026-08-29 | **New R12 (§10): adaptive overlays now have an explicit ownership rule.** The shared BottomSheet primitive owns dialog mechanics; components in one semantic family share a visual frame and neutral presentation policy, while distinct menu, listbox, and picker behaviors remain in separate adapters/controllers. This adds a FIX-capable responsive check, so §10 scores taken under ≤1.15.1 are not comparable where adaptive overlay composition applies. Weights, floors, ceilings, and every other section are unchanged. |
 | **1.15.1** | 2026-08-29 | **Progress guidance now separates WCAG requirements from Astryx techniques and narrows the inactive exception.** A name-only label does not make a ProgressBar supplemental; visible text must communicate the current value or an equivalent progress state. An endpoint is documented as an Astryx technique for making total extent unambiguous rather than a WCAG-prescribed pattern. Canceled graphics are not automatically inactive, and indeterminate animation may be redundant when an equivalent visible loading message exists. Clarification only; thresholds, severity, scoring, and comparability with 1.15 are unchanged. |
 | **1.15** | 2026-08-28 | **D7 now distinguishes standalone and supplemental ProgressBar contrast, adds ChatComposer to the shared bordered-input matrix, and corrects focus and color-only applicability.** Standalone progress graphics must carry a 3:1 completed/remaining distinction and a perceptible total extent; supplemental fill/track graphics may be decorative when visible text carries equivalent progress; indeterminate mode measures the moving segment against its rendered backdrop. Input guidance now explicitly includes ChatComposer and its send/status relationships. Focus indicators are measured against the adjacent surface used to perceive them rather than automatically against every surface they touch, and Card color-only failures are resolved under SC 1.4.1 before reassessing non-text contrast. These changes can alter D7 findings, so §5 scores taken under ≤1.14.4 are not comparable where these relationships apply. |
 | **1.14.4** | 2026-08-28 | **D7 now requires an applicability decision before contrast arithmetic.** Auditors run the removal test for every painted part, record why it is meaningful, redundant, decorative, or conditional, and keep informational ratios from becoming false WCAG failures. Applicability is reassessed by state and composition because the same border can be decorative on a static Card and required on an otherwise indistinguishable control. This clarifies evidence and reporting without changing thresholds, severity, or scoring, so scores remain comparable with 1.14.3. |
