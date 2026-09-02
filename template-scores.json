@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.3",
-  "updated": "2026-08-27",
+  "updated": "2026-09-02",
   "about": "Seed for a central collection of Astryx page and block template audits. Template identity is type/slug, for example page/centered-hero.",
   "caveats": [
     "The wiki ledger was bootstrapped from the bundled 25-row historical seed.",
@@ -2281,6 +2281,69 @@
         }
       ],
       "notes": "Recovered from merge-commit prose, not a structured ledger. The score has not been re-run against the current template at HEAD, and unpublished category details must not be inferred."
+    },
+    {
+      "id": "page/table-inbox",
+      "score": 97,
+      "grade": "A",
+      "status": "current",
+      "lastAudited": "2026-09-02",
+      "commit": "b0e069becc51007519231e929f8d1c95169f6511",
+      "rubricVersion": "1.3",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published",
+          "note": "Zero raw HTML tags across 2376 lines."
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published",
+          "note": "Every icon is <Icon icon={Heroicon} /> or an icon={} prop; no raw svg."
+        },
+        "custom_css": {
+          "score": 12,
+          "status": "published",
+          "note": "Three properties in two constants, both justified: Stack has no flex-basis prop, and no Stack prop sets overflow hidden."
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published",
+          "note": "Layout root for a non-Shell page, single page, responsive by media query and table width rather than fixed columns."
+        },
+        "doc_metadata": {
+          "score": 10,
+          "status": "published",
+          "note": "All fields accurate; description carries archetype, job, differentiators and synonyms; kebab slug with no banned suffix and a specific category."
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published",
+          "note": "Three /template-assets PNGs, all checked in."
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published",
+          "note": "'use client' first statement, named default export, imports confined to core/heroicons/react, realistic support fixtures, no dead code."
+        }
+      },
+      "findings": [
+        "Zero raw HTML and zero raw SVG: every tag in the template resolves to an Astryx component or a locally defined one.",
+        "packages/cli/assets/templates/pages/table-inbox/page.tsx:773 ACTIONS_CLAIM_CELL sets flexBasis/flexShrink because Stack exposes no flex-basis prop and StackItem no width, and the hover actions have to take the cell from the timestamp geometrically rather than paint over it.",
+        "packages/cli/assets/templates/pages/table-inbox/page.tsx:800 HIDE_SQUEEZED_CONTENT sets overflow hidden to clip the attachment clip as the cell narrows; Stack's isScrollable gives auto, not hidden.",
+        "The thread indent is an empty avatar-width box rather than a 48px padding, so the number stays derived from the avatar and the gap instead of being a constant that goes stale."
+      ],
+      "topFixes": [
+        "If Stack ever gains a flex-basis or overflow prop, drop both style constants and the template reaches 15/15 on custom CSS.",
+        "The right-aligned message dates depend on the Collapsible trigger-grow fix; without it they trail the address rather than sitting by the chevron."
+      ],
+      "evidence": [
+        {
+          "label": "Light, dark, hover actions, composer, lightbox, selection, wide, stacked and two single-surface states",
+          "href": "https://github.com/facebook/astryx/pull/5934"
+        }
+      ],
+      "notes": "Audited at the commit that opened the template PR. Scored 97/100 (A)."
     },
     {
       "id": "page/table-page",
