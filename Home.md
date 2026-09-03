@@ -29,7 +29,8 @@ Deeper: [[Container Padding System]] · [[Chart System Architecture]] · [[Docsi
 ## Quality
 
 - [[Component Audit Rubric]] — The graded checklist: eleven weighted sections and what counts as evidence. **Reviewing a PR?** Its guidance on reviewing a change sets the bar by change type and never runs the whole checklist on a diff.
-- [[Accessibility Checklist]] — The ten-item accessibility bar; a hard requirement for graduating a component to core
+- [[Accessibility Checklist]] — An eleven-item consumer/contributor worksheet used before review and for component promotion
+- [AST-009 assistive-technology verification](https://github.com/facebook/astryx/blob/main/docs/specs/AST-009/spec.md) — When real AT/browser evidence is required and when pending evidence blocks stable release
 
 ## Operations
 

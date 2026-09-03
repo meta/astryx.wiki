@@ -20,6 +20,7 @@
 **Quality**
 [[Component Audit Rubric]]
 [[Accessibility Checklist]]
+[AST-009 assistive-technology verification](https://github.com/facebook/astryx/blob/main/docs/specs/AST-009/spec.md)
 
 **Operations**
 [[Release Process]]

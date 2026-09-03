@@ -1,12 +1,14 @@
 # Accessibility Checklist
 
-The accessibility bar for Astryx components. Every new component — and any change to an interactive one — must clear this checklist before review. Reviewers block on it (see the blocking criteria in [`.github/copilot-instructions.md`](https://github.com/facebook/astryx/blob/main/.github/copilot-instructions.md)), and it is a hard requirement for a lab → core promotion (see [`packages/lab/README.md`](https://github.com/facebook/astryx/blob/main/packages/lab/README.md)).
+Current in-repo records define Astryx accessibility requirements and blocking policy. This page is a practical consumer/contributor worksheet for applying them. Contributors use it before review, and lab → core promotion requires completing it (see [`packages/lab/README.md`](https://github.com/facebook/astryx/blob/main/packages/lab/README.md)).
 
-This page is the canonical, editable home of the checklist so accessibility experts can refine it without a code PR. It is referenced by [`CONTRIBUTING.md`](https://github.com/facebook/astryx/blob/main/CONTRIBUTING.md#accessibility-checklist) and consumed by the [[Night Watch Component Auditor]].
+This page preserves practical guidance for component accessibility. [AST-009 assistive-technology verification](https://github.com/facebook/astryx/blob/main/docs/specs/AST-009/spec.md) is the current in-repo record for when a change needs real assistive-technology/browser evidence, what that evidence proves, and when pending real-AT evidence blocks a stable release.
 
-**This page owns *what the bar is*. [[Component Audit Rubric]] owns *how each item is verified, how severe a failure is, and how it scores*** — §1 expands the operability requirements into A1–A21, while rendered contrast is verified by D7. Change the bar here; change how it is checked there.
+This editable guidance page is referenced by [`CONTRIBUTING.md`](https://github.com/facebook/astryx/blob/main/CONTRIBUTING.md#accessibility-checklist) and consumed by the [[Night Watch Component Auditor]]. It does not create or override policy.
 
-> ⚠️ **Keep in sync.** The checklist items map to shared primitives and CI enforcement in the repo. If you add or reword an item, check whether the corresponding [[Component Audit Rubric]] check and the CONTRIBUTING pointer need a matching update.
+The [[Component Audit Rubric]] applies current policy through gradeable checks and uses this page as a practical worksheet. AT-gated items still use the ordinary rubric checks; AST-009 adds real-AT trigger classification, receipts, exceptions, revalidation, and stable-release handling.
+
+> ⚠️ **Keep in sync.** The checklist maps current in-repo requirements to shared primitives and CI enforcement. When those records or implementations change, update the corresponding [[Component Audit Rubric]] check, AST-009 cross-reference, and CONTRIBUTING pointer. Editing this page alone does not change policy.
 
 ## Use the shared primitives
 
@@ -14,7 +16,7 @@ Compose the shared primitives — `VisuallyHidden`, `useAnnounce`, `useFocusTrap
 
 ## The checklist
 
-Eleven items. Each has its own section below so a review or an audit can cite it precisely. For a promotion PR, copy all eleven and tick each one in the PR body.
+Eleven items. Each has its own section below so a review or an audit can cite it precisely. For a promotion PR, copy all eleven and tick each one in the PR body. If the change claims an AT-specific focus outcome, spoken/braille announcement, virtual-cursor entry, mode change, or known AT/browser divergence, also classify it under [AST-009 assistive-technology verification](https://github.com/facebook/astryx/blob/main/docs/specs/AST-009/spec.md).
 
 ### Name
 
@@ -37,9 +39,13 @@ Eleven items. Each has its own section below so a review or an audit can cite it
 
 - [ ] Overlays trap focus while open and restore it on close via `useFocusTrap`; focus is never dropped to `<body>` on a state change; the focus ring is visible in every theme.
 
+If the claimed user outcome depends on what assistive technology exposes or announces at the focus destination, AT-specific focus order, or where browse/virtual cursor enters, classify the change under [AST-009 assistive-technology verification](https://github.com/facebook/astryx/blob/main/docs/specs/AST-009/spec.md) for the required real-AT/browser evidence and stable-release handling.
+
 ### Announcements
 
 - [ ] Async state changes (loading, results, errors) announce via `useAnnounce`. Never render a live region that is born with content — assistive tech only announces _changes_ to a live region, so it will be silent.
+
+If the change claims specific spoken/braille content, order, timing, repetition, absence, or mode change, classify it under [AST-009 assistive-technology verification](https://github.com/facebook/astryx/blob/main/docs/specs/AST-009/spec.md) and record the required real-AT/browser evidence there.
 
 ### Reduced motion
 
@@ -152,4 +158,4 @@ Pointer modality does not raise the AA minimum: coarse pointers follow the same 
 
 ## What CI enforces (and what it can't)
 
-CI is the enforcement layer, not a replacement for the checklist: the `pr-a11y` workflow runs an axe audit on every PR, a weekly workflow scans the full component surface, and the `useAnnounce` lint rule rejects hand-wired `aria-live` regions. axe only catches a subset of static, DOM-level issues — it cannot settle keyboard behavior, focus management, announcement timing, or every contrast pair in its rendered theme/state context. Those are exactly what this checklist, the rubric's manual evidence, and the component's tests cover.
+CI is an enforcement layer, not a replacement for the checklist: the `pr-a11y` workflow runs an axe audit on every PR, a weekly workflow scans the full component surface, and the `useAnnounce` lint rule rejects hand-wired `aria-live` regions. axe only catches a subset of static, DOM-level issues. Unit, DOM, accessibility-tree, axe, browser, reviewer, and rendered-contrast evidence cover the claims they can observe. [AST-009 assistive-technology verification](https://github.com/facebook/astryx/blob/main/docs/specs/AST-009/spec.md) is the current in-repo record for trigger classification, real-AT/browser matrices, durable receipts, release blocks, exceptions, expiry, and revalidation when outcomes depend on actual assistive-technology behavior.

@@ -22,14 +22,15 @@ This page is a checklist for judging the quality of an Astryx component, and a w
 
 ## The rules this page applies
 
-This checklist is *how we judge*; these pages are *what the rules are*. Every check below cites one of them, so you can always get from a finding to the rule behind it. **Nothing outside this wiki needs to link them individually — link here.**
+This checklist is *how we review*. Current in-repo authority records govern policy; linked wiki pages are practical explanations and worksheets. Every check below cites its source so a finding can be traced to the governing record or supporting guidance.
 
-| Page | What it settles |
+| Guidance or record | Role |
 |---|---|
 | [[API Conventions]] | Prop and component naming, required vs optional, composition vs config, the prop surface contract |
 | [[Theming Infrastructure]] | Tokens, theme targets, the cascade, custom variants, on-media theming |
 | [[Design Conventions]] | Spacing, radius, size, type, colour, elevation, motion, and the approved state visuals |
-| [[Accessibility Checklist]] | The accessibility bar every component must clear |
+| [[Accessibility Checklist]] | Practical consumer/contributor worksheet for applying current accessibility requirements |
+| [AST-009 assistive-technology verification](https://github.com/facebook/astryx/blob/main/docs/specs/AST-009/spec.md) | When real AT/browser evidence is required, what it proves, and when pending receipts block stable release |
 | [[Component Lifecycle]] | Specify → build → harden, and the gates between them |
 | [[Component Specification Protocol]] · [[API Arbitration]] | How a new component and its API get decided |
 | [[Component Hardening Protocol]] | The Layer 3 human design review, and its form |
@@ -300,7 +301,7 @@ This replaces the earlier N/A-count trigger, which fired on *inapplicable* items
 
 ## §1 — Accessibility & operable paths — weight 16
 
-The wiki [[Accessibility Checklist]] is canonical; this expands it into gradeable checks. `pr-a11y` (axe) catches the static DOM subset only — keyboard, focus, and announcement *behavior* are on the reviewer.
+Current in-repo accessibility records govern policy. This rubric turns those requirements into gradeable checks and uses the wiki [[Accessibility Checklist]] as a practical review worksheet. `pr-a11y` (axe) catches the static DOM subset only. Keyboard, focus, and announcement behavior still need the ordinary reviewer/test evidence below. When the claimed outcome depends on AT-specific focus exposure or order, spoken/braille output, virtual-cursor entry, mode change, or a known AT/browser divergence, [AST-009 assistive-technology verification](https://github.com/facebook/astryx/blob/main/docs/specs/AST-009/spec.md) adds the required real-AT evidence and stable-release handling.
 
 | # | Check | How | Sev | Mode | Source |
 |---|---|---|---|---|---|
