@@ -1,12 +1,24 @@
 # Release Process
 
-> **Status: Active.** All packages ship at the same version to **public npm** (npmjs.com), under the `@astryxdesign/*` scope. Publishing lives in the dedicated **Release workflow** (`release.yml`) and uses npm **trusted publishing (OIDC)** — there is **no `NPM_TOKEN`** anywhere. **Stable (`latest`) publishing is a manual on-demand step**: merging the version-bump PR does *not* publish — you then dispatch `release.yml` to publish the bumped versions. Only **canary** publishes automatically (on every push to `main`). Current published baseline: `@astryxdesign/core@0.1.1`.
+> **Status: Active and authoritative for public releases.** This page governs public Astryx release cadence, release gates, version selection, publishing, and safety. Internal operator details—hosts, credentials, internal trackers, internal announcements, and automation ownership—live in private instructions and cannot override this public policy. All stable packages publish to **public npm** under `@astryxdesign/*` through `release.yml` with trusted publishing (OIDC); there is no `NPM_TOKEN`. Read npm `latest` and the newest GitHub Release for the current published version rather than copying a version number into this page.
+
+## Public release policy
+
+- **Cadence:** evaluate and cut releases daily, including weekends. The normal cut is **8:00 AM Pacific Time**.
+- **Fallback:** a red 8:00 AM preflight may defer that day’s cut once to **11:00 AM Pacific Time**. Never cut after noon. If the release is still blocked, roll the complete scope to the next daily window.
+- **Safety:** skipping a release is better than publishing broken or incompletely described bytes. A hold must identify the concrete failed check or unresolved public contract.
+- **Version selection:** pending Changesets determine the version. While packages are `0.x`, `[breaking]` entries produce a minor release and all other published categories produce a patch. Never downgrade or omit a valid breaking entry to force a patch.
+- **Breaking-release days:** breaking releases are cut only on Monday or Thursday. On other days, the full scope rolls forward; Changesets are not selectively consumed around a breaking entry.
+- **Stable scope:** packages marked `astryx.canaryOnly: true` are outside the stable cut. Their findings remain quality work but do not block stable npm publishing.
+- **Release gate:** every pending stable Changeset must resolve to its introducing PR, and that exact final PR head must have complete `pr-a11y` and `pr-visual` CI evidence. The detailed contract is in Step 0.
+- **Release identity:** one exact version-bump commit owns the lockfile, changelogs, package versions, immutable tag, dry run, publish run, and GitHub Release. If `main` moves before the bump merges, regenerate the bump.
+- **Patch communication:** the npm publication, immutable tag, and GitHub Release are the durable public record. Internal announcement mechanics are operational details, not public release policy.
 
 ## Overview
 
 Astryx releases all packages at the same version number for clear compatibility. The release process:
 
-0. **Clear the release gate** — read the day's visual + a11y verdict; a broken gate blocks the cut
+0. **Clear the release gate** — verify exact-head `pr-a11y` and `pr-visual` evidence for every PR represented by the pending stable Changesets
 1. **Accumulate changes** — PRs land on `main` with changesets
 2. **Identify codemods** — Breaking changes get AST-based codemods
 3. **Version bump** — `pnpm version-packages` applies changesets, refresh the lockfile, create a PR
@@ -35,44 +47,34 @@ All non-private packages are published together at the same version (a Changeset
 
 ## Step 0: The Release Gate
 
-`release-gate.yml` runs daily at **07:10 PT**, fifty minutes before the cut, and
-publishes a verdict the release must read before the version bump is merged:
+The release gate is the exact-head CI evidence on every PR represented by a
+pending stable changeset. Astryx does not run a separate daily full-suite gate
+before cutting a release.
 
-- **Verdict** — <https://facebook.github.io/astryx/visual-gate/latest/release-gate.json>
-- **Report** — <https://facebook.github.io/astryx/visual-gate/latest/> (before / after / diff per changed shot)
+Each referenced PR must be merged with:
 
-It runs two checks: **visual regression** across every theming target the system
-claims to support (see [`.github/scripts/visual-gate/README.md`](https://github.com/facebook/astryx/blob/main/.github/scripts/visual-gate/README.md)) and the **full-suite
-accessibility audit** against `.github/a11y-baseline.json`.
+- **`pr-a11y`** successful, or explicitly skipped by CI because no component
+  scope applies; and
+- **`pr-visual`** (`Stable visual regression`) successful, or explicitly skipped
+  because no stable visual scope applies.
 
-**A broken gate blocks the release.**
+A missing check is not a skip, and a new push invalidates prior exact-head
+evidence. The release uses an explicit PR reference when present and falls back
+to the merge commit that introduced the changeset. Packages marked
+`canaryOnly: true` are outside the stable release and do not block it.
 
-| verdict | what the release does |
-|---------|----------------------|
-| visual `pass`, a11y clean | proceed |
-| visual `changed` | open the report and judge each change. Intentional → promote those shots and proceed, naming them in the release note. Not intentional, or unclear → **hold** and fix |
-| visual `failed` / `crashed` | **hold** — a gate that could not run is not a green gate |
-| a11y violations new against the baseline | **hold** — fix, or baseline the violation deliberately with a reason |
-| no gate run in the last 24 hours | **hold** and dispatch one; never cut blind |
+`pr-visual` owns the scoped before/after/diff report. PR merge governance may
+separately require exact-bundle acceptance and promotion; release preflight does
+not recreate or retroactively reinterpret that status. Never accept or promote
+pixels merely to turn the release green.
 
-A visual `changed` is a question, not a failure: a deliberate restyle *should* move
-pixels. Answering "the after is correct" is done by promoting those shots, which is
-the only thing that writes the baseline:
+`pr-a11y` owns automated accessibility gating for changed components and fails
+on new violations against the checked-in baseline. External assistive-technology
+review can provide follow-up evidence, but it is not an Astryx release gate.
 
-```bash
-gh workflow run visual-baseline.yml --ref main \
-  -f run_id=<gate run id> \
-  -f keys='core-button--all-variants__y2k-light,core-button--all-variants__y2k-dark' \
-  -f reason='Y2K button radius went square on purpose (#5123)'
-```
-
-Every promotion is recorded in the baseline's decision log with who, when, which
-run and why. **Never promote a baseline merely to turn the gate green** — if you
-cannot say why the new rendering is correct, it is a regression.
-
-`keys=all` is reserved for a deliberate system-wide restyle, or a Playwright
-chromium bump (which the gate detects and reports as such, rather than as hundreds
-of regressions).
+Any missing, pending, cancelled, or failed applicable workflow holds the cut and
+gets its own release-blocker record. The version-bump PR's CI validates generated
+release bookkeeping; it does not replace the constituent PR receipts.
 
 ---
 
