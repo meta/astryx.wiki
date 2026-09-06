@@ -8,8 +8,10 @@
 > **New here?** Start with [[Component Lifecycle]] for the full end-to-end guide. This page covers the specification phase in detail.
 
 Every new component uses the specification workflow before implementation. A
-whole-component audit also backfills a missing contract, but only from verified
-shipped behavior under the observational rules in the repository guide.
+whole-component audit may optionally prepare a missing contract as draft
+observational review material under the proposed repository guide; its absence does
+not block grading from current authority and checkable evidence. Draft `spec:AST-029`
+does not yet authorize the closed evidence gate or auto-merge.
 
 ---
 

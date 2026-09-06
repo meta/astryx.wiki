@@ -24,6 +24,12 @@ Component quality regresses silently. A hardcoded color, a missing themeProps, a
 
 ## Scope
 
+> **Activation status:** Draft `spec:AST-029` proposes observational backfill and
+> fail-closed auto-merge, but it is not authoritative yet. Until it becomes
+> `current` together with a versioned component template/schema and active-record
+> migration, a missing contract is only draft review material and every audit PR
+> remains manual-review-only.
+
 Each night this role takes **one component** and runs a **full audit** of it against the [[Component Audit Rubric]] — every section, including the rendered-design half, which means driving a real browser and capturing screenshots. Then it **fixes what it can**, **re-audits to prove the fixes worked**, and records the result.
 
 One component done properly, rather than five skimmed. A pass that only runs the mechanical checks finds the drift a linter could have found; the expensive half — does this state actually render, is this reachable by keyboard, does the hover do anything — is where the real defects are, and it is worth a night.
@@ -54,11 +60,14 @@ Already audited today? The ledger's `lastAudited` says so. Stop; do not run twic
 ### 2. Establish the observational component contract
 
 Read the component's colocated `<Name>.spec.md`. If it is missing or incomplete,
-backfill it before grading with the repository's
+continue the audit from current repository authority and checkable evidence. You may
+optionally prepare a draft observational worksheet for owner review with the
+repository's
 [component-specification guide](https://github.com/facebook/astryx/blob/main/docs/contributing/component-specs.md).
-The backfill records only verified shipped behavior; it does not add or improve
-behavior. Complete the closed evidence matrix for every public concept and
-reachable state.
+Until `spec:AST-029` is current and its schema migration has landed, this worksheet
+cannot settle policy or make the PR auto-merge eligible. Record only verified shipped
+behavior; do not add or improve behavior. Use the proposed closed evidence matrix to
+make gaps visible for owner review.
 
 Implementation defines component-local facts. Applicable current shared records
 and objective standards override conflicting implementation; those conflicts are
@@ -92,7 +101,7 @@ Fix the findings that have a clear right answer—a raw value that should be a
 token, missing behavior coverage, a missing stable visual-regression snapshot,
 consumer-doc drift, an unguarded hover, or an implementation bug against a current
 shared contract or objective standard. The same audit PR may contain the
-observational spec backfill and these objective fixes. Work in one branch:
+draft observational worksheet and these objective fixes. Work in one branch:
 `night-watch-component-audit/<Component>/YYYY-MM-DD`.
 
 **Leave alone** anything that needs a decision rather than a correction: a naming dispute, a new prop, a changed API shape, a visual judgement call, a system-level design question. Those are not yours to settle in a fix pass — carry them in the scorecard and say so in the PR's **Needs Review** section. The [[Component Lifecycle]] routing rules say where each kind goes.
@@ -126,13 +135,13 @@ Only record what you actually measured. A section you could not verify is `not_m
 
 **Do not file issues.** Findings you did not fix live in the ledger row against the component, where the next audit will find them. A finding does not need a ticket to be tracked, and a nightly pass that files a dozen issues a week buries the ones that matter. The only exception is a **system-level problem** — something affecting many components that no single component's PR can fix. That gets one issue, and every affected ledger row links it.
 
-### 7. Open the PR, drive it green, and auto-merge when eligible
+### 7. Open the PR, drive it green, and keep it manual until activation
 
 Publish it ready for review, not as a draft. The description carries:
 
 - the component package and exact repository/spec heads;
 - the **before and after** scores, and what moved;
-- the closed spec evidence matrix and any gaps;
+- the optional draft worksheet and its known evidence gaps, when one was prepared;
 - **before/after screenshots** for anything visual;
 - the findings you fixed, each citing its rubric rule id;
 - a **Needs Review** section for everything you deliberately did not fix, and why.
@@ -142,7 +151,11 @@ Then drive CI to green yourself: run `pnpm test`, `pnpm build` and
 check the branch HEAD is still the SHA you pushed; if it changed, stop. Fix and
 push again. Three attempts, then stop and leave it for a human.
 
-Enable auto-merge only when all of these are true on the exact head:
+Do not enable auto-merge while `spec:AST-029` is draft. Leave every audit PR open
+for human review. After an approved activation lands the current system spec,
+versioned component template/schema, active-record migration, and matching prompt
+and procedure together, the proposed gate additionally requires all of these on the
+exact head:
 
 - the component spec backfill describes only verified shipped or remediated
   behavior and has spec-owner approval;
@@ -156,7 +169,8 @@ Enable auto-merge only when all of these are true on the exact head:
 - no unrelated cleanup is present; and
 - all required CI and review signals are green.
 
-If any condition is not met, do not auto-merge. Leave the PR open for human review.
+If any condition is not met after activation, do not auto-merge. Leave the PR open
+for human review.
 
 ---
 

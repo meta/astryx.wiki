@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.15.2; see [Versions](#versions) for what that means and what changed.*
+*Version 1.15.3; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -11,7 +11,7 @@ This page is a checklist for judging the quality of an Astryx component, and a w
 | **Reviewing a pull request** | Judge the change, not the component. How much to check depends on whether it is a bug fix, a new feature, or a new component — see the next section. | [Reviewing a change](#reviewing-a-change) |
 | **Grading a whole component** — someone asked "how good is this?", or you are hardening it | Work the whole checklist, capture screenshots, and record the result. | [Grading a whole component](#grading-a-whole-component) |
 | **Moving a component from `lab` into `core`** | The strictest pass. This is the gate the checklist exists for. | [Promoting to core](#promoting-to-core) |
-| **The nightly automated pass** | Full component audit, observational spec backfill when needed, objective fixes, re-audit, and auto-merge only under the fail-closed gate. | [The nightly pass](#the-nightly-pass) |
+| **The nightly automated pass** | Full component audit and objective fixes. A draft observational worksheet may accompany the PR; auto-merge remains inactive until current repository authority and schema validation activate it. | [The nightly pass](#the-nightly-pass) |
 | **Just looking up a rule** | The eleven sections below hold the checks, each with an id you can cite in a review. | [The checks](#the-checks) |
 
 **How the score works, in one paragraph.** Each section is scored out of 5 against written descriptions of what 5, 3 and 1 look like, then weighted into a total out of 100 and a letter A–F. Findings are **blocking** (ship this and something is broken), **should-fix** (real debt, shippable with a reason), or **nit**. Any open blocking finding caps the grade at C, however good the rest is. The number measures *distance from the bar*, not craft — so always read the blocking count next to it, and say what fixing them would get you. Details in [Scoring](#scoring).
@@ -46,17 +46,21 @@ then update this guide.
 ## Establish the component contract before a whole-component audit
 
 For Night Watch, promotion, and on-demand grading, start with the component's
-colocated repository spec. If it is missing or incomplete, backfill only verified
-shipped behavior using the repository's
+colocated repository spec. If it is missing or incomplete, continue from applicable
+current authority and checkable evidence. You may optionally prepare verified
+shipped behavior as a **draft observational worksheet** for owner review using the
+repository's
 [component-specification guide](https://github.com/facebook/astryx/blob/main/docs/contributing/component-specs.md).
-Cover every public concept and reachable state in the closed evidence matrix.
+The proposed closed evidence matrix makes every public concept, reachable state,
+and evidence gap visible for review; it is not a validated gate while
+`spec:AST-029` is draft.
 
 Implementation defines component-local observation when local docs or tests drift.
 Applicable current shared records and objective standards override conflicting
 implementation; those conflicts are findings to fix, not behavior to canonize.
 Unresolved public API, compatibility, ownership, or subjective design questions
-remain manual. This contract step is present-day audit evidence, not retroactive
-promotion paperwork.
+remain manual. The worksheet is review evidence, not current product authority or
+auto-merge permission.
 
 ---
 
@@ -172,16 +176,18 @@ Lab itself is deliberately loose — it is canary-only and promises no stability
 ## The nightly pass
 
 An automated audit takes **one component a night** from every component-bearing
-package registered in `scripts/component-packages.cjs`. It backfills a missing
-observational component contract, gives the component the full treatment with
-screenshots, fixes objective gaps with a settled answer, then runs a second audit
-to prove the fixes worked.
+package registered in `scripts/component-packages.cjs`. It may prepare a missing
+contract as a draft observational worksheet, gives the component the full treatment
+with screenshots, fixes objective gaps with a settled answer, then runs a second
+audit to prove the fixes worked.
 
-The same pull request may contain the observational backfill plus missing behavior
-tests, stable visual-regression snapshots, consumer-doc drift fixes, and
-implementation bugs. It is auto-merge eligible only under the fail-closed gate in
-[[Night Watch Component Auditor]]; public API, compatibility, ownership, and
-subjective design decisions always remain manual.
+The same pull request may contain that draft worksheet plus missing behavior tests,
+stable visual-regression snapshots, consumer-doc drift fixes, and implementation
+bugs. **This flow is manual-review-only today.** Draft `spec:AST-029` proposes a
+fail-closed auto-merge gate, but it cannot activate until that record becomes
+`current` together with a versioned component template/schema that validates its
+evidence matrix. Public API, compatibility, ownership, and subjective design
+decisions always remain manual.
 
 It picks from the ledger—never-audited first, then oldest-audited, then
 lowest-scoring. It records the **post-fix** score, and the before/after pair goes in
@@ -531,7 +537,7 @@ Hardening Layer 2: issues with a clear right answer. Plus the adversarial pass �
 > **Check tokens, not numbers.** Spacing, radius, size and type scales are all **theme dials** — `defineTheme` derives them from a base and a multiplier, and a theme may legitimately ship a different resolved scale. Every check below asks *"is this value a role token, and is the relationship right in the resolved scale?"*, never *"is this value 8px?"*. A rendered number differing from the neutral default is not a finding; a raw literal, a token used for the wrong role, or a broken relationship is. The only numbers stated as absolutes here are external standards a theme may not tune away: WCAG contrast ratios, the 24×24 target-size minimum, and the 12px body-text legibility floor.
 
 
-From [[Design Conventions]]. That page marks each convention 🟢 objective (auditable) / 🟡 assisted / 🔴 judgment. The nightly auditor runs only the 🟢 rows; 🟡/🔴 belong to [[Component Audit Rubric]] §5b and to modes P/O/R with a human.
+From [[Design Conventions]]. That page marks each convention 🟢 objective (auditable) / 🟡 assisted / 🔴 judgment. The nightly auditor runs the 🟢 rows automatically **and** captures the full screenshot set for §5b. It evaluates the 🟡/🔴 rows as review recommendations, never as settled product authority: any such finding stays in **Needs Review**, is not auto-fixed, and keeps the PR manual.
 
 > ### ⚠️ Visual evidence is mandatory for this section
 >
@@ -962,10 +968,10 @@ Top 3 things to fix:
 | | Nightly pass | Promoting to core | Grading a component | Reviewing a change |
 |---|---|---|---|---|
 | Quick checks (Q1–Q12) | Q1–Q3 on the audit PR | all + full 27-item self-review | Q1–Q3 | **all — entry gate; a red one stops the review** |
-| Items run | all; objective findings may be fixed, manual-boundary findings are reported and stop auto-merge | all | all | all, scoped to the diff |
+| Items run | all; objective findings may be fixed, manual-boundary findings are reported; the PR stays manual until the proposed gate is activated by current repository authority | all | all | all, scoped to the diff |
 | **Visual evidence (§5b)** | **required** — the nightly pass captures screenshots and re-captures them after its fixes | **required** — every applicable state × light, dark, ≥1 custom theme, + 320 px and coarse pointer. **A promotion cannot pass without it.** | **required**; if skipped, §5b is `not measured` and the headline says so | **required for any visual change**: before/after pairs. Without them §5b caps at 3/5 |
 | Output | full grade + observational contract + batched objective-fix PR | full grade + go/no-go + contact sheet | full grade + scorecard + contact sheet | signal + delta grade |
-| Gate | fail-closed auto-merge eligibility; otherwise human review | 0 BLOCKs **and** ≥ B | none | any BLOCK ⇒ request changes |
+| Gate | manual review today; proposed fail-closed auto-merge only after atomic repository/schema activation | 0 BLOCKs **and** ≥ B | none | any BLOCK ⇒ request changes |
 | §11 evidence | **skip** (existing core component) | full | **skip** for an existing core component; full for a promotion | L4/L14/L15 only |
 
 **Commands for a full pass**
@@ -1036,7 +1042,7 @@ The [scorecard](#the-scorecard) format, as JSON: the overall `score` and `grade`
 The tool enforces these; they bind just the same if you edit by hand.
 
 - **A decrease or a new BLOCK must be deliberate and explained.** `--record` refuses it without `--allow-regression "<why>"`, and the reason lands in the commit message. The ledger is a ratchet; lowering a score is never a silent edit.
-- **Only record what you measured.** An unverified section is `not_measured` — never a guess, never a zero. A nightly pass captures no screenshots, so `design_rendered` is always `not_measured` there.
+- **Only record what you measured.** An unverified section is `not_measured` — never a guess, never a zero. Night Watch captures the full screenshot set required by §5b; if any required rendered layer is unavailable, `design_rendered` is `not_measured` and the PR remains manual-review-only.
 - **BLOCK issue handling follows the audit mode.** Night Watch files no ordinary
   per-finding issues; grading and promotion use `--file-issues` for each open
   BLOCK; every mode uses one shared issue for a cross-cutting/system-level gap.
@@ -1056,7 +1062,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.15.2**, last changed 2026-09-06.
+**Current: 1.15.3**, last changed 2026-09-06.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different **minor** versions are not comparable. Patch versions remain comparable when their history entry explicitly says so; otherwise the ratchet must fail closed and request a re-audit.
 
@@ -1064,6 +1070,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.15.3** | 2026-09-06 | **The proposed Night Watch auto-merge contract is explicitly inactive while `spec:AST-029` is draft.** A missing contract does not block grading; auditors may optionally prepare a draft observational worksheet and batch objective fixes, but every such PR remains manual-review-only until a current repository record, versioned component template/schema, active-record migration, prompt and procedure activate together. Night Watch captures the full §5b screenshot set and may report 🟡/🔴 judgment findings as review recommendations, but never treats them as settled authority or auto-fixes them. Corrected the stale sentence claiming Night Watch captures no screenshots. Procedure/authority clarification only—checks, weights, severities, and comparability with 1.15.2 are unchanged. |
 | **1.15.2** | 2026-09-06 | **Night Watch is specification-first and auto-mergeable under a fail-closed gate.** Every registered component package participates. A missing component contract is backfilled from verified shipped behavior with a closed evidence matrix; shared current records and objective standards expose fixable defects rather than being overwritten by local behavior. One Night Watch PR may pair the backfill with objective tests, stable visual snapshots, doc-drift fixes, and bugs. Public API, compatibility, ownership, or subjective design changes remain manual. Night Watch still records only the post-fix row and files no ordinary issues; grading/promotion keep their existing per-BLOCK issue lifecycle. Procedure and detection only—checks, weights, severities, and comparability with 1.15.1 are unchanged. |
 | **1.15.1** | 2026-08-29 | **Progress guidance now separates WCAG requirements from Astryx techniques and narrows the inactive exception.** A name-only label does not make a ProgressBar supplemental; visible text must communicate the current value or an equivalent progress state. An endpoint is documented as an Astryx technique for making total extent unambiguous rather than a WCAG-prescribed pattern. Canceled graphics are not automatically inactive, and indeterminate animation may be redundant when an equivalent visible loading message exists. Clarification only; thresholds, severity, scoring, and comparability with 1.15 are unchanged. |
 | **1.15** | 2026-08-28 | **D7 now distinguishes standalone and supplemental ProgressBar contrast, adds ChatComposer to the shared bordered-input matrix, and corrects focus and color-only applicability.** Standalone progress graphics must carry a 3:1 completed/remaining distinction and a perceptible total extent; supplemental fill/track graphics may be decorative when visible text carries equivalent progress; indeterminate mode measures the moving segment against its rendered backdrop. Input guidance now explicitly includes ChatComposer and its send/status relationships. Focus indicators are measured against the adjacent surface used to perceive them rather than automatically against every surface they touch, and Card color-only failures are resolved under SC 1.4.1 before reassessing non-text contrast. These changes can alter D7 findings, so §5 scores taken under ≤1.14.4 are not comparable where these relationships apply. |
