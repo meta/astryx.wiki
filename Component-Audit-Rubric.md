@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.15.1; see [Versions](#versions) for what that means and what changed.*
+*Version 1.15.2; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -11,7 +11,7 @@ This page is a checklist for judging the quality of an Astryx component, and a w
 | **Reviewing a pull request** | Judge the change, not the component. How much to check depends on whether it is a bug fix, a new feature, or a new component — see the next section. | [Reviewing a change](#reviewing-a-change) |
 | **Grading a whole component** — someone asked "how good is this?", or you are hardening it | Work the whole checklist, capture screenshots, and record the result. | [Grading a whole component](#grading-a-whole-component) |
 | **Moving a component from `lab` into `core`** | The strictest pass. This is the gate the checklist exists for. | [Promoting to core](#promoting-to-core) |
-| **The nightly automated pass** | Only the checks a machine can settle; everything needing judgement is reported, not failed. | [The nightly pass](#the-nightly-pass) |
+| **The nightly automated pass** | Full component audit, observational spec backfill when needed, objective fixes, re-audit, and auto-merge only under the fail-closed gate. | [The nightly pass](#the-nightly-pass) |
 | **Just looking up a rule** | The eleven sections below hold the checks, each with an id you can cite in a review. | [The checks](#the-checks) |
 
 **How the score works, in one paragraph.** Each section is scored out of 5 against written descriptions of what 5, 3 and 1 look like, then weighted into a total out of 100 and a letter A–F. Findings are **blocking** (ship this and something is broken), **should-fix** (real debt, shippable with a reason), or **nit**. Any open blocking finding caps the grade at C, however good the rest is. The number measures *distance from the bar*, not craft — so always read the blocking count next to it, and say what fixing them would get you. Details in [Scoring](#scoring).
@@ -38,7 +38,25 @@ This checklist is *how we review*. Current in-repo authority records govern poli
 | [[Night Watch Component Auditor]] | Who runs the nightly pass, and how |
 | [[Contributing with AI Assistants]] | Working on this repo with an agent |
 
-When one of those pages and this one disagree, **they win on what the rule is** and this page wins on how it is checked and scored. If you find a contradiction, fix it there and tell us here.
+When one of those pages and this one disagree, the applicable current repository
+record wins on product behavior and this page wins on audit procedure, scoring,
+and ledger mechanics. Fix the contradiction at the canonical repository owner,
+then update this guide.
+
+## Establish the component contract before a whole-component audit
+
+For Night Watch, promotion, and on-demand grading, start with the component's
+colocated repository spec. If it is missing or incomplete, backfill only verified
+shipped behavior using the repository's
+[component-specification guide](https://github.com/facebook/astryx/blob/main/docs/contributing/component-specs.md).
+Cover every public concept and reachable state in the closed evidence matrix.
+
+Implementation defines component-local observation when local docs or tests drift.
+Applicable current shared records and objective standards override conflicting
+implementation; those conflicts are findings to fix, not behavior to canonize.
+Unresolved public API, compatibility, ownership, or subjective design questions
+remain manual. This contract step is present-day audit evidence, not retroactive
+promotion paperwork.
 
 ---
 
@@ -153,9 +171,22 @@ Lab itself is deliberately loose — it is canary-only and promises no stability
 
 ## The nightly pass
 
-An automated audit takes **one component a night** and gives it the full treatment: a complete grading, screenshots included, then fixes for everything with a clear right answer, then **a second audit to prove the fixes worked**. One component done properly beats five skimmed — the cheap mechanical checks find what a linter would have found, and the expensive half is where the real defects live.
+An automated audit takes **one component a night** from every component-bearing
+package registered in `scripts/component-packages.cjs`. It backfills a missing
+observational component contract, gives the component the full treatment with
+screenshots, fixes objective gaps with a settled answer, then runs a second audit
+to prove the fixes worked.
 
-It picks its component from the ledger — never-audited first, then oldest-audited, then lowest-scoring — so coverage grows before anything is re-audited. It records the **post-fix** score, and the before/after pair goes in the pull request.
+The same pull request may contain the observational backfill plus missing behavior
+tests, stable visual-regression snapshots, consumer-doc drift fixes, and
+implementation bugs. It is auto-merge eligible only under the fail-closed gate in
+[[Night Watch Component Auditor]]; public API, compatibility, ownership, and
+subjective design decisions always remain manual.
+
+It picks from the ledger—never-audited first, then oldest-audited, then
+lowest-scoring. It records the **post-fix** score, and the before/after pair goes in
+the pull request. This does not change grading or promotion modes: those retain
+their per-BLOCK issue and recording rules.
 
 Anything needing a decision rather than a correction — a naming dispute, a new prop, a visual judgement call — it does not touch; those go to the PR's **Needs Review** section. Findings it could not fix stay in the ledger row against the component. **It files no issues**, except for a genuinely system-level problem that no single component's PR could fix.
 
@@ -882,7 +913,7 @@ Every graded run emits this. Paste it into the audit issue or the PR comment —
 >
 > **Closing the loop.** A PR resolving an audit issue must: (1) **re-run the audit** for that component afterwards — a full grading, not just the diff; (2) **update the PR description with the visual results** — before/after screenshots of the affected states, which is also what §5b needs; (3) **update the ledger** with the new score, closing out the resolved BLOCK; and (4) close the issue by linking that PR. The score must move — a resolved BLOCK that leaves the recorded score unchanged means either the fix or the audit is wrong. See [Recording an audit](#recording-an-audit) for the write path.
 >
-> **Only record what you measured.** An unverified section is `not_measured` — never a guess, and never a zero. A nightly pass captures no screenshots, so `design_rendered` is always `not_measured` there.
+> **Only record what you measured.** An unverified section is `not_measured` — never a guess, and never a zero. Night Watch captures the full rendered evidence its mode requires; an unavailable evidence layer remains explicitly `not_measured` and makes the PR ineligible for auto-merge when that layer is required.
 >
 > **The recorded score is a gate.** The ratchet fails any later PR that lowers a component's score or introduces a new BLOCK. Score generously and you build a gate nobody can pass; score harshly and you block the next honest contributor. Record what you found.
 
@@ -931,10 +962,10 @@ Top 3 things to fix:
 | | Nightly pass | Promoting to core | Grading a component | Reviewing a change |
 |---|---|---|---|---|
 | Quick checks (Q1–Q12) | Q1–Q3 on the audit PR | all + full 27-item self-review | Q1–Q3 | **all — entry gate; a red one stops the review** |
-| Items run | `auto` + `semi` only | all | all | all, scoped to the diff |
+| Items run | all; objective findings may be fixed, manual-boundary findings are reported and stop auto-merge | all | all | all, scoped to the diff |
 | **Visual evidence (§5b)** | **required** — the nightly pass captures screenshots and re-captures them after its fixes | **required** — every applicable state × light, dark, ≥1 custom theme, + 320 px and coarse pointer. **A promotion cannot pass without it.** | **required**; if skipped, §5b is `not measured` and the headline says so | **required for any visual change**: before/after pairs. Without them §5b caps at 3/5 |
-| Output | objective subscore + batched fix PR | full grade + go/no-go + contact sheet | full grade + scorecard + contact sheet | signal + delta grade |
-| Gate | none (drift report) | 0 BLOCKs **and** ≥ B | none | any BLOCK ⇒ request changes |
+| Output | full grade + observational contract + batched objective-fix PR | full grade + go/no-go + contact sheet | full grade + scorecard + contact sheet | signal + delta grade |
+| Gate | fail-closed auto-merge eligibility; otherwise human review | 0 BLOCKs **and** ≥ B | none | any BLOCK ⇒ request changes |
 | §11 evidence | **skip** (existing core component) | full | **skip** for an existing core component; full for a promotion | L4/L14/L15 only |
 
 **Commands for a full pass**
@@ -973,7 +1004,7 @@ Where the data lives, and how to write to it.
 
 **Storage.** `component-scores.json` in the **wiki repo** (`github.com/facebook/astryx.wiki.git`). It holds *audited components only* — there is no row for an unaudited one, and no placeholder list to maintain.
 
-**Viewing.** The **[Component Scores page in the sandbox](https://facebook.github.io/astryx/sandbox/pages/component-scores/)** — it joins the ledger against the live component roster read from `packages/core/src` and `packages/lab/src`, so a component nobody has audited shows as **TBD** and a newly added one appears by itself. It fetches the ledger at runtime, so a score recorded minutes ago shows without a rebuild. There is deliberately **no generated wiki table**: a second stored copy is a second thing to drift.
+**Viewing.** The **[Component Scores page in the sandbox](https://facebook.github.io/astryx/sandbox/pages/component-scores/)** joins the ledger against the live roster generated from every component-bearing package in `scripts/component-packages.cjs`, so an unaudited or newly added public component shows as **TBD** without a hand-maintained list. It fetches the ledger at runtime, so a score recorded minutes ago shows without a rebuild. There is deliberately **no generated wiki table**: a second stored copy is a second thing to drift.
 
 **Who writes.** Whoever ran the audit — the nightly auditor, or a human or agent running an on-demand pass. CI never writes it: most of this rubric needs judgment, so a workflow cannot produce a score. Only maintainers can push the wiki, which is the point — the ledger's integrity depends on the *audit* being honest, not on restricting who may read it.
 
@@ -1006,7 +1037,9 @@ The tool enforces these; they bind just the same if you edit by hand.
 
 - **A decrease or a new BLOCK must be deliberate and explained.** `--record` refuses it without `--allow-regression "<why>"`, and the reason lands in the commit message. The ledger is a ratchet; lowering a score is never a silent edit.
 - **Only record what you measured.** An unverified section is `not_measured` — never a guess, never a zero. A nightly pass captures no screenshots, so `design_rendered` is always `not_measured` there.
-- **Every BLOCK wants an issue number.** File the issue, then put its number on the BLOCK entry, so the finding and the row point at each other.
+- **BLOCK issue handling follows the audit mode.** Night Watch files no ordinary
+  per-finding issues; grading and promotion use `--file-issues` for each open
+  BLOCK; every mode uses one shared issue for a cross-cutting/system-level gap.
 - **Entries are keyed `package/Component`** — `Chat` exists in both `core` and `lab`, and they are different components.
 
 ### Checking and querying
@@ -1023,7 +1056,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.15**, last changed 2026-08-28.
+**Current: 1.15.2**, last changed 2026-09-06.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different **minor** versions are not comparable. Patch versions remain comparable when their history entry explicitly says so; otherwise the ratchet must fail closed and request a re-audit.
 
@@ -1031,6 +1064,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.15.2** | 2026-09-06 | **Night Watch is specification-first and auto-mergeable under a fail-closed gate.** Every registered component package participates. A missing component contract is backfilled from verified shipped behavior with a closed evidence matrix; shared current records and objective standards expose fixable defects rather than being overwritten by local behavior. One Night Watch PR may pair the backfill with objective tests, stable visual snapshots, doc-drift fixes, and bugs. Public API, compatibility, ownership, or subjective design changes remain manual. Night Watch still records only the post-fix row and files no ordinary issues; grading/promotion keep their existing per-BLOCK issue lifecycle. Procedure and detection only—checks, weights, severities, and comparability with 1.15.1 are unchanged. |
 | **1.15.1** | 2026-08-29 | **Progress guidance now separates WCAG requirements from Astryx techniques and narrows the inactive exception.** A name-only label does not make a ProgressBar supplemental; visible text must communicate the current value or an equivalent progress state. An endpoint is documented as an Astryx technique for making total extent unambiguous rather than a WCAG-prescribed pattern. Canceled graphics are not automatically inactive, and indeterminate animation may be redundant when an equivalent visible loading message exists. Clarification only; thresholds, severity, scoring, and comparability with 1.15 are unchanged. |
 | **1.15** | 2026-08-28 | **D7 now distinguishes standalone and supplemental ProgressBar contrast, adds ChatComposer to the shared bordered-input matrix, and corrects focus and color-only applicability.** Standalone progress graphics must carry a 3:1 completed/remaining distinction and a perceptible total extent; supplemental fill/track graphics may be decorative when visible text carries equivalent progress; indeterminate mode measures the moving segment against its rendered backdrop. Input guidance now explicitly includes ChatComposer and its send/status relationships. Focus indicators are measured against the adjacent surface used to perceive them rather than automatically against every surface they touch, and Card color-only failures are resolved under SC 1.4.1 before reassessing non-text contrast. These changes can alter D7 findings, so §5 scores taken under ≤1.14.4 are not comparable where these relationships apply. |
 | **1.14.4** | 2026-08-28 | **D7 now requires an applicability decision before contrast arithmetic.** Auditors run the removal test for every painted part, record why it is meaningful, redundant, decorative, or conditional, and keep informational ratios from becoming false WCAG failures. Applicability is reassessed by state and composition because the same border can be decorative on a static Card and required on an otherwise indistinguishable control. This clarifies evidence and reporting without changing thresholds, severity, or scoring, so scores remain comparable with 1.14.3. |

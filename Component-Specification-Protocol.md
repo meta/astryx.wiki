@@ -1,8 +1,15 @@
 # Component Specification Protocol
 
+> **Product authority lives in repository records.** Use the maintained
+> [component-specification guide](https://github.com/facebook/astryx/blob/main/docs/contributing/component-specs.md)
+> and current template to author the colocated `<Name>.spec.md`. This wiki page
+> explains the workflow and research process; it is not a second component contract.
+
 > **New here?** Start with [[Component Lifecycle]] for the full end-to-end guide. This page covers the specification phase in detail.
 
-Every new Astryx component must go through the full specification protocol before any code is written. The spec is the contract — deviations during build need justification.
+Every new component uses the specification workflow before implementation. A
+whole-component audit also backfills a missing contract, but only from verified
+shipped behavior under the observational rules in the repository guide.
 
 ---
 
@@ -116,9 +123,9 @@ Contributors are expected to drive this work. The team collaborates in the issue
 
 ## Phase 9: Finalize Spec
 
-- Update spec with review feedback and vibe test results
-- Create or update tracking issue
-- Spec is now the source of truth for the build loop → proceed to [[Component Build Protocol]]
+- Update the colocated repository spec with review feedback and evidence
+- Create or update the tracking issue
+- After exact-head owner approval, the current repository record guides the build loop → proceed to [[Component Build Protocol]]
 
 ---
 

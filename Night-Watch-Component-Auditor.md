@@ -4,12 +4,15 @@
 
 **Goal:** Ensure all components follow Astryx conventions — theming compatibility, API consistency, accessibility contracts, and export hygiene.
 
-**Source of truth documents:**
-- [[API Conventions]] — API rules (naming, structure, composition, a11y, exports)
-- [[Theming Infrastructure]] — Theming rules (tokens, themeProps, variant maps, sub-element targeting)
-- [[Design Conventions]] — Visual/interaction rules. Audit only the **objectively checkable** conventions (the 🟢 rows in its "What's checkable, and where it's checked" table); leave subjective visual judgment to [[Component Audit Rubric]] §5b.
+**Authority and process:** Product behavior is governed only by committed
+repository records whose front matter says `authority: current`. Start with the
+component spec, then follow its applicable module, family, design, architecture,
+theme, and AST relationships. The wiki owns audit procedure, practical guidance,
+scoring, and the ledger lifecycle; it does not replace those product records.
 
-> ⚠️ **Keep in sync.** The checks live in the [[Component Audit Rubric]], not here. When a convention changes on one of those pages, update the rubric check that cites it. When a pass finds a pattern no page covers, add it to the owning page first, then give the rubric a check for it.
+> ⚠️ **Keep in sync.** When a durable product requirement changes, update its
+> canonical repository owner first, then update the rubric procedure or examples
+> when needed. Do not add a reusable product rule only to the wiki.
 
 ---
 
@@ -35,7 +38,12 @@ The checks themselves are **not restated here.** The rubric is the single source
 
 ### 1. Pick the component
 
-Read the ledger — `component-scores.json` in this wiki — and pick against the live roster of components in `packages/core/src` and `packages/lab/src`. The order is **never-audited first**, then oldest-audited, then lowest-scoring, so coverage grows before anything gets re-audited and the weakest components come back around soonest. Take the first one.
+Read the ledger—`component-scores.json` in this wiki—and pick against the live
+roster generated from every component-bearing package registered in
+`scripts/component-packages.cjs` (currently Core, Lab, Charts, Rich Text, and
+Vega). The order is **never-audited first**, then oldest-audited, then
+lowest-scoring, so coverage grows before anything gets re-audited and the weakest
+components come back around soonest. Take the first one.
 
 ```bash
 node scripts/score-ledger.mjs --queue --limit 1
@@ -43,7 +51,22 @@ node scripts/score-ledger.mjs --queue --limit 1
 
 Already audited today? The ledger's `lastAudited` says so. Stop; do not run twice.
 
-### 2. Audit it — the full rubric
+### 2. Establish the observational component contract
+
+Read the component's colocated `<Name>.spec.md`. If it is missing or incomplete,
+backfill it before grading with the repository's
+[component-specification guide](https://github.com/facebook/astryx/blob/main/docs/contributing/component-specs.md).
+The backfill records only verified shipped behavior; it does not add or improve
+behavior. Complete the closed evidence matrix for every public concept and
+reachable state.
+
+Implementation defines component-local facts. Applicable current shared records
+and objective standards override conflicting implementation; those conflicts are
+audit findings to fix. A completed backfill becomes `current` only after exact-head
+owner approval. Any unresolved public API, compatibility, ownership, or subjective
+design decision makes the audit manual-review-only.
+
+### 3. Audit it—the full rubric
 
 Work [[Component Audit Rubric]] end to end, as a [full component grading](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#grading-a-whole-component) rather than a mechanical sweep. That means the automated checks **and** the judgement ones, **and the screenshots**: build Storybook, drive real Chromium, and capture every state the component has in light and dark. The rendered-design half is graded from pixels or it is reported `not measured` — never guessed, never scored zero.
 
@@ -63,15 +86,20 @@ For text decorations, context decides applicability. A slash in prose is neutral
 
 Chrome's CDP accessibility tree does not reliably expose `aria-current`. Verify the DOM attribute and the element's computed or implicit role separately; absence from the AX tree alone is unverified, not a failure.
 
-### 3. Fix what you can
+### 4. Fix what you can
 
-Fix the findings that have a clear right answer — a raw value that should be a token, a missing `themeProps`, a prop name that breaks convention, an unguarded hover, a missing test. Work in one branch: `night-watch-component-audit/<Component>/YYYY-MM-DD`.
+Fix the findings that have a clear right answer—a raw value that should be a
+token, missing behavior coverage, a missing stable visual-regression snapshot,
+consumer-doc drift, an unguarded hover, or an implementation bug against a current
+shared contract or objective standard. The same audit PR may contain the
+observational spec backfill and these objective fixes. Work in one branch:
+`night-watch-component-audit/<Component>/YYYY-MM-DD`.
 
 **Leave alone** anything that needs a decision rather than a correction: a naming dispute, a new prop, a changed API shape, a visual judgement call, a system-level design question. Those are not yours to settle in a fix pass — carry them in the scorecard and say so in the PR's **Needs Review** section. The [[Component Lifecycle]] routing rules say where each kind goes.
 
 If a finding is real but you cannot fix it safely, that is fine. Leave it in the ledger as an open blocking finding with a one-line explanation. An honest open finding is worth more than a rushed fix.
 
-### 4. Re-audit, and prove it
+### 5. Re-audit, and prove it
 
 **Run the audit again on the fixed component.** This is the point of the whole exercise: the second score is what tells you the fixes worked, and it is what goes in the ledger.
 
@@ -79,7 +107,7 @@ If a finding is real but you cannot fix it safely, that is fine. Leave it in the
 - **The score must move.** If you fixed something blocking and the score is unchanged, then either the fix does not do what you think or the first audit was wrong. Find out which — do not record a number you cannot explain.
 - If a fix made something else worse, revert it. A nightly pass must never leave a component worse than it found it.
 
-### 5. Record it
+### 6. Record it
 
 Record the **post-fix** score, per [Recording an audit](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#recording-an-audit):
 
@@ -98,16 +126,37 @@ Only record what you actually measured. A section you could not verify is `not_m
 
 **Do not file issues.** Findings you did not fix live in the ledger row against the component, where the next audit will find them. A finding does not need a ticket to be tracked, and a nightly pass that files a dozen issues a week buries the ones that matter. The only exception is a **system-level problem** — something affecting many components that no single component's PR can fix. That gets one issue, and every affected ledger row links it.
 
-### 6. Open the PR, and drive it green
+### 7. Open the PR, drive it green, and auto-merge when eligible
 
 Publish it ready for review, not as a draft. The description carries:
 
-- the component, the **before and after** scores, and what moved;
+- the component package and exact repository/spec heads;
+- the **before and after** scores, and what moved;
+- the closed spec evidence matrix and any gaps;
 - **before/after screenshots** for anything visual;
 - the findings you fixed, each citing its rubric rule id;
 - a **Needs Review** section for everything you deliberately did not fix, and why.
 
-Then drive CI to green yourself: run `pnpm test`, `pnpm build` and `pnpm lint:strict` locally *before* pushing — CI is not your test runner. On failure, check the branch HEAD is still the sha you pushed (if it changed, someone else is working on it — stop), fix, and push again. **Three attempts, then stop** and leave it for a human.
+Then drive CI to green yourself: run `pnpm test`, `pnpm build` and
+`pnpm lint:strict` locally before pushing—CI is not your test runner. On failure,
+check the branch HEAD is still the SHA you pushed; if it changed, stop. Fix and
+push again. Three attempts, then stop and leave it for a human.
+
+Enable auto-merge only when all of these are true on the exact head:
+
+- the component spec backfill describes only verified shipped or remediated
+  behavior and has spec-owner approval;
+- every public concept and reachable state has a complete evidence-matrix row;
+- the PR changes no public API or compatibility/migration promise;
+- no ownership conflict or conflict between current records remains;
+- it makes no subjective representation, proportion, density, or interaction-feel
+  decision;
+- every remediation is an objective test, stable visual snapshot, doc-drift fix,
+  or bug fix with before/after evidence;
+- no unrelated cleanup is present; and
+- all required CI and review signals are green.
+
+If any condition is not met, do not auto-merge. Leave the PR open for human review.
 
 ---
 
@@ -115,6 +164,8 @@ Then drive CI to green yourself: run `pnpm test`, `pnpm build` and `pnpm lint:st
 
 - **File hardening issues.** Unfixed findings live in the ledger row, not in a ticket queue. Only a genuinely system-level problem gets an issue.
 - **Keep its own state.** The ledger is the record of progress — there is no state file to update.
-- **Settle judgement calls.** Naming, API shape, new capability, and visual taste route to the [[Component Specification Protocol]], a vibe test, or [[Component Audit Rubric]] — never resolved in a fix pass.
+- **Settle judgement calls.** Public API, compatibility, ownership conflicts, and
+  subjective visual direction route to the canonical repository owner and make
+  the PR manual-review-only.
 - **Batch components.** One a night, audited properly.
 - **Review other people's PRs** — that is [[Night Watch Reviewer]].
