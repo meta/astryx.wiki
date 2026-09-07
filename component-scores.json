@@ -608,13 +608,13 @@
           "score": 4,
           "weight": 14,
           "state": "scored",
-          "note": "BaseProps passthrough, refs, displayName, exports, docs and source align. Held below 5 because the component has no current contract; the existing children/onClick surface is observable evidence, not an audit finding."
+          "note": "BaseProps passthrough, refs, displayName, exports, docs and source align. Held below 5 because the component has no current contract; the existing public surface is observable evidence, not an audit finding."
         },
         "behavior": {
           "score": 5,
           "weight": 12,
           "state": "scored",
-          "note": "Rest, click, custom content, count clamping, localization, size, shape, standalone, long-count and group composition paths pass. B12 is adversarial procedure, not product authority; no current record prohibits the existing children plus onClick surface, so it is not scored as a defect."
+          "note": "Rest, click, custom content, count clamping, localization, size, shape, standalone, long-count and group composition paths pass. Adversarial audit procedure is not product-behavior authority and yielded no scoreable defect under current records."
         },
         "design_objective": {
           "score": 5,
@@ -694,7 +694,7 @@
           "note": "D2 order-flip pass; 1 measured, 0 coverage gaps."
         }
       ],
-      "notes": "Night Watch mode N selected AvatarGroupOverflow first from the canonical queue. Post-fix only: dedicated test and story surfaces close V1, V10 and X9; D2 coverage closes I17; consumer guidance closes X3/X18. Authority correction: B12 is rubric-owned adversarial procedure, not current product-behavior authority. No current component/family/architecture/system record prohibits children: ReactNode with optional onClick, so it is neither an audit BLOCK nor a manual product gap. No code or spec change was made for it. No ordinary issues were filed. Auto-merge remains disabled and ineligible because AST-029 is phase accepted rather than shipped, no current component contract exists, and the trusted exact-head audit-eligibility check does not exist."
+      "notes": "Night Watch mode N selected AvatarGroupOverflow first from the canonical queue. Post-fix only: dedicated test and story surfaces close V1, V10 and X9; D2 coverage closes I17; consumer guidance closes X3/X18. Authority correction: rubric-owned adversarial procedure is not current product-behavior authority and yielded no product gap under current records. No code or spec change was made for that observation. No ordinary issues were filed. Auto-merge remains disabled and ineligible because AST-029 is phase accepted rather than shipped, no current component contract exists, and the trusted exact-head audit-eligibility check does not exist."
     },
     {
       "component": "Badge",
