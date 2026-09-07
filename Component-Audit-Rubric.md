@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.15.3; see [Versions](#versions) for what that means and what changed.*
+*Version 1.16; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -526,14 +526,13 @@ Hardening Layer 2: issues with a clear right answer. Plus the adversarial pass �
 | B9 | **Empty** renders gracefully — no blank hole, no layout collapse. | manual | FIX | | — |
 | B10 | **Overflow** — long text truncates or wraps with no layout breakage; verify with a ~1.4× text-expansion pseudo-locale or a long-string story. | manual | FIX | | i18n text expansion |
 | B11 | Family consistency — padding, sizes, and token usage match sibling components in the same family (a `md` Button and a default-density input land on the same height). | manual | FIX | NPO | [Component Lifecycle](https://github.com/facebook/astryx/wiki/Component-Lifecycle#when-findings-route-back) |
-| B12 | **Adversarial pass:** deliberately try to construct a broken experience through the public API — contradictory props, controlled prop with no handler, absurd counts, deeply nested composition, rapid clicks and focus/blur cycling, a single item in a list/tab/breadcrumb, one very long child among short ones. Resolve what you find. *Aggregation: one finding per affected **state or code path**, not per symptom — four cosmetic glitches in the same overflow path are one FIX.* | manual | BLOCK for anything that breaks; FIX for anything ugly | POR | Source doc §10; [[Component Audit Rubric]] §4 |
 | B13 | Composition contexts behave: inside Dialog, Table, Card, AppShell, and within narrow/wide/constrained parents. | manual — stories | FIX | PO | — |
 | B14 | Popovers, menus, and tooltips use the top layer or the current layer-runtime escape path so clipping ancestors cannot make content unreachable. Z-index remains local; there is no global numeric or semantic rank to grade. | semi — inspect clipping/top-layer behavior and rendered reachability | BLOCK when content is unreachable | | `spec:AST-027/FR4, FR7–FR10`; `architecture:layer-runtime/INV1–INV3` |
 | B15 | No latent regression: a passthrough silently dropped, a feature that breaks when composed with another, or a behavior change in an existing path. | manual | BLOCK | | copilot-instructions |
 | B16 | A bug fix ships a regression test that was **red before, green after**, with that evidence in the PR description. | manual | BLOCK | R | packages.instructions |
 
-**5/5** — every state the API promises renders correctly and distinctly in light and dark, edge cases are demonstrated in stories rather than argued, the adversarial pass found nothing (or found and fixed it in the same PR), and composition inside Dialog/Table/Card is shown working.
-**3/5** — the common states are right; one state (usually loading, empty, or overflow) is unverified or slightly off; no adversarial pass was run.
+**5/5** — every state promised by applicable current authority or an established public seam renders correctly and distinctly in light and dark, with representative edge and composition cases covered by observable behavior tests.
+**3/5** — the common states are right; one promised state (usually loading, empty, or overflow) is unverified or slightly off.
 **1/5** — a state the API promises looks identical to default; a control clipped or unreachable; layout collapses on empty or long content; a latent passthrough drop.
 
 ---
@@ -1071,7 +1070,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.15.3**, last changed 2026-09-06.
+**Current: 1.16**, last changed 2026-09-07.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different **minor** versions are not comparable. Patch versions remain comparable when their history entry explicitly says so; otherwise the ratchet must fail closed and request a re-audit.
 
@@ -1079,6 +1078,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.16** | 2026-09-07 | **B12’s open-ended adversarial pass is retired.** It was an audit procedure with no current product-authority owner, but its unconstrained prompts could manufacture new API and compatibility expectations and then score them as BLOCKs. Whole-component audits now test behavior promised by applicable current authority or an established public seam. When remediation needs a behavior test, Night Watch follows the Matt Pocock TDD skill pinned by `spec:AST-029/DEC-4`: public seam, red before green, and one minimal observable vertical slice. Existing check IDs are not renumbered. Removing a BLOCK-capable check changes scoring, so scores under ≤1.15.3 are not comparable. Weights and grade bands are unchanged. |
 | **1.15.3** | 2026-09-06 | **The proposed Night Watch auto-merge contract is explicitly inactive while `spec:AST-029` is draft.** A missing contract does not block grading; auditors may optionally prepare a draft observational worksheet and batch objective fixes, but every such PR remains manual-review-only until a current repository record, versioned component template/schema, active-record migration, prompt and procedure activate together. Night Watch captures the full §5b screenshot set and may report 🟡/🔴 judgment findings as review recommendations, but never treats them as settled authority or auto-fixes them. Corrected the stale sentence claiming Night Watch captures no screenshots. Procedure/authority clarification only—checks, weights, severities, and comparability with 1.15.2 are unchanged. |
 | **1.15.2** | 2026-09-06 | **Night Watch is specification-first and auto-mergeable under a fail-closed gate.** Every registered component package participates. A missing component contract is backfilled from verified shipped behavior with a closed evidence matrix; shared current records and objective standards expose fixable defects rather than being overwritten by local behavior. One Night Watch PR may pair the backfill with objective tests, stable visual snapshots, doc-drift fixes, and bugs. Public API, compatibility, ownership, or subjective design changes remain manual. Night Watch still records only the post-fix row and files no ordinary issues; grading/promotion keep their existing per-BLOCK issue lifecycle. Procedure and detection only—checks, weights, severities, and comparability with 1.15.1 are unchanged. |
 | **1.15.1** | 2026-08-29 | **Progress guidance now separates WCAG requirements from Astryx techniques and narrows the inactive exception.** A name-only label does not make a ProgressBar supplemental; visible text must communicate the current value or an equivalent progress state. An endpoint is documented as an Astryx technique for making total extent unambiguous rather than a WCAG-prescribed pattern. Canceled graphics are not automatically inactive, and indeterminate animation may be redundant when an equivalent visible loading message exists. Clarification only; thresholds, severity, scoring, and comparability with 1.15 are unchanged. |

@@ -111,7 +111,9 @@ For every audit-authored behavior test, follow Matt Pocock's public `tdd` skill 
 the commit pinned by `spec:AST-029/DEC-4`: derive the seam from current authority or
 an established public interface, prove the test fails before production changes,
 and implement one minimal observable vertical slice. Reject implementation-coupled,
-tautological, and horizontal test generation.
+tautological, and horizontal test generation. Do not run an open-ended adversarial
+pass or turn a novel edge case into a product requirement; B12 was retired in rubric
+1.16 for that reason.
 
 **Leave alone** anything that needs a decision rather than a correction: a naming dispute, a new prop, a changed API shape, a visual judgement call, a system-level design question. Those are not yours to settle in a fix pass — carry them in the scorecard and say so in the PR's **Needs Review** section. The [[Component Lifecycle]] routing rules say where each kind goes.
 
