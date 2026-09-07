@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-08-27",
+  "updated": "2026-09-07",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -584,6 +584,123 @@
         }
       ],
       "notes": "Post-fix score for the 2026-08-15 nightly pass, held back per the TL's standing amendment until the fixes were on main, which they are as of https://github.com/facebook/astryx/pull/5055. Replaces the pre-fix row of D 66.2 recorded the same night at wiki 100ff366b9. Delta +6.8 and 6 open BLOCKs to 2. Most of the move is ceilings lifting rather than anchors rising: one BLOCK caps a section at 3 and two cap it at 2.5, so closing A2 in a section that had two, and closing the single BLOCK in each of behavior, design_objective and docs, is worth more than the individual fixes look. The two BLOCKs left open are both decisions rather than corrections, and both are argued in the PR's Needs Review section: the size cascade, whose fix is a breaking change to a published type that has to move with Avatar while two PRs are open on it, and the xsm hit target, where every available fix changes how every facepile in the library looks."
+    },
+    {
+      "component": "AvatarGroupOverflow",
+      "package": "core",
+      "status": "audited",
+      "score": 91.6,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Clickable overflow is a native button with translated accessible name, native keyboard activation, a 52px default target, shared focus-visible outline, and zero axe violations across ten component-scoped stories."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Semantic tokens, the documented avatar-group-overflow painting target, size/shape reflection, shared interaction overlays, shared focus outline, logical overlap, and theme guards all pass."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps passthrough, refs, displayName, exports, docs and source align. Held below 5 because no current component contract settles the pre-existing children/onClick interaction boundary or whether onClick should expose the event."
+        },
+        "behavior": {
+          "score": 3,
+          "weight": 12,
+          "state": "scored",
+          "note": "Rest, click, custom content, count clamping, localization, size, shape, standalone, long-count and group composition paths pass. B12 remains open: children accepts any ReactNode while onClick renders a button, so ordinary nested interactive content can create invalid nested controls; remediation needs an API/compatibility decision."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing, radius, size, typography, overlays, focus treatment and motion are tokenized and on the shared scales; no objective design defect found."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Real Chromium captures cover every applicable state in light and dark, all sizes/shapes, custom and long content, standalone, RTL and 320px. Visual states match the shared neutral-surface overlay and outline representations. Dark text contrast is tracked systemically in #4652 and not scored against this component."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "A dedicated colocated 17-test contract suite now covers the public component, and component-scoped axe and RTL audits pass. Held below 5 because the story has no play function for keyboard activation."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No effects, state, observers, timers, DOM reads, or duplicate primitives; implementation is direct and shared utilities own focus, overlays, merging, theming and translation."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Typed component docs, anatomy, three do and two do-not rules, props, examples, one showcase plus two example blocks, canonical xstyle wording, and dedicated state/edge stories are complete."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "ICU number formatting follows the provider locale; logical CSS is used; the dedicated D2 relation proves the avatar-to-overflow order flips in RTL, with one measured pass and no coverage gap."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The component remains fully visible at 320px, all targets remain reachable, long counts grow into a pill, and a dedicated narrow-container story is captured."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "B12",
+            "summary": "When onClick renders the overflow as a button, the public children: ReactNode slot still accepts interactive descendants, allowing invalid nested controls. Choosing a prevention strategy changes the public composition/compatibility contract and requires owner judgment.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 1,
+      "fixes": 0,
+      "nits": 1,
+      "lastAudited": "2026-09-07",
+      "rubricVersion": "1.15.3",
+      "mode": "N",
+      "commit": "ab8771c04d659c1086755f937eafa3f4ea5a42e2",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/6120",
+          "note": "Before 84.0 C with three BLOCKs; after 91.6 C with one open BLOCK."
+        },
+        {
+          "label": "Exact-head browser evidence and sensor receipts",
+          "path": "https://github.com/facebook/astryx/tree/assets/pr-6120/pr-assets/after",
+          "note": "26 real-Chromium frames plus light/dark contact sheets at exact head ab8771c04d65."
+        },
+        {
+          "label": "Focused component, theme-target and derived-variable tests",
+          "note": "545 assertions passed across AvatarGroup, AvatarGroupOverflow and the two theme guards."
+        },
+        {
+          "label": "Component-scoped accessibility audit",
+          "note": "10 stories audited; 0 axe violations, 0 new baseline entries."
+        },
+        {
+          "label": "Component-scoped RTL audit",
+          "note": "D2 order-flip pass; 1 measured, 0 coverage gaps."
+        }
+      ],
+      "notes": "Night Watch mode N selected AvatarGroupOverflow first from the canonical queue. Post-fix only: dedicated test and story surfaces close V1, V10 and X9; D2 coverage closes I17; consumer guidance closes X3/X18. Sensitivity: resolving the remaining B12 contract gap and changing nothing else would lift behavior from 3 to 5 and project 96.4/A. No ordinary issues were filed. Auto-merge remains disabled and ineligible because AST-029 is phase accepted rather than shipped, the trusted exact-head audit-eligibility check does not exist, and manual API/compatibility judgment remains open."
     },
     {
       "component": "Badge",
