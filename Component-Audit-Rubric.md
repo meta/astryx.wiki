@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.15.3; see [Versions](#versions) for what that means and what changed.*
+*Version 1.16; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -22,7 +22,14 @@ This page is a checklist for judging the quality of an Astryx component, and a w
 
 ## The rules this page applies
 
-This checklist is *how we review*. Current in-repo authority records govern policy; linked wiki pages are practical explanations and worksheets. Every check below cites its source so a finding can be traced to the governing record or supporting guidance.
+This checklist is *how we review*. Current in-repo authority records govern policy; linked wiki pages are practical explanations and worksheets. The [[Component Audit Authority Map]] classifies every check as current repository authority, objective external standard, audit procedure, draft context, missing owner, or conflict/stale assertion.
+
+Only checks backed by applicable **current** repository authority or an objective
+external standard establish product findings. Procedural checks govern evidence and
+scoring but do not create product behavior. Draft, missing-owner, and conflict/stale
+checks are excluded from the score and reported as authority gaps for owner review.
+This keeps one stable scale while the applicable component/family contract changes;
+those authority changes invalidate only affected component scores for re-audit.
 
 | Guidance or record | Role |
 |---|---|
@@ -45,15 +52,20 @@ then update this guide.
 
 ## Establish the component contract before a whole-component audit
 
-For Night Watch, promotion, and on-demand grading, start with the component's
-colocated repository spec. If it is missing or incomplete, continue from applicable
-current authority and checkable evidence. You may optionally prepare verified
-shipped behavior as a **draft observational worksheet** for owner review using the
-repository's
-[component-specification guide](https://github.com/facebook/astryx/blob/main/docs/contributing/component-specs.md).
-The proposed closed evidence matrix makes every public concept, reachable state,
-and evidence gap visible for review; it is not a validated gate while
-`spec:AST-029` is draft.
+For Night Watch, promotion, and on-demand grading, start with the nearest current
+component contract and applicable current public module contracts, then follow their
+links to current family, design, architecture, and system authority plus objective
+standards. Apply this rubric's procedure last. If a contract is missing or incomplete,
+continue from the other applicable current authority and checkable evidence. You may
+optionally prepare verified shipped behavior as a **draft observational worksheet**
+for owner review using the repository's
+[component-specification template](https://github.com/facebook/astryx/blob/main/docs/templates/knowledge/component-spec.md).
+The closed evidence inventory makes every public concept, reachable state, and
+evidence gap visible for review; it is audit evidence, not component-contract policy.
+The current, accepted
+[AST-029](https://github.com/facebook/astryx/blob/main/docs/specs/AST-029/spec.md)
+owns this flow. FR11 keeps auto-merge inactive until its separate atomic shipped
+activation lands.
 
 Implementation defines component-local observation when local docs or tests drift.
 Applicable current shared records and objective standards override conflicting
@@ -183,11 +195,15 @@ audit to prove the fixes worked.
 
 The same pull request may contain that draft worksheet plus missing behavior tests,
 stable visual-regression snapshots, consumer-doc drift fixes, and implementation
-bugs. **This flow is manual-review-only today.** Draft `spec:AST-029` proposes a
-fail-closed auto-merge gate, but it cannot activate until that record becomes
-`current` together with a versioned component template/schema that validates its
-evidence matrix. Public API, compatibility, ownership, and subjective design
-decisions always remain manual.
+bugs whose outcome is already settled. Audit-authored behavior tests follow Matt
+Pocock's public TDD skill pinned by `spec:AST-029`: establish the public seam, prove
+red before production changes, then implement one minimal observable slice.
+**This flow is manual-review-only today.** `spec:AST-029` is current and accepted,
+but FR11 requires a separate atomic shipped activation containing the roster,
+prompt/procedure, canonical package coverage, trusted exact-head eligibility check,
+and focused tests before auto-merge can exist. Public API, defaults, compatibility,
+ownership, conflicting current records, and subjective design decisions always
+remain manual.
 
 It picks from the ledger—never-audited first, then oldest-audited, then
 lowest-scoring. It records the **post-fix** score, and the before/after pair goes in
@@ -223,6 +239,15 @@ Eleven sections. Each check has an id (`A8`, `T6`, `P2`…) — **cite the id wh
 ## Scoring
 
 **Verification class per item.** `auto` = a rule, test, or script fails and names it. `semi` = a grep/script produces candidates, a human adjudicates. `manual` = judgment.
+
+**Authority eligibility comes before scoring.** Use the [[Component Audit Authority Map]]
+and the component's current linked contracts. A current-owned or objective-standard
+check is scored when applicable. A procedural check controls how evidence is gathered
+or scored but cannot create product behavior. A draft, missing-owner, or
+conflict/stale check is excluded from the section and reported as an authority gap;
+it cannot BLOCK, produce a FIX, or justify automated remediation. Map one defect to
+one requirement and one section so overlapping global/family/component authority is
+not counted twice.
 
 **Severity per item**, from `.github/copilot-instructions.md` ("score the failure, not its likelihood"):
 
@@ -345,7 +370,7 @@ Current in-repo accessibility records govern policy. This rubric turns those req
 | A1 | Every interactive element has an accessible name, and the widget itself is labeled (visible label, `aria-label`, or `aria-labelledby`). | auto (partial) — `pr-a11y` axe; required `label` prop | BLOCK | | [[Accessibility Checklist]] §Name |
 | A2 | The correct WAI-ARIA APG pattern is implemented, and it is named — linked in the PR description when reviewing or promoting, or named in the component's docs when grading or on a nightly pass, where there is no PR to read. | manual | BLOCK | | [[Accessibility Checklist]] §Role |
 | A3 | Every state (selected, expanded, disabled, invalid, busy, current) is exposed via ARIA — never by color or shape alone. | semi — grep `aria-` against the style-driving props | BLOCK | | [[Accessibility Checklist]] §State |
-| A4 | Full APG keyboard support, including RTL arrow-key flipping via the shared focus hooks (`useListFocus`/`useGridFocus`/`useTreeFocus`), which auto-detect direction from the container. | manual + `user-event` tests | BLOCK | | [[Accessibility Checklist]] §Keyboard |
+| A4 | Keyboard interaction follows the current pattern adopted by the applicable component/family contract. APG is authoritative only when that current owner adopts the corresponding pattern; another standards-valid model may be used. Directional navigation uses the shared focus hooks where applicable. | manual + `user-event` tests | BLOCK only against applicable current authority; otherwise authority gap | | `spec:AST-020/FR2`; [[Component Audit Authority Map]] |
 | A5 | **Modal** overlays trap focus while open (`useFocusTrap`) and restore on close. Focus is never dropped to `<body>` on a state change, and a focusable element is never removed from the DOM to express state — **this half applies to every component**, including non-modal layers. *Non-modal layers (tooltip, hovercard, non-modal popover) are N/A for the trap: the APG forbids one. Say which half you scored.* | manual | BLOCK | | [[Accessibility Checklist]] §Focus; WAI-ARIA APG |
 | A6 | **(a)** Never render a live region that is born with content — assistive tech announces only *changes*, so it will be silent. **(b)** Transition announcements go through `useAnnounce` rather than a hand-wired `aria-live` node. A **declarative, persistent `role="status"` mirror** of a state is a legitimate different mechanism and is permitted — `useAnnounce` is imperative fire-once; the two do different jobs. | auto for the hand-wired case — the `useAnnounce` lint rule | (a) BLOCK · (b) FIX | | [[Accessibility Checklist]] §Announcements |
 | A7 | Announcements fire on the real state transition in a callback — not from an Effect that can re-run and double-announce. | manual | BLOCK | | PR #4360; packages.instructions "Double-fire" |
@@ -410,7 +435,7 @@ Enforced by two Vitest guards — `packages/core/src/theme/themingTargets.test.t
 | T31 | Renders correctly in light, dark, **at least one non-default theme** (`packages/themes/*`), and inside `MediaTheme` — structural overrides survive, only color flips. Screenshots attached. | manual | BLOCK if a surface becomes unreachable by `onDark`/`onLight` | PO | [[Theming Infrastructure]] §On-Media |
 | T32 | A token or shared-style change is judged by where it **composites** — contrast, emphasis, layering, elevation order, light *and* dark, every surface it appears on. The classic trap: a color relied on to be translucent made opaque. | manual | BLOCK when a composite regression is real | | packages.instructions §Judgment |
 | T33 | Docs, targets, and vars stay in sync in the same diff (`theming.targets[]`/`vars[]`, `SYNC:` comments, `derivedVarRegistry.ts`). A removed target key needs a `[breaking]` changeset **and** an `astryx upgrade` codemod — runtime themes are not validated, so consumers otherwise get no error. **Released surface only**: a target introduced and removed before any release breaks nobody (see §Scoring). | auto — `pnpm check:sync`, `pnpm check:changesets`, the two theming guards | BLOCK | | copilot-instructions; PR #4712 §Migration |
-| T34 | Indicators (checkbox box, radio circle, selection mark) follow the indicator convention: the **owner** keeps the input, role, accessible name, and keyboard behavior; the indicator is `aria-hidden`, owns no semantics, renders `children` when present, and tokenizes every color, radius, and border-width (a circle is `--radius-full`, not `50%` — equivalent only while the box is square). **The host renders the indicator unconditionally and passes `state`** — an indicator may legitimately draw nothing in a given state (the default selection mark draws nothing when unchosen, so a listbox shows no empty box per row), and only an unconditional host lets a replacement that *does* draw in that state — a radio's empty circle — appear at all. **The focus ring is the owner's to guarantee**: a themed replacement can silently omit one, and the control's real input is `opacity: 0`, so the owner paints the ring onto the indicator's own element (`useIndicatorFocusRing`) where `outline` picks up its border-radius. Replacement is by name via `defineTheme({indicators})`. | manual | BLOCK | | #4712, merged 2026-08-11 |
+| T34 | **Authority conflict — do not score.** The shared indicator composition contract is mostly settled, but `spec:AST-004/FR1` requires an empty unselected indicator space to collapse while current `component:Selector/FR3` requires every row to reserve the indicator column. Stop and route that conflict to the owning records; do not choose by recency or locality. | manual | excluded pending owner resolution | | `spec:AST-004/FR1`; `component:Selector/FR3`; [[Component Audit Authority Map]] |
 
 > **T1 exceptions — where a colour literal is legitimate.** The rule protects *themeability of shipped component styling*. A literal that cannot affect a consumer's theme is not the defect the rule was written for; flagging it is a false positive, and one that trains people to ignore the rule.
 >
@@ -457,7 +482,7 @@ The conventions themselves are **not restated here** — [[API Conventions]] own
 | P6 | Layer components (Dialog, Popover, DropdownMenu, MobileNav, HoverCard, Tooltip) expose exactly `onOpenChange?: (isOpen: boolean) => void`; non-layer components expose no `isOpen`/`isShown`/`isVisible`/`onOpenChange` at all. | semi | BLOCK | | [[API Conventions]] §Visibility Callbacks |
 | P7 | Directional props use `start`/`end`, never `left`/`right` (`startIcon`, `endContent`, `paddingEnd`). | auto — grep `/(left\|right)[A-Z]/` over props members | BLOCK — RTL correctness | | [[API Conventions]] §Directional Props |
 | P8 | No prop suppresses another prop's output; each prop is one orthogonal axis. Only documented exception: physical constraints (`isTruncated`, `maxLines`). | manual | BLOCK | | [[API Conventions]] §Principles |
-| P9 | Input components implement the standard field surface — required `label`, `value`, `onChange`/`onChangeAction`; and where applicable `isLabelHidden`, `description`, `isOptional`, `isRequired`, `isDisabled`, `status: {type, message?}`, `size`, `disabledMessage`. | semi | BLOCK (missing `label` is an a11y bright line) | | [[API Conventions]] §Input Component Props |
+| P9 | Components covered by the current input-fields or buttons family contract use that family's field surface, including `changeAction` where the family requires it. Optional concepts apply only where the owning family/component contract adopts them; no universal input-prop checklist is inferred from the wiki. | semi | BLOCK only against applicable current family/component authority; otherwise authority gap | | `family:input-fields/FR6, AV5`; `family:buttons/FR5`; [[Component Audit Authority Map]] |
 | P10 | New or changed API converges with prior art rather than inventing a parallel name — check siblings for the same axis under a different name (`size` vs `scale`, `isLoading` vs `busy`, `tone`/`variant`/`color`, `density` vs `compact`) and reuse the established name, type, default, and vocabulary. | manual (grep-assisted) | BLOCK | | copilot-instructions; packages.instructions "converge, don't diverge" |
 | P11 | A removed/renamed/retyped public prop, export, variant value, or default ships a `[breaking]` changeset **and** a codemod under `astryx upgrade`. **Released surface only** — confirm the export is in the latest published version before citing this; see [Migration rules bind released surface only](#scoring). Graded on a PR (mode R); on a component (modes N/O) it is a FIX naming the PR. | semi — `pnpm check:changesets` + a codemod directory check + the published-exports check | BLOCK (R) · FIX (N/O) | | packages.instructions Step 0; #4937 withdrawn |
 | P12 | No **new required** field on an existing public props type, shared type, or context — the tell is unrelated tests/examples edited to satisfy it. New fields are optional with an internal default. | semi — visible in the diff | BLOCK — silent breaking change | | packages.instructions §Judgment |
@@ -465,7 +490,7 @@ The conventions themselves are **not restated here** — [[API Conventions]] own
 | P14 | No React child introspection — no `Children.map/forEach/toArray/count/only`, `cloneElement`, `child.props`, `child.type`. Use data-driven props, compound components + context, or render props. | auto — `@astryx/no-react-introspection` (allowlist: OverflowList, MetadataList, Carousel) | BLOCK | | rule source |
 | P15 | `ref` is declared on the props interface (React 19 prop style) and forwarded to the root DOM element; `displayName` is set. | auto — `@astryx/require-ref-prop`, `@eslint-react/no-missing-component-display-name`, `@eslint-react/no-forward-ref` | FIX (BLOCK for promotion) | | [[API Conventions]] §Refs |
 | P16 | Exported type names follow `<Component>Props` / `Variant` / `Status`; contexts `<Component>Context`; context hooks `use<Component><Thing>`; hooks `use<Name>` — all unprefixed. | auto — regex over exported names | FIX | | [[API Conventions]] §Type Naming |
-| P17 | `index.ts` exports the component plus its props/variant/status types; reachable from the package `src/index.ts`; any public hook is also exported from `src/hooks/index.ts` **and** `src/index.ts`; the generated `"exports"` map is current and was never hand-edited. | auto — `pnpm sync:exports:check`, `node scripts/verify-exports.mjs` | FIX (BLOCK for promotion) | | [[API Conventions]] §Export Conventions |
+| P17 | The public component and its public types/hooks are reachable from the package entry point or a supported component subpath, and the generated `"exports"` map is current and was never hand-edited. A separate `src/hooks/index.ts` export is not universally required. | auto — `pnpm sync:exports:check`, `node scripts/verify-exports.mjs` | FIX (BLOCK for promotion) | | `architecture:public-component-api/INV1`; [[Component Audit Authority Map]] |
 | P18 | Variant/size types are derived, never hand-maintained string unions. Derive from the **`*VariantMap` interface** (`keyof ButtonVariantMap`) on any axis a theme may extend — that is T19's requirement and it wins. `keyof typeof styles` is correct only for a **closed** axis that is deliberately not themeable (`size`, where the heights are system tokens). | auto — AST | FIX | | [[API Conventions]] §Variant and Size Types; T19 |
 | P19 | No `any` in the public type surface; discriminated unions and generics preferred; `unknown` + narrowing where genuinely open. | auto — `@typescript-eslint/no-explicit-any` | FIX | | CONTRIBUTING §Code Style |
 | P20 | Documented prop types inline their literal values (`gap: 0 \| 0.5 \| 1 …`, not `gap: SpacingStep`). | auto — `packages/core/src/docPropLiterals.test.ts` | FIX | | that test (#1645) |
@@ -519,7 +544,7 @@ Hardening Layer 2: issues with a clear right answer. Plus the adversarial pass �
 | B11 | Family consistency — padding, sizes, and token usage match sibling components in the same family (a `md` Button and a default-density input land on the same height). | manual | FIX | NPO | [Component Lifecycle](https://github.com/facebook/astryx/wiki/Component-Lifecycle#when-findings-route-back) |
 | B12 | **Adversarial pass:** deliberately try to construct a broken experience through the public API — contradictory props, controlled prop with no handler, absurd counts, deeply nested composition, rapid clicks and focus/blur cycling, a single item in a list/tab/breadcrumb, one very long child among short ones. Resolve what you find. *Aggregation: one finding per affected **state or code path**, not per symptom — four cosmetic glitches in the same overflow path are one FIX.* | manual | BLOCK for anything that breaks; FIX for anything ugly | POR | Source doc §10; [[Component Audit Rubric]] §4 |
 | B13 | Composition contexts behave: inside Dialog, Table, Card, AppShell, and within narrow/wide/constrained parents. | manual — stories | FIX | PO | — |
-| B14 | Popovers/menus/tooltips escape their containers — no `overflow: hidden`/`clip` ancestor clipping them; z-index follows the semantic layer order, not magic numbers. | semi — measure the stacking order against [[Design Conventions]] §Predictable stacking (Elevation) | BLOCK — unreachable content | | [[Design Conventions]] §Predictable stacking (Elevation) |
+| B14 | Popovers, menus, and tooltips use the top layer or the current layer-runtime escape path so clipping ancestors cannot make content unreachable. Z-index remains local; there is no global numeric or semantic rank to grade. | semi — inspect clipping/top-layer behavior and rendered reachability | BLOCK when content is unreachable | | `spec:AST-027/FR4, FR7–FR10`; `architecture:layer-runtime/INV1–INV3`; [[Component Audit Authority Map]] |
 | B15 | No latent regression: a passthrough silently dropped, a feature that breaks when composed with another, or a behavior change in an existing path. | manual | BLOCK | | copilot-instructions |
 | B16 | A bug fix ships a regression test that was **red before, green after**, with that evidence in the PR description. | manual | BLOCK | R | packages.instructions |
 
@@ -641,7 +666,7 @@ From [[Design Conventions]]. That page marks each convention 🟢 objective (aud
 | D8 | **No pure black/white** — no untinted `#000`/`#fff`; use tinted neutrals. *Same carve-out: where the absolute is the token (`--color-on-accent` is `#FFFFFF` today), it is a token-layer concern, not the component's.* | auto/semi | BLOCK (in component source) · not scored (token-layer) | | [[Design Conventions]] §Color |
 | D9 | **Alpha overlays** — interaction/selection tints are alpha overlay tokens, not opaque fills. | semi | FIX (BLOCK when compositing breaks) | | [[Design Conventions]] §Color |
 | D10 | **Never color alone** — status pairs a semantic token with an icon. | semi (🟡) | BLOCK (a11y bright line) | | [[Design Conventions]] §Color; copilot-instructions |
-| D11 | **Elevation matches stacking** — shadow tier matches the semantic order (base < dropdown < sticky < overlay/modal < toast < tooltip); no magic z-index; no hairline border + wide diffuse shadow together; no colored glow. | semi | FIX (BLOCK when something renders underneath a higher layer) | | [[Design Conventions]] §Elevation |
+| D11 | **Local elevation, not a global stack.** Shadows express visual elevation without a hairline border plus wide diffuse shadow or colored glow. Floating reachability/order is scored under B14's top-layer/layer-runtime contract; no global z-index tier or semantic rank is inferred. | semi | FIX for a settled visual-elevation defect; stacking failures score under B14 | | `spec:AST-027/FR1, FR4, FR7–FR10`; [[Component Audit Authority Map]] |
 | D12 | **Motion** — duration matches the change's weight (micro ~fast, entry/exit ~medium), `--ease-standard`, only `transform`/`opacity` animate, reduced-motion collapses to 0s; no bounce/elastic easing; no decorative motion. Applies on **every** render path. A disclosure animating open to an unknown height is the one sanctioned exception; see the note below. | semi | BLOCK for layout animation or missing reduced-motion; FIX for the rest | | [[Design Conventions]] §Motion |
 | D13 | **Reuse an approved state representation before inventing one** — pick the selection style that fits the component and stay consistent within its family. Minimize visuals per state. | manual (🔴) | FIX | POR | [[Design Conventions]] §Consistent State Representations |
 | D14 | **Reorder contract** (ordered collections only) — dedicated handle; pointer preview moves freely while the collection stays stable; tokenized insertion cue; one mutation on drop; keyboard reordering exposes the same cue and announcements; reduced motion skips settling; 50% opacity only while actively dragging; no raised-card shadow, no magic z-index. | semi | FIX | | [[Design Conventions]] §Consistent State Representations (Reorder contract) |
@@ -925,7 +950,7 @@ Every graded run emits this. Paste it into the audit issue or the PR comment —
 
 ```
 Component: <Name>            Package: core | lab | <pkg>
-Mode: nightly | promotion | grading | review          Rubric: v1.9      Date: YYYY-MM-DD
+Mode: nightly | promotion | grading | review          Rubric: v1.16     Date: YYYY-MM-DD
 Commit/PR: <sha or #NNNN>
 
 Quick checks (when reviewing a change): Q1 lint:strict [ ]  Q2 test [ ]  Q3 build [ ]  Q4–Q12 [ ]
@@ -968,10 +993,10 @@ Top 3 things to fix:
 | | Nightly pass | Promoting to core | Grading a component | Reviewing a change |
 |---|---|---|---|---|
 | Quick checks (Q1–Q12) | Q1–Q3 on the audit PR | all + full 27-item self-review | Q1–Q3 | **all — entry gate; a red one stops the review** |
-| Items run | all; objective findings may be fixed, manual-boundary findings are reported; the PR stays manual until the proposed gate is activated by current repository authority | all | all | all, scoped to the diff |
+| Items run | every applicable current-owned or objective-standard check; objective findings may be fixed, manual-boundary and authority-gap findings are reported; the PR stays manual until shipped activation | every applicable current-owned or objective-standard check | every applicable current-owned or objective-standard check | applicable current-owned or objective-standard checks, scoped to the diff |
 | **Visual evidence (§5b)** | **required** — the nightly pass captures screenshots and re-captures them after its fixes | **required** — every applicable state × light, dark, ≥1 custom theme, + 320 px and coarse pointer. **A promotion cannot pass without it.** | **required**; if skipped, §5b is `not measured` and the headline says so | **required for any visual change**: before/after pairs. Without them §5b caps at 3/5 |
 | Output | full grade + observational contract + batched objective-fix PR | full grade + go/no-go + contact sheet | full grade + scorecard + contact sheet | signal + delta grade |
-| Gate | manual review today; proposed fail-closed auto-merge only after atomic repository/schema activation | 0 BLOCKs **and** ≥ B | none | any BLOCK ⇒ request changes |
+| Gate | manual review today; fail-closed auto-merge only after `spec:AST-029/FR11` ships its atomic activation | 0 BLOCKs **and** ≥ B | none | any applicable current-owned BLOCK introduced by the diff ⇒ request changes |
 | §11 evidence | **skip** (existing core component) | full | **skip** for an existing core component; full for a promotion | L4/L14/L15 only |
 
 **Commands for a full pass**
@@ -1062,7 +1087,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.15.3**, last changed 2026-09-06.
+**Current: 1.16**, last changed 2026-09-07.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different **minor** versions are not comparable. Patch versions remain comparable when their history entry explicitly says so; otherwise the ratchet must fail closed and request a re-audit.
 
@@ -1070,6 +1095,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.16** | 2026-09-07 | **Scoring now assembles applicable current authority instead of treating every wiki assertion as product policy.** The new [[Component Audit Authority Map]] classifies all 249 checks: 59 current repository authority, 8 objective external standards, 69 audit procedure, 16 draft, 91 missing-owner, and 6 conflict/stale. Only applicable current/external requirements create findings; procedural checks retain evidence/scoring ownership; draft, missing, and conflicting checks are excluded and reported as authority gaps. A4, T34, P9, P17, B14, and D11 are corrected or fail closed against their current owners. `spec:AST-029` is current/accepted, supplies TDD, storage, scoring, and targeted freshness rules, and remains manual-review-only until FR11 ships. Because check eligibility and several BLOCK-capable rules changed, scores under ≤1.15.3 are not comparable and affected components require re-audit. Weights and grade bands are unchanged. |
 | **1.15.3** | 2026-09-06 | **The proposed Night Watch auto-merge contract is explicitly inactive while `spec:AST-029` is draft.** A missing contract does not block grading; auditors may optionally prepare a draft observational worksheet and batch objective fixes, but every such PR remains manual-review-only until a current repository record, versioned component template/schema, active-record migration, prompt and procedure activate together. Night Watch captures the full §5b screenshot set and may report 🟡/🔴 judgment findings as review recommendations, but never treats them as settled authority or auto-fixes them. Corrected the stale sentence claiming Night Watch captures no screenshots. Procedure/authority clarification only—checks, weights, severities, and comparability with 1.15.2 are unchanged. |
 | **1.15.2** | 2026-09-06 | **Night Watch is specification-first and auto-mergeable under a fail-closed gate.** Every registered component package participates. A missing component contract is backfilled from verified shipped behavior with a closed evidence matrix; shared current records and objective standards expose fixable defects rather than being overwritten by local behavior. One Night Watch PR may pair the backfill with objective tests, stable visual snapshots, doc-drift fixes, and bugs. Public API, compatibility, ownership, or subjective design changes remain manual. Night Watch still records only the post-fix row and files no ordinary issues; grading/promotion keep their existing per-BLOCK issue lifecycle. Procedure and detection only—checks, weights, severities, and comparability with 1.15.1 are unchanged. |
 | **1.15.1** | 2026-08-29 | **Progress guidance now separates WCAG requirements from Astryx techniques and narrows the inactive exception.** A name-only label does not make a ProgressBar supplemental; visible text must communicate the current value or an equivalent progress state. An endpoint is documented as an Astryx technique for making total extent unambiguous rather than a WCAG-prescribed pattern. Canceled graphics are not automatically inactive, and indeterminate animation may be redundant when an equivalent visible loading message exists. Clarification only; thresholds, severity, scoring, and comparability with 1.15 are unchanged. |

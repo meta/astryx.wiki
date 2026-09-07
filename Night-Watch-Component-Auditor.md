@@ -24,11 +24,12 @@ Component quality regresses silently. A hardcoded color, a missing themeProps, a
 
 ## Scope
 
-> **Activation status:** Draft `spec:AST-029` proposes observational backfill and
-> fail-closed auto-merge, but it is not authoritative yet. Until it becomes
-> `current` together with a versioned component template/schema and active-record
-> migration, a missing contract is only draft review material and every audit PR
-> remains manual-review-only.
+> **Activation status:** `spec:AST-029` is current and accepted. Its observational
+> backfill, mode separation, TDD, storage, scoring, and eligibility-report decisions
+> govern this procedure. FR11 still keeps every audit PR manual-review-only until a
+> separate atomic `phase: shipped` activation lands the canonical roster and package
+> paths, shared prompt, trusted exact-head eligibility check, focused tests, and this
+> procedure together.
 
 Each night this role takes **one component** and runs a **full audit** of it against the [[Component Audit Rubric]] — every section, including the rendered-design half, which means driving a real browser and capturing screenshots. Then it **fixes what it can**, **re-audits to prove the fixes worked**, and records the result.
 
@@ -59,15 +60,17 @@ Already audited today? The ledger's `lastAudited` says so. Stop; do not run twic
 
 ### 2. Establish the observational component contract
 
-Read the component's colocated `<Name>.spec.md`. If it is missing or incomplete,
-continue the audit from current repository authority and checkable evidence. You may
-optionally prepare a draft observational worksheet for owner review with the
-repository's
-[component-specification guide](https://github.com/facebook/astryx/blob/main/docs/contributing/component-specs.md).
-Until `spec:AST-029` is current and its schema migration has landed, this worksheet
-cannot settle policy or make the PR auto-merge eligible. Record only verified shipped
-behavior; do not add or improve behavior. Use the proposed closed evidence matrix to
-make gaps visible for owner review.
+Read the nearest current component contract and every applicable current public
+module contract, then follow their links to current family, design, architecture,
+and system authority plus objective standards. Apply the rubric procedure last. If a
+contract is missing or incomplete, continue from the other applicable authority and
+checkable evidence. You may optionally prepare a draft observational worksheet for
+owner review with the repository's
+[component-specification template](https://github.com/facebook/astryx/blob/main/docs/templates/knowledge/component-spec.md).
+The worksheet cannot settle policy or make the PR auto-merge eligible. Record only
+verified shipped behavior; do not add, improve, remove, or reinterpret behavior. Use
+the closed public-surface evidence inventory required by `spec:AST-029/FR5` to make
+gaps visible for owner review.
 
 Implementation defines component-local facts. Applicable current shared records
 and objective standards override conflicting implementation; those conflicts are
@@ -100,9 +103,15 @@ Chrome's CDP accessibility tree does not reliably expose `aria-current`. Verify 
 Fix the findings that have a clear right answer—a raw value that should be a
 token, missing behavior coverage, a missing stable visual-regression snapshot,
 consumer-doc drift, an unguarded hover, or an implementation bug against a current
-shared contract or objective standard. The same audit PR may contain the
-draft observational worksheet and these objective fixes. Work in one branch:
+shared contract or objective standard. The same audit PR may contain the draft
+observational worksheet and these objective fixes. Work in one branch:
 `night-watch-component-audit/<Component>/YYYY-MM-DD`.
+
+For every audit-authored behavior test, follow Matt Pocock's public `tdd` skill at
+the commit pinned by `spec:AST-029/DEC-4`: derive the seam from current authority or
+an established public interface, prove the test fails before production changes,
+and implement one minimal observable vertical slice. Reject implementation-coupled,
+tautological, and horizontal test generation.
 
 **Leave alone** anything that needs a decision rather than a correction: a naming dispute, a new prop, a changed API shape, a visual judgement call, a system-level design question. Those are not yours to settle in a fix pass — carry them in the scorecard and say so in the PR's **Needs Review** section. The [[Component Lifecycle]] routing rules say where each kind goes.
 
@@ -151,26 +160,31 @@ Then drive CI to green yourself: run `pnpm test`, `pnpm build` and
 check the branch HEAD is still the SHA you pushed; if it changed, stop. Fix and
 push again. Three attempts, then stop and leave it for a human.
 
-Do not enable auto-merge while `spec:AST-029` is draft. Leave every audit PR open
-for human review. After an approved activation lands the current system spec,
-versioned component template/schema, active-record migration, and matching prompt
-and procedure together, the proposed gate additionally requires all of these on the
-exact head:
+Do not enable auto-merge while `spec:AST-029` remains `phase: accepted`. Leave every
+audit PR open for human review. Emit the versioned machine-readable eligibility
+report required by FR10 anyway: component/package, audit mode/rubric version,
+repository and contract heads, closed evidence inventory, unresolved objective and
+manual gaps, remediations with before/after evidence, approval states, check states,
+and a fail-closed verdict with reasons.
 
-- the component spec backfill describes only verified shipped or remediated
-  behavior and has spec-owner approval;
-- every public concept and reachable state has a complete evidence-matrix row;
-- the PR changes no public API or compatibility/migration promise;
+After the separate atomic FR11 activation changes the spec to `phase: shipped` and
+lands the trusted exact-head `audit-eligibility` check, auto-merge additionally
+requires all of these on the current head:
+
+- any component-spec backfill describes only verified shipped or remediated behavior
+  and has exact-head spec-owner approval;
+- every public concept and reachable state has a complete evidence-inventory row;
+- the PR changes no public API, default, or compatibility/migration promise;
 - no ownership conflict or conflict between current records remains;
 - it makes no subjective representation, proportion, density, or interaction-feel
   decision;
-- every remediation is an objective test, stable visual snapshot, doc-drift fix,
-  or bug fix with before/after evidence;
+- every remediation is an objective test, stable visual snapshot, doc-drift fix, or
+  bug fix with before/after evidence;
 - no unrelated cleanup is present; and
-- all required CI and review signals are green.
+- every required approval/check and the trusted `audit-eligibility` status is green.
 
-If any condition is not met after activation, do not auto-merge. Leave the PR open
-for human review.
+A missing, stale, inconsistent, or ineligible report leaves the PR open for human
+review.
 
 ---
 
