@@ -608,7 +608,7 @@
           "score": 4,
           "weight": 14,
           "state": "scored",
-          "note": "BaseProps passthrough, refs, displayName, exports, docs and source align. Held below 5 because the component has no current contract; the existing public surface is observable evidence, not an audit finding."
+          "note": "BaseProps passthrough, refs, displayName, exports, docs and source align. The observational draft records this exact surface without deciding new meaning; exact-head owner approval remains required."
         },
         "behavior": {
           "score": 5,
@@ -644,7 +644,7 @@
           "score": 5,
           "weight": 8,
           "state": "scored",
-          "note": "Typed component docs, anatomy, three do and two do-not rules, props, examples, one showcase plus two example blocks, canonical xstyle wording, and dedicated state/edge stories are complete."
+          "note": "Typed component docs, anatomy, three do and two do-not rules, props, examples, one showcase plus two example blocks, canonical xstyle wording, dedicated state/edge stories, and a schema-valid observational draft contract are complete."
         },
         "i18n_rtl": {
           "score": 5,
@@ -669,17 +669,21 @@
       "lastAudited": "2026-09-07",
       "rubricVersion": "1.16",
       "mode": "N",
-      "commit": "ab8771c04d659c1086755f937eafa3f4ea5a42e2",
+      "commit": "f725ec2cb4daf14899cbe55273a51ec44d961dd0",
       "evidence": [
         {
           "label": "Night Watch audit PR",
           "path": "https://github.com/facebook/astryx/pull/6120",
-          "note": "Rubric 1.16: before 88.8 C with two objective coverage BLOCKs; after 96.4 A with zero open BLOCKs."
+          "note": "Rubric 1.16: before 88.8 C with two objective coverage BLOCKs; after 96.4 A with zero open BLOCKs. Observational draft contract is on exact head f725ec2cb4da."
         },
         {
           "label": "Exact-head browser evidence and sensor receipts",
           "path": "https://github.com/facebook/astryx/tree/assets/pr-6120/pr-assets/after",
-          "note": "26 real-Chromium frames plus light/dark contact sheets at exact head ab8771c04d65."
+          "note": "26 real-Chromium frames plus light/dark contact sheets at exact head f725ec2cb4da."
+        },
+        {
+          "label": "Knowledge validation",
+          "note": "Schema v3/template v4 draft and 78 knowledge tests pass on exact head."
         },
         {
           "label": "Focused component, theme-target and derived-variable tests",
@@ -694,7 +698,7 @@
           "note": "D2 order-flip pass; 1 measured, 0 coverage gaps."
         }
       ],
-      "notes": "Night Watch mode N selected AvatarGroupOverflow first from the canonical queue. Post-fix only: dedicated test and story surfaces close V1, V10 and X9; D2 coverage closes I17; consumer guidance closes X3/X18. Rubric 1.16 retires open-ended adversarial review as a source of product requirements or BLOCKs; this audit is authority-driven and records no such concern. No ordinary issues were filed. Auto-merge remains disabled and ineligible only because AST-029 is phase accepted rather than shipped, no current component contract exists, and the trusted exact-head audit-eligibility check does not exist."
+      "notes": "Night Watch mode N selected AvatarGroupOverflow first from the canonical queue. Post-fix only: dedicated test and story surfaces close V1, V10 and X9; D2 coverage closes I17; consumer guidance closes X3/X18. The operating instruction required a missing-contract backfill, so exact head f725ec2cb4da includes a schema-valid observational draft recording only verified shipped behavior, concepts/states, ownership, verification, and current relationships. It introduces no product decision and requires exact-head owner approval. No ordinary issues were filed. Auto-merge remains disabled and ineligible only because AST-029 is phase accepted rather than shipped and the trusted exact-head audit-eligibility check does not exist."
     },
     {
       "component": "Badge",
