@@ -62,15 +62,27 @@ Already audited today? The ledger's `lastAudited` says so. Stop; do not run twic
 
 Read the nearest current component contract and every applicable current public
 module contract, then follow their links to current family, design, architecture,
-and system authority plus objective standards. Apply the rubric procedure last. If a
-contract is missing or incomplete, continue from the other applicable authority and
-checkable evidence. You may optionally prepare a draft observational worksheet for
-owner review with the repository's
-[component-specification template](https://github.com/facebook/astryx/blob/main/docs/templates/knowledge/component-spec.md).
-The worksheet cannot settle policy or make the PR auto-merge eligible. Record only
+and system authority plus objective standards. Apply the rubric procedure last.
+
+For Night Watch, always backfill a missing canonical component contract as a draft
+observational record in the audit PR, using the repository's
+[component-specification template](https://github.com/facebook/astryx/blob/main/docs/templates/knowledge/component-spec.md)
+and current schema. When an existing contract is incomplete enough that the closed
+public-surface inventory cannot map to it, complete that observational draft in the
+same PR. Other audit modes may continue from applicable current authority and
+checkable evidence without preparing a draft, as `spec:AST-029/FR3` permits.
+
+The draft cannot settle policy or make the PR auto-merge eligible. Record only
 verified shipped behavior; do not add, improve, remove, or reinterpret behavior. Use
 the closed public-surface evidence inventory required by `spec:AST-029/FR5` to make
 gaps visible for owner review.
+
+The reviewer evaluates the backfill as an observational record, not a product
+proposal. They verify every normative claim against current implementation, tests,
+consumer docs, and applicable current authority; reject any new behavior, default,
+compatibility promise, ownership boundary, or subjective design decision; and grant
+exact-head spec approval only when the draft faithfully describes current shipped
+behavior.
 
 Implementation defines component-local facts. Applicable current shared records
 and objective standards override conflicting implementation; those conflicts are
