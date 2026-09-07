@@ -669,12 +669,12 @@
       "lastAudited": "2026-09-07",
       "rubricVersion": "1.16",
       "mode": "N",
-      "commit": "c898931c77c44099d99e5cd047b88528d2d40a30",
+      "commit": "97765a7aa6a30c6ebdbd49b77749f800953e2398",
       "evidence": [
         {
           "label": "Night Watch audit PR",
           "path": "https://github.com/facebook/astryx/pull/6120",
-          "note": "Rubric 1.16: before 88.8 C with two objective coverage BLOCKs; after 96.4 A with zero open BLOCKs. Observational draft contract and corrected story fixtures are on exact head c898931c77c4."
+          "note": "Rubric 1.16: before 88.8 C with two objective coverage BLOCKs; after 96.4 A with zero open BLOCKs. Observational draft contract and corrected story fixtures are on visual-evidence head c898931c77c4."
         },
         {
           "label": "Exact-head browser evidence and sensor receipts",
@@ -698,7 +698,7 @@
           "note": "D2 order-flip pass; 1 measured, 0 coverage gaps."
         }
       ],
-      "notes": "Night Watch mode N selected AvatarGroupOverflow first from the canonical queue. Dedicated test/story surfaces close V1, V10 and X9; D2 coverage closes I17; consumer guidance closes X3/X18. Evidence-integrity correction on exact head c898931c77c44099d99e5cd047b88528d2d40a30 removes automatic action injection, sets the shared onClick default to undefined, and supplies a callback only in Clickable; every receipt resolves and matches the audited head. The observational draft records only verified shipped behavior and requires exact-head owner approval. No ordinary issues were filed. Auto-merge remains disabled and ineligible only because AST-029 is phase accepted rather than shipped and the trusted exact-head audit-eligibility check does not exist."
+      "notes": "Night Watch mode N selected AvatarGroupOverflow first from the canonical queue. Dedicated test/story surfaces close V1, V10 and X9; D2 coverage closes I17; consumer guidance closes X3/X18. Evidence-integrity correction on visual-evidence head c898931c77c44099d99e5cd047b88528d2d40a30 removes automatic action injection, sets the shared onClick default to undefined, and supplies a callback only in Clickable; every receipt resolves and matches the audited head. The observational draft records only verified shipped behavior and requires exact-head owner approval. No ordinary issues were filed. Auto-merge remains disabled and ineligible only because AST-029 is phase accepted rather than shipped and the trusted exact-head audit-eligibility check does not exist. Exact head 97765a7aa6a30c6ebdbd49b77749f800953e2398 corrects only observational draft wording: the static span is non-interactive by default and outside AvatarGroup roving focus, while supported caller DOM props such as tabIndex may make it focusable. No runtime, API, test, or rendered path changed from the visual-evidence head."
     },
     {
       "component": "Badge",
