@@ -135,11 +135,13 @@ finding is worth more than a rushed fix.
 
 A pre-existing BLOCK describes component health; it does not automatically block the
 audit PR. Human-reviewed landing may proceed when the PR records the finding
-accurately, does not introduce or worsen it, keeps unsafe or judgment-dependent
-remediation outside audit scope, and otherwise passes exact-head review and CI. The
-BLOCK still caps the component grade and makes unattended auto-merge ineligible. A
-new or worsened BLOCK introduced by the audit PR must be fixed or reverted before
-landing.
+accurately, contains no breaking change, does not introduce or worsen the violation,
+keeps breaking, unsafe, or judgment-dependent remediation outside audit scope, and
+otherwise passes exact-head review and CI. An invariant violation remains a violation:
+do not relabel it as an exception, waiver, or accepted behavior merely because fixing
+it would be breaking. The BLOCK still caps the component grade and makes unattended
+auto-merge ineligible. A new or worsened BLOCK introduced by the audit PR must be
+fixed or reverted before landing.
 
 ### 5. Re-audit, and prove it
 
