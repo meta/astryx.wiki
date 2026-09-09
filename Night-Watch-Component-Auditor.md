@@ -129,7 +129,17 @@ pass or turn a novel edge case into a product requirement; B12 was retired in ru
 
 **Leave alone** anything that needs a decision rather than a correction: a naming dispute, a new prop, a changed API shape, a visual judgement call, a system-level design question. Those are not yours to settle in a fix pass — carry them in the scorecard and say so in the PR's **Needs Review** section. The [[Component Lifecycle]] routing rules say where each kind goes.
 
-If a finding is real but you cannot fix it safely, that is fine. Leave it in the ledger as an open blocking finding with a one-line explanation. An honest open finding is worth more than a rushed fix.
+If a finding is real but you cannot fix it safely, that is fine. Leave it in the
+ledger as an open blocking finding with a one-line explanation. An honest open
+finding is worth more than a rushed fix.
+
+A pre-existing BLOCK describes component health; it does not automatically block the
+audit PR. Human-reviewed landing may proceed when the PR records the finding
+accurately, does not introduce or worsen it, keeps unsafe or judgment-dependent
+remediation outside audit scope, and otherwise passes exact-head review and CI. The
+BLOCK still caps the component grade and makes unattended auto-merge ineligible. A
+new or worsened BLOCK introduced by the audit PR must be fixed or reverted before
+landing.
 
 ### 5. Re-audit, and prove it
 
