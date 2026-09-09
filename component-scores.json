@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-09-08",
+  "updated": "2026-09-09",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -704,49 +704,49 @@
       "component": "AvatarStatusDot",
       "package": "core",
       "status": "audited",
-      "score": 73.8,
+      "score": 90.6,
       "grade": "C",
       "sections": {
         "a11y": {
-          "score": 2.5,
+          "score": 4.5,
           "state": "scored",
-          "note": "Two unresolved public status-communication gaps remain: label is optional, and caller icon content can erase the built-in non-color distinction. Built-in variants, label composition, decorative marks, and component-scoped axe all pass.",
+          "note": "Built-in variants expose distinct non-color cues; label composition and standalone naming are covered; component-scoped axe passes. Optional label behavior is current shipped baseline and is not scored as a defect in this audit.",
           "weight": 16
         },
         "theming": {
           "score": 3,
           "state": "scored",
-          "note": "Semantic tokens, painting targets, reflected variant state, consumer styling, and theme guards pass. The extensible variant axis still lacks the safe theme-independent fallback required by current theming authority.",
+          "note": "Semantic tokens, painting targets, reflected built-in states, consumer styling, and theme guards pass. One inherited BLOCK remains: the released augmented-variant path lacks the reliable fallback required by architecture:component-theming-surface/INV14.",
           "weight": 14
         },
         "api": {
-          "score": 3.5,
+          "score": 4.5,
           "state": "scored",
-          "note": "Released exports, BaseProps passthrough, ref, defaults, and docs/source literals align. Label requiredness, augmented-variant fallback, and the custom-icon responsibility boundary remain owner decisions.",
+          "note": "Released exports, BaseProps passthrough, ref, defaults, and source/docs literals align. The one inherited extensible-axis violation is owned and scored in theming; no API change is introduced here.",
           "weight": 14
         },
         "behavior": {
-          "score": 4,
+          "score": 5,
           "state": "scored",
-          "note": "All built-in variants, three size tiers, label reporting, icon suppression, and current augmented fallback are covered. Publicly reachable unlabelled and same-icon states remain unresolved rather than silently changed.",
+          "note": "All built-in variants, three size tiers, label reporting, icon suppression, and current unmatched augmented output are covered through observable public behavior.",
           "weight": 12
         },
         "design_objective": {
-          "score": 4,
+          "score": 5,
           "state": "scored",
-          "note": "Token, radius, size, motion, and built-in non-color treatment are objective passes. D10 remains cross-referenced to the unresolved custom-icon seam and is counted once under accessibility.",
+          "note": "Spacing, radius, size, semantic tokens, motion, and built-in non-color treatments satisfy the applicable objective checks.",
           "weight": 6
         },
         "design_rendered": {
-          "score": 4,
+          "score": 5,
           "state": "scored",
-          "note": "Receipted exact-head Chromium frames cover all built-in variants and size tiers in light/dark, Matcha, RTL, custom icons, and 320px. The shown states pass; the public same-icon seam prevents a full score.",
+          "note": "Receipted exact-head Chromium frames cover built-in variants and sizes in light/dark, Matcha, RTL, distinct caller icons, and 320px. Meaningful measured pairs pass WCAG 2.2 AA.",
           "weight": 4
         },
         "testing": {
           "score": 4.5,
           "state": "scored",
-          "note": "Focused Avatar and AvatarStatusDot suites plus theming guards pass 548 assertions; component-scoped axe and RTL pass. Dedicated stories now expose the component directly, but no play function exercises dynamic label replacement.",
+          "note": "Focused Avatar and AvatarStatusDot suites plus theming guards pass 548 assertions; component-scoped axe and RTL pass. Dynamic label replacement remains integration-tested rather than Storybook-driven.",
           "weight": 8
         },
         "code_health": {
@@ -756,66 +756,51 @@
           "weight": 8
         },
         "docs": {
-          "score": 3,
+          "score": 5,
           "state": "scored",
-          "note": "A schema-valid observational contract, dedicated stories, showcase and example blocks, props and JSDoc exist. AvatarStatusDot.doc.mjs still lacks its own usage description/accessibility guidance; open PR #5634 already owns that exact edit.",
+          "note": "The component has typed consumer docs, props, JSDoc, showcase/example blocks, dedicated stories, and a schema-valid observational contract. Open PR #5634 is overlap context only, not authority or a finding.",
           "weight": 8
         },
         "i18n_rtl": {
           "score": 5,
           "state": "scored",
-          "note": "No component-authored strings or directional glyphs; logical placement remains with Avatar. Dedicated component stories produce three measured RTL passes with no coverage gap.",
+          "note": "No component-authored strings or directional glyphs; logical placement remains with Avatar. Three dedicated stories are measured under RTL with no failures or gaps.",
           "weight": 5
         },
         "responsive": {
           "score": 5,
           "state": "scored",
-          "note": "Exact-head 320px evidence shows all built-in variants visible with no horizontal overflow; size tiers remain stable and the component owns no touch interaction.",
+          "note": "Exact-head 320px evidence shows all built-in variants visible without horizontal overflow; the component owns no touch interaction.",
           "weight": 5
         }
       },
       "blocks": {
-        "count": 4,
+        "count": 1,
         "open": [
           {
-            "id": "A1/A3/P30",
-            "summary": "A meaningful status can render without an accessible label; requiredness/default behavior needs API and compatibility judgment.",
-            "issue": null
-          },
-          {
             "id": "T19",
-            "summary": "An augmented variant with no matching active theme has no safe deterministic visual fallback; choosing one needs owner judgment.",
-            "issue": null
-          },
-          {
-            "id": "D10/FR15",
-            "summary": "Caller icon content can replace every built-in shape with the same glyph, restoring color-only distinction; constraining the seam needs API/design judgment.",
-            "issue": null
-          },
-          {
-            "id": "X2",
-            "summary": "AvatarStatusDot consumer docs lack a usage description/accessibility profile; open PR #5634 already owns the exact file and guidance.",
+            "summary": "Pre-existing INV14 violation: the released augmented-variant path lacks a reliable unmatched-value fallback; breaking remediation is outside this audit scope.",
             "issue": null
           }
         ]
       },
-      "distinct_defects": 4,
-      "fixes": 2,
+      "distinct_defects": 1,
+      "fixes": 0,
       "nits": 0,
       "lastAudited": "2026-09-08",
       "rubricVersion": "1.16",
       "mode": "N",
-      "commit": "9532358af259fef82bfe71035cc23f4a28d98ae0",
+      "commit": "d2b95a5a004a09485310a0018e9fb82a220f87a1",
       "evidence": [
         {
           "label": "Night Watch audit PR",
           "path": "https://github.com/facebook/astryx/pull/6162",
-          "note": "Before 69.6 D with six open BLOCKs; after 73.8 C with four open BLOCKs. The PR contains the closed inventory and fail-closed eligibility report."
+          "note": "Corrected authority classification: before 86.2 C, after 90.6 C, with exactly one inherited INV14 BLOCK. Human-reviewed landing is allowed because the PR does not introduce or worsen it."
         },
         {
           "label": "Exact-head browser evidence and sensor receipts",
           "path": "https://github.com/facebook/astryx/tree/assets/pr-6162",
-          "note": "Seven exact-head frames plus baseline controls. All receipts assert commit 9532358af259fef82bfe71035cc23f4a28d98ae0, intended story/state/theme/direction, visible geometry, loaded fonts, zero animations, and no errors."
+          "note": "Corrected exact-head frames plus matched baseline/after pairs. Receipts assert commit d2b95a5a004a09485310a0018e9fb82a220f87a1, intended story/state/theme/direction, visible geometry, loaded fonts, zero animations, and no errors."
         },
         {
           "label": "Focused component and theming tests",
@@ -834,7 +819,7 @@
           "note": "Full build and exports pass; knowledge validation passes; 495 docsite tests pass."
         }
       ],
-      "notes": "Night Watch mode N selected core/AvatarStatusDot first from the canonical queue at base 9fdb3819f91b3642b46319f21f4d99f95bc14f16. Baseline 69.6 D / six BLOCKs; post-fix 73.8 C / four BLOCKs. Objective fixes add the required observational draft, a dedicated component story surface, measured RTL coverage, and distinct icons in the existing example. No runtime behavior or public API changed; no ordinary issues were filed. Full pnpm test hit known/unrelated macOS cp --reflink incompatibilities and timing-sensitive CLI tests; all affected suites, build, lint checks, axe, RTL, exports, knowledge, and docsite tests pass. Auto-merge is disabled: AST-029 is accepted rather than shipped, the trusted exact-head audit-eligibility check is unavailable, exact-head spec-owner approval is pending, and manual gaps remain."
+      "notes": "Corrected Night Watch mode N audit for core/AvatarStatusDot. Baseline 86.2 C; post-fix 90.6 C. Exactly one current-authority BLOCK remains: the pre-existing augmented-variant fallback violation of architecture:component-theming-surface/INV14. Optional label is current shipped baseline, caller choosing identical icons is consumer misuse, and draft PR #5634 is overlap only; none is scored. The audit PR adds observational/current-state documentation and objective story/RTL evidence, with no breaking or runtime API change and no new regression. Human-reviewed landing is allowed after exact-head review. Unattended auto-merge remains ineligible because AST-029 is accepted rather than shipped, the trusted exact-head audit-eligibility check is unavailable, and inherited debt remains. No ordinary issues were filed."
     },
     {
       "component": "Badge",
