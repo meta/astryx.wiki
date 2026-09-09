@@ -8,7 +8,7 @@
 - **Fallback:** a red 8:00 AM preflight may defer that day’s cut once to **11:00 AM Pacific Time**. Never cut after noon. If the release is still blocked, roll the complete scope to the next daily window.
 - **Safety:** skipping a release is better than publishing broken or incompletely described bytes. A hold must identify the concrete failed check or unresolved public contract.
 - **Version selection:** pending Changesets determine the version. While packages are `0.x`, `[breaking]` entries produce a minor release and all other published categories produce a patch. Never downgrade or omit a valid breaking entry to force a patch.
-- **Breaking-release days:** breaking releases are cut only on Monday or Thursday. On other days, the full scope rolls forward; Changesets are not selectively consumed around a breaking entry.
+- **Minor-release frequency:** while packages are `0.x`, publish at most one minor release in any rolling seven-day period. Minor releases have no weekday restriction. If a pending `[breaking]` Changeset would violate that interval, roll the complete scope forward until the interval opens; do not selectively consume other Changesets around it.
 - **Stable scope:** packages marked `astryx.canaryOnly: true` are outside the stable cut. Their findings remain quality work but do not block stable npm publishing.
 - **Release gate:** every pending stable Changeset must resolve to its introducing PR, and that exact final PR head must have complete `pr-a11y` and `pr-visual` CI evidence. The detailed contract is in Step 0.
 - **Release identity:** one exact version-bump commit owns the lockfile, changelogs, package versions, immutable tag, dry run, publish run, and GitHub Release. If `main` moves before the bump merges, regenerate the bump.
