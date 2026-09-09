@@ -134,6 +134,22 @@ Write the scorecard before changing a single line. Preserve the raw baseline tes
 a11y, RTL, browser, and sensor reports immediately; they are the before half of the
 night's evidence and must not be reconstructed after fixes.
 
+#### Storybook fixture budget
+
+Use Storybook as the reusable browser fixture surface, not as a permanent copy of the
+audit matrix. Start from existing stories. Drive one story through several states with
+Playwright, args, or deterministic setup when the underlying component composition is
+the same; multiple receipted screenshots may cite the same story id. Combine variants
+or sizes into one comparison story when comparison is the value.
+
+Add a checked-in story only when a materially distinct rendered configuration,
+composition, interaction, viewport/theme setup, or recurring a11y/RTL/visual check is
+otherwise unreachable. Do not add one story per prop, input partition, unit test,
+audit row, screenshot, or sensor receipt. Do not add `play` merely because the audit
+drove an interaction; keep it only when that interaction should remain an ongoing
+Storybook regression check. Prefer the smallest fixture set that preserves truthful,
+repeatable evidence.
+
 #### RTL applicability is mandatory
 
 Run `pnpm rtl:audit -- --filter <Name>` for every component, new or existing. Do not call `0 pass / 0 fail / all N-A` clean. Read the component source and every story for directional icons, contextual separators or connectors, positioned affordances, control order, scrolling or dragging, overlays, and horizontal keyboard behavior. Then leave the component in exactly one state:
