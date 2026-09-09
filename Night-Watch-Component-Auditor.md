@@ -39,7 +39,10 @@ The run drives a real browser, fixes what it safely can, re-audits to prove the 
 and records the result. If the first audit cannot be completed and recorded, do not
 start the second.
 
-One component done properly, rather than five skimmed. A pass that only runs the mechanical checks finds the drift a linter could have found; the expensive half — does this state actually render, is this reachable by keyboard, does the hover do anything — is where the real defects are, and it is worth a night.
+Treat each component as a complete audit, not a skim. A pass that only runs the
+mechanical checks finds drift a linter could have found; the expensive half is
+observable behavior, accessibility, RTL, and rendered evidence. Two components is a
+throughput target, never permission to reduce either audit's evidence quality.
 
 The checks themselves are **not restated here.** The rubric is the single source for what is checked, how it is verified, and how it is scored. This page owns only the nightly mechanics: how the component is chosen, how fixes are made and proven, and how the result is recorded.
 
@@ -55,13 +58,13 @@ Run Night Watch only on Cindy's M5. From each audit worktree, install dependenci
 exactly once with the repository's noninteractive fast path:
 
 ```bash
-CI=true python3 "$HOME/astryx/tools/fast-install.py" "$PWD"
+python3 "$HOME/astryx/tools/fast-install.py" "$PWD"
 ```
 
-Do not first try `pnpm install`, an interactive invocation, or the fast installer
-without `CI=true`. If the fast path fails, report the exact failure before selecting a
-fallback. A successful identical-lockfile APFS clone plus reconciliation should take
-seconds, not minutes.
+Do not run `pnpm install` first. The fast installer enforces noninteractive pnpm mode
+itself; callers do not select an interactive mode. If the fast path fails, report the
+exact failure before selecting a fallback. A successful identical-lockfile APFS clone
+plus reconciliation should take seconds, not minutes.
 
 ### 1. Pick the component
 
@@ -83,6 +86,19 @@ Already audited today? The ledger's `lastAudited` says so. Stop; do not run twic
 Read the nearest current component contract and every applicable current public
 module contract, then follow their links to current family, design, architecture,
 and system authority plus objective standards. Apply the rubric procedure last.
+
+Start with a bounded context set:
+
+- the component source, consumer docs, public types/barrels, current contract, and
+  focused tests;
+- only the applicable excerpts from linked family/design/architecture/system records;
+- the published declaration and package-export stanza when release status matters;
+- changed-file metadata and relevant hunks from overlapping open pull requests.
+
+Do not preload historical ledger examples, broad repository history, generic
+Storybook examples, RTL harness implementation, probe-kit internals, or whole package
+manifests. Read those only when a concrete requirement or evidence gap needs them.
+A broad search result is a lead to narrow, not context to ingest wholesale.
 
 For Night Watch, always backfill a missing canonical component contract as a draft
 observational record in the audit PR, using the repository's
@@ -114,7 +130,9 @@ design decision makes the audit manual-review-only.
 
 Work [[Component Audit Rubric]] end to end, as a [full component grading](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#grading-a-whole-component) rather than a mechanical sweep. That means the automated checks **and** the judgement ones, **and the screenshots**: build Storybook, drive real Chromium, and capture every state the component has in light and dark. The rendered-design half is graded from pixels or it is reported `not measured` — never guessed, never scored zero.
 
-Write the scorecard before changing a single line. It is the *before* half of the night's evidence, and you cannot prove a fix worked without it.
+Write the scorecard before changing a single line. Preserve the raw baseline test,
+a11y, RTL, browser, and sensor reports immediately; they are the before half of the
+night's evidence and must not be reconstructed after fixes.
 
 #### RTL applicability is mandatory
 
@@ -163,9 +181,19 @@ it would be breaking. The BLOCK still caps the component grade and makes unatten
 auto-merge ineligible. A new or worsened BLOCK introduced by the audit PR must be
 fixed or reverted before landing.
 
-### 5. Re-audit, and prove it
+### 5. Re-audit, freeze the source head, and prove it
 
-**Run the audit again on the fixed component.** This is the point of the whole exercise: the second score is what tells you the fixes worked, and it is what goes in the ledger.
+**Run the audit again on the fixed component.** Before the first push, run the focused
+affected suites and the relevant package, Core, and Storybook typechecks; run
+knowledge validation when a contract changed; run strict lint and the relevant
+package/Storybook builds once. Fix those failures before committing.
+
+Commit the source head, then freeze it while capturing final browser evidence. Bind
+every receipt and report to that real commit. If any source, spec, story, or test
+changes afterwards, create a new head and regenerate the affected exact-head evidence.
+Do not repeatedly run the repository-wide `pnpm test` on the managed Mac when known
+unrelated platform/baseline failures remain; focused local suites prove the changed
+surface and exact-head Linux CI supplies the repository-wide test signal.
 
 - Capture the screenshots again, so you have a genuine **before/after** pair for anything visual.
 - **The score must move.** If you fixed something blocking and the score is unchanged, then either the fix does not do what you think or the first audit was wrong. Find out which — do not record a number you cannot explain.
@@ -201,10 +229,11 @@ Publish it ready for review, not as a draft. The description carries:
 - the findings you fixed, each citing its rubric rule id;
 - a **Needs Review** section for everything you deliberately did not fix, and why.
 
-Then drive CI to green yourself: run `pnpm test`, `pnpm build` and
-`pnpm lint:strict` locally before pushing—CI is not your test runner. On failure,
-check the branch HEAD is still the SHA you pushed; if it changed, stop. Fix and
-push again. Three attempts, then stop and leave it for a human.
+After pushing the frozen source head, wait for exact-head CI and fix only failures
+caused by the audit change. If the head changes, invalidate and regenerate affected
+browser evidence before final reporting. Do not run redundant local full-suite cycles
+while the same exact-head Linux CI signal is already in flight. Three source-fix
+iterations, then stop and leave it for a human.
 
 Do not enable auto-merge while `spec:AST-029` remains `phase: accepted`. Leave every
 audit PR open for human review. Emit the versioned machine-readable eligibility
