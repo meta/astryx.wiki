@@ -31,7 +31,13 @@ Component quality regresses silently. A hardcoded color, a missing themeProps, a
 > paths, shared prompt, trusted exact-head eligibility check, focused tests, and this
 > procedure together.
 
-Each night this role takes **one component** and runs a **full audit** of it against the [[Component Audit Rubric]] — every section, including the rendered-design half, which means driving a real browser and capturing screenshots. Then it **fixes what it can**, **re-audits to prove the fixes worked**, and records the result.
+Each nightly run takes **two components sequentially** from the canonical queue and
+runs a full audit of each against the [[Component Audit Rubric]]. Complete and
+record the first component before refreshing the queue for the second. Each component
+gets its own isolated worktree, branch, pull request, evidence, and ledger result.
+The run drives a real browser, fixes what it safely can, re-audits to prove the fixes,
+and records the result. If the first audit cannot be completed and recorded, do not
+start the second.
 
 One component done properly, rather than five skimmed. A pass that only runs the mechanical checks finds the drift a linter could have found; the expensive half — does this state actually render, is this reachable by keyboard, does the hover do anything — is where the real defects are, and it is worth a night.
 
@@ -42,6 +48,20 @@ The checks themselves are **not restated here.** The rubric is the single source
 ---
 
 ## The nightly run
+
+### 0. Prepare the isolated M5 worktree
+
+Run Night Watch only on Cindy's M5. From each audit worktree, install dependencies
+exactly once with the repository's noninteractive fast path:
+
+```bash
+CI=true python3 "$HOME/astryx/tools/fast-install.py" "$PWD"
+```
+
+Do not first try `pnpm install`, an interactive invocation, or the fast installer
+without `CI=true`. If the fast path fails, report the exact failure before selecting a
+fallback. A successful identical-lockfile APFS clone plus reconciliation should take
+seconds, not minutes.
 
 ### 1. Pick the component
 
