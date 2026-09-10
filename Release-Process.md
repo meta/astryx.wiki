@@ -9,6 +9,7 @@
 - **Safety:** skipping a release is better than publishing broken or incompletely described bytes. A hold must identify the concrete failed check or unresolved public contract.
 - **Version selection:** pending Changesets determine the version. While packages are `0.x`, `[breaking]` entries produce a minor release and all other published categories produce a patch. Never downgrade or omit a valid breaking entry to force a patch.
 - **Minor-release frequency:** while packages are `0.x`, publish at most one minor release in any rolling seven-day period. Minor releases have no weekday restriction. If a pending `[breaking]` Changeset would violate that interval, roll the complete scope forward until the interval opens; do not selectively consume other Changesets around it.
+- **Minor-release communication:** every minor release requires a public docsite blog post covering the complete change range since the previous minor, including the upgrade command and all breaking migrations. Prepare and validate the post before the cut, but merge it only after npm and the GitHub Release exist. The minor-release process is not complete—and its release tracker must remain open—until the deployed blog URL returns successfully.
 - **Stable scope:** packages marked `astryx.canaryOnly: true` are outside the stable cut. Their findings remain quality work but do not block stable npm publishing.
 - **Release gate:** every pending stable Changeset must resolve to its introducing PR, and that exact final PR head must have complete `pr-a11y` and `pr-visual` CI evidence. The detailed contract is in Step 0.
 - **Release identity:** one exact version-bump commit owns the lockfile, changelogs, package versions, immutable tag, dry run, publish run, and GitHub Release. If `main` moves before the bump merges, regenerate the bump.
@@ -23,7 +24,7 @@ Astryx releases all packages at the same version number for clear compatibility.
 2. **Identify codemods** — Breaking changes get AST-based codemods
 3. **Version bump** — `pnpm version-packages` applies changesets, refresh the lockfile, create a PR
 4. **Merge, then publish** — merge the version-bump PR (this bumps versions; it does **not** publish), then **dispatch the Release workflow** to publish the bumped versions to public npm (tokenless OIDC)
-5. **Post-release** — Tag, create the GitHub Release, update agent docs, internal sync, announce
+5. **Post-release** — Tag, create the GitHub Release, publish and verify the required blog post for a minor release, update agent docs, internal sync, announce
 
 ---
 
@@ -400,14 +401,24 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    > GitHub `@handles` for contributor credit are fine. Publish as a normal
    > (non-draft, non-prerelease) release.
 
-3. **Update agent docs** in consumer projects (the agent-docs step is now part of `init`):
+3. **For a minor release, publish the required docsite blog post.** The post is a
+   concise `type: 'update'` digest covering the complete range from the previous
+   minor through the new minor. It must include the exact install/upgrade command,
+   every breaking migration, the highest-impact builder changes, contributor
+   credit, and links to the GitHub Release. Prepare and validate it before the cut,
+   but do not merge it until npm and the GitHub Release exist. After merge, verify
+   the deployed public URL returns successfully. Keep the release tracker open
+   until that check passes; the npm publication alone does not complete a minor
+   release.
+
+4. **Update agent docs** in consumer projects (the agent-docs step is now part of `init`):
    ```bash
    npx astryx init
    ```
 
-4. **Notify consumers** — post in the Astryx chat spaces with a summary of changes and the upgrade command.
+5. **Notify consumers** — post in the Astryx chat spaces with a summary of changes and the upgrade command.
 
-5. **Close the version milestone, open the next one.** Each release has a GitHub
+6. **Close the version milestone, open the next one.** Each release has a GitHub
    milestone (`X.Y.Z`) that the Night Watch PM role stamps onto resolved issues so
    reporters know which version ships their fix (see [[Night Watch PM]] section 5).
    On publish, close the shipped milestone and create the next one so PM keeps
@@ -520,6 +531,7 @@ Both stable and canary publishes attach **provenance** — a signed, cryptograph
 - [ ] Verify: `npm view @astryxdesign/core dist-tags`
 - [ ] Tag: `git tag vX.X.X && git push --tags`
 - [ ] GitHub Release created on the tag with compiled release notes (`gh release create vX.X.X --notes-file …`)
+- [ ] **Minor releases only:** public docsite blog post merged after npm/GitHub Release publication, and its deployed URL verified successfully
 - [ ] Version milestone `X.X.X` closed and the next version's milestone created (PM role stamps issues onto it)
 - [ ] Internal sync diff submitted
 - [ ] Release announcement posted
