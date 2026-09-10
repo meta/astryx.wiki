@@ -1258,6 +1258,128 @@
       ]
     },
     {
+      "component": "BottomSheetSwitcher",
+      "package": "core",
+      "status": "audited",
+      "score": 86.4,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Nested Escape ordering and lower platform-close arbitration use the shared stack; naming, modal focus containment/return, inert retained panels, purpose gating, IME protection, and drag-region operation are covered. Exact-head component axe reports 0 violations across 4 opened stories.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Values are tokenized and painted sheet anatomy delegates to the existing bottom-sheet owner. One FIX remains: the switcher-owned native backdrop has no public theming target, and adding one needs public API ownership.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "note": "Ref, DOM/ARIA/data/events, class, style, and xstyle inputs reach the shared dialog with deliberate precedence; the released focus-trap compatibility signal is preserved. Current AST-002/FR16 permits hasScrim to derive cohesive modality, focus, scroll, backdrop, and hosting outcomes, so optional future separation is not a finding.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 3,
+          "state": "scored",
+          "note": "Selection, transition order, dismissal policy, consumer event collisions, unmount, stale gesture, and focus lifetime are covered. One retained B14 BLOCK remains under AST-027 because the non-modal show() plus page-level z-index path can be clipped or trapped by unrelated stacking contexts.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Geometry, radius, paint, and motion use the established token/layout systems. The AST-027 stacking/clipping failure is scored once under Behavior and cross-referenced here, so this section does not claim 5.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "16 exact-head Chromium frames cover three steps, handoff, hug/capped, modal/no-scrim, light/dark, Matcha, RTL, 320px, and reduced motion. Switcher-owned output remains visually stable; shared BottomSheetPanel handle and Matcha text contrast observations are not scored twice.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Four public-seam cases were red before their production fixes and green after. 87 focused component, focus-trap, and layer-stack tests pass; opened Storybook plays, component axe, curated RTL, and exact-head checks pass.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 3,
+          "state": "scored",
+          "note": "Shared dismissal uses one owner and an explicit descendant depth. One retained C3 BLOCK remains because switcher item focus moves from an Effect; the independently nameable handoff state machine remains one FIX-level boundary gap.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Docs include closed anatomy, explicit ref/cancel behavior, accessibility guidance, two do/don't examples, a bare-fence source example, opened/narrow stories, a non-showcase block, its reviewed ShadCN route, and an observational schema-v3 contract.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "Visible strings are caller content, motion is block-axis-only, logical layout is preserved, and the checked-in curated reason records 1 verified N/A with 0 gaps and 0 stale entries.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "Real Chromium at 320 CSS px proves the active panel and controls remain inside the inline viewport; a narrow opened story keeps this state reachable to automated checks.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 2,
+        "open": [
+          {
+            "id": "B14",
+            "section": "§4 Behavior correctness & states",
+            "summary": "The non-modal dialog.show() plus page-level z-index path remains vulnerable to ancestor clipping and unrelated stacking contexts under AST-027; Layer/top-layer migration is broader and potentially compatibility-affecting.",
+            "evidence": "PR #6184 open-blocks/non-modal-clipping__neutral-light-ltr.png",
+            "issue": null
+          },
+          {
+            "id": "C3",
+            "section": "§7 Code health (React & DOM)",
+            "summary": "The switcher-specific BottomSheet item path still moves focus from an Effect; replacement must preserve controlled handoffs and focus stability.",
+            "evidence": "packages/core/src/BottomSheet/BottomSheetSwitcherItem.tsx and PR #6184 inventory",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 4,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-09-10",
+      "rubricVersion": "1.16.2",
+      "mode": "N",
+      "commit": "65dedfe9d1dde9c396b9d3d99989ffc933f2efcf",
+      "evidence": [
+        {
+          "label": "Closed public-surface inventory, scorecard, remediation proof, and validation",
+          "path": "https://github.com/facebook/astryx/blob/c29c48f3ef437ebcdeeda43d420796db9e318171/pr-6184/BottomSheetSwitcher/README.md"
+        },
+        {
+          "label": "16 exact-head Chromium frames with sibling sensor receipts",
+          "path": "https://github.com/facebook/astryx/tree/c29c48f3ef437ebcdeeda43d420796db9e318171/pr-6184/BottomSheetSwitcher/after/frames",
+          "note": "Three steps, handoff, modal/no-scrim, hug/capped, Neutral light/dark, Matcha, RTL, 320px, and reduced motion"
+        },
+        {
+          "label": "Exact-head Chromium contact sheet",
+          "path": "https://github.com/facebook/astryx/blob/c29c48f3ef437ebcdeeda43d420796db9e318171/pr-6184/BottomSheetSwitcher/after/contact-sheet.png"
+        },
+        {
+          "label": "Versioned exact-head eligibility report",
+          "path": "https://github.com/facebook/astryx/pull/6184",
+          "note": "Report version 1 binds source head 745876d581fec65828e959dd79d42ec16ed1d2e4; all 17 PR-owned files match landed commit 65dedfe9d1dde9c396b9d3d99989ffc933f2efcf"
+        }
+      ],
+      "notes": "Final post-merge Night Watch row for PR #6184 under rubric 1.16.2; the 76.9/C pre-fix score was not written. PR head 745876d581fec65828e959dd79d42ec16ed1d2e4 landed as squash commit 65dedfe9d1dde9c396b9d3d99989ffc933f2efcf, and all 17 PR-owned files match byte-for-byte. Two BLOCKs remain and no ordinary per-finding issues were filed. Scrim theming reachability and the state-machine boundary are FIXes; non-matching/duplicate sheetId behavior remains a manual API gap. Exact-head focused tests, lint, builds, docsite, component axe, curated RTL, Chromium receipts, GitHub CI, independent approval, and visual acceptance passed. The trusted audit-eligibility validator/status remains absent, so no unattended merge path was used. Sensitivity: closing both BLOCKs without changing section scores leaves 86.4/B."
+    },
+    {
       "component": "Breadcrumbs",
       "package": "core",
       "status": "audited",
