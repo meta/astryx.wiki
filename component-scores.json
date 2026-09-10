@@ -2106,6 +2106,117 @@
       "notes": "Post-fix score, recorded at the real main commit after PR #5601 merged. Before was 69.2 D at 9fb6144691f. Capped at C by the one open BLOCK, not by arithmetic. Sensitivity: close I10 and change nothing else -> projected 87.9 / B. The maintainer ruled on 2026-08-27 that a focus-moving Effect is acceptable here, narrowly, on six conditions, because the state transition that disables the button is the only correct trigger: three attempts to predict it from the press were each wrong somewhere (after the scroll, under Reduce Motion; before the scroll plus the step, under mandatory scroll-snap; the settled position from scrollend, on a browser that never fires it). That ruling is why §7 scores 4 rather than taking a C3 BLOCK. Still open and deliberately not fixed: I10 above, and A15, the scroll container's browser-default focus ring, where a themed ring was tried and backed out because the root's 1px clip forces it inset and inset it paints under the slides."
     },
     {
+      "component": "Center",
+      "package": "core",
+      "status": "audited",
+      "score": 87,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "limited",
+          "note": "Passive layout only: no role, focus, keyboard, announcement, or owned string. Caller ARIA/role/ref pass through; component-scoped axe reports 10 stories and zero violations; SSR and reading order are covered.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "note": "The documented center target remains on the painting/layout root, axis reflection is component-owned after the P3 fix, and neutral light/dark plus matcha render cleanly without hard-coded paint.",
+          "weight": 14
+        },
+        "api": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Published declarations and the ./Center subpath expose Center, CenterProps, and CenterAxis. BaseProps, ref, class/style/xstyle composition, sizing values, defaults, and the repaired owned data-axis precedence were verified.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 3,
+          "state": "scored",
+          "note": "One inherited B15 BLOCK remains: current family authority defines horizontal and vertical as physical axes, but under writing-mode: vertical-rl the implementation centers the opposite physical dimension. Exact-base and exact-head Chromium measurements reproduce it. A safe runtime correction was left out because it must preserve DOM, flow, server rendering, and caller-content writing mode.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "limited",
+          "note": "Center owns no painted treatment, motion, radius, type, elevation, or stacking; its spacing values use the shared spacing contract and its size values are caller-owned layout constraints.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "note": "Receipted Chromium evidence covers 17 base/head component frames, two base/head vertical-writing frames, and the changed public example. All 20 receipt pairs match except Build; all 19 comparable non-example pixel pairs are identical and the intentional example correction is visually clean.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "478 focused assertions pass, including public axis behavior, the red-before-green owned-axis regression, SSR, theme/doc guards, and D8 classifier coverage. D8 real-browser self-checks prove left/right mirroring in horizontal writing, top/bottom mirroring in vertical writing, and hidden-subject failure. One V4 FIX remains: some legacy sizing/padding cases are render-only and the xstyle case passes undefined.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "limited",
+          "note": "The component is a synchronous one-element layout primitive with no state, Effect, listener, observer, timer, measurement, portal, or duplicated resource owner. The production fix changes only prop precedence.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Consumer props, logical-axis caveats, source defaults, exports, CLI block metadata, and the repaired CenterHorizontal example align. A schema-v3 observational draft records verified behavior and the retained vertical-writing conformance gap; owner approval remains pending.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "limited",
+          "note": "Center owns no strings or locale formatting. Logical padding is verified by writing-mode-aware D8: one visible non-zero subject, stable logical values, the correct physical inline-edge swap, one measured component, and zero failures or gaps.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "limited",
+          "note": "Real Chromium at 320px and under coarse-pointer emulation shows no document overflow or clipping. Center has no interaction target or implicit breakpoint behavior.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "B15",
+            "summary": "Physical one-axis semantics reverse under vertical writing: horizontal centers vertically and vertical centers horizontally. Current family authority settles the intended physical meaning, but safe runtime remediation is outside this audit.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 2,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-09-10",
+      "rubricVersion": "1.16.2",
+      "mode": "N",
+      "commit": "f069c04f454e52a4944b32d22dee91fb6fc6214c",
+      "evidence": [
+        {
+          "label": "Merged audit PR with closed 26-row inventory and fail-closed eligibility report",
+          "path": "https://github.com/facebook/astryx/pull/6207"
+        },
+        {
+          "label": "Pinned evidence bundle with 20 matched receipt pairs and landed-byte verification",
+          "path": "https://github.com/cixzhang/astryx/tree/0087f60242dc91fa912c989097dba4e04ffbb85d/pr-assets"
+        },
+        {
+          "label": "Exact-head CI green",
+          "path": "https://github.com/facebook/astryx/actions/runs/34497134946"
+        },
+        {
+          "label": "Landed squash commit",
+          "path": "https://github.com/facebook/astryx/commit/f069c04f454e52a4944b32d22dee91fb6fc6214c"
+        }
+      ],
+      "notes": "Final post-merge Night Watch row. Baseline 73.3/C with three BLOCKs (P3, V3, and B15); final 87.0/C with one inherited B15 BLOCK. Sensitivity: resolving B15 without changing any other section projects 95.0/A. P3, V3, I17, and the misattributed CenterHorizontal example were repaired; one V4 FIX remains. Exact-head CI and independent review passed. Landed-byte verification matched all 13 PR-owned paths from reviewed head 55f51a06c6e1 to squash commit f069c04f454e. Eligibility remained false because AST-029 is phase accepted, the trusted audit-eligibility status is absent, the inherited B15 BLOCK remains, and unattended auto-merge was not enabled."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
