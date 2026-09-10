@@ -1531,7 +1531,7 @@
         "theming": {
           "score": 5,
           "state": "scored",
-          "note": "Semantic tokens throughout; three documented targets sit on visible owners and reflect variant where applicable. Private separator state is namespaced. Light, dark, and rendered theme behavior were verified.",
+          "note": "Semantic tokens throughout; three documented targets sit on visible owners and reflect variant where applicable. Light, dark, and rendered theme behavior were verified.",
           "weight": 14
         },
         "api": {
@@ -1573,7 +1573,7 @@
         "docs": {
           "score": 4,
           "state": "scored",
-          "note": "Consumer prop docs, examples, hero/basic blocks, targets, source defaults, and CLI output are aligned; icon examples now use Icon. Standalone docs remain lighter than the parent Breadcrumbs usage guidance.",
+          "note": "Consumer prop docs, usage, examples, hero/basic blocks, targets, source defaults, and CLI output are aligned; icon examples now use Icon. Standalone docs remain lighter than the parent Breadcrumbs usage guidance.",
           "weight": 8
         },
         "i18n_rtl": {
@@ -1605,7 +1605,7 @@
       "lastAudited": "2026-09-10",
       "rubricVersion": "1.16.1",
       "mode": "N",
-      "commit": "ebe7d6406c9458fc6d6dc85aeca750606dffb0bd",
+      "commit": "e5b33bbbbcdbe632aff7640f4636909aa9a6fca7",
       "evidence": [
         {
           "label": "Audit PR with closed 18-row inventory, before/after evidence, and fail-closed eligibility report",
@@ -1616,7 +1616,7 @@
           "path": "https://raw.githubusercontent.com/cixzhang/astryx/assets/pr-6206/pr-assets/BreadcrumbItem__baseline-light.png"
         },
         {
-          "label": "Exact-head light/dark/RTL/coarse evidence at ebe7d6406c94",
+          "label": "Exact-head light/dark/RTL/coarse evidence",
           "path": "https://raw.githubusercontent.com/cixzhang/astryx/assets/pr-6206/pr-assets/BreadcrumbItem__exact-head-light.png"
         },
         {
@@ -1624,7 +1624,7 @@
           "path": "https://raw.githubusercontent.com/cixzhang/astryx/assets/pr-6206/pr-assets/BreadcrumbItem__public-states-light.png"
         }
       ],
-      "notes": "Night Watch mode N. Baseline 71.3/C with five BLOCKs; final 86.2/C with one inherited P8 BLOCK. Sensitivity: resolving the remaining BLOCK with all other scores unchanged projects 90.9/A. Exact-head CI and owner approval remain pending; auto-merge is unavailable because AST-029 is phase accepted and FR11 activation/audit-eligibility status is absent."
+      "notes": "Night Watch mode N. Baseline 71.3/C with five BLOCKs; final 86.2/C with one inherited P8 BLOCK. Sensitivity: resolving the remaining BLOCK with all other scores unchanged projects 90.9/A. Exact-head CI reruns after one audit-caused generated-var check failure was reverted; owner approval remains pending. Auto-merge is unavailable because AST-029 is phase accepted and FR11 activation/audit-eligibility status is absent."
     },
     {
       "component": "Breadcrumbs",
