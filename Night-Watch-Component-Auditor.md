@@ -215,35 +215,16 @@ surface and exact-head Linux CI supplies the repository-wide test signal.
 - **The score must move.** If you fixed something blocking and the score is unchanged, then either the fix does not do what you think or the first audit was wrong. Find out which — do not record a number you cannot explain.
 - If a fix made something else worse, revert it. A nightly pass must never leave a component worse than it found it.
 
-### 6. Record it
-
-Record the **post-fix** score, per [Recording an audit](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#recording-an-audit):
-
-```bash
-git clone https://github.com/facebook/astryx.wiki.git /tmp/astryx-wiki
-
-<your scorecard JSON> | node scripts/score-ledger.mjs --record <Component> \
-  --from - --ledger /tmp/astryx-wiki/component-scores.json --push
-```
-
-`--push` commits and pushes the wiki for you and prints the commit URL. **Pipe the scorecard in rather than writing it to a file** — the ledger is the only stored form, and a scorecard on disk is a second copy that goes stale within the hour. Use `--dry-run` first if you want to see the diff.
-
-Your result appears on the [Component Scores page](https://facebook.github.io/astryx/sandbox/pages/component-scores/) without a rebuild — it fetches the ledger at runtime.
-
-Only record what you actually measured. A section you could not verify is `not_measured` — never a guess, never a zero. Note the before score in the PR so the improvement is legible, but the ledger holds the current truth, which is the score after your fixes.
-
-**Do not file issues.** Findings you did not fix live in the ledger row against the component, where the next audit will find them. A finding does not need a ticket to be tracked, and a nightly pass that files a dozen issues a week buries the ones that matter. The only exception is a **system-level problem** — something affecting many components that no single component's PR can fix. That gets one issue, and every affected ledger row links it.
-
-### 7. Open the PR, drive it green, and keep it manual until activation
+### 6. Open the PR, wait for review, and merge
 
 Publish it ready for review, not as a draft. The description carries:
 
 - the component package and exact repository/spec heads;
 - the **before and after** scores, and what moved;
-- the optional draft worksheet and its known evidence gaps, when one was prepared;
+- the observational draft and its known evidence gaps, when one was prepared;
 - **before/after screenshots** for anything visual;
-- the findings you fixed, each citing its rubric rule id;
-- a **Needs Review** section for everything you deliberately did not fix, and why.
+- the findings fixed, each citing its governing requirement; and
+- a **Needs Review** section for everything deliberately left unresolved, and why.
 
 After pushing the frozen source head, wait for exact-head CI and fix only failures
 caused by the audit change. If the head changes, invalidate and regenerate affected
@@ -251,16 +232,25 @@ browser evidence before final reporting. Do not run redundant local full-suite c
 while the same exact-head Linux CI signal is already in flight. Three source-fix
 iterations, then stop and leave it for a human.
 
-Do not enable auto-merge while `spec:AST-029` remains `phase: accepted`. Leave every
-audit PR open for human review. Emit the versioned machine-readable eligibility
-report required by FR10 anyway: component/package, audit mode/rubric version,
-repository and contract heads, closed evidence inventory, unresolved objective and
-manual gaps, remediations with before/after evidence, approval states, check states,
-and a fail-closed verdict with reasons.
+The audit owner then waits for an independent reviewer to approve the exact head. Do
+not merge first and ask for review afterwards. Once approved and required checks are
+green, merge under the standing landing authorization and verify the landed commit
+contains exactly the reviewed audit changes. An inherited pre-existing BLOCK does not
+prevent human-reviewed landing under the rule above; a new or worsened BLOCK does.
+
+Do not write the final post-fix ledger/tracker row while the pull request is open. The
+scorecard and exact-head report in the PR are the pending result, not current `main`.
+
+Do not enable unattended auto-merge while `spec:AST-029` remains `phase: accepted`.
+Emit the versioned machine-readable eligibility report required by FR10 anyway:
+component/package, audit mode/rubric version, repository and contract heads, closed
+evidence inventory, unresolved objective and manual gaps, remediations with
+before/after evidence, approval states, check states, and a fail-closed verdict with
+reasons.
 
 After the separate atomic FR11 activation changes the spec to `phase: shipped` and
-lands the trusted exact-head `audit-eligibility` check, auto-merge additionally
-requires all of these on the current head:
+lands the trusted exact-head `audit-eligibility` check, unattended auto-merge
+additionally requires all of these on the current head:
 
 - any component-spec backfill describes only verified shipped or remediated behavior
   and has exact-head spec-owner approval;
@@ -274,8 +264,40 @@ requires all of these on the current head:
 - no unrelated cleanup is present; and
 - every required approval/check and the trusted `audit-eligibility` status is green.
 
-A missing, stale, inconsistent, or ineligible report leaves the PR open for human
-review.
+A missing, stale, inconsistent, or ineligible report leaves the PR on the
+human-reviewed path above.
+
+### 7. Update the audit tracker after landing
+
+Only after merge and landed-byte verification, record the post-fix result in
+`component-scores.json`. Set the scorecard's `commit` to the landed squash/merge commit,
+not the pre-merge pull-request head:
+
+```bash
+git clone https://github.com/facebook/astryx.wiki.git /tmp/astryx-wiki
+
+<landed scorecard JSON> | node scripts/score-ledger.mjs --record <Component> \
+  --from - --ledger /tmp/astryx-wiki/component-scores.json --push
+```
+
+`--push` commits and pushes the wiki and prints the commit URL. Pipe the scorecard
+instead of leaving a second stored copy. If an interrupted or older run wrote a
+pre-merge row, replace it immediately with the landed commit; a PR head is never the
+final current-state tracker value.
+
+Verify the pushed row contains the landed commit, post-fix score/grade, retained
+findings, rubric version, mode, PR/evidence links, and audit date. A section not
+verified remains `not_measured`, never guessed or scored zero.
+
+The audit is complete only after this tracker write succeeds. Refresh the canonical
+queue—and start the second nightly audit—only after the first component is merged,
+landed bytes are verified, and its landed ledger row is confirmed. If review, merge,
+or tracker update is blocked, report that blocker and do not claim or start the next
+component.
+
+**Do not file ordinary per-finding issues.** Findings not fixed live in the ledger row
+against the component. Only a genuinely system-level problem affecting many
+components gets one shared issue.
 
 ---
 

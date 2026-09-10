@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.16.1; see [Versions](#versions) for what that means and what changed.*
+*Version 1.16.2; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -904,15 +904,25 @@ Within a promotion PR: **highlight when evidence is missing, don't block on it.*
 
 ## The scorecard
 
-Every graded run emits this. Paste it into the audit issue or the PR comment — **and record it in the ledger** (`component-scores.json` in this wiki).
+Every graded run emits this. Put the scorecard in the audit issue or pull-request body.
+Record it in `component-scores.json` only when the result represents current repository
+state; for Night Watch, that means after the audit PR lands.
 
 > ### Recording the result is part of the audit
 >
-> An audit that isn't recorded didn't happen. Every graded run — nightly, promotion, or on-demand — **writes its scorecard to the ledger**. The ledger is `component-scores.json` in this wiki, so recording is a wiki push: no repo PR, no review latency. It is the only stored form — there is no generated table to regenerate, and therefore none to go stale.
+> An audit that is neither reported nor recorded did not happen. Every graded run emits
+> a scorecard. On-demand grading may record immediately when it changes no repository
+> behavior. Promotion and Night Watch results that depend on a pull request are pending
+> evidence until that PR lands: review the exact head, merge it, verify landed bytes,
+> then write the ledger row with the landed commit. The ledger is
+> `component-scores.json` in this wiki and represents current repository state, never
+> an unmerged PR head.
 >
-> You record by editing that file: clone the wiki, add or replace the component's entry, pull, commit, push. Full procedure in [Recording an audit](#recording-an-audit) below.
+> Use the score-ledger tool for the final write. A pre-merge scorecard belongs in the
+> PR body/report only. If an interrupted or older run wrote a PR-head row, replace it
+> after landing before claiming the audit complete or refreshing the queue.
 >
-> **What to record:** the overall score and grade; every section score with its state (`scored` / `limited` / `not_measured` / `na`); the open BLOCK list as rule id + one line; `distinct_defects` / `fixes` / `nits`; `lastAudited`; the `commit` audited; the `mode`; and the **`rubricVersion` you graded under** (see the version block at the top of this page).
+> **What to record:** the overall score and grade; every section score with its state (`scored` / `limited` / `not_measured` / `na`); the open BLOCK list as rule id + one line; `distinct_defects` / `fixes` / `nits`; `lastAudited`; the **landed** `commit`; the mode; and the **`rubricVersion`** used.
 >
 > **Whether a blocking finding gets an issue depends on who is going to fix it.**
 >
@@ -933,7 +943,7 @@ Every graded run emits this. Paste it into the audit issue or the PR comment —
 
 ```
 Component: <Name>            Package: core | lab | <pkg>
-Mode: nightly | promotion | grading | review          Rubric: v1.16     Date: YYYY-MM-DD
+Mode: nightly | promotion | grading | review          Rubric: v1.16.2   Date: YYYY-MM-DD
 Commit/PR: <sha or #NNNN>
 
 Quick checks (when reviewing a change): Q1 lint:strict [ ]  Q2 test [ ]  Q3 build [ ]  Q4–Q12 [ ]
@@ -1026,16 +1036,24 @@ Where the data lives, and how to write to it.
 
 **Use the tool** — `scripts/score-ledger.mjs`, on `main` since #4875. It applies the rules below rather than trusting you to remember them.
 
+For Night Watch or promotion work tied to a repository PR, perform this write only
+after merge and landed-byte verification. Set `commit` in the input scorecard to the
+landed squash/merge commit. On-demand grading with no repository change may write its
+observed current-main result immediately.
+
 ```bash
 # Get the ledger once; reuse the clone afterwards
 git clone https://github.com/facebook/astryx.wiki.git /tmp/astryx-wiki
 
-# Record a scorecard and push it, in one command
-<your scorecard JSON> | node scripts/score-ledger.mjs --record <Component> \
+# After any required PR lands, record the landed scorecard and push it
+<landed scorecard JSON> | node scripts/score-ledger.mjs --record <Component> \
   --from - --ledger /tmp/astryx-wiki/component-scores.json --push
 ```
 
-`--push` commits and pushes the wiki for you, rebasing first so concurrent auditors do not collide, and prints the commit URL. `--from -` reads the scorecard from stdin — **pipe it rather than writing a file**: the ledger is the only stored form, and a scorecard on disk goes stale within the hour. `--dry-run` prints the exact diff and commit message without writing anything; use it the first few times.
+`--push` commits and pushes the wiki for you, rebasing first so concurrent auditors do not collide, and prints the commit URL. `--from -` reads the scorecard from stdin — **pipe it rather than writing a file**: the ledger is the only stored form, and a scorecard on disk goes stale within the hour. `--dry-run` prints the exact diff and commit message without writing anything; use it before the final write.
+
+For Night Watch, verify the pushed row names the landed commit and PR, then refresh the
+queue. A PR-head row is provisional and must not advance the queue.
 
 Other subcommands: `--stats` (coverage, grade distribution, open BLOCKs), `--queue --limit N` (the work order — unaudited first, then oldest-audited, then lowest-scoring), `--check` (where a PR's touched components stand), and `--file-issues` (create the BLOCK issues from a scorecard, idempotently, and write their numbers back).
 
@@ -1070,7 +1088,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.16.1**, last changed 2026-09-09.
+**Current: 1.16.2**, last changed 2026-09-10.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different **minor** versions are not comparable. Patch versions remain comparable when their history entry explicitly says so; otherwise the ratchet must fail closed and request a re-audit.
 
@@ -1078,6 +1096,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.16.2** | 2026-09-10 | **Night Watch records current state only after landing.** The audit PR carries the pending scorecard and exact-head evidence; an independent reviewer approves it, the PR merges, landed bytes are verified, and only then does the auditor write `component-scores.json` with the landed commit. The next component cannot be claimed until that tracker row is confirmed. This changes recording lifecycle only; scores remain comparable with 1.16.1. |
 | **1.16.1** | 2026-09-09 | **Storybook coverage now means reachable evidence, not story-count or prop enumeration.** One reusable fixture may be driven through multiple states and produce multiple receipted frames. Permanent stories are added only for materially distinct rendered behavior, composition, interaction, viewport/theme setup, or recurring a11y/RTL/visual evidence value. Test-only inputs, nonvisual plumbing, equivalent cases, and individual audit rows do not each require a checked-in story or `play` function. This narrows the evidence recipe without changing weights, severities, or required rendered-state coverage, so scores remain comparable with 1.16. |
 | **1.16** | 2026-09-07 | **B12’s open-ended adversarial pass is retired.** It was an audit procedure with no current product-authority owner, but its unconstrained prompts could manufacture new API and compatibility expectations and then score them as BLOCKs. Whole-component audits now test behavior promised by applicable current authority or an established public seam. When remediation needs a behavior test, Night Watch follows the Matt Pocock TDD skill pinned by `spec:AST-029/DEC-4`: public seam, red before green, and one minimal observable vertical slice. Existing check IDs are not renumbered. Removing a BLOCK-capable check changes scoring, so scores under ≤1.15.3 are not comparable. Weights and grade bands are unchanged. |
 | **1.15.3** | 2026-09-06 | **The proposed Night Watch auto-merge contract is explicitly inactive while `spec:AST-029` is draft.** A missing contract does not block grading; auditors may optionally prepare a draft observational worksheet and batch objective fixes, but every such PR remains manual-review-only until a current repository record, versioned component template/schema, active-record migration, prompt and procedure activate together. Night Watch captures the full §5b screenshot set and may report 🟡/🔴 judgment findings as review recommendations, but never treats them as settled authority or auto-fixes them. Corrected the stale sentence claiming Night Watch captures no screenshots. Procedure/authority clarification only—checks, weights, severities, and comparability with 1.15.2 are unchanged. |
