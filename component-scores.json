@@ -2202,8 +2202,12 @@
           "path": "https://github.com/facebook/astryx/pull/6207"
         },
         {
-          "label": "Pinned evidence bundle with 20 matched receipt pairs and landed-byte verification",
-          "path": "https://github.com/cixzhang/astryx/tree/0087f60242dc91fa912c989097dba4e04ffbb85d/pr-assets"
+          "label": "Pinned final evidence bundle with 20 matched receipt pairs, regenerated manifest, and landed-byte verification",
+          "path": "https://github.com/cixzhang/astryx/tree/2dce2e5c21f3c8eda0b6a66db5a6e6f0546b7422/pr-assets"
+        },
+        {
+          "label": "Controlling exact-head review and spec approval",
+          "path": "https://github.com/facebook/astryx/pull/6207#issuecomment-5621768713"
         },
         {
           "label": "Exact-head CI green",
@@ -2214,7 +2218,7 @@
           "path": "https://github.com/facebook/astryx/commit/f069c04f454e52a4944b32d22dee91fb6fc6214c"
         }
       ],
-      "notes": "Final post-merge Night Watch row. Baseline 73.3/C with three BLOCKs (P3, V3, and B15); final 87.0/C with one inherited B15 BLOCK. Sensitivity: resolving B15 without changing any other section projects 95.0/A. P3, V3, I17, and the misattributed CenterHorizontal example were repaired; one V4 FIX remains. Exact-head CI and independent review passed. Landed-byte verification matched all 13 PR-owned paths from reviewed head 55f51a06c6e1 to squash commit f069c04f454e. Eligibility remained false because AST-029 is phase accepted, the trusted audit-eligibility status is absent, the inherited B15 BLOCK remains, and unattended auto-merge was not enabled."
+      "notes": "Final post-merge Night Watch row. Baseline 73.3/C with three BLOCKs (P3, V3, and B15); final 87.0/C with one inherited B15 BLOCK. Sensitivity: resolving B15 without changing any other section projects 95.0/A. P3, V3, I17, and the misattributed CenterHorizontal example were repaired; one V4 FIX remains. Exact-head CI passed. The controlling independent exact-head review and spec approval were posted at https://github.com/facebook/astryx/pull/6207#issuecomment-5621768713 before the normal squash merge; a separate later verification completed post-merge and was not the approval relied on. Landed-byte verification matched all 13 PR-owned paths from reviewed head 55f51a06c6e1 to squash commit f069c04f454e. Eligibility remained false because AST-029 is phase accepted, the trusted audit-eligibility status is absent, the inherited B15 BLOCK remains, and unattended auto-merge was not enabled."
     },
     {
       "component": "Indicator",
