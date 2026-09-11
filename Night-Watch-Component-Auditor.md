@@ -26,10 +26,11 @@ Component quality regresses silently. A hardcoded color, a missing themeProps, a
 
 > **Activation status:** `spec:AST-029` is current and accepted. Its observational
 > backfill, mode separation, TDD, storage, scoring, and eligibility-report decisions
-> govern this procedure. FR11 still keeps every audit PR manual-review-only until a
-> separate atomic `phase: shipped` activation lands the canonical roster and package
-> paths, shared prompt, trusted exact-head eligibility check, focused tests, and this
-> procedure together.
+> govern this procedure. FR11 still keeps unattended `audit-eligibility` auto-merge
+> inactive until a separate atomic `phase: shipped` activation lands the canonical
+> roster and package paths, shared prompt, trusted exact-head eligibility check,
+> focused tests, and this procedure together. Current audit PRs instead clear trusted
+> Review Loop and normal-merge immediately when every check is green.
 
 Each nightly run takes **two components sequentially** from the canonical queue and
 runs a full audit of each against the [[Component Audit Rubric]]. Complete and
@@ -130,7 +131,8 @@ Implementation defines component-local facts. Applicable current shared records
 and objective standards override conflicting implementation; those conflicts are
 audit findings to fix. A completed backfill becomes `current` only after exact-head
 owner approval. Any unresolved public API, compatibility, ownership, or subjective
-design decision makes the audit manual-review-only.
+design decision remains recorded and keeps unattended audit eligibility false; it does
+not require another human after trusted Review Loop clears a non-breaking audit PR.
 
 ### 3. Audit it—the full rubric
 
@@ -334,7 +336,8 @@ components gets one shared issue.
 - **File hardening issues.** Unfixed findings live in the ledger row, not in a ticket queue. Only a genuinely system-level problem gets an issue.
 - **Keep its own state.** The ledger is the record of progress — there is no state file to update.
 - **Settle judgement calls.** Public API, compatibility, ownership conflicts, and
-  subjective visual direction route to the canonical repository owner and make
-  the PR manual-review-only.
+  subjective visual direction route to the canonical repository owner, remain recorded,
+  and keep unattended audit eligibility false; trusted Review Loop still owns whether a
+  non-breaking audit PR may land.
 - **Batch components into one PR.** The run may audit two components sequentially, but each gets its own worktree, PR, evidence, merge, and landed tracker write.
 - **Review other people's PRs** — that is [[Night Watch Reviewer]].
