@@ -2480,6 +2480,136 @@
       "notes": "Final post-merge Night Watch row. Baseline 73.3/C with three BLOCKs (P3, V3, and B15); final 87.0/C with one inherited B15 BLOCK. Sensitivity: resolving B15 without changing any other section projects 95.0/A. P3, V3, I17, and the misattributed CenterHorizontal example were repaired; one V4 FIX remains. Exact-head CI passed. The controlling independent exact-head review and spec approval were posted at https://github.com/facebook/astryx/pull/6207#issuecomment-5621768713 before the normal squash merge; a separate later verification completed post-merge and was not the approval relied on. Landed-byte verification matched all 13 PR-owned paths from reviewed head 55f51a06c6e1 to squash commit f069c04f454e. Eligibility remained false because AST-029 is phase accepted, the trusted audit-eligibility status is absent, the inherited B15 BLOCK remains, and unattended auto-merge was not enabled."
     },
     {
+      "component": "Chart",
+      "package": "charts",
+      "status": "audited",
+      "score": 78,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 2.5,
+          "state": "scored",
+          "note": "Package-specific axe covered 34 stories with zero violations and generated names are localized. Two inherited BLOCKs remain: A1 gives datasets above the 100-cell hidden-table cutoff no guaranteed equivalent nonvisual summary/data path, and A8 leaves precise tooltip values unavailable to coarse-pointer users. ChartSwatch forced-colors association remains an A14 advisory FIX.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "note": "Root style inputs now merge correctly; logical token spacing and themeable surfaces are preserved. Light/dark rendered evidence and focused theming/export validation passed.",
+          "weight": 14
+        },
+        "api": {
+          "score": 2.5,
+          "state": "scored",
+          "note": "BaseProps, root DOM/ref forwarding, merged styling, docs, and exports are repaired. Two inherited BLOCKs remain: P7 exposes physical left/right public values, and AST-002/FR18 leaves mutable SeriesDef internals reachable; both require breaking API/compatibility decisions.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "All established root states and composition paths were observed. The coarse-pointer tooltip gap is scored under A8; a V3 FIX remains because the public root pointer stream lacks a durable integration test.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "Spacing and clipping now use logical role tokens and the settled non-scroll behavior. No component-owned objective design violation remains; shared tooltip layering is retained against its owner.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4,
+          "state": "scored",
+          "note": "Twenty-four receipted before/after Chromium pairs cover light/dark, narrow, coarse-pointer, RTL, empty, large-data, palette, legend and hover states with zero changed pixels. D13 hover/tooltip and empty-state representations remain owner decisions, not audit-authored fixes.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 4,
+          "state": "scored",
+          "note": "Ninety-two focused Chart tests passed with red-before-green regressions for root passthrough/ref and localized labels; package axe is 34/34 clean. V3 root pointer-stream coverage and the shared I17/V11 stock RTL routing gap remain FIXes; package-specific RTL evidence passed.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 4,
+          "state": "scored",
+          "note": "Root prop/ref composition is explicit and focused checks pass. C7 remains because each Chart owns a ResizeObserver; caller-owned SeriesDef mutation is the inherited AST-002/FR18 BLOCK scored in API.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "The draft observational contract, complete consumer docs, reusable Chart story, showcase/example coverage, bare-fence examples, accessibility profile and 25-row closed inventory are present. X19 remains because the generated playground cannot construct SeriesDef factories.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 4,
+          "state": "scored",
+          "note": "Generated chart/image/table/legend accessibility text follows InternationalizationProvider and locale-aware formatting. Package-specific LTR/RTL Chromium evidence passed; the stock command still routes Chart to lab/Chart and leaves charts coverage as the retained I17/V11 FIX.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "Receipted 320px, long-text, RTL and coarse-pointer states show no horizontal overflow or clipped control. The precise-value touch interaction gap is scored once under A8.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 4,
+        "open": [
+          {
+            "id": "A1",
+            "summary": "Datasets above the 100-cell hidden-table cutoff have no guaranteed equivalent nonvisual summary or data path because title and subtitle remain optional.",
+            "issue": null
+          },
+          {
+            "id": "A8",
+            "summary": "On a coarse pointer, tapping the plot leaves the tooltip hidden, so sighted touch users have no discoverable path to precise values.",
+            "issue": null
+          },
+          {
+            "id": "P7",
+            "summary": "ChartMargin and nested tooltip placement expose physical left/right public values; a logical-name migration is breaking and stays outside this audit.",
+            "issue": null
+          },
+          {
+            "id": "AST-002/FR18",
+            "summary": "Exported SeriesDef exposes mutable internal metadata and Chart annotates caller-owned definitions during render; remediation needs an explicit API and compatibility decision.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 12,
+      "fixes": 7,
+      "nits": 1,
+      "lastAudited": "2026-09-11",
+      "rubricVersion": "1.16.3",
+      "mode": "N",
+      "commit": "2247368d3a63dfb5e7a73cc9d32821f6d65d5186",
+      "evidence": [
+        {
+          "label": "Merged Night Watch audit PR with before/after score, retained findings, closed 25-row inventory, and fail-closed eligibility report",
+          "path": "https://github.com/facebook/astryx/pull/6247"
+        },
+        {
+          "label": "Pinned exact-head evidence bundle: 24 matched visual pairs, canonical receipts, scorecard, axe/RTL reports, contrast/state matrices, and FR10 report",
+          "path": "https://github.com/cixzhang/astryx/tree/8b70144e3abf4fd93ddc19fe44b5576b2a398151/pr-assets"
+        },
+        {
+          "label": "Exact-head CI: all six required checks green; non-required pr-rtl reproduced retained shared routing gap",
+          "path": "https://github.com/facebook/astryx/actions/runs/34591651955"
+        },
+        {
+          "label": "Trusted Review Loop clearance projected by review-required on the reviewed exact head",
+          "path": "https://github.com/facebook/astryx/pull/6247#issuecomment-5633412630"
+        },
+        {
+          "label": "Landed-byte verification: all 13 PR-owned blobs and the full tree match reviewed head 29efe4a12e97",
+          "path": "https://github.com/facebook/astryx/commit/2247368d3a63dfb5e7a73cc9d32821f6d65d5186"
+        }
+      ],
+      "notes": "Final post-merge Night Watch row. Baseline 58.1/F with eleven BLOCKs; final 78.0/C with four inherited BLOCKs (A1, A8, P7, AST-002/FR18). Sensitivity: resolving the four BLOCKs without changing any other section projects 90.0/A. Seven FIXes remain (C7, I17/V11, A14 advisory, D11/B14 advisory, V3, D13 hover/tooltip, D13 empty) and one X19 NIT. Audited under rubric 1.16.2; rubric 1.16.3 changes only Review Loop/landing process and explicitly keeps scoring comparable, so the final row records 1.16.3. Trusted Review Loop clearance, spec-owner approval, visual acceptance, and all six required checks were green before landing; non-required pr-rtl reproduced the retained shared routing gap while package-specific RTL passed. All 13 PR-owned blobs and the complete tree at landed commit 2247368d3a63 match reviewed head 29efe4a12e97. Unattended audit auto-merge remains disabled."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
