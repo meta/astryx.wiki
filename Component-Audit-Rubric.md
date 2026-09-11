@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.16.2; see [Versions](#versions) for what that means and what changed.*
+*Version 1.16.3; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -191,12 +191,17 @@ stable visual-regression snapshots, consumer-doc drift fixes, and implementation
 bugs whose outcome is already settled. Audit-authored behavior tests follow Matt
 Pocock's public TDD skill pinned by `spec:AST-029`: establish the public seam, prove
 red before production changes, then implement one minimal observable slice.
-**This flow is manual-review-only today.** `spec:AST-029` is current and accepted,
-but FR11 requires a separate atomic shipped activation containing the roster,
-prompt/procedure, canonical package coverage, trusted exact-head eligibility check,
-and focused tests before auto-merge can exist. Public API, defaults, compatibility,
-ownership, conflicting current records, and subjective design decisions always
-remain manual.
+The trusted Review Loop governs this flow today. It is the independent review and no
+additional human approval is required after it clears the exact head. Once Review Loop
+clearance, exact-head spec approval, and required CI/status checks are green, the
+auditor immediately performs the normal guarded squash merge under standing
+authorization, verifies landed bytes, and records the landed tracker row. This is not
+unattended auto-merge: FR11 still requires a separate atomic shipped activation before
+a trusted `audit-eligibility` check may merge without the Review Loop. Public API,
+defaults, compatibility, ownership, conflicting current records, and subjective design
+decisions remain findings or escalation points; when they are pre-existing and the
+audit does not introduce or worsen them, they do not prevent the audit PR itself from
+landing.
 
 It picks from the ledger—never-audited first, then oldest-audited, then
 lowest-scoring. It records the **post-fix** score, and the before/after pair goes in
@@ -989,7 +994,7 @@ Top 3 things to fix:
 | Items run | all; objective findings may be fixed, manual-boundary findings are reported; the PR stays manual until the proposed gate is activated by current repository authority | all | all | all, scoped to the diff |
 | **Visual evidence (§5b)** | **required** — the nightly pass captures screenshots and re-captures them after its fixes | **required** — every applicable state × light, dark, ≥1 custom theme, + 320 px and coarse pointer. **A promotion cannot pass without it.** | **required**; if skipped, §5b is `not measured` and the headline says so | **required for any visual change**: before/after pairs. Without them §5b caps at 3/5 |
 | Output | full grade + observational contract + batched objective-fix PR | full grade + go/no-go + contact sheet | full grade + scorecard + contact sheet | signal + delta grade |
-| Gate | manual review today; fail-closed auto-merge only after `spec:AST-029/FR11` ships its atomic activation | 0 BLOCKs **and** ≥ B | none | any applicable current-owned BLOCK introduced by the diff ⇒ request changes |
+| Gate | trusted Review Loop clearance + exact-head spec approval + required CI; then immediate normal guarded merge. Fail-closed unattended auto-merge remains inactive until `spec:AST-029/FR11` ships its atomic activation. | 0 BLOCKs **and** ≥ B | none | any applicable current-owned BLOCK introduced by the diff ⇒ request changes |
 | §11 evidence | **skip** (existing core component) | full | **skip** for an existing core component; full for a promotion | L4/L14/L15 only |
 
 **Commands for a full pass**
@@ -1068,7 +1073,7 @@ The [scorecard](#the-scorecard) format, as JSON: the overall `score` and `grade`
 The tool enforces these; they bind just the same if you edit by hand.
 
 - **A decrease or a new BLOCK must be deliberate and explained.** `--record` refuses it without `--allow-regression "<why>"`, and the reason lands in the commit message. The ledger is a ratchet; lowering a score is never a silent edit.
-- **Only record what you measured.** An unverified section is `not_measured` — never a guess, never a zero. Night Watch captures the full screenshot set required by §5b; if any required rendered layer is unavailable, `design_rendered` is `not_measured` and the PR remains manual-review-only.
+- **Only record what you measured.** An unverified section is `not_measured` — never a guess, never a zero. Night Watch captures the full screenshot set required by §5b; if any required rendered layer is unavailable, `design_rendered` is `not_measured` and trusted Review Loop must keep the exact head uncleared until the evidence is complete.
 - **BLOCK issue handling follows the audit mode.** Night Watch files no ordinary
   per-finding issues; grading and promotion use `--file-issues` for each open
   BLOCK; every mode uses one shared issue for a cross-cutting/system-level gap.
@@ -1088,7 +1093,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.16.2**, last changed 2026-09-10.
+**Current: 1.16.3**, last changed 2026-09-11.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different **minor** versions are not comparable. Patch versions remain comparable when their history entry explicitly says so; otherwise the ratchet must fail closed and request a re-audit.
 
@@ -1096,6 +1101,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.16.3** | 2026-09-11 | **Trusted Review Loop clearance is the independent approval and immediately triggers normal merge.** Night Watch does not request or wait for an additional human after Review Loop clears the exact head. Once that clearance, exact-head spec approval, and required CI/status checks are green, the auditor performs the normal guarded squash merge under standing authorization, verifies landed bytes, and writes the landed tracker row. No admin bypass or unattended auto-merge is introduced. Recording and scoring remain comparable with 1.16.2. |
 | **1.16.2** | 2026-09-10 | **Night Watch records current state only after landing.** The audit PR carries the pending scorecard and exact-head evidence; an independent reviewer approves it, the PR merges, landed bytes are verified, and only then does the auditor write `component-scores.json` with the landed commit. The next component cannot be claimed until that tracker row is confirmed. This changes recording lifecycle only; scores remain comparable with 1.16.1. |
 | **1.16.1** | 2026-09-09 | **Storybook coverage now means reachable evidence, not story-count or prop enumeration.** One reusable fixture may be driven through multiple states and produce multiple receipted frames. Permanent stories are added only for materially distinct rendered behavior, composition, interaction, viewport/theme setup, or recurring a11y/RTL/visual evidence value. Test-only inputs, nonvisual plumbing, equivalent cases, and individual audit rows do not each require a checked-in story or `play` function. This narrows the evidence recipe without changing weights, severities, or required rendered-state coverage, so scores remain comparable with 1.16. |
 | **1.16** | 2026-09-07 | **B12’s open-ended adversarial pass is retired.** It was an audit procedure with no current product-authority owner, but its unconstrained prompts could manufacture new API and compatibility expectations and then score them as BLOCKs. Whole-component audits now test behavior promised by applicable current authority or an established public seam. When remediation needs a behavior test, Night Watch follows the Matt Pocock TDD skill pinned by `spec:AST-029/DEC-4`: public seam, red before green, and one minimal observable vertical slice. Existing check IDs are not renumbered. Removing a BLOCK-capable check changes scoring, so scores under ≤1.15.3 are not comparable. Weights and grade bands are unchanged. |

@@ -230,13 +230,19 @@ After pushing the frozen source head, wait for exact-head CI and fix only failur
 caused by the audit change. If the head changes, invalidate and regenerate affected
 browser evidence before final reporting. Do not run redundant local full-suite cycles
 while the same exact-head Linux CI signal is already in flight. Three source-fix
-iterations, then stop and leave it for a human.
+iterations, then stop and report the unresolved failure.
 
-The audit owner then waits for an independent reviewer to approve the exact head. Do
-not merge first and ask for review afterwards. Once approved and required checks are
-green, merge under the standing landing authorization and verify the landed commit
-contains exactly the reviewed audit changes. An inherited pre-existing BLOCK does not
-prevent human-reviewed landing under the rule above; a new or worsened BLOCK does.
+Route the frozen exact head through the repository's trusted Review Loop. That Review
+Loop is the independent review; do not request or wait for another human approval once
+it clears. A stale or request-changes verdict requires correction and a fresh exact-head
+Review Loop result.
+
+As soon as trusted Review Loop clearance, exact-head spec approval, and every required
+CI/status check are green, immediately perform the normal guarded squash merge under
+the standing landing authorization. Do not pause for another review request, ask the
+user whether to merge, enable auto-merge, or use an administrator bypass. Verify the
+landed commit contains exactly the reviewed audit changes. An inherited pre-existing
+BLOCK does not prevent this landing; a new or worsened BLOCK does.
 
 Do not write the final post-fix ledger/tracker row while the pull request is open. The
 scorecard and exact-head report in the PR are the pending result, not current `main`.
@@ -264,8 +270,9 @@ additionally requires all of these on the current head:
 - no unrelated cleanup is present; and
 - every required approval/check and the trusted `audit-eligibility` status is green.
 
-A missing, stale, inconsistent, or ineligible report leaves the PR on the
-human-reviewed path above.
+A missing, stale, inconsistent, or ineligible report stays in trusted Review Loop
+until corrected. Once trusted Review Loop clears the exact head, no additional human
+review is required; follow the immediate normal-merge sequence above.
 
 ### 7. Update the audit tracker after landing
 
