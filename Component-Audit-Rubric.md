@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.16.3; see [Versions](#versions) for what that means and what changed.*
+*Version 1.16.4; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -38,10 +38,19 @@ This checklist is *how we review*. Current in-repo authority records govern poli
 | [[Night Watch Component Auditor]] | Who runs the nightly pass, and how |
 | [[Contributing with AI Assistants]] | Working on this repo with an agent |
 
-When one of those pages and this one disagree, the applicable current repository
-record wins on product behavior and this page wins on audit procedure, scoring,
-and ledger mechanics. Fix the contradiction at the canonical repository owner,
-then update this guide.
+The rubric version snapshots **procedure, evidence rules, scoring, and ledger
+lifecycle**; it does not snapshot product requirements. Every run discovers the
+current rubric version and records it for reproducibility—automation must never
+hardcode a version. Product findings are assembled at run time from the component's
+applicable `authority: current` component/module/family/design/architecture/system
+records plus objective external standards. A rubric row with no applicable current
+product-authority owner is procedure or a rubric gap, not a product violation, and
+must not be scored as one.
+
+When a wiki page and this rubric disagree, the applicable current repository record
+wins on product behavior and this page wins on audit procedure, scoring, and ledger
+mechanics. Fix the contradiction at the canonical repository owner, then update this
+guide.
 
 ## Establish the component contract before a whole-component audit
 
@@ -194,16 +203,18 @@ bugs whose outcome is already settled. Audit-authored behavior tests follow Matt
 Pocock's public TDD skill pinned by `spec:AST-029`: establish the public seam, prove
 red before production changes, then implement one minimal observable slice.
 The trusted Review Loop governs this flow today. It is the independent review and no
-additional human approval is required after it clears the exact head. Once Review Loop
-clearance, exact-head spec approval, and required CI/status checks are green, the
-auditor immediately performs the normal guarded squash merge under standing
-authorization, verifies landed bytes, and records the landed tracker row. This is not
-unattended auto-merge: FR11 still requires a separate atomic shipped activation before
-a trusted `audit-eligibility` check may merge without the Review Loop. Public API,
-defaults, compatibility, ownership, conflicting current records, and subjective design
-decisions remain findings or escalation points; when they are pre-existing and the
-audit does not introduce or worsen them, they do not prevent the audit PR itself from
-landing.
+additional human approval is required after it clears the exact head. Review Loop must
+not clear an audit while any CI/status check is red, even when branch protection labels
+that check non-required. Fix PR-caused failures; repair inherited/shared-tool coverage
+gaps in the owning reusable harness and rerun to green. Once Review Loop clearance,
+exact-head spec approval, and **all** CI/status checks are green, the auditor immediately
+performs the normal guarded squash merge under standing authorization, verifies landed
+bytes, and records the landed tracker row. This is not unattended auto-merge: FR11
+still requires a separate atomic shipped activation before a trusted
+`audit-eligibility` check may merge without the Review Loop. Public API, defaults,
+compatibility, ownership, conflicting current records, and subjective design decisions
+remain findings or escalation points; when they are pre-existing and the audit does
+not introduce or worsen them, they do not prevent the audit PR itself from landing.
 
 It picks from the ledger—never-audited first, then oldest-audited, then
 lowest-scoring. It records the **post-fix** score, and the before/after pair goes in
@@ -995,7 +1006,7 @@ Top 3 things to fix:
 | Quick checks (Q1–Q12) | Q1–Q3 on the audit PR | all + full 27-item self-review | Q1–Q3 | **all — entry gate; a red one stops the review** |
 | Items run | all; objective findings may be fixed, manual-boundary findings are reported; the PR stays manual until the proposed gate is activated by current repository authority | all | all | all, scoped to the diff |
 | **Visual evidence (§5b)** | **required** — the nightly pass captures screenshots and re-captures them after its fixes | **required** — every applicable state × light, dark, ≥1 custom theme, + 320 px and coarse pointer. **A promotion cannot pass without it.** | **required**; if skipped, §5b is `not measured` and the headline says so | **required for any visual change**: before/after pairs. Without them §5b caps at 3/5 |
-| Output | full grade + observational contract + batched objective-fix PR | full grade + go/no-go + contact sheet | full grade + scorecard + contact sheet | signal + delta grade |
+| Output | full grade + observational contract + batched objective-fix PR titled `[Component Audit] <Component>: <short user-impact summary>` | full grade + go/no-go + contact sheet | full grade + scorecard + contact sheet | signal + delta grade |
 | Gate | trusted Review Loop clearance + exact-head spec approval + required CI; then immediate normal guarded merge. Fail-closed unattended auto-merge remains inactive until `spec:AST-029/FR11` ships its atomic activation. | 0 BLOCKs **and** ≥ B | none | any applicable current-owned BLOCK introduced by the diff ⇒ request changes |
 | §11 evidence | **skip** (existing core component) | full | **skip** for an existing core component; full for a promotion | L4/L14/L15 only |
 
@@ -1095,7 +1106,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.16.3**, last changed 2026-09-11.
+**Current: 1.16.4**, last changed 2026-09-11.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different **minor** versions are not comparable. Patch versions remain comparable when their history entry explicitly says so; otherwise the ratchet must fail closed and request a re-audit.
 
@@ -1103,6 +1114,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.16.4** | 2026-09-11 | **Rubric versions identify procedure/scoring, never product authority.** Each run discovers and records the current rubric version dynamically, then assembles product findings from applicable `authority: current` repository records and objective standards. A rubric row with no current product-authority owner cannot be scored as a component violation. Every CI/status check must be green before Review Loop clearance and merge—even when branch protection calls it non-required; shared coverage gaps are repaired in their owning reusable harness and rerun. Audit PR titles are standardized as `[Component Audit] <Component>: <short user-impact summary>`. Procedure only; scores remain comparable with 1.16.3.
 | **1.16.3** | 2026-09-11 | **Trusted Review Loop clearance is the independent approval and immediately triggers normal merge.** Night Watch does not request or wait for an additional human after Review Loop clears the exact head. Once that clearance, exact-head spec approval, and required CI/status checks are green, the auditor performs the normal guarded squash merge under standing authorization, verifies landed bytes, and writes the landed tracker row. No admin bypass or unattended auto-merge is introduced. Recording and scoring remain comparable with 1.16.2. |
 | **1.16.2** | 2026-09-10 | **Night Watch records current state only after landing.** The audit PR carries the pending scorecard and exact-head evidence; an independent reviewer approves it, the PR merges, landed bytes are verified, and only then does the auditor write `component-scores.json` with the landed commit. The next component cannot be claimed until that tracker row is confirmed. This changes recording lifecycle only; scores remain comparable with 1.16.1. |
 | **1.16.1** | 2026-09-09 | **Storybook coverage now means reachable evidence, not story-count or prop enumeration.** One reusable fixture may be driven through multiple states and produce multiple receipted frames. Permanent stories are added only for materially distinct rendered behavior, composition, interaction, viewport/theme setup, or recurring a11y/RTL/visual evidence value. Test-only inputs, nonvisual plumbing, equivalent cases, and individual audit rows do not each require a checked-in story or `play` function. This narrows the evidence recipe without changing weights, severities, or required rendered-state coverage, so scores remain comparable with 1.16. |

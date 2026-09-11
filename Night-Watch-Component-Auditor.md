@@ -86,6 +86,12 @@ Already audited today? The ledger's `lastAudited` says so. Stop; do not run twic
 Read the nearest current component contract and every applicable current public
 module contract, then follow their links to current family, design, architecture,
 and system authority plus objective standards. Apply the rubric procedure last.
+Discover the rubric's current version from the wiki at run time and record it in the
+scorecard; never copy a version from an old prompt, PR, ledger row, or prior audit.
+The version identifies procedure/scoring only. Every product finding must cite an
+applicable `authority: current` repository clause or objective external standard. A
+rubric check with no such owner cannot invent a requirement; record it as a rubric or
+authority gap and do not score it against the component.
 
 Start with a bounded context set:
 
@@ -215,9 +221,20 @@ surface and exact-head Linux CI supplies the repository-wide test signal.
 - **The score must move.** If you fixed something blocking and the score is unchanged, then either the fix does not do what you think or the first audit was wrong. Find out which — do not record a number you cannot explain.
 - If a fix made something else worse, revert it. A nightly pass must never leave a component worse than it found it.
 
-### 6. Open the PR, wait for review, and merge
+### 6. Open the PR, clear Review Loop, and merge
 
-Publish it ready for review, not as a draft. The description carries:
+Publish it ready for review, not as a draft. Use exactly this title format:
+
+```text
+[Component Audit] <Component>: <short user-impact summary>
+```
+
+`[Component Audit]` is the single audit tag. Do not substitute `[Night Watch]`, a
+Conventional Commit prefix such as `fix(...)`, or a generic title such as "complete
+audit". The summary names the concrete improvement a component consumer receives; if
+the PR is observational only, say what current behavior/evidence becomes trustworthy.
+
+The description carries:
 
 - the component package and exact repository/spec heads;
 - the **before and after** scores, and what moved;
@@ -237,12 +254,16 @@ Loop is the independent review; do not request or wait for another human approva
 it clears. A stale or request-changes verdict requires correction and a fresh exact-head
 Review Loop result.
 
-As soon as trusted Review Loop clearance, exact-head spec approval, and every required
-CI/status check are green, immediately perform the normal guarded squash merge under
-the standing landing authorization. Do not pause for another review request, ask the
-user whether to merge, enable auto-merge, or use an administrator bypass. Verify the
-landed commit contains exactly the reviewed audit changes. An inherited pre-existing
-BLOCK does not prevent this landing; a new or worsened BLOCK does.
+As soon as trusted Review Loop clearance, exact-head spec approval, and **every CI/status
+check are green**, immediately perform the normal guarded squash merge under the
+standing landing authorization. A red check is never ignored merely because branch
+protection marks it non-required. First fix a PR-caused failure; for an inherited or
+shared-tool coverage failure, repair the owning reusable harness in an atomic linked PR
+and rerun the audit PR to green before landing. Do not pause for another review request,
+ask the user whether to merge, enable auto-merge, or use an administrator bypass.
+Verify the landed commit contains exactly the reviewed audit changes. An inherited
+pre-existing component BLOCK does not prevent this landing; an unexplained red check,
+a new BLOCK, or a worsened BLOCK does.
 
 Do not write the final post-fix ledger/tracker row while the pull request is open. The
 scorecard and exact-head report in the PR are the pending result, not current `main`.
