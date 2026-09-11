@@ -315,5 +315,5 @@ components gets one shared issue.
 - **Settle judgement calls.** Public API, compatibility, ownership conflicts, and
   subjective visual direction route to the canonical repository owner and make
   the PR manual-review-only.
-- **Batch components.** One a night, audited properly.
+- **Batch components into one PR.** The run may audit two components sequentially, but each gets its own worktree, PR, evidence, merge, and landed tracker write.
 - **Review other people's PRs** — that is [[Night Watch Reviewer]].

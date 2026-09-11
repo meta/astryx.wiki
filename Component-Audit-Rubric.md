@@ -180,11 +180,13 @@ Lab itself is deliberately loose — it is canary-only and promises no stability
 
 ## The nightly pass
 
-An automated audit takes **one component a night** from every component-bearing
-package registered in `scripts/component-packages.cjs`. It may prepare a missing
-contract as a draft observational worksheet, gives the component the full treatment
-with screenshots, fixes objective gaps with a settled answer, then runs a second
-audit to prove the fixes worked.
+Night Watch audits up to **two components sequentially per nightly run** from every
+component-bearing package registered in `scripts/component-packages.cjs`. Each audit
+may prepare a missing contract as a draft observational worksheet, gives the component
+the full treatment with screenshots, fixes objective gaps with a settled answer, then
+runs a second audit to prove the fixes worked. The second component starts only after
+the first PR has cleared Review Loop, merged, passed landed-byte verification, and
+updated the tracker.
 
 The same pull request may contain that draft worksheet plus missing behavior tests,
 stable visual-regression snapshots, consumer-doc drift fixes, and implementation
