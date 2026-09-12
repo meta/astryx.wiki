@@ -1,6 +1,6 @@
 # Component Audit Rubric
 
-*Version 1.16.5; see [Versions](#versions) for what that means and what changed.*
+*Version 1.16.6; see [Versions](#versions) for what that means and what changed.*
 
 ## Start here — what are you doing?
 
@@ -204,10 +204,12 @@ Pocock's public TDD skill pinned by `spec:AST-029`: establish the public seam, p
 red before production changes, then implement one minimal observable slice.
 The trusted Review Loop governs this flow today. It is the independent review and no
 additional human approval is required after it clears the exact head. Clearance means
-a guarded, publicly submitted exact-head APPROVED review plus trusted Actions-owned
-`review-required=success` projected from that review; a clean private session alone is
-not clearance. Review Loop must not clear an audit while any CI/status check is red,
-even when branch protection labels that check non-required. Fix PR-caused failures;
+a guarded, publicly submitted exact-head APPROVED review plus `review-required=success`
+whose GitHub status creator is trusted Actions App **15368**, with target/provenance
+bound to that review and head. A clean private session, unprojected review, or
+user-authored success context is not clearance. Review Loop must not clear an audit
+while any CI/status check is red, even when branch protection labels that check
+non-required. Fix PR-caused failures;
 repair inherited/shared-tool coverage gaps in the owning reusable harness and rerun to
 green. Once public Review Loop clearance, exact-head spec approval, and **all** CI/status
 checks are green, the auditor immediately performs the normal guarded squash merge
@@ -1109,7 +1111,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 ## Versions
 
-**Current: 1.16.5**, last changed 2026-09-11.
+**Current: 1.16.6**, last changed 2026-09-12.
 
 **Cite this version in every audit.** The scorecard's `Rubric:` line and the ledger's `rubricVersion` field must both carry it. Scores taken under different **minor** versions are not comparable. Patch versions remain comparable when their history entry explicitly says so; otherwise the ratchet must fail closed and request a re-audit.
 
@@ -1117,6 +1119,7 @@ node scripts/score-ledger.mjs --check --analysis a.json # where a PR's component
 
 | Version | Date | What changed |
 |---|---|---|
+| **1.16.6** | 2026-09-12 | **Trusted review status identity is verified, not inferred.** Before merge, Night Watch reads back `review-required=success` and confirms its creator is GitHub Actions App 15368, with target/provenance bound to the guarded public exact-head APPROVED review. A user-authored or identity-less success status is not clearance. Procedure only; scores remain comparable with 1.16.5.
 | **1.16.5** | 2026-09-11 | **Review Loop clearance must be public and provenance-bound.** A clean private review session is not a landing gate. Clearance requires a guarded, publicly submitted exact-head APPROVED review plus trusted Actions-owned `review-required=success` projected from that review. Only then—after every other CI/status context is green—does Night Watch perform the normal guarded merge. Procedure only; scores remain comparable with 1.16.4.
 | **1.16.4** | 2026-09-11 | **Rubric versions identify procedure/scoring, never product authority.** Each run discovers and records the current rubric version dynamically, then assembles product findings from applicable `authority: current` repository records and objective standards. A rubric row with no current product-authority owner cannot be scored as a component violation. Every CI/status check must be green before Review Loop clearance and merge—even when branch protection calls it non-required; shared coverage gaps are repaired in their owning reusable harness and rerun. Audit PR titles are standardized as `[Component Audit] <Component>: <short user-impact summary>`. Procedure only; scores remain comparable with 1.16.3.
 | **1.16.3** | 2026-09-11 | **Trusted Review Loop clearance is the independent approval and immediately triggers normal merge.** Night Watch does not request or wait for an additional human after Review Loop clears the exact head. Once that clearance, exact-head spec approval, and required CI/status checks are green, the auditor performs the normal guarded squash merge under standing authorization, verifies landed bytes, and writes the landed tracker row. No admin bypass or unattended auto-merge is introduced. Recording and scoring remain comparable with 1.16.2. |

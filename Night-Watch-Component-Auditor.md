@@ -252,11 +252,17 @@ while the same exact-head Linux CI signal is already in flight. Three source-fix
 iterations, then stop and report the unresolved failure.
 
 Route the frozen exact head through the repository's trusted Review Loop. Clearance
-requires a **guarded, publicly submitted exact-head APPROVED review** and the trusted
-Actions-owned `review-required=success` projection bound to that review. A private or
-settled review session, draft verdict, or unprojected bot review is not clearance. Do
-not request or wait for another human after this public trusted clearance. A stale or
-request-changes verdict requires correction and a fresh exact-head guarded review.
+requires all of the following, read back from GitHub on the same exact head:
+
+- a guarded, publicly submitted APPROVED review with its URL and commit id;
+- `review-required=success` whose status creator is the trusted GitHub Actions App
+  **15368**, not a user or another bot; and
+- the status target/provenance binding that exact public review.
+
+A private or settled review session, draft verdict, unprojected bot review, or
+user-authored success context is not clearance. Do not request or wait for another
+human after this public trusted clearance. A stale or request-changes verdict requires
+correction and a fresh exact-head guarded review.
 
 As soon as trusted Review Loop clearance, exact-head spec approval, and **every CI/status
 check are green**, immediately perform the normal guarded squash merge under the
