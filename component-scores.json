@@ -2619,7 +2619,7 @@
           "path": "https://github.com/facebook/astryx/actions/runs/34677883345"
         },
         {
-          "label": "Guarded public Review Loop 1.16.4 approval projected by review-required on exact head 110b15d84142",
+          "label": "CodeBunny exact-head approval on 110b15d84142; requested Actions-owned review-required projection did not complete before external merge",
           "path": "https://github.com/facebook/astryx/pull/6252#pullrequestreview-5185752996"
         }
       ],
