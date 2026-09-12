@@ -251,10 +251,12 @@ browser evidence before final reporting. Do not run redundant local full-suite c
 while the same exact-head Linux CI signal is already in flight. Three source-fix
 iterations, then stop and report the unresolved failure.
 
-Route the frozen exact head through the repository's trusted Review Loop. That Review
-Loop is the independent review; do not request or wait for another human approval once
-it clears. A stale or request-changes verdict requires correction and a fresh exact-head
-Review Loop result.
+Route the frozen exact head through the repository's trusted Review Loop. Clearance
+requires a **guarded, publicly submitted exact-head APPROVED review** and the trusted
+Actions-owned `review-required=success` projection bound to that review. A private or
+settled review session, draft verdict, or unprojected bot review is not clearance. Do
+not request or wait for another human after this public trusted clearance. A stale or
+request-changes verdict requires correction and a fresh exact-head guarded review.
 
 As soon as trusted Review Loop clearance, exact-head spec approval, and **every CI/status
 check are green**, immediately perform the normal guarded squash merge under the
