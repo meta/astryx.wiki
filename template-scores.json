@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.3",
-  "updated": "2026-09-02",
+  "updated": "2026-09-12",
   "about": "Seed for a central collection of Astryx page and block template audits. Template identity is type/slug, for example page/centered-hero.",
   "caveats": [
     "The wiki ledger was bootstrapped from the bundled 25-row historical seed.",
@@ -384,6 +384,84 @@
         }
       ],
       "notes": "Audited at the recorded commit via static source analysis + browser render."
+    },
+    {
+      "id": "page/checkout-wizard",
+      "score": 89,
+      "grade": "B",
+      "status": "current",
+      "lastAudited": "2026-09-11",
+      "commit": "d7ceeac8500cb5caef1124fed1f3a7ef4da6594e",
+      "rubricVersion": "1.3",
+      "categories": {
+        "component_purity": {
+          "score": 30,
+          "status": "published",
+          "note": "Zero raw HTML tags across 1151 lines; every JSX opening tag resolves to an Astryx component. Product imagery goes through Thumbnail rather than a raw img."
+        },
+        "icon_purity": {
+          "score": 15,
+          "status": "published",
+          "note": "Zero raw svg/path/circle elements. Every icon is <Icon icon={Heroicon} /> or an icon prop (Banner icon, TextInput startIcon, Step indicator)."
+        },
+        "custom_css": {
+          "score": 5,
+          "status": "published",
+          "note": "Five CSS properties in one CSSProperties constant, summaryColumn (page.tsx:232-238), applied at page.tsx:1143. Three are justified — Stack exposes no width, position or offset prop for a fixed-width sticky rail — but alignSelf and flexShrink are redundant against Astryx defaults, which puts the count in the 4-10 band instead of 1-3."
+        },
+        "layout_structure": {
+          "score": 15,
+          "status": "published",
+          "note": "Layout root with contentWidth for a non-Shell page, no AppShell or global nav, no fixed-column grid, single page with in-page step state. Two-column to stacked transition verified in-browser at 1440/1024/980/950/900/768/390; the summary leads in DOM order once stacked."
+        },
+        "doc_metadata": {
+          "score": 9,
+          "status": "published",
+          "note": "fields 6/6 - type, name, description and isReady all present and accurate. description 2/3 - differentiates on behavior but names none of its layout, so the two-column sticky-rail shape that separates it from payment-form is absent. naming 1/1 - kebab-case pattern slug, no banned suffix, specific category."
+        },
+        "image_handling": {
+          "score": 5,
+          "status": "published",
+          "note": "Three root-relative /template-assets PNGs (light-product-1, -4, -5), all checked in under apps/docsite/public/template-assets/. No absolute, external or placeholder URLs."
+        },
+        "code_quality": {
+          "score": 10,
+          "status": "published",
+          "note": "'use client' as the first statement (confirmed by scripts/check-use-client.mjs), named default export CheckoutWizardPage, imports confined to react/core/heroicons, realistic fixtures, and no dead code (eslint clean on the file)."
+        }
+      },
+      "findings": [
+        "packages/cli/assets/templates/pages/checkout-wizard/page.tsx:237 sets alignSelf: 'flex-start', which is redundant: the parent Stack at page.tsx:686-689 passes vAlign=\"start\", so the flex container already computes align-items: flex-start. Removing the declaration in-browser left the column's geometry identical at 1440px (width 360, x 836).",
+        "packages/cli/assets/templates/pages/checkout-wizard/page.tsx:234 sets flexShrink: 0, which is redundant: StackItem defaults to size=\"static\", which already computes flex-shrink: 0. Removing the declaration in-browser left the computed flex-shrink at 0 and the geometry unchanged.",
+        "packages/cli/assets/templates/pages/checkout-wizard/page.tsx:232-238 the remaining three properties — width: 360, position: 'sticky' and top: 'var(--spacing-6)' — have no Astryx equivalent; Stack and StackItem expose size and crossAlignSelf but no width, position or offset prop.",
+        "packages/cli/assets/templates/pages/checkout-wizard/template.doc.mjs:8-9 the description carries archetype, job and synonyms but no layout vocabulary. It never says two-column, split, rail, sticky or stacked, so the structural shape that separates it from the single-page payment-form sibling — which shares category 'Form - Checkout' — is missing from the retrieval surface.",
+        "Verified not a defect: the summary card is sticky and pins correctly. At 1440x500 on the shipping step the LayoutContent scroll container moved 234px while the card held its viewport position. At viewport heights shorter than the card itself the card scrolls with the column, which is ordinary CSS sticky behavior rather than a template fault.",
+        "Verified not a defect: the responsive switch is driven by a ResizeObserver on the host element rather than a viewport media query, which is deliberate so an embedded narrow preview stacks correctly. Sampling every 40ms for one second after load at 390px caught no transient two-column layout.",
+        "Verified not a defect: the one React hydration warning in the sandbox preview reproduces identically on payment-form, login, detail-page and table, so it originates in the sandbox shell rather than this template."
+      ],
+      "topFixes": [
+        "Delete alignSelf and flexShrink from the summaryColumn constant (page.tsx:232-238); both are already supplied by the parent Stack's vAlign=\"start\" and StackItem's default size=\"static\". That leaves three justified properties and moves Custom CSS from 5 to 12, taking the template to 96 (A).",
+        "Rewrite the description (template.doc.mjs:8-9) to lead with the layout it actually has, so the two-column sticky rail is retrievable: \"Two-column checkout wizard: a stepped form column beside a sticky order-summary rail that recalculates as answers change. Below its host breakpoint the columns stack and the summary leads as a collapsed card that keeps the total. Step through cart, address, delivery and payment — the shape for any sequenced form with a running cost or quota. Cart, basket, order, purchase, billing.\" That takes Doc Metadata from 9 to 10.",
+        "To clear the last three points, give Stack a first-class fixed-width sticky rail — a StackItem width prop plus a sticky affordance with a token offset — so a summary column beside a form needs no inline CSSProperties at all. This is a core change rather than a template edit, and it would retire the same pattern in payment-form, which carries nine style constants for the same job."
+      ],
+      "evidence": [
+        {
+          "label": "29 embed-mode screenshots at the audited commit, light and dark: full four-step walk at 1440 (cart, shipping empty, shipping validation errors, shipping filled, delivery, expedited total change, payment, payment filled, order confirmed)"
+        },
+        {
+          "label": "Responsive viewport coverage at 1024, 768 and 390, light and dark, including the collapsed summary card and its expanded state on narrow hosts"
+        },
+        {
+          "label": "Breakpoint sweep at 1440/1024/980/950/900/768/390 confirming the two-column to stacked transition between 950 and 900, with the summary first in DOM order once stacked"
+        },
+        {
+          "label": "Computed-style measurement of the summary column with alignSelf and flexShrink stripped, showing identical geometry and an unchanged computed flex-shrink"
+        },
+        {
+          "label": "Sticky verification at 1440x500 on the shipping step: LayoutContent scrolled 234px while the summary card held its viewport position"
+        }
+      ],
+      "notes": "Audited at the recorded commit against rubric 1.3, rendered in Chromium through the sandbox embed route. Category scores sum to 89 (B). The single largest deduction is two redundant CSS declarations that Astryx defaults already supply; removing them alone would grade the template A."
     },
     {
       "id": "page/classic-gallery",
