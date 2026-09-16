@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-09-11",
+  "updated": "2026-09-16",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -2624,6 +2624,118 @@
         }
       ],
       "notes": "Final post-merge Night Watch row. Baseline 58.1/F with eleven BLOCKs; final 78.0/C with four inherited BLOCKs (A1, A8, P7, AST-002/FR18). Sensitivity: resolving the four BLOCKs without changing any other section projects 90.0/A. Seven FIXes remain (C7, I17/V11, A14 advisory, D11/B14 advisory, V3, D13 hover/tooltip, D13 empty) and one X19 NIT. Audited under rubric 1.16.2; later rubric patches change only compatible procedure, so the score remains comparable and the row records 1.16.4. Audit PR #6247 landed at reviewed head 29efe4a12e97; all 13 PR-owned blobs match landed commit 2247368d3a63. Shared routing forward-fix PR #6252 landed at reviewed head 110b15d84142; all 32 PR-owned blobs match landed commit 47ba5526fa93. #6252 had a guarded public CodeBunny APPROVED review and green CI/spec/visual contexts, but its review-required success lacked trusted GitHub Actions App identity; it therefore merged with an acknowledged sequencing violation rather than proven active Review Loop clearance. Rubric 1.16.6 now requires readback of Actions App 15368 before future merges. Unattended audit auto-merge remains disabled."
+    },
+    {
+      "component": "ChartAxis",
+      "package": "charts",
+      "status": "audited",
+      "score": 83.6,
+      "grade": "B",
+      "sections": {
+        "a11y": {
+          "score": 4,
+          "state": "limited",
+          "weight": 16,
+          "blocks": [],
+          "note": "Dedicated stories reach the component; exact-head CI accessibility and RTL audits passed. Nested axis semantics remain an owner question."
+        },
+        "theming": {
+          "score": 4,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "Semantic color tokens and strict lint remain clean. Draft anatomy records the current no-target state without turning unsettled reachability into policy."
+        },
+        "api": {
+          "score": 4,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "No API shape/default changed. The canary package export remains intact, and every current prop/default is directly documented through the package integration."
+        },
+        "behavior": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 12,
+          "blocks": [],
+          "note": "Both Unicode defects are fixed while representative ASCII output and density stay unchanged. Focused evidence covers all physical positions, automatic width density, equal perceived-width truncated ASCII/emoji/flag/ZWJ sets, and the existing band/linear, formatter, line, and tick paths."
+        },
+        "design_objective": {
+          "score": 4,
+          "state": "limited",
+          "weight": 6,
+          "blocks": [],
+          "note": "Semantic color roles remain unchanged. Most objective rows are structurally inapplicable; current design authority does not settle the existing motion or typography choices."
+        },
+        "design_rendered": {
+          "score": null,
+          "state": "not_measured",
+          "weight": 4,
+          "blocks": [],
+          "note": "Not measured: the full light, dark, custom-theme, and narrow-viewport screenshot matrix was not captured. The repository visual gate reports no stable visual scope for Charts, so no rendered-design score is claimed."
+        },
+        "testing": {
+          "score": 4,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Eleven focused tests pass, including proved red-before-green regressions for split graphemes and unequal Unicode auto-density, plus top/right physical placement and width thinning. A dedicated three-story fixture is buildable. Vertical categorical, horizontal time, zero-crossing, and active motion remain explicit gaps."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "limited",
+          "weight": 8,
+          "blocks": [],
+          "note": "The fix reuses shared grapheme utilities, formats each generated label once for both density and rendering, and adds no state, effect, resource, wrapper, or parallel text algorithm."
+        },
+        "docs": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Dedicated typed consumer docs, complete current props/defaults, anatomy, guidance, examples, a dedicated story owner, draft observational contract, generated route lock, and docsite registry test all pass. Three sibling integration warnings remain outside ChartAxis."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "limited",
+          "weight": 5,
+          "blocks": [],
+          "note": "Truncation and automatic horizontal density use grapheme clusters, with mutation-sensitive evidence for ASCII, emoji, flag, and ZWJ labels. The checked ChartAxis RTL record remains verified N/A and the exact-head charts RTL audit passed."
+        },
+        "responsive": {
+          "score": 3,
+          "state": "limited",
+          "weight": 5,
+          "blocks": [],
+          "note": "Width-driven label thinning has mutation-sensitive unit evidence and a dedicated fixture. Exact 320px rendered evidence is not measured; touch behavior is N/A."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-09-16",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "2b2113d7f95a066a2e21a4b0a27acb819d103601",
+      "evidence": [
+        {
+          "label": "Closed 29-row exact-head FR5 inventory and before/after audit receipt",
+          "note": "https://github.com/facebook/astryx/pull/6346"
+        },
+        {
+          "label": "Exact-head CI, including accessibility and charts RTL audits",
+          "note": "https://github.com/facebook/astryx/actions/runs/35089089678"
+        },
+        {
+          "label": "Owner-exempt Review signal workflow dispatch",
+          "note": "https://github.com/facebook/astryx/actions/runs/35089834452"
+        }
+      ],
+      "notes": "Landed post-fix score for PR #6346 at merge commit 2b2113d7f95a066a2e21a4b0a27acb819d103601. Baseline: 74.3/C with 2 BLOCKs; after: 83.6/B with 0 BLOCKs. Clearing only the baseline BLOCKs projected 77.1/C. The full rendered-design matrix remains not measured; a later §5b score of 1–5 would yield 79.3/C–84.7/B. Exact-head CI passed, the repository visual gate reported no stable visual scope, and the owner-exempt review-required status was emitted by GitHub Actions."
     },
     {
       "component": "Indicator",
