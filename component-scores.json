@@ -2738,6 +2738,107 @@
       "notes": "Landed post-fix score for PR #6346 at merge commit 2b2113d7f95a066a2e21a4b0a27acb819d103601. Baseline: 74.3/C with 2 BLOCKs; after: 83.6/B with 0 BLOCKs. Clearing only the baseline BLOCKs projected 77.1/C. The full rendered-design matrix remains not measured; a later §5b score of 1–5 would yield 79.3/C–84.7/B. Exact-head CI passed, the repository visual gate reported no stable visual scope, and the owner-exempt review-required status was emitted by GitHub Actions."
     },
     {
+      "component": "ChartGrid",
+      "package": "charts",
+      "status": "audited",
+      "score": 81.4,
+      "grade": "B",
+      "sections": {
+        "a11y": {
+          "score": 4,
+          "weight": 16,
+          "state": "limited",
+          "note": "Under the rubric’s §1/§2 carve-out, ChartGrid’s passive SVG group and lines make fewer than one-third of accessibility checks non-vacuous. Applicable Chart image semantics score 4.0; §1 is limited with redistributed weight, and exact-head accessibility CI passed."
+        },
+        "theming": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "The only painted part consumes --color-border-emphasized and has no raw color or component-side light/dark branch. Token consumption alone does not enroll a public target under architecture:component-theming-surface; the full rendered theme matrix is not measured."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "ChartGrid and ChartGridProps remain reachable from the canary package root. No prop, type, default, export, or compatibility promise changed; the draft contract records the current surface without making it authoritative."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "Seven focused tests cover default horizontal guides, zero-line omission, band-center vertical guides, combined guides, continuous-x placement, explicit zero density, non-finite fallback, and the bounded huge-count path. Runtime behavior is byte-for-byte unchanged; fractional density and browser evidence remain source-only."
+        },
+        "design_objective": {
+          "score": 4,
+          "weight": 6,
+          "state": "limited",
+          "note": "The direction-neutral one-pixel guide uses a semantic color token and owns no spacing, radius, typography, motion, elevation, or interactive state. No current design record settles grid-line representation."
+        },
+        "design_rendered": {
+          "score": null,
+          "weight": 4,
+          "state": "not_measured",
+          "note": "Not measured: the full light, dark, custom-theme, 320px, contrast, and state matrix was not captured. The checked public visual-gate configuration covers Core only and reports no stable visual scope for canary-only Charts, so no pixel judgment is claimed."
+        },
+        "testing": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "Seven mutation-sensitive focused tests pass and a dedicated two-story fixture exposes categorical and continuous branches plus all direction combinations. The huge-count case requires a non-empty result and a <=1001 ceiling under the 1000 allocation cap; a 2000-cap mutation rendered 2000 lines and failed. Exact-head CI passed."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "Output is render-derived and memoized; the component owns no state, Effect, observer, listener, timer, ref read, or lifecycle resource. Most code-health checks are vacuous for this passive SVG child."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "A complete direct ComponentDoc now documents purpose, anatomy, accessibility, every prop/default, and safe examples; CLI lookup succeeds, docsite discovery passes, and the generated public route is locked. X6/X7 are N/A: ChartGrid is an exported child used by the existing Chart showcase and ChartTrendComparison example blocks and owns no separate block set."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "ChartGrid owns no text or directional behavior and has a specific checked-in charts/ChartGrid verified-N/A reason. The exact-head charts RTL audit passed."
+        },
+        "responsive": {
+          "score": 3,
+          "weight": 5,
+          "state": "limited",
+          "note": "Guide endpoints derive from Chart’s measured plot dimensions and contain no fixed-width text or controls. Exact 320px rendered evidence is not measured; touch behavior is N/A."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 4,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-09-16",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "a4b265566e16e16962c1e1d21d485c95e6c639ac",
+      "evidence": [
+        {
+          "label": "Closed 24-row exact-head FR5 inventory and before/after audit receipt",
+          "note": "https://github.com/facebook/astryx/pull/6347"
+        },
+        {
+          "label": "Exact-head CI, including accessibility and charts RTL audits",
+          "note": "https://github.com/facebook/astryx/actions/runs/35105510568"
+        },
+        {
+          "label": "Owner-exempt Review signal workflow dispatch",
+          "note": "https://github.com/facebook/astryx/actions/runs/35105959276"
+        }
+      ],
+      "notes": "Landed post-fix score for PR #6347 at merge commit a4b265566e16e16962c1e1d21d485c95e6c639ac. Baseline: 74.3/C with 1 BLOCK; after: 81.4/B with 0 BLOCKs. Clearing only the baseline BLOCK projected 77.1/C. The full rendered-design matrix remains not measured; a later §5b score of 1–5 would yield 77.3/C–82.7/B. Exact-head CI passed, the repository visual gate reported no stable visual scope, and the owner-exempt review-required status was emitted by GitHub Actions."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
