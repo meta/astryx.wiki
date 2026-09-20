@@ -3047,6 +3047,120 @@
       "notes": "Landed post-fix score for PR #6388 at merge commit b09d120ab04530dc0f03b5e0a594751ad8595369. Baseline: 65.8/D with 1 BLOCK; after: 77.5/C with 1 retained BLOCK. Complete consumer documentation raised section 8 as remediation but was not scored as a defect after independent private review. Visual acceptance was verified N/A for the non-rendering diff; ten exact-head browser frames remain valid full-audit evidence. Owner question: Should swatchVariantForType remain public, and if retained, what verb-led name and compatibility path should replace it under spec:AST-002/FR17? Resolving the API BLOCK with section 3 at 5.0 and no other movement projects 89.2/B."
     },
     {
+      "component": "ChartTooltip",
+      "package": "charts",
+      "status": "audited",
+      "score": 81.9,
+      "grade": "B",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "state": "limited",
+          "weight": 16,
+          "blocks": [],
+          "note": "ChartTooltip remains supplemental pointer detail. The parent Chart supplies a named image and a hidden table only through 100 row-by-series cells; above that cutoff the product must provide another equivalent view. Focus-trigger and aria-describedby ownership remain unresolved, so this section is limited and its weight is redistributed."
+        },
+        "theming": {
+          "score": 4,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "The Layer host remains in the nearest chart HTML subtree, preserving nested Theme and MediaTheme scope while using browser top-layer promotion. Semantic tokens remain in use; no public ChartTooltip theme target is claimed."
+        },
+        "api": {
+          "score": 4,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "ChartTooltip, ChartTooltipProps, ChartTooltipPlacement, and TooltipSeriesValue remain exported with unchanged props, closed placement values, and defaults. Placement meaning remains an owner decision rather than a new contract."
+        },
+        "behavior": {
+          "score": 4,
+          "state": "scored",
+          "weight": 12,
+          "blocks": [],
+          "note": "Shared fixed Layer composition resolves the two baseline defects. Present-content point transitions keep one Layer open; leave, stale data, and custom-null content close it and later valid content can reopen it. Indicators, dots, clamping, cleanup, SSR guard, and reduced fallback remain intact."
+        },
+        "design_objective": {
+          "score": 4,
+          "state": "scored",
+          "weight": 6,
+          "blocks": [],
+          "note": "The global numeric z-index and document-body layering path are removed in favor of shared Layer behavior. No second objective design defect remains, and no subjective placement or theming decision was invented."
+        },
+        "design_rendered": {
+          "score": null,
+          "state": "not_measured",
+          "weight": 4,
+          "blocks": [],
+          "note": "Not measured: no valid screenshot receipt exists. Exact-head Linux Storybook interaction proves modal, popover, geometry, theme locality, and continuity behavior, but it is not a pixel review; stable visual regression has no Charts scope."
+        },
+        "testing": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Twenty focused ChartTooltip tests and all 106 Charts tests pass, including red-before-green Layer, fallback, locality, false-open, first-open geometry, and continuity coverage. Exact-head pr-a11y runs the Chromium continuity play. Auto overflow flipping, top placement, option-off branches, actual fallback-browser behavior, hydration and post-hydration behavior, callback-count evidence, and several rendered states remain incomplete."
+        },
+        "code_health": {
+          "score": 4,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Shared Layer owns visibility and top-layer state, the host preserves local context, and pointer subscription cleanup is unit-covered. Exact custom-render callback count and same-index no-render behavior remain source-reviewed rather than directly asserted."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Direct integration-aware CLI docs, route registration, examples, accessibility guidance, and a draft observational component contract cover the public surface without claiming unresolved policy."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "limited",
+          "weight": 5,
+          "blocks": [],
+          "note": "ChartTooltip authors no strings or directional glyphs and carries the checked direction-neutral Charts disposition. Exact-head pr-rtl (charts) passed; the section remains limited because most rows are structurally inapplicable."
+        },
+        "responsive": {
+          "score": 3,
+          "state": "scored",
+          "weight": 5,
+          "blocks": [],
+          "note": "Viewport coordinate clamping is covered at the deterministic unit layer, but exact auto-overflow, top-placement, custom-size, 320px, and coarse-pointer rendered receipts remain unavailable."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-09-20",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "cb7a565c327b77dead30910912ebddcc1d8abf09",
+      "evidence": [
+        {
+          "label": "Merged Night Watch audit PR with corrected 28-row FR5 receipt and fail-closed FR10 report",
+          "path": "https://github.com/facebook/astryx/pull/6394",
+          "note": "Baseline 59.5/F with 2 BLOCKs; post-fix 81.9/B with 0 open BLOCKs. The inventory accounts for 28/28 rows but remains open because required evidence is unavailable."
+        },
+        {
+          "label": "Exact-head GitHub Actions, including Linux accessibility Storybook interaction and Charts RTL",
+          "path": "https://github.com/facebook/astryx/actions/runs/35517358846",
+          "note": "At source head 46bcece5683081ad15bffdde0ad4a17778b1ba99, 33 checks reached a terminal non-failing state: 31 passed and 2 expected skips. The Chromium play observed one open transition across Jan-to-Feb while modal, popover, nested-theme, and nonzero-geometry guards passed."
+        },
+        {
+          "label": "Retained evidence gaps",
+          "note": "FR5 inventory remains open at E03, E04, E06, E11, E12, E14, E15, E17, E18, E19, E23, E24, E26, E27, and E28: incomplete rendered assertions; option-off paths; auto/top/clamp/custom-size geometry; actual fallback-browser transitions; hydration and post-hydration behavior; exact callback count; the greater-than-100-cell equivalent-view obligation; and 320px/coarse-pointer/pixel receipts. Placement semantics, focus association, and public theming targets remain owner decisions."
+        }
+      ],
+      "notes": "Landed post-fix score for PR #6394 at guarded squash merge cb7a565c327b77dead30910912ebddcc1d8abf09. Measured eligible weight is 75: 61.4 / 75 * 100 = 81.9 after rounding. The two distinct baseline defects were resolved: missing shared top-layer promotion and loss of nested Theme/MediaTheme scope. Clearing only those defects with baseline documentation and evidence scores held fixed projected 70.1/C; fixing only the top-layer defect projected 66.4/D. An earlier 82.9 draft claim overstated Testing at 5/5; the corrected Testing score is 4.5/5 and the final total is 81.9/B. Rendered design remains not_measured. Unattended eligibility remains false because AST-029 FR11 and the trusted audit-eligibility check are inactive, the FR5 evidence inventory remains open, and the observational contract is draft."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
