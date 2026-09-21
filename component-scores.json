@@ -3414,7 +3414,7 @@
       "component": "ChatComposerInput",
       "package": "core",
       "status": "audited",
-      "score": 77.4,
+      "score": 76,
       "grade": "C",
       "sections": {
         "a11y": {
@@ -3439,7 +3439,7 @@
           "note": "The released props extend BaseProps, forward the root ref and passthroughs, and expose coherent controlled, trigger, paste, history, and imperative seams. Behavioral failures are scored in behavior."
         },
         "behavior": {
-          "score": 2.5,
+          "score": 2,
           "state": "scored",
           "weight": 12,
           "blocks": [
@@ -3452,9 +3452,14 @@
               "id": "B15-file-drop-missing",
               "summary": "The public onFiles path and docs promise pasted or dropped files, but the editor handles file paste only and ignores ordinary file drops.",
               "issue": null
+            },
+            {
+              "id": "B15-onPaste-precedence",
+              "summary": "The public onPaste callback is skipped for long text because default paste-as-token behavior runs first, preventing consumers from intercepting every documented text paste.",
+              "issue": null
             }
           ],
-          "note": "Submit, IME, controlled sync, token, history, and paste behavior are extensive, but two ordinary public paths are broken: imperative text insertion is not observable and file drop is absent."
+          "note": "Submit, IME, controlled sync, token, history, and paste behavior are extensive, but three ordinary public paths are broken: imperative text insertion is not observable, file drop is absent, and long text bypasses the documented onPaste callback."
         },
         "design_objective": {
           "score": 4.5,
@@ -3507,7 +3512,7 @@
         }
       },
       "blocks": {
-        "count": 2,
+        "count": 3,
         "open": [
           {
             "id": "B15-imperative-insert-observable",
@@ -3518,11 +3523,16 @@
             "id": "B15-file-drop-missing",
             "summary": "The public onFiles path and docs promise pasted or dropped files, but the editor handles file paste only and ignores ordinary file drops.",
             "issue": null
+          },
+          {
+            "id": "B15-onPaste-precedence",
+            "summary": "The public onPaste callback is skipped for long text because default paste-as-token behavior runs first, preventing consumers from intercepting every documented text paste.",
+            "issue": null
           }
         ]
       },
-      "distinct_defects": 2,
-      "fixes": 3,
+      "distinct_defects": 3,
+      "fixes": 4,
       "nits": 0,
       "lastAudited": "2026-09-21",
       "rubricVersion": "1.16.6",
@@ -3531,14 +3541,22 @@
       "evidence": [
         {
           "label": "Pre-fix focused source and unit audit",
-          "note": "The existing focused suite passes 76 tests. Source tracing shows that insertText bypasses emitChange and that onFiles is wired only to clipboard paste despite its drop contract."
+          "note": "The existing focused suite passes 76 tests. Source tracing shows that insertText bypasses emitChange, that onFiles is wired only to clipboard paste despite its drop contract, and that default long-paste conversion bypasses the documented onPaste callback."
         },
         {
           "label": "Canonical queue and authority baseline",
           "note": "Selected as the first eligible non-Lab row after ChatComposerDrawer landed and was read back. Findings are limited to reachable public paths and current repository contracts."
         }
       ],
-      "notes": "Pre-fix Night Watch baseline. Measured eligible weight is 86: the weighted result is 77.4 after redistribution. Two reachable BLOCKs are objectively remediable; rendered, RTL, and responsive evidence remain unmeasured until exact-head browser gates."
+      "notes": "Pre-fix Night Watch baseline. Measured eligible weight is 86: the weighted result is 76.0 after redistribution. Three reachable BLOCKs are objectively remediable; rendered, RTL, and responsive evidence remain unmeasured until exact-head browser gates.",
+      "regression": {
+        "reason": "Pre-fix audit completed after the third reachable public paste-precedence failure was reproduced red.",
+        "from": {
+          "score": 77.4,
+          "blocks": 2
+        },
+        "recordedAt": "2026-09-21"
+      }
     },
     {
       "component": "Indicator",
