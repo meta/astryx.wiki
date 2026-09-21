@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-09-20",
+  "updated": "2026-09-21",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -3159,6 +3159,135 @@
         }
       ],
       "notes": "Landed post-fix score for PR #6394 at guarded squash merge cb7a565c327b77dead30910912ebddcc1d8abf09. Measured eligible weight is 75: 61.4 / 75 * 100 = 81.9 after rounding. The two distinct baseline defects were resolved: missing shared top-layer promotion and loss of nested Theme/MediaTheme scope. Clearing only those defects with baseline documentation and evidence scores held fixed projected 70.1/C; fixing only the top-layer defect projected 66.4/D. An earlier 82.9 draft claim overstated Testing at 5/5; the corrected Testing score is 4.5/5 and the final total is 81.9/B. Rendered design remains not_measured. Unattended eligibility remains false because AST-029 FR11 and the trusted audit-eligibility check are inactive, the FR5 evidence inventory remains open, and the observational contract is draft."
+    },
+    {
+      "component": "ChatComposerDrawer",
+      "package": "core",
+      "status": "audited",
+      "score": 72.3,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 2.5,
+          "state": "scored",
+          "weight": 16,
+          "blocks": [
+            "WCAG-2.4.3/2.4.7-collapsed-focus",
+            "WCAG-2.4.7-focus-visible"
+          ],
+          "note": "Two reachable keyboard failures: collapsed drawer children remain in the focus order while visually hidden, and the disclosure toggle has no visible keyboard focus indicator."
+        },
+        "theming": {
+          "score": 4,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "The root target paints and reflects collapsed state with semantic tokens. Consumer anatomy and target metadata are incomplete but remain migration coverage rather than an invented product requirement."
+        },
+        "api": {
+          "score": 4,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "The released public props, controlled and uncontrolled state, callback, ref, and BaseProps forwarding remain coherent. No API change is proposed."
+        },
+        "behavior": {
+          "score": 4,
+          "state": "scored",
+          "weight": 12,
+          "blocks": [],
+          "note": "Pointer and keyboard activation, controlled and uncontrolled collapse, and mounted disclosure content work as shipped; the hidden-focus defect is scored once in accessibility."
+        },
+        "design_objective": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 6,
+          "blocks": [],
+          "note": "Logical properties, semantic tokens, component-local paint order, and sanctioned disclosure collapse are in use. No objective design defect is separately scored."
+        },
+        "design_rendered": {
+          "score": null,
+          "state": "not_measured",
+          "weight": 4,
+          "blocks": [],
+          "note": "Not measured before remediation: the component has no directly owned Storybook story or valid screenshot sensor receipt."
+        },
+        "testing": {
+          "score": 3,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Three focused DOM tests cover aria-controls and mouse toggling. Controlled state, callback values, keyboard activation, hidden descendant reachability, direct accessibility, and rendered evidence are missing."
+        },
+        "code_health": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "State is local and render-derived with no Effect, observer, listener, timer, or resource leak. Existing callback and ID ownership are direct."
+        },
+        "docs": {
+          "score": 3,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [
+            "X21-invalid-copyable-example"
+          ],
+          "note": "The copyable xstyle example omits required children and cannot type-check. Purpose and props are documented, while anatomy, accessibility guidance, and direct examples are incomplete."
+        },
+        "i18n_rtl": {
+          "score": null,
+          "state": "not_measured",
+          "weight": 5,
+          "blocks": [],
+          "note": "Source uses translated default and action labels plus logical CSS, but no directly owned story resolves for the required RTL audit."
+        },
+        "responsive": {
+          "score": null,
+          "state": "not_measured",
+          "weight": 5,
+          "blocks": [],
+          "note": "No direct 320px or coarse-pointer browser receipt exists for this component."
+        }
+      },
+      "blocks": {
+        "count": 3,
+        "open": [
+          {
+            "id": "WCAG-2.4.3/2.4.7-collapsed-focus",
+            "summary": "Collapsed drawer children remain keyboard-focusable while visually hidden.",
+            "issue": null
+          },
+          {
+            "id": "WCAG-2.4.7-focus-visible",
+            "summary": "The disclosure toggle has no visible keyboard focus indicator.",
+            "issue": null
+          },
+          {
+            "id": "X21-invalid-copyable-example",
+            "summary": "The public xstyle example omits required children and cannot be copied into a valid callsite.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 3,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-09-21",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "c8d5849619b3f73b9b1015a7eeba3b16e9413f94",
+      "evidence": [
+        {
+          "label": "Pre-fix focused source, type, build, and unit-test audit",
+          "note": "Core and Storybook builds pass; three focused tests pass. The accessibility and RTL runners report no directly owned Storybook story, which is preserved as an evidence gap."
+        },
+        {
+          "label": "Canonical queue and authority baseline",
+          "note": "Selected after nine Lab rows and the already-open ChatComposer audit were skipped. Product findings are limited to shipped public behavior, current repository authority, and objective standards."
+        }
+      ],
+      "notes": "Pre-fix Night Watch baseline. Measured eligible weight is 86: 310.8 / 86 * 20 = 72.3 after rounding. Three BLOCKs are reachable and objectively remediable. Post-fix score remains pending until the audit PR lands and its exact landed commit is verified."
     },
     {
       "component": "Indicator",
