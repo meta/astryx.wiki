@@ -3161,6 +3161,136 @@
       "notes": "Landed post-fix score for PR #6394 at guarded squash merge cb7a565c327b77dead30910912ebddcc1d8abf09. Measured eligible weight is 75: 61.4 / 75 * 100 = 81.9 after rounding. The two distinct baseline defects were resolved: missing shared top-layer promotion and loss of nested Theme/MediaTheme scope. Clearing only those defects with baseline documentation and evidence scores held fixed projected 70.1/C; fixing only the top-layer defect projected 66.4/D. An earlier 82.9 draft claim overstated Testing at 5/5; the corrected Testing score is 4.5/5 and the final total is 81.9/B. Rendered design remains not_measured. Unattended eligibility remains false because AST-029 FR11 and the trusted audit-eligibility check are inactive, the FR5 evidence inventory remains open, and the observational contract is draft."
     },
     {
+      "component": "ChatComposer",
+      "package": "core",
+      "status": "audited",
+      "score": 79,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 16,
+          "blocks": [],
+          "note": "Disabled editor state and interruptible Stop reachability are repaired and exact-head accessibility CI passed."
+        },
+        "theming": {
+          "score": 3,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [
+            "NW-CHATCOMPOSER-THEME-001"
+          ],
+          "note": "The root target cannot reach body elevation and border; the compatible target boundary remains an owner decision."
+        },
+        "api": {
+          "score": 3,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [
+            "NW-CHATCOMPOSER-API-001"
+          ],
+          "note": "Context submission now uses its supplied value. BaseProps ownership remains split across the frame and painted body and needs compatibility judgment."
+        },
+        "behavior": {
+          "score": 4,
+          "state": "scored",
+          "weight": 12,
+          "blocks": [],
+          "note": "Common controlled, uncontrolled, submit, disabled, Stop, slot, and status states behave as recorded; spacious meaning remains an unscored owner gap."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "blocks": [],
+          "note": "Logical CSS, semantic tokens, icon-plus-color status, and concentric radii pass."
+        },
+        "design_rendered": {
+          "score": null,
+          "state": "not_measured",
+          "weight": 4,
+          "blocks": [],
+          "note": "Not measured; exact-head visual acceptance passed for the non-visual remediation, but no complete pixel-review receipt exists."
+        },
+        "testing": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "104 focused tests pass, including red-before-green coverage, and exact-head CI supplied the browser and repository-wide signal."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "State is render-derived, context is stable, and DOM reads remain bounded."
+        },
+        "docs": {
+          "score": 3,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Factual usage and anatomy, a draft observational contract, and a critical-state browser fixture document the audited surface; broader direct docs remain incomplete."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "limited",
+          "weight": 5,
+          "blocks": [],
+          "note": "Strings are catalog-backed, logical source is recorded as verified N/A, and exact-head RTL CI passed."
+        },
+        "responsive": {
+          "score": 4,
+          "state": "scored",
+          "weight": 5,
+          "blocks": [],
+          "note": "The narrow disabled-streaming fixture passed exact-head CI and kept the real Stop action reachable."
+        }
+      },
+      "blocks": {
+        "count": 2,
+        "open": [
+          {
+            "id": "NW-CHATCOMPOSER-THEME-001",
+            "summary": "The public chat-composer target is on the outer frame while elevation and the flat border paint on the inner body; the compatible target boundary remains undecided.",
+            "issue": 5556
+          },
+          {
+            "id": "NW-CHATCOMPOSER-API-001",
+            "summary": "BaseProps ownership is split: xstyle reaches the body while ref, DOM props, className, and style reach the outer frame; choosing one owner changes released behavior.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 8,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-09-21",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "6298680a9002c6db7669a49eb0e461bf13707a05",
+      "evidence": [
+        {
+          "label": "Merged Night Watch audit PR with closed 17-row inventory",
+          "path": "https://github.com/facebook/astryx/pull/6398",
+          "note": "Baseline 62.9/D with 6 BLOCKs; landed 79.0/C with 2 retained owner-decision BLOCKs."
+        },
+        {
+          "label": "Exact-head CI and browser gates",
+          "path": "https://github.com/facebook/astryx/actions/runs/35537520326",
+          "note": "All CI, accessibility, RTL, visual acceptance, CLA, and mergeability signals passed at df65bfffca6be5cec77f7971af51efc2cc38e730."
+        },
+        {
+          "label": "Owner-exempt Review signal dispatch",
+          "path": "https://github.com/facebook/astryx/actions/runs/35587143719",
+          "note": "review-required succeeded at the exact head from GitHub Actions App 15368 after an independent private self-review returned clean."
+        }
+      ],
+      "notes": "Landed by guarded squash merge 6298680a9002c6db7669a49eb0e461bf13707a05. Three released failures were repaired: disabled state is exposed to assistive technology, Stop remains operable while editing is disabled, and custom context submission uses its supplied value. Resolving both retained owner-decision BLOCKs with no other score movement projects 90.6/A. Rendered design remains not_measured."
+    },
+    {
       "component": "ChatComposerDrawer",
       "package": "core",
       "status": "audited",
