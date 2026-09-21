@@ -3411,6 +3411,136 @@
       "notes": "Post-fix Night Watch result at the verified landed commit. All three objective pre-fix BLOCKs are closed. Weighted score is 89.0/100 across the complete rubric, with exact-head browser, RTL, accessibility, and visual evidence."
     },
     {
+      "component": "ChatComposerInput",
+      "package": "core",
+      "status": "audited",
+      "score": 77.4,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 16,
+          "blocks": [],
+          "note": "The editor exposes a translated accessible name, textbox or combobox semantics, multiline state where valid, disabled state, IME guards, and the composing ChatComposer owns the shared keyboard focus ring."
+        },
+        "theming": {
+          "score": 4,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "The root target and editable paint use semantic color, spacing, type, and typography tokens. Consumer-facing target metadata is incomplete."
+        },
+        "api": {
+          "score": 4,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "The released props extend BaseProps, forward the root ref and passthroughs, and expose coherent controlled, trigger, paste, history, and imperative seams. Behavioral failures are scored in behavior."
+        },
+        "behavior": {
+          "score": 2.5,
+          "state": "scored",
+          "weight": 12,
+          "blocks": [
+            {
+              "id": "B15-imperative-insert-observable",
+              "summary": "Imperative insertText mutates the editor DOM without emitting onChange or clearing the empty placeholder, so dictated text is not reflected in composer state.",
+              "issue": null
+            },
+            {
+              "id": "B15-file-drop-missing",
+              "summary": "The public onFiles path and docs promise pasted or dropped files, but the editor handles file paste only and ignores ordinary file drops.",
+              "issue": null
+            }
+          ],
+          "note": "Submit, IME, controlled sync, token, history, and paste behavior are extensive, but two ordinary public paths are broken: imperative text insertion is not observable and file drop is absent."
+        },
+        "design_objective": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 6,
+          "blocks": [],
+          "note": "Spacing, typography, colors, logical placement, overflow, and the iOS touch-size floor use the current token and platform patterns."
+        },
+        "design_rendered": {
+          "score": null,
+          "state": "not_measured",
+          "weight": 4,
+          "blocks": [],
+          "note": "Not measured before remediation because managed macOS policy prevents the local Chromium sensor run; exact-head Actions evidence is pending."
+        },
+        "testing": {
+          "score": 4,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Seventy-six focused tests pass across semantics, submission, IME, controlled sync, history, files, tokens, and selection recovery, but neither reachable BLOCK has a regression assertion."
+        },
+        "code_health": {
+          "score": 4,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Complex editing, selection, portal, and async-menu behavior is separated into hooks and helpers with bounded effects; the imperative insert path bypasses the shared observable change pipeline."
+        },
+        "docs": {
+          "score": 3.5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Dedicated docs and stories cover the major states, but pasteAsToken is missing from the public prop reference and the file-drop claim is not backed by implementation."
+        },
+        "i18n_rtl": {
+          "score": null,
+          "state": "not_measured",
+          "weight": 5,
+          "blocks": [],
+          "note": "Default labels and placeholder text are catalog-backed and layout uses logical CSS, but the exact-head RTL browser receipt is not yet available."
+        },
+        "responsive": {
+          "score": null,
+          "state": "not_measured",
+          "weight": 5,
+          "blocks": [],
+          "note": "Source includes max-row overflow and the documented iOS 16px floor, but no current exact-head narrow/coarse browser receipt has been observed."
+        }
+      },
+      "blocks": {
+        "count": 2,
+        "open": [
+          {
+            "id": "B15-imperative-insert-observable",
+            "summary": "Imperative insertText mutates the editor DOM without emitting onChange or clearing the empty placeholder, so dictated text is not reflected in composer state.",
+            "issue": null
+          },
+          {
+            "id": "B15-file-drop-missing",
+            "summary": "The public onFiles path and docs promise pasted or dropped files, but the editor handles file paste only and ignores ordinary file drops.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 2,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-09-21",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "20777236fb41228ea370c3af52c11167ea1433f3",
+      "evidence": [
+        {
+          "label": "Pre-fix focused source and unit audit",
+          "note": "The existing focused suite passes 76 tests. Source tracing shows that insertText bypasses emitChange and that onFiles is wired only to clipboard paste despite its drop contract."
+        },
+        {
+          "label": "Canonical queue and authority baseline",
+          "note": "Selected as the first eligible non-Lab row after ChatComposerDrawer landed and was read back. Findings are limited to reachable public paths and current repository contracts."
+        }
+      ],
+      "notes": "Pre-fix Night Watch baseline. Measured eligible weight is 86: the weighted result is 77.4 after redistribution. Two reachable BLOCKs are objectively remediable; rendered, RTL, and responsive evidence remain unmeasured until exact-head browser gates."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
