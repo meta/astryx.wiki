@@ -3310,8 +3310,16 @@
           "state": "scored",
           "weight": 16,
           "blocks": [
-            "WCAG-2.4.3/2.4.7-collapsed-focus",
-            "WCAG-2.4.7-focus-visible"
+            {
+              "id": "WCAG-2.4.3/2.4.7-collapsed-focus",
+              "summary": "Collapsed drawer children remain keyboard-focusable while visually hidden.",
+              "issue": null
+            },
+            {
+              "id": "WCAG-2.4.7-focus-visible",
+              "summary": "The disclosure toggle has no visible keyboard focus indicator.",
+              "issue": null
+            }
           ],
           "note": "Two reachable keyboard failures: collapsed drawer children remain in the focus order while visually hidden, and the disclosure toggle has no visible keyboard focus indicator."
         },
@@ -3369,7 +3377,11 @@
           "state": "scored",
           "weight": 8,
           "blocks": [
-            "X21-invalid-copyable-example"
+            {
+              "id": "X21-invalid-copyable-example",
+              "summary": "The public xstyle example omits required children and cannot be copied into a valid callsite.",
+              "issue": null
+            }
           ],
           "note": "The copyable xstyle example omits required children and cannot type-check. Purpose and props are documented, while anatomy, accessibility guidance, and direct examples are incomplete."
         },
