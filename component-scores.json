@@ -3179,7 +3179,11 @@
           "state": "scored",
           "weight": 14,
           "blocks": [
-            "NW-CHATCOMPOSER-THEME-001"
+            {
+              "id": "NW-CHATCOMPOSER-THEME-001",
+              "summary": "The public chat-composer target is on the outer frame while elevation and the flat border paint on the inner body; the compatible target boundary remains undecided.",
+              "issue": 5556
+            }
           ],
           "note": "The root target cannot reach body elevation and border; the compatible target boundary remains an owner decision."
         },
@@ -3188,7 +3192,11 @@
           "state": "scored",
           "weight": 14,
           "blocks": [
-            "NW-CHATCOMPOSER-API-001"
+            {
+              "id": "NW-CHATCOMPOSER-API-001",
+              "summary": "BaseProps ownership is split: xstyle reaches the body while ref, DOM props, className, and style reach the outer frame; choosing one owner changes released behavior.",
+              "issue": null
+            }
           ],
           "note": "Context submission now uses its supplied value. BaseProps ownership remains split across the frame and painted body and needs compatibility judgment."
         },
