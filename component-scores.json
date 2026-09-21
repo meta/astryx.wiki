@@ -3302,123 +3302,90 @@
       "component": "ChatComposerDrawer",
       "package": "core",
       "status": "audited",
-      "score": 72.3,
-      "grade": "C",
+      "score": 89,
+      "grade": "B",
       "sections": {
         "a11y": {
-          "score": 2.5,
+          "score": 4.5,
           "state": "scored",
           "weight": 16,
-          "blocks": [
-            {
-              "id": "WCAG-2.4.3/2.4.7-collapsed-focus",
-              "summary": "Collapsed drawer children remain keyboard-focusable while visually hidden.",
-              "issue": null
-            },
-            {
-              "id": "WCAG-2.4.7-focus-visible",
-              "summary": "The disclosure toggle has no visible keyboard focus indicator.",
-              "issue": null
-            }
-          ],
-          "note": "Two reachable keyboard failures: collapsed drawer children remain in the focus order while visually hidden, and the disclosure toggle has no visible keyboard focus indicator."
+          "blocks": [],
+          "note": "Collapsed descendants are inert while visually hidden, the disclosure uses the shared focus-visible indicator, and exact-head Chromium proves the child is skipped while collapsed and restored after expansion."
         },
         "theming": {
-          "score": 4,
+          "score": 4.5,
           "state": "scored",
           "weight": 14,
           "blocks": [],
-          "note": "The root target paints and reflects collapsed state with semantic tokens. Consumer anatomy and target metadata are incomplete but remain migration coverage rather than an invented product requirement."
+          "note": "The existing chat-composer-drawer root target and collapsed axis are directly documented; semantic tokens and target ownership are unchanged."
         },
         "api": {
           "score": 4,
           "state": "scored",
           "weight": 14,
           "blocks": [],
-          "note": "The released public props, controlled and uncontrolled state, callback, ref, and BaseProps forwarding remain coherent. No API change is proposed."
+          "note": "Public props, defaults, exports, ref, BaseProps forwarding, child composition, and controlled and uncontrolled state are unchanged."
         },
         "behavior": {
-          "score": 4,
+          "score": 4.5,
           "state": "scored",
           "weight": 12,
           "blocks": [],
-          "note": "Pointer and keyboard activation, controlled and uncontrolled collapse, and mounted disclosure content work as shipped; the hidden-focus defect is scored once in accessibility."
+          "note": "Mouse, Enter, Space, callback values, controlled state, and uncontrolled collapse are covered; the mounted animated region now leaves the focus order while collapsed."
         },
         "design_objective": {
           "score": 4.5,
           "state": "scored",
           "weight": 6,
           "blocks": [],
-          "note": "Logical properties, semantic tokens, component-local paint order, and sanctioned disclosure collapse are in use. No objective design defect is separately scored."
+          "note": "Logical CSS, semantic tokens, component-local paint order, and disclosure collapse remain intact; the separate collapsed-summary visual proposal remains outside this audit."
         },
         "design_rendered": {
-          "score": null,
-          "state": "not_measured",
+          "score": 5,
+          "state": "scored",
           "weight": 4,
           "blocks": [],
-          "note": "Not measured before remediation: the component has no directly owned Storybook story or valid screenshot sensor receipt."
+          "note": "Exact-head Stable visual regression and visual-acceptance both passed with a clean trusted capture."
         },
         "testing": {
-          "score": 3,
+          "score": 4.5,
           "state": "scored",
           "weight": 8,
           "blocks": [],
-          "note": "Three focused DOM tests cover aria-controls and mouse toggling. Controlled state, callback values, keyboard activation, hidden descendant reachability, direct accessibility, and rendered evidence are missing."
+          "note": "The focused suite covers expanded-to-collapsed inert behavior, restoration, callback values, and keyboard activation; direct Storybook plays prove collapsed focus order and focus visibility in Chromium."
         },
         "code_health": {
           "score": 4.5,
           "state": "scored",
           "weight": 8,
           "blocks": [],
-          "note": "State is local and render-derived with no Effect, observer, listener, timer, or resource leak. Existing callback and ID ownership are direct."
+          "note": "State remains local and render-derived with no Effect, observer, listener, timer, or resource; shared focus styling and native inert keep the change direct."
         },
         "docs": {
-          "score": 3,
+          "score": 4.5,
           "state": "scored",
           "weight": 8,
-          "blocks": [
-            {
-              "id": "X21-invalid-copyable-example",
-              "summary": "The public xstyle example omits required children and cannot be copied into a valid callsite.",
-              "issue": null
-            }
-          ],
-          "note": "The copyable xstyle example omits required children and cannot type-check. Purpose and props are documented, while anatomy, accessibility guidance, and direct examples are incomplete."
+          "blocks": [],
+          "note": "The copyable example is valid, and direct usage, anatomy, target metadata, an observational contract, and owned stories now document the shipped surface."
         },
         "i18n_rtl": {
-          "score": null,
-          "state": "not_measured",
+          "score": 5,
+          "state": "scored",
           "weight": 5,
           "blocks": [],
-          "note": "Source uses translated default and action labels plus logical CSS, but no directly owned story resolves for the required RTL audit."
+          "note": "Labels remain catalog-backed, CSS remains logical, the checked-in evidence digests are exact, and the exact-head core RTL audit classified the component verified-N/A with no gaps."
         },
         "responsive": {
-          "score": null,
-          "state": "not_measured",
+          "score": 4,
+          "state": "scored",
           "weight": 5,
           "blocks": [],
-          "note": "No direct 320px or coarse-pointer browser receipt exists for this component."
+          "note": "The directly owned 480px fixtures exercised expanded, collapsed, and keyboard states in exact-head browser gates; no fixed-width or coarse-pointer-sensitive behavior was introduced."
         }
       },
       "blocks": {
-        "count": 3,
-        "open": [
-          {
-            "id": "WCAG-2.4.3/2.4.7-collapsed-focus",
-            "summary": "Collapsed drawer children remain keyboard-focusable while visually hidden.",
-            "issue": null
-          },
-          {
-            "id": "WCAG-2.4.7-focus-visible",
-            "summary": "The disclosure toggle has no visible keyboard focus indicator.",
-            "issue": null
-          },
-          {
-            "id": "X21-invalid-copyable-example",
-            "summary": "The public xstyle example omits required children and cannot be copied into a valid callsite.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
       "distinct_defects": 3,
       "fixes": 3,
@@ -3426,18 +3393,22 @@
       "lastAudited": "2026-09-21",
       "rubricVersion": "1.16.6",
       "mode": "N",
-      "commit": "c8d5849619b3f73b9b1015a7eeba3b16e9413f94",
+      "commit": "20777236fb41228ea370c3af52c11167ea1433f3",
       "evidence": [
         {
-          "label": "Pre-fix focused source, type, build, and unit-test audit",
-          "note": "Core and Storybook builds pass; three focused tests pass. The accessibility and RTL runners report no directly owned Storybook story, which is preserved as an evidence gap."
+          "label": "Exact-head private review and repository checks",
+          "note": "Independent private review was clean at the exact uploaded commit after focus-order and RTL receipt evidence were completed; focused tests, typechecks, lint, repository checks, Core build, and Storybook build passed."
         },
         {
-          "label": "Canonical queue and authority baseline",
-          "note": "Selected after nine Lab rows and the already-open ChatComposer audit were skipped. Product findings are limited to shipped public behavior, current repository authority, and objective standards."
+          "label": "Exact-head GitHub Actions browser evidence",
+          "note": "CI run 35590167975 passed pr-a11y, core RTL, Stable visual regression, and every required build and test; visual acceptance reported a clean trusted capture."
+        },
+        {
+          "label": "Owner-exempt review signal",
+          "note": "Workflow-dispatch run 35590185135 completed successfully, and review-required=success on the exact PR head was created by GitHub Actions App 15368."
         }
       ],
-      "notes": "Pre-fix Night Watch baseline. Measured eligible weight is 86: 310.8 / 86 * 20 = 72.3 after rounding. Three BLOCKs are reachable and objectively remediable. Post-fix score remains pending until the audit PR lands and its exact landed commit is verified."
+      "notes": "Post-fix Night Watch result at the verified landed commit. All three objective pre-fix BLOCKs are closed. Weighted score is 89.0/100 across the complete rubric, with exact-head browser, RTL, accessibility, and visual evidence."
     },
     {
       "component": "Indicator",
