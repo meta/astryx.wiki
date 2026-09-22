@@ -5,7 +5,7 @@
 ## Public release policy
 
 - **Cadence:** evaluate and cut releases daily, including weekends. The normal cut is **8:00 AM Pacific Time**.
-- **Fallback:** a red 8:00 AM preflight may defer that day’s cut once to **11:00 AM Pacific Time**. Never cut after noon. If the release is still blocked, roll the complete scope to the next daily window.
+- **Fallback:** a red 8:00 AM preflight opens one fallback window from **11:00 AM through 4:59 PM Pacific Time** that day. Resume as soon as the complete release is verified. Never begin a cut at or after **5:00 PM**. If the release is still blocked, roll the complete scope to the next daily window.
 - **Safety:** skipping a release is better than publishing broken or incompletely described bytes. A hold must identify the concrete failed check or unresolved public contract.
 - **Version selection:** pending Changesets determine the version. While packages are `0.x`, `[breaking]` entries produce a minor release and all other published categories produce a patch. Never downgrade or omit a valid breaking entry to force a patch.
 - **Minor-release frequency:** while packages are `0.x`, publish at most one minor release in any rolling seven-day period. Minor releases have no weekday restriction. If a pending `[breaking]` Changeset would violate that interval, roll the complete scope forward until the interval opens; do not selectively consume other Changesets around it.
