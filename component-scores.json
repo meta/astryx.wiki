@@ -3643,6 +3643,118 @@
       "notes": "Post-fix Night Watch result at the verified landed commit. Baseline: 76.5/C with no open BLOCKs; post-fix: 88.3/B with no open BLOCKs. The public props contract, direct evidence, and observational specification are now complete."
     },
     {
+      "component": "ChatDictationButton",
+      "package": "core",
+      "status": "audited",
+      "score": 91.3,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 16,
+          "blocks": [],
+          "note": "Supported states expose translated start/stop actions; unsupported-visible state is disabled and exact-head a11y CI passed."
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "Clipping feedback blends portable accent and error tokens, preserving both semantic endpoints for consumer themes."
+        },
+        "api": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "Existing public props, Chat subpath exports, root span passthrough, styling inputs, and ref remain directly verified."
+        },
+        "behavior": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 12,
+          "blocks": [],
+          "note": "Idle, listening, clipping, unsupported-hidden, unsupported-visible, and activation paths have direct evidence."
+        },
+        "design_objective": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 6,
+          "blocks": [],
+          "note": "Existing sm/md geometry, centered bars, clipping progression, and reduced-motion transition behavior are preserved."
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "weight": 4,
+          "blocks": [],
+          "note": "Direct Clipping and UnsupportedVisible stable stories passed exact-head stable visual regression and visual acceptance."
+        },
+        "testing": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Six focused tests cover activation, state labels, five-bar structure, both semantic color endpoints, unsupported partitions, ref, props, and label override."
+        },
+        "code_health": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "The component is a pure projection of the supplied dictation state with no owned effects, listeners, timers, or resources."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Builder docs, stable stories, and a schema-v3 draft observational component contract cover the repaired states."
+        },
+        "i18n_rtl": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 5,
+          "blocks": [],
+          "note": "Default labels use existing translation keys; checked source evidence records the centered control and bar motion as RTL N/A."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "limited",
+          "weight": 5,
+          "blocks": [],
+          "note": "The fixed sm/md icon control owns no viewport-driven layout behavior."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 4,
+      "fixes": 4,
+      "nits": 0,
+      "lastAudited": "2026-09-22",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "423c87c56fa55acb87707d6e913e45c49bb16848",
+      "evidence": [
+        {
+          "label": "Audit PR and closed inventory",
+          "note": "https://github.com/facebook/astryx/pull/6444"
+        },
+        {
+          "label": "Exact-head CI and browser evidence",
+          "note": "https://github.com/facebook/astryx/actions/runs/35726677814"
+        },
+        {
+          "label": "Owner-exempt Review signal",
+          "note": "https://github.com/facebook/astryx/actions/runs/35726688555 — review-required=success on exact head, emitted by GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Post-fix Night Watch result at the verified landed commit. Baseline: 74.6/C with no open BLOCKs; post-fix: 91.3/A with no open BLOCKs. Unsupported-visible behavior, theme-owned clipping color, routed stable stories, and mutation-sensitive evidence are complete."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
