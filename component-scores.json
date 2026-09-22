@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-09-21",
+  "updated": "2026-09-22",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -3529,6 +3529,118 @@
         },
         "recordedAt": "2026-09-21"
       }
+    },
+    {
+      "component": "ChatComposerTokenElement",
+      "package": "core",
+      "status": "audited",
+      "score": 88.3,
+      "grade": "B",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 16,
+          "blocks": [],
+          "note": "Visible Badge or caller content remains exposed, the wrapper stays non-editable in editable ancestors, and exact-head accessibility CI passed."
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "The wrapper owns only inline geometry; Badge and caller content retain their existing presentation and theme owners."
+        },
+        "api": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "The Chat subpath exports ChatComposerTokenElementProps; ref, supported BaseProps, styling inputs, and owned serialization-marker precedence are directly verified."
+        },
+        "behavior": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 12,
+          "blocks": [],
+          "note": "Structured and custom token branches preserve the supplied serialized value and non-editable wrapper behavior."
+        },
+        "design_objective": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 6,
+          "blocks": [],
+          "note": "The symmetric inline wrapper adds no independent paint, spacing scale, motion, or directional geometry."
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "weight": 4,
+          "blocks": [],
+          "note": "Exact-head Stable visual regression and visual-acceptance passed for the direct structured and custom stories."
+        },
+        "testing": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Five focused public-contract tests cover both render branches, exact serialization, non-editability, ref/ARIA passthrough, public typing, and hostile marker precedence."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "limited",
+          "weight": 8,
+          "blocks": [],
+          "note": "The wrapper is stateless and effect-free with no owned listener, observer, timer, async work, or resource lifecycle."
+        },
+        "docs": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Existing direct consumer docs now pair with two owned stories and a draft observational component contract."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "limited",
+          "weight": 5,
+          "blocks": [],
+          "note": "The wrapper owns no text or directional behavior; checked evidence records exact verified N/A and exact-head RTL CI passed."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "limited",
+          "weight": 5,
+          "blocks": [],
+          "note": "The inline wrapper owns no viewport adaptation, hit target, or pointer behavior; its content owners retain those obligations."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 3,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-09-22",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "7107d42181a8c6bceee4a05f74307bbd3f3a313e",
+      "evidence": [
+        {
+          "label": "Audit PR and closed 8-row inventory",
+          "note": "https://github.com/facebook/astryx/pull/6443"
+        },
+        {
+          "label": "Exact-head CI and browser evidence",
+          "note": "https://github.com/facebook/astryx/actions/runs/35716653460"
+        },
+        {
+          "label": "Owner-exempt Review signal",
+          "note": "https://github.com/facebook/astryx/actions/runs/35716682492 — review-required=success on exact head, emitted by GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Post-fix Night Watch result at the verified landed commit. Baseline: 76.5/C with no open BLOCKs; post-fix: 88.3/B with no open BLOCKs. The public props contract, direct evidence, and observational specification are now complete."
     },
     {
       "component": "Indicator",
