@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-09-22",
+  "updated": "2026-09-23",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -3753,6 +3753,112 @@
         }
       ],
       "notes": "Post-fix Night Watch result at the verified landed commit. Baseline: 74.6/C with no open BLOCKs; post-fix: 91.3/A with no open BLOCKs. Unsupported-visible behavior, theme-owned clipping color, routed stable stories, and mutation-sensitive evidence are complete."
+    },
+    {
+      "component": "ChatLayout",
+      "package": "core",
+      "status": "audited",
+      "score": 84.7,
+      "grade": "B",
+      "sections": {
+        "a11y": {
+          "score": 4,
+          "state": "scored",
+          "note": "Hidden default scroll affordance no longer takes focus (WCAG 2.2 SC 2.4.7); exact-head Chromium evidence for hidden/visible/re-hidden. Not 5: forced-colors and AT exposure unverified.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 4,
+          "state": "scored",
+          "weight": 14
+        },
+        "api": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "density default now agrees across source, JSDoc and both localized doc exports.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 4,
+          "state": "scored",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "Scroll pill height/collapsed width read --size-element-md instead of a 32px literal.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": null,
+          "state": "not_measured",
+          "note": "No representation judgement was made. The audit node cannot launch a browser; CI supplied frames and regression signal, which is not the same as judging each state against an approved representation.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 4,
+          "state": "scored",
+          "note": "3 unit tests red before green, plus a checked-in Chromium evidence spec in pr-a11y. No §5b judgement.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8
+        },
+        "docs": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "X14 @example added; density doc drift fixed; Densities and Scroll Affordance States fixtures added. One FIX open.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "I17 applicability resolved: core/ChatLayout and core/ChatLayoutScrollButton recorded verified-N/A with source-pinned evidence; 0 stale.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 3,
+          "state": "scored",
+          "note": "No 320px reflow evidence.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 1,
+      "nits": 1,
+      "lastAudited": "2026-09-23",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "e9b8aa112b104c06dc41445619e5a7c140a7a48f",
+      "evidence": [
+        {
+          "label": "Audit PR #6466",
+          "path": "https://github.com/facebook/astryx/pull/6466",
+          "note": "Scorecard, before/after evidence, and Needs Review items."
+        },
+        {
+          "label": "Exact-head browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/35901028994",
+          "note": "component-audit-evidence-4bf2909 (artifact 10771644047): 6 receipted frames from ChatLayoutScrollButton.a11y.chromium.spec.ts."
+        },
+        {
+          "label": "Visual acceptance report",
+          "path": "https://facebook.github.io/astryx/pr/6466/visual/4bf290938d455493f2d6f4a52ee9362f537f3dc9/35901028994/1/",
+          "note": "Stable visual capture clean at the reviewed head."
+        },
+        {
+          "label": "Observational contract",
+          "path": "packages/core/src/Chat/ChatLayout.spec.md",
+          "note": "Draft backfill under spec:AST-029/FR3-FR4; authority: draft, awaiting owner approval."
+        }
+      ],
+      "notes": "Night Watch audit 2026-09-23. Before 73.4/C with 2 BLOCKs (hidden scroll affordance focusable; no JSDoc @example); after 84.7/B with 0 BLOCKs. Sum 81.30 over the 96 measured weight, §5b excluded and redistributed on both sides. Open: 1 FIX (no story reaches external-scrollRef mode, where the dock becomes position: fixed) and 1 NIT (defaultScrollButton is constructed even when the caller overrides it). Unresolved and unscored: which layer owns the keyboard path to scrolled content (ChatLayout.spec.md OQ1) and whether the frosted dock should be themeable (OQ2). Not scored for want of a current product-authority owner: the pill transitions max-width, a layout property, and design:motion is authority: draft."
     },
     {
       "component": "Indicator",
