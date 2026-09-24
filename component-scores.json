@@ -3993,6 +3993,126 @@
       "notes": "Audited under rubric 1.16.6, mode N. Before 71.0 (C, 4 BLOCKs, 8 distinct defects) -> after 74.2 (C, 3 BLOCKs, 6 distinct defects). Only one BLOCK was closed: the INV4 theming-target placement. Grade stays C because open BLOCKs cap it there regardless of arithmetic. SENSITIVITY: fix the 3 open BLOCKs, change nothing else -> projected 84.0 / B. All three retained BLOCKs are inherited and none is introduced or worsened by this PR; each needs an owner decision (public theming surface, released-prop compatibility, rendered geometry) rather than a settled correction, so spec:AST-029/FR7 objective remediation did not apply. code_health is limited and its weight is redistributed; X3/X4 and the isVisible naming convention are authority gaps and are not scored. Two shared-CI gaps are disclosed in the PR and are not scored against this component: analyze-pr.js cannot scope a component inside a multi-component directory, so every Chat/* change plans the full visual surface; and published evidence expires on a 30-day window while the ledger row citing it does not."
     },
     {
+      "component": "ChatMessageBubble",
+      "package": "core",
+      "status": "audited",
+      "score": 97,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "limited",
+          "weight": 16,
+          "blocks": [],
+          "note": "Dedicated axe coverage audited both owned stories with zero violations; 22 Chromium frames recorded zero page errors and 21:1 measured text contrast. This non-interactive display surface makes fewer than one-third of §1 non-vacuous, so the section is informational and its weight is redistributed."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "Semantic color, typography, radius, and spacing tokens remain portable; the single painting target reflects sender, variant, and density. Focused theming checks and exact-head rendered values passed."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "The released Chat subpath exports the component and types; defaults, variants, width, ref, and supported DOM, ARIA, data, class, style, and xstyle passthrough are directly verified. No public API changed."
+        },
+        "behavior": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 12,
+          "blocks": [],
+          "note": "Numeric zero now remains inside aligned name and metadata wrappers, while null, undefined, booleans, and the empty string omit wrappers. Held at 4.5 because non-scalar ReactNode normalization remains an explicit owner question outside this fix."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "blocks": [],
+          "note": "Bubble geometry uses semantic tokens and logical grouped-corner properties; filled and ghost variants, three densities, and sender sides preserve the established objective contract."
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "weight": 4,
+          "blocks": [],
+          "note": "The exact-head state matrix contains 22 distinct Chromium frames across light, dark, LTR, RTL, density, grouping, empty, scalar-slot, and 320px long-content states, with zero overflow or page errors."
+        },
+        "testing": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Mutation-sensitive scalar-slot tests, public-contract tests, D9 pass/failure fixtures, workflow routing tests, and four local-versus-CI provenance cases pass. Exact-head CI independently exercised axe, Chromium evidence, RTL, and stable visuals."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "limited",
+          "weight": 8,
+          "blocks": [],
+          "note": "The component remains a stateless, effect-free render projection with no owned listeners, observers, timers, asynchronous work, or resource lifecycle. Fewer than one-third of §7 is non-vacuous, so the weight is redistributed."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Consumer docs, patch changeset, dedicated Storybook stories, and the draft observational component contract describe the finite public surface and repaired scalar-slot behavior."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "limited",
+          "weight": 5,
+          "blocks": [],
+          "note": "The component owns no translatable string. Bubble-owned D9 evidence proves assistant inline-start corners mirror left to right and user inline-end corners mirror right to left, with 6px contracted and 28px full radii. Fewer than one-third of §9 is non-vacuous, so the weight is redistributed."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "limited",
+          "weight": 5,
+          "blocks": [],
+          "note": "Exact-head 320px evidence covers long and unbroken content plus explicit full width with no horizontal overflow; the non-interactive bubble owns no pointer target. Fewer than one-third of §10 is non-vacuous, so the weight is redistributed."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 3,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-09-24",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "c8f136a23f68b7d9df303e438cf7951af78be8cc",
+      "evidence": [
+        {
+          "label": "Merged Night Watch audit PR #6600",
+          "path": "https://github.com/facebook/astryx/pull/6600",
+          "note": "Durable before/after scorecard, closed FR5 inventory, scalar-slot receipts, D9 grouped-corner results, and exact-head FR10 report. Records 84.2/C -> 97.0/A with zero open BLOCKs."
+        },
+        {
+          "label": "Landed audit commit",
+          "path": "https://github.com/facebook/astryx/commit/c8f136a23f68b7d9df303e438cf7951af78be8cc",
+          "note": "Merge commit for PR #6600; this is the landed revision recorded by the ledger."
+        },
+        {
+          "label": "Final exact-head CI and browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/36029874159",
+          "note": "At final PR head 2e3a3e50ee4de7639add9e67c6d907d0cfbd424f all checks passed. Storybook 10821415716, a11y 10821351619, Chromium 10821805921, and Core RTL 10823881717; manifest v2 records exact-head and matching head, checkout, Storybook, and frame SHAs. Raw artifacts expire 2026-09-25 or 2026-10-24; the PR preserves their summarized measurements."
+        },
+        {
+          "label": "Observational component contract",
+          "path": "packages/core/src/Chat/ChatMessageBubble.spec.md",
+          "note": "Draft contract backfilled by the audit; records shipped behavior and the unresolved non-scalar slot policy without treating it as approved authority."
+        }
+      ],
+      "notes": "Post-fix Night Watch result under rubric 1.16.6, mode N. Baseline 84.2/C -> landed 97.0/A; three distinct defects fixed, zero nits, zero open BLOCKs. The score is normalized over 66 measured weight because accessibility, code health, i18n/RTL, and responsive are limited. Exact-head final-PR evidence is at 2e3a3e50ee4de7639add9e67c6d907d0cfbd424f; landed commit is c8f136a23f68b7d9df303e438cf7951af78be8cc."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
