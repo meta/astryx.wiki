@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-09-23",
+  "updated": "2026-09-24",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -3859,6 +3859,138 @@
         }
       ],
       "notes": "Night Watch audit 2026-09-23. Before 73.4/C with 2 BLOCKs (hidden scroll affordance focusable; no JSDoc @example); after 84.7/B with 0 BLOCKs. Sum 81.30 over the 96 measured weight, §5b excluded and redistributed on both sides. Open: 1 FIX (no story reaches external-scrollRef mode, where the dock becomes position: fixed) and 1 NIT (defaultScrollButton is constructed even when the caller overrides it). Unresolved and unscored: which layer owns the keyboard path to scrolled content (ChatLayout.spec.md OQ1) and whether the frosted dock should be themeable (OQ2). Not scored for want of a current product-authority owner: the pill transitions max-width, a layout property, and design:motion is authority: draft."
+    },
+    {
+      "component": "ChatLayoutScrollButton",
+      "package": "core",
+      "status": "audited",
+      "score": 74.2,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 2.5,
+          "state": "scored",
+          "weight": 16,
+          "note": "Two open BLOCKs cap this at 2.5 and neither was fixed: label='' renders a control with no accessible name (WCAG 2.2 SC 4.1.2), and the focus ring is clipped away by the pill's overflow so focused frames are byte-identical to rest (SC 2.4.7; spec:AST-020/FR1). Keyboard reachability, hidden-state focus removal, and the 24px target minimum are measured and pass."
+        },
+        "theming": {
+          "score": 3,
+          "state": "scored",
+          "weight": 14,
+          "note": "The INV4 placement BLOCK closed: the public target now rides the pill that paints, proven in Chromium against the probe theme with a pre-fix regression arm. One BLOCK remains, capping at 3 — the target reflects no state capability, so a theme cannot address visible/hidden or collapsed/expanded (INV6, T6)."
+        },
+        "api": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14,
+          "note": "Props, defaults, DOM shape, ref target, and consumer passthrough unchanged by the repair. isVisible naming on a non-layer component is an authority gap, not scored."
+        },
+        "behavior": {
+          "score": 4,
+          "state": "scored",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 3,
+          "state": "scored",
+          "weight": 4,
+          "note": "24 receipted frames captured and judged, including hover, keyboard focus, and held press in light and dark. Held at 3: the state-visual conformance matrix cannot be completed because no authority: current design record names an approved representation for this archetype, so no subjective claim is made. The focus failure is scored in a11y, not here."
+        },
+        "testing": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "note": "The theming defect had no oracle in any lane; it now has a checked-in Chromium one that was red on a real commit before the fix. The interaction pass compares captured bytes against a rest frame rather than computed style — the earlier computed-outline assertion was a false positive that certified the clipped focus ring as compliant."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "limited",
+          "weight": 8,
+          "note": "Roughly 4 of 22 checks produce a non-vacuous verdict: no state, no effects, no observers, no interaction machinery. Reported for information; weight redistributed across the ten measured sections."
+        },
+        "docs": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "note": "X12: one added comparison story makes the labelled, past-the-ceiling, and interaction states reachable. X3/X4 (no usage.bestPractices or usage.anatomy) are authority gaps with no current product owner and are not scored against the component."
+        },
+        "i18n_rtl": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 5,
+          "note": "core/ChatLayoutScrollButton remains verified-N/A with a specific reason; source-pinned evidence hashes refreshed for both entries the source change invalidated."
+        },
+        "responsive": {
+          "score": 3,
+          "state": "scored",
+          "weight": 5,
+          "note": "No 320px reflow evidence."
+        }
+      },
+      "blocks": {
+        "count": 3,
+        "open": [
+          {
+            "id": "T6/INV6",
+            "summary": "The public theming target reflects no state capability: isVisible and label select painted styles on the target, themeProps() is called with no state argument, and the doc declares no visualProps/states — so a theme can restyle the pill but cannot address either state (architecture:component-theming-surface INV6). Naming the axes is new public theming surface; recorded as FR6a/OQ1.",
+            "issue": null
+          },
+          {
+            "id": "A1",
+            "summary": "label='' renders a focusable control with no accessible name: the empty string passes through ??, Button sets its own aria-label only when label !== '', and the chevron Icon is decorative (WCAG 2.2 SC 4.1.2). A fallback, a type-level rejection, or treating it as caller error are all public API decisions on a released prop; recorded as FR1a/OQ7.",
+            "issue": null
+          },
+          {
+            "id": "SC2.4.7/AST-020-FR1",
+            "summary": "The keyboard focus ring is clipped away entirely and paints nothing: the Button's outline reaches 5px beyond its border box, the button fills the pill exactly, and the pill clips with overflow: hidden, leaving 0px of room. All four focused frames are byte-identical to rest while computed style reports a 2px solid outline. Keyboard access is intact, so this is a visibility defect; the remedy changes rendered geometry and needs visual review. Recorded as FR3a/AR3a/OQ8.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 6,
+      "fixes": 1,
+      "nits": 2,
+      "lastAudited": "2026-09-24",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "2c831e44c29bd107d7d683c65907ab02602a5cc3",
+      "evidence": [
+        {
+          "label": "Audit PR #6482",
+          "path": "https://github.com/facebook/astryx/pull/6482",
+          "note": "Scorecard, before/after evidence, closed evidence inventory, Needs Review, and the AST-029 FR10 eligibility report. Durable; the narrative record of what was concluded."
+        },
+        {
+          "label": "Exact-head browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/35957777084",
+          "note": "component-audit-evidence-ef8eb66 (artifact 10793351352): 24 receipted frames from the reviewed head ef8eb66, including 12 engagement-checked interaction frames. EXPIRES 2026-10-24T06:09:22Z — after that date the raw frames and full receipts are gone and only the PR body's summarized measurements survive."
+        },
+        {
+          "label": "Pre-fix browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/35912976388",
+          "note": "component-audit-evidence-035054b: the before half, captured on an evidence-only commit with no production change. pr-a11y was red at the two placement/probe-reach assertions. EXPIRES 2026-10-23 — the before/after pair is not durably re-openable."
+        },
+        {
+          "label": "Exact-head visual regression",
+          "path": "https://github.com/facebook/astryx/actions/runs/35957777084",
+          "note": "visual-pr-report (artifact 10791718080), canonical release plan under the consolidated pr-visual owner: 420 shots, status changed, 347 unchanged / 23 changed / 50 added / 20 removed / 0 failed. Four of the changed frames are ChatLayout, probe theme only; the plan contains no neutral-theme ChatLayout and no ScrollButtonStates frames, so it is not a neutrality proof. EXPIRES 2026-10-01 (7-day retention)."
+        },
+        {
+          "label": "Neutrality proof (component frames)",
+          "note": "The eight neutral-theme rest frames — hidden, collapsed, labelled, past-the-ceiling x light and dark — are byte-identical between the pre-fix run and the reviewed head, and theme-reach-neutral is identical while theme-reach-probe differs. This, not the visual plan, is what shows the repair is invisible to shipped themes. Both source artifacts expire as noted above."
+        },
+        {
+          "label": "Observational contract",
+          "path": "packages/core/src/Chat/ChatLayoutScrollButton.spec.md",
+          "note": "authority: draft, backfilled by this audit. Records FR1a, FR3a, and FR6a as open violations rather than acceptances, and carries OQ1-OQ8. Durable in-repo; not current authority and not owner-approved."
+        }
+      ],
+      "notes": "Audited under rubric 1.16.6, mode N. Before 71.0 (C, 4 BLOCKs, 8 distinct defects) -> after 74.2 (C, 3 BLOCKs, 6 distinct defects). Only one BLOCK was closed: the INV4 theming-target placement. Grade stays C because open BLOCKs cap it there regardless of arithmetic. SENSITIVITY: fix the 3 open BLOCKs, change nothing else -> projected 84.0 / B. All three retained BLOCKs are inherited and none is introduced or worsened by this PR; each needs an owner decision (public theming surface, released-prop compatibility, rendered geometry) rather than a settled correction, so spec:AST-029/FR7 objective remediation did not apply. code_health is limited and its weight is redistributed; X3/X4 and the isVisible naming convention are authority gaps and are not scored. Two shared-CI gaps are disclosed in the PR and are not scored against this component: analyze-pr.js cannot scope a component inside a multi-component directory, so every Chat/* change plans the full visual surface; and published evidence expires on a 30-day window while the ledger row citing it does not."
     },
     {
       "component": "Indicator",
