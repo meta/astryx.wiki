@@ -4206,6 +4206,109 @@
       "notes": "Arithmetic: 82.5 weighted points over 94 measured weight = 87.77. Objective design is limited because fewer than one-third of its rows apply; its 6 weight redistributes. Behavior moves 3 to 4 after numeric 0 is visible; testing moves 3 to 4 after a mutation-sensitive async test; rendered design moves 3 to 4 with complete applicable light/dark states and visual acceptance. No BLOCK remains. A pre-existing spoken-timing claim has no real-AT transcript, and a dark-mode computed contrast-ratio matrix is not claimed; those evidence bounds keep the applicable sections below 5 rather than manufacturing a product violation. OQ1 repeated top-sentinel policy and OQ2 nested non-rendering children remain draft owner questions; this audit changes neither. The generic visual gate changed unrelated baseline keys but no ChatMessageList key; the component-owned matched frames were accepted separately. The landed squash commit is byte-identical to the reviewed head on all eight changed paths and was current main at verification."
     },
     {
+      "component": "ChatMessageMetadata",
+      "package": "core",
+      "status": "audited",
+      "score": 84.78,
+      "grade": "B",
+      "sections": {
+        "a11y": {
+          "score": 4,
+          "state": "scored",
+          "weight": 16
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14
+        },
+        "api": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 4,
+          "state": "scored",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4,
+          "state": "scored",
+          "weight": 4
+        },
+        "testing": {
+          "score": 4,
+          "state": "scored",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "limited",
+          "weight": 8
+        },
+        "docs": {
+          "score": 4,
+          "state": "scored",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-09-25",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "9dbb6c1271e87d8b308a6bcbebe69d0edf27d851",
+      "evidence": [
+        {
+          "label": "Audit PR and closed evidence inventory",
+          "path": "https://github.com/facebook/astryx/pull/6637",
+          "note": "Before 76.20/C with zero BLOCKs; after 84.78/B with zero BLOCKs. One established scalar-slot defect fixed with red-before-green evidence. One unresolved motion-token FIX remains."
+        },
+        {
+          "label": "Exact-head pre-fix Chromium receipts",
+          "path": "https://github.com/facebook/astryx/actions/runs/36143512488/artifacts/10868163196",
+          "note": "28 light/dark/RTL PNGs and sensors at pre-fix 6e80e985dbe78fb91d223b5a8f37ce6a7d3eb15b; 22 pass and six isolated non-rendering scalar-slot cases fail."
+        },
+        {
+          "label": "Exact-head corrected Chromium and CI evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/36147920248/artifacts/10870058966",
+          "note": "30/30 passing sensor-backed PNGs at reviewed 944c09111e7d596d4b3919174726f291a2dbbe46. Six corrected pairs change, 22 representative pairs are byte-identical, and two 320px coarse-pointer frames pass. Computed supporting/error text against PNG-sampled backdrops passes all 48 WCAG AA text pairs; two owned axe stories have zero new violations."
+        },
+        {
+          "label": "Exact-head RTL applicability",
+          "path": "https://github.com/facebook/astryx/actions/runs/36147920248/artifacts/10870768984",
+          "note": "Full Core RTL shard completes 154/154 component scans; ChatMessageMetadata is verified N/A for the generic directional detectors. Separate RTL Chromium receipts verify sender-relative order."
+        },
+        {
+          "label": "Visual gate and accepted component frames",
+          "path": "https://github.com/facebook/astryx/actions/runs/36147920248/artifacts/10871521488",
+          "note": "Stable visual CI succeeds with zero capture failures; it has no canonical ChatMessageMetadata key. Component-specific visual acceptance uses the matched light/dark PNGs above, not an unrelated visual-key pass."
+        }
+      ],
+      "notes": "Arithmetic: 78 weighted points over 92 measured weight = 84.78/B; code_health is limited because fewer than one-third of its rows are non-vacuous for this static display. Behavior 3 to 4, rendered design 3 to 4, testing 3 to 4, docs 3 to 4, i18n/RTL 4 to 4.5, and responsive 3.5 to 4.5 account for the rise from 76.20/C. No BLOCK in either audit, so BLOCK-clearance sensitivity leaves each score unchanged. The sole unresolved FIX is the pre-existing literal 1.5s sending pulse instead of a semantic motion role (architecture:theme-tokens/INV3, §2 T25); precise timing needs local design judgment and was not changed. Composite/lazy ReactNode emptiness and standalone delivery announcement timing remain draft owner questions, not invented product violations. Status icons duplicate visible labels and separators are decorative; normal 12px supporting text passes 9.29:1 light and 5.65:1 dark, error captions 11.83:1 and 10.01:1 against sampled rendered surfaces. No real-AT spoken-timing claim is made. The component spec remains a draft observational record; spec-owner status is draft-only N/A. §11 is N/A for an existing Core component. Nine landed changed paths match the independently reviewed PR head byte-for-byte; the landed squash commit was current main at verification."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
