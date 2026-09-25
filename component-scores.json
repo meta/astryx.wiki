@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-09-24",
+  "updated": "2026-09-25",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -4111,6 +4111,99 @@
         }
       ],
       "notes": "Post-fix Night Watch result under rubric 1.16.6, mode N. Baseline 84.2/C -> landed 97.0/A; three distinct defects fixed, zero nits, zero open BLOCKs. The score is normalized over 66 measured weight because accessibility, code health, i18n/RTL, and responsive are limited. Exact-head final-PR evidence is at 2e3a3e50ee4de7639add9e67c6d907d0cfbd424f; landed commit is c8f136a23f68b7d9df303e438cf7951af78be8cc."
+    },
+    {
+      "component": "ChatMessageList",
+      "package": "core",
+      "status": "audited",
+      "score": 87.77,
+      "grade": "B",
+      "sections": {
+        "a11y": {
+          "score": 4,
+          "state": "scored",
+          "weight": 16
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 4,
+          "state": "scored",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "limited",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4,
+          "state": "scored",
+          "weight": 4
+        },
+        "testing": {
+          "score": 4,
+          "state": "scored",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8
+        },
+        "docs": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-09-25",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "ddb63c3521ed2f8f729cac1f9c4d3d83cb2b6b0c",
+      "evidence": [
+        {
+          "label": "Audit PR and closed inventory",
+          "path": "https://github.com/facebook/astryx/pull/6636",
+          "note": "Before 82.66/C with one testing BLOCK; after 87.77/B with no BLOCKs. Objective numeric ReactNode and missing async test remediations are recorded separately."
+        },
+        {
+          "label": "Numeric empty-state before frames",
+          "path": "https://github.com/facebook/astryx/actions/runs/36131239997",
+          "note": "Exact-head neutral light/dark Chromium receipt and image for accepted emptyState=0, blank before the implementation correction."
+        },
+        {
+          "label": "Exact-head browser and CI evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/36135624277",
+          "note": "24 passing sensor-backed light/dark Chromium frames; numeric 0 visibly restored, pending spinner and overflow present, 320px touch passes, five owned axe stories have zero violations, RTL verified N/A, and all CI jobs succeed."
+        }
+      ],
+      "notes": "Arithmetic: 82.5 weighted points over 94 measured weight = 87.77. Objective design is limited because fewer than one-third of its rows apply; its 6 weight redistributes. Behavior moves 3 to 4 after numeric 0 is visible; testing moves 3 to 4 after a mutation-sensitive async test; rendered design moves 3 to 4 with complete applicable light/dark states and visual acceptance. No BLOCK remains. A pre-existing spoken-timing claim has no real-AT transcript, and a dark-mode computed contrast-ratio matrix is not claimed; those evidence bounds keep the applicable sections below 5 rather than manufacturing a product violation. OQ1 repeated top-sentinel policy and OQ2 nested non-rendering children remain draft owner questions; this audit changes neither. The generic visual gate changed unrelated baseline keys but no ChatMessageList key; the component-owned matched frames were accepted separately. The landed squash commit is byte-identical to the reviewed head on all eight changed paths and was current main at verification."
     },
     {
       "component": "Indicator",
