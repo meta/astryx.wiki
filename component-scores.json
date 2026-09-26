@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-09-25",
+  "updated": "2026-09-26",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -4307,6 +4307,110 @@
         }
       ],
       "notes": "Arithmetic: 78 weighted points over 92 measured weight = 84.78/B; code_health is limited because fewer than one-third of its rows are non-vacuous for this static display. Behavior 3 to 4, rendered design 3 to 4, testing 3 to 4, docs 3 to 4, i18n/RTL 4 to 4.5, and responsive 3.5 to 4.5 account for the rise from 76.20/C. No BLOCK in either audit, so BLOCK-clearance sensitivity leaves each score unchanged. The sole unresolved FIX is the pre-existing literal 1.5s sending pulse instead of a semantic motion role (architecture:theme-tokens/INV3, §2 T25); precise timing needs local design judgment and was not changed. Composite/lazy ReactNode emptiness and standalone delivery announcement timing remain draft owner questions, not invented product violations. Status icons duplicate visible labels and separators are decorative; normal 12px supporting text passes 9.29:1 light and 5.65:1 dark, error captions 11.83:1 and 10.01:1 against sampled rendered surfaces. No real-AT spoken-timing claim is made. The component spec remains a draft observational record; spec-owner status is draft-only N/A. §11 is N/A for an existing Core component. Nine landed changed paths match the independently reviewed PR head byte-for-byte; the landed squash commit was current main at verification."
+    },
+    {
+      "component": "ChatSendButton",
+      "package": "core",
+      "status": "audited",
+      "score": 96,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4,
+          "weight": 16,
+          "state": "scored",
+          "note": "APG Button pattern, names, states, keyboard, coarse pointer, targets, and axe were verified; forced-colors remains unverified and delegated to Button."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Shared Button/token paint was verified; AST-032 remains current authority but is advisory here because no reachable component-slot consumer exists."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Consumer onClick composes after the owned send or stop action instead of replacing it."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Send, stop, context, no-handler, disabled, keyboard, and ordering paths are covered."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Shared tokenized circular Button composition remains intact."
+        },
+        "design_rendered": {
+          "score": 4,
+          "weight": 4,
+          "state": "scored",
+          "note": "The complete rendered matrix passed; primary hover perceptibility remains a shared Button/token D15 advisory."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Twenty-two focused component tests plus fail-closed exact-head browser evidence passed."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The implementation remains a small render path using the shared composition helper."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Draft contract, consumer guidance, anatomy, and durable audit fixtures are complete."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Catalog-backed names, source-hashed RTL N/A evidence, LTR/RTL geometry, and exact-head RTL passed."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The 320px and coarse-pointer geometry matrix passed."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-09-26",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "db932981e77939ed55be62421f4790c424a67146",
+      "evidence": [
+        {
+          "label": "PR #6653",
+          "path": "https://github.com/facebook/astryx/pull/6653",
+          "note": "Final scorecard, FR10 report, review history, and landed change."
+        },
+        {
+          "label": "Exact-head CI run 36246976559",
+          "path": "https://github.com/facebook/astryx/actions/runs/36246976559",
+          "note": "All required checks passed at source head 601cc95dc411542b2c74ed54757cf7d6bc896e3f."
+        },
+        {
+          "label": "Exact-head Chromium evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/36246976559/artifacts/10907946776",
+          "note": "26 frames, 260 sensor passes, 56 D7 pairs, 8 coarse-hit pairs, and six owner-routed stories with zero scoped violations."
+        }
+      ],
+      "notes": "Night Watch post-fix score. Counts: 0 BLOCK, 1 advisory FIX, 0 NIT; 1 distinct defect. The remaining FIX is the shared Button/token D15 advisory for barely perceptible primary hover. Forced-colors remains unverified and delegated to Button. AST-032 FR2-FR3 remains owned by #6612, and the stop-without-handler policy remains owned by component:ChatComposer/OQ4. PR #6653 landed as db932981e77939ed55be62421f4790c424a67146."
     },
     {
       "component": "Indicator",
