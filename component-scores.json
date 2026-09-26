@@ -4413,6 +4413,107 @@
       "notes": "Night Watch post-fix score. Counts: 0 BLOCK, 1 advisory FIX, 0 NIT; 1 distinct defect. The remaining FIX is the shared Button/token D15 advisory for barely perceptible primary hover. Forced-colors remains unverified and delegated to Button. AST-032 FR2-FR3 remains owned by #6612, and the stop-without-handler policy remains owned by component:ChatComposer/OQ4. PR #6653 landed as db932981e77939ed55be62421f4790c424a67146."
     },
     {
+      "component": "ChatSystemMessage",
+      "package": "core",
+      "status": "audited",
+      "score": 88,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 4,
+          "weight": 16,
+          "state": "scored"
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored"
+        },
+        "api": {
+          "score": 3,
+          "weight": 14,
+          "state": "scored"
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored"
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored"
+        },
+        "design_rendered": {
+          "score": 4,
+          "weight": 4,
+          "state": "scored"
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored"
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored"
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "P8",
+            "section": "api",
+            "summary": "The released icon input is accepted for both variants but is not rendered by the divider branch. The owner must choose whether to render the icon with the divider label, introduce a breaking type restriction with INV9 migration, or retain the current no-op with documentation and a development warning.",
+            "evidence": "https://github.com/facebook/astryx/pull/6655",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 1,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-09-26",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "f04b50199e4b94023f24de323bf9f0ec620ad67e",
+      "evidence": [
+        {
+          "label": "Final audit and landed fix PR #6655",
+          "path": "https://github.com/facebook/astryx/pull/6655",
+          "note": "Merged as f04b50199e4b94023f24de323bf9f0ec620ad67e; exact audited head 4b639c74facb4f620e91c69fb26246343d4ed882."
+        },
+        {
+          "label": "Exact-head CI",
+          "path": "https://github.com/facebook/astryx/actions/runs/36262600719",
+          "note": "Completed successfully at 4b639c74facb4f620e91c69fb26246343d4ed882; pr-a11y 108462010049, Core RTL 108462010149, stable visual 108462010072."
+        },
+        {
+          "label": "Exact-head Chromium evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/36262600719/artifacts/10912118940",
+          "note": "16/16 frames, 160/160 canonical sensor rows, and 28/28 D7 contrast pairs; failClosed and matrixComplete are true."
+        }
+      ],
+      "notes": "Final post-fix Night Watch scorecard. Arithmetic grade B is capped to C by the one open divider-plus-icon public API BLOCK. Core RTL completed with 156/156 component scans and 1745/1745 positional and decoration story scans; the inherited 110 coverage gaps and one stale Button verified-N/A record are not ChatSystemMessage defects."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
