@@ -4615,6 +4615,120 @@
       "notes": "First Night Watch audit under rubric 1.16.6. Pre-fix score 84.9 (B): behavior and testing were capped at 3 by the non-advancing empty-value matcher, while docs and narrow/RTL evidence were incomplete. Post-fix score 97.6 (A), delta +12.7, with that objective root cause and its testing, documentation, and evidence gaps closed. No public API, default, token paint, precedence, interaction, or alignment change; the separate inline-alignment proposal was not absorbed."
     },
     {
+      "component": "ChatToolCalls",
+      "package": "core",
+      "status": "audited",
+      "score": 90.6,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "state": "scored",
+          "note": "The audit closes missing focus treatment and operable collapsed descendants with shared focus styling, an inset ring at the animated clip boundary, required real-browser play evidence, and inert grouped content. Neutral metadata contrast is fixed and five resolved axe baselines are removed. Held at the one-BLOCK ceiling because signed addition/deletion text still uses released semantic foregrounds below 4.5:1 on some light/dark surfaces; the component draft records the owner question and five affected baselines remain.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "The public chat-tool-calls target, consumer xstyle composition, semantic icon registry, reduced-motion handling, and delegated Badge/Icon/Spinner paint remain intact. Neutral supporting text now uses the readable secondary token. Held below 5 because the system has no approved semantic text token that preserves addition/deletion meaning at 4.5:1 across every shipped surface.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "note": "The released label prop now reaches the expanded group surface, omission retains the translated count, and existing call data, controlled/uncontrolled state, BaseProps, class/style/xstyle composition, ref, exports, defaults, and theme target remain unchanged and tested.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "Empty, single, grouped, controlled, uncontrolled, status, detail, label, and collapse/expand paths are bounded and tested. Collapsed descendants are inert and become operable again on expansion; caller order and detail state behavior remain unchanged.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 4,
+          "state": "scored",
+          "note": "Logical layout, compact density, tokenized spacing and color, reduced-motion transitions, truncation, hover treatment, and visible keyboard focus are verified. Held at 4 because pending and running share the same visible subtle spinner and signed semantic statistics lack an approved high-contrast text token; both are recorded as owner questions rather than guessed locally.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "limited",
+          "note": "Trusted exact-head Actions passed stable light/dark visual regression, scoped accessibility, the grouped-focus play assertion, and the 320px overflow assertion. Limited below 5 because no separate human subjective visual judgment is claimed and the two explicit visual owner questions remain open.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "note": "Twenty-seven focused tests cover public label projection, inert transitions, shared focus composition, root ref and DOM/style passthrough, disclosure semantics, status names, errors, and existing paths. Required Chromium play guards are mutation-sensitive to the inset focus offset and narrow overflow; the full exact-head UI, node, build, a11y, visual, and RTL lanes passed.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "note": "State remains local and bounded with no new Effect, listener, observer, timer, or external resource. The ignored label binding is removed, focus geometry is expressed through the shared helper plus one scoped offset, and collapsed behavior uses the platform inert primitive.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "Source and consumer docs now describe the shipped false expansion default, item-level resultDetail example, expanded group-label behavior, and label guidance. A draft observational component contract maps ownership, evidence, compatibility, and the two unresolved owner questions without inventing visual policy.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "limited",
+          "note": "Limited: translated status and count strings remain intact; owned layout uses logical or vertical properties, and the disclosure chevrons rotate on the block axis. The source-hashed verified-N/A receipt matches the landed source, stories, and Chat barrel, and trusted core RTL completed successfully.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "The original 500px representative stories remain stable, while a dedicated 320px fixture with long tool name, path, and badge is required in the real-browser play guard and asserts no horizontal overflow.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 2,
+        "open": [
+          {
+            "id": "A11Y-SEMANTIC-STATS-CONTRAST",
+            "severity": "BLOCK",
+            "summary": "Signed addition/deletion text uses released success/error foregrounds below 4.5:1 on some shipped light/dark surfaces; an approved system-level semantic text token is required.",
+            "issue": null
+          },
+          {
+            "id": "DESIGN-PENDING-RUNNING-DISTINCTION",
+            "severity": "BLOCK",
+            "summary": "Pending and running expose distinct translated accessible text but share the same visible subtle spinner; an approved visible distinction is required.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 8,
+      "fixes": 6,
+      "nits": 0,
+      "lastAudited": "2026-09-27",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "ae45a3d8de288d321be2e8dd21a4bf4d7940673c",
+      "evidence": [
+        {
+          "label": "Merged pull request with failing-before evidence, exact-head private review, and guarded squash merge",
+          "path": "https://github.com/facebook/astryx/pull/6680"
+        },
+        {
+          "label": "Exact-head trusted Chromium accessibility, grouped-focus play, 320px overflow, stable visual, and core RTL gates",
+          "note": "All required checks passed on 330db30e28b65f19d2e3a7923940071bac4634fd; review-required was success and the GitHub Actions check suite identity was App 15368."
+        },
+        {
+          "label": "Focused unit, type, docs, lint, knowledge, changeset, export, package-build, Storybook-build, and full CI validation",
+          "note": "Local Chromium was unavailable under worker confinement, so GitHub Actions supplied the authoritative browser evidence."
+        }
+      ],
+      "notes": "Second Night Watch audit under rubric 1.16.6. Pre-fix score 78.3 (C), with ignored public label behavior, focusable collapsed descendants, missing focus rings, neutral metadata contrast failures, and documentation/evidence drift. Post-fix arithmetic score 90.6 is capped to C by two explicit owner decisions: a system semantic text token for signed statistics and a visible distinction between pending and running. Delta +12.3; six objective defects were fixed and merged by PR #6680."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
