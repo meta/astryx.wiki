@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-09-26",
+  "updated": "2026-09-27",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -4512,6 +4512,107 @@
         }
       ],
       "notes": "Final post-fix Night Watch scorecard. Arithmetic grade B is capped to C by the one open divider-plus-icon public API BLOCK. Core RTL completed with 156/156 component scans and 1745/1745 positional and decoration story scans; the inherited 110 coverage gaps and one stale Button verified-N/A record are not ChatSystemMessage defects."
+    },
+    {
+      "component": "ChatTokenizedText",
+      "package": "core",
+      "status": "audited",
+      "score": 97.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "limited",
+          "note": "Limited: the component is a noninteractive inline projection. Exact-head axe coverage is clean across its stories, the root adds no role or focus target, reading order is preserved, and Badge owns structured token semantics. No assistive-technology spoken-output pass was run.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "note": "The root keeps the existing chat-tokenized-text target, consumer styling composes through BaseProps, structured token paint delegates to Badge, and docs record the inherited Chat family target relationship. Theme target and documentation guards pass.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "note": "The released ChatTokenizedText export, required string children, optional ChatComposerToken array, supported root span props, styling composition, and ref stay unchanged and tested.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "The pre-fix BLOCK is closed: empty token values are ignored so matching always advances, literal escaping and repeated matches remain correct, caller order is preserved, and custom renderers run only for real matches.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "limited",
+          "note": "Limited: the component owns only inline flow and a direction-neutral token wrapper; Badge or caller content owns token paint. No spacing, color, radius, elevation, motion, or interaction decision is introduced. The separate token-alignment proposal remains outside this audit.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4,
+          "state": "limited",
+          "note": "Exact-head light/dark screenshots cover plain, single, multiple, mixed, edge, custom, empty-value, and 320px narrow states. No pixel-change acceptance is claimed because the repaired base behavior never settles to a frame. Held at 4 because no human subjective visual review was claimed.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "note": "Mutation-sensitive red-before-green evidence proves the empty-value nontermination; focused coverage also exercises plain, structured, custom, repeated, escaped, passthrough, and ref paths. Exact-head Chromium receipts and axe coverage bind the repaired rendered matrix to the PR head.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "limited",
+          "note": "Limited: the component is render-only with no Effects, state, listener, observer, timer, or asynchronous resource. Candidate normalization is bounded, does not mutate caller input, and guarantees every regex match consumes text.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "Consumer docs now cover usage, do/don't guidance, anatomy, the theme target, xstyle, empty-value handling, and structured versus custom token content. A draft observational component contract maps behavior, ownership, evidence, and compatibility without inventing product policy.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "limited",
+          "note": "Limited: the component owns no directional glyph, physical inline positioning, reordering, horizontal action, overlay, or keyboard behavior. A source-hashed verified-N/A receipt covers normal inline flow and caller-owned custom content.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "The Storybook wrapper now respects the viewport, and exact-head 320px Chromium geometry verifies the long empty-value message remains visible and horizontally overflow-free in both light and dark modes.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 4,
+      "fixes": 4,
+      "nits": 0,
+      "lastAudited": "2026-09-27",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "31b58bc9a1d4c4e76862f63f1a1103ddffe17644",
+      "evidence": [
+        {
+          "label": "Pull request with bounded failing-before evidence and fixed exact-head checks",
+          "path": "https://github.com/facebook/astryx/pull/6679"
+        },
+        {
+          "label": "Fourteen exact-head light/dark browser frames, a contact sheet, and ten-sensor receipts across seven states",
+          "note": "The final Actions artifact and manifest are bound to the merged PR head."
+        },
+        {
+          "label": "Focused unit, knowledge, lint, Storybook, package-build, export, accessibility, visual, and RTL validation",
+          "note": "No open BLOCK remains; local Chromium was unavailable, so trusted GitHub Actions produced browser evidence."
+        }
+      ],
+      "notes": "First Night Watch audit under rubric 1.16.6. Pre-fix score 84.9 (B): behavior and testing were capped at 3 by the non-advancing empty-value matcher, while docs and narrow/RTL evidence were incomplete. Post-fix score 97.6 (A), delta +12.7, with that objective root cause and its testing, documentation, and evidence gaps closed. No public API, default, token paint, precedence, interaction, or alignment change; the separate inline-alignment proposal was not absorbed."
     },
     {
       "component": "Indicator",
