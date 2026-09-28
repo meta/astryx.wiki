@@ -7,7 +7,7 @@
 - **Cadence:** evaluate and cut releases daily, including weekends. The normal cut is **8:00 AM Pacific Time**.
 - **Fallback:** a red 8:00 AM preflight opens one fallback window from **11:00 AM through 4:59 PM Pacific Time** that day. Resume as soon as the complete release is verified. Never begin a cut at or after **5:00 PM**. If the release is still blocked, roll the complete scope to the next daily window.
 - **Safety:** skipping a release is better than publishing broken or incompletely described bytes. A hold must identify the concrete failed check or unresolved public contract.
-- **Version selection:** pending Changesets determine the version. While packages are `0.x`, `[breaking]` entries produce a minor release and all other published categories produce a patch. Never downgrade or omit a valid breaking entry to force a patch.
+- **Version selection:** pending Changesets determine the version. While packages are `0.x`, `[breaking]` entries produce a minor release; `[experimental]` entries and every other published category produce a patch. An incompatible change confined to an explicitly experimental surface stays patch-level. Never downgrade or omit a valid stable breaking entry to force a patch.
 - **Minor-release frequency:** while packages are `0.x`, publish at most one minor release in any rolling seven-day period. Minor releases have no weekday restriction. If a pending `[breaking]` Changeset would violate that interval, roll the complete scope forward until the interval opens; do not selectively consume other Changesets around it.
 - **Minor-release communication:** every minor release requires a public docsite blog post covering the complete change range since the previous minor, including the upgrade command and all breaking migrations. Prepare and validate the post before the cut, but merge it only after npm and the GitHub Release exist. The minor-release process is not complete—and its release tracker must remain open—until the deployed blog URL returns successfully.
 - **Stable scope:** packages marked `astryx.canaryOnly: true` are outside the stable cut. Their findings remain quality work but do not block stable npm publishing.
@@ -91,9 +91,9 @@ pnpm changeset:new
 
 This Astryx wrapper (around the Changesets CLI):
 1. **Auto-detects** which publishable packages your working tree touched and pre-selects them — no hand-enumerating the frontmatter.
-2. Prompts for a **category** (`breaking`, `component`, `feat`, `fix`, `perf`, `docs`, `chore`) — this drives changelog grouping **and** the semver bump.
+2. Prompts for a **category** (`breaking`, `experimental`, `component`, `feat`, `fix`, `perf`, `docs`, `chore`) — this drives changelog grouping **and** the semver bump.
 3. Captures the **contributor(s)** — defaults to your `gh`/git identity, so credit is recorded at authoring time.
-4. **Derives the bump from the category**: a `[breaking]` change bumps the **minor**; every other category bumps the **patch** (see the rule below).
+4. **Derives the bump from the category**: a `[breaking]` change bumps the **minor**; `[experimental]` and every other category bump the **patch** (see the rule below).
 
 The changeset file is committed with the PR. The Astryx body convention is a `[category]` headline followed by a `@handle` line:
 
@@ -115,12 +115,13 @@ pnpm changeset:new --category fix --summary "…" --pr 2717 --contributor yourha
 
 The bare `pnpm changeset` CLI still works, but then you must follow the body convention by hand (and pick the right bump). CI (`pnpm check:changesets`, part of `check:repo`) rejects any changeset that is missing a category or contributor, whose bump doesn't match its category (see the rule below), declares a `major` bump while 0.x, or names a private/ignored package.
 
-> **⚠️ 0.x semver rule:** The bump follows standard semver for the `0.x.y` range, where **the minor is the breaking tier**. Under a caret range like `^0.1.8`, npm resolves anything `<0.2.0`, so `0.1.x → 0.2.0` is exactly the bump that signals "this may break you." A `[breaking]` changeset bumps the **minor** (`0.x.y → 0.(x+1).0`); every other category bumps the **patch**. `major` is never used while 0.x — it would jump to `1.0.0`. `pnpm changeset:new` writes the right bump from the category you pick; `pnpm check:changesets` is the CI backstop that enforces the coupling **both ways** (a `[breaking]` that isn't `minor`, or a `minor` that isn't `[breaking]`, both fail). (When we hit 1.0, this coupling lifts automatically — it keys off whether publishable packages are still `0.x`.)
+> **⚠️ 0.x semver rule:** The bump follows standard semver for the `0.x.y` range, where **the minor is the stable breaking tier**. Under a caret range like `^0.1.8`, npm resolves anything `<0.2.0`, so `0.1.x → 0.2.0` is exactly the bump that signals "stable consumers may break." A `[breaking]` changeset bumps the **minor** (`0.x.y → 0.(x+1).0`). A change confined to a surface that met the experimental contract before its first stable publication uses `[experimental]` and bumps the **patch**, even when that experimental surface changes incompatibly. Every other category also bumps the patch. `major` is never used while 0.x — it would jump to `1.0.0`. `pnpm changeset:new` writes the right bump from the category you pick; `pnpm check:changesets` is the CI backstop that enforces the coupling **both ways**. (When we hit 1.0, this coupling lifts automatically — it keys off whether publishable packages are still `0.x`.)
 
 ### When to create a changeset
 
 | Change type | Category | Bump (0.x) | Changeset needed? |
 |-------------|----------|----------------|-------------------|
+| Experimental API addition, change, or removal | `experimental` | patch | Yes — only for an explicitly marked experimental surface |
 | New component | `component` | patch | Yes |
 | New feature/prop | `feat` | patch | Yes |
 | Bug fix | `fix` | patch | Yes |
@@ -135,7 +136,8 @@ The bare `pnpm changeset` CLI still works, but then you must follow the body con
 
 - The first body line is `[category] one-line user-facing summary (#PR)`.
 - The second line is the contributor handle(s): `@yourhandle` (space-separated for multiple).
-- If there's a breaking change, use the `[breaking]` category (which bumps the minor) and mention the codemod:
+- Use `[experimental]` only when the affected API was explicitly marked experimental before its first stable publication. Its summary names the affected surface and its replacement when one exists. If any stable default, behavior, prop, import, CLI command, or machine schema changes incompatibly, use `[breaking]` instead.
+- If there's a stable breaking change, use the `[breaking]` category (which bumps the minor) and mention the codemod:
 
 ```md
 ---
@@ -176,6 +178,7 @@ Every row below assumes the change lands in a **published** package.
 | Callback signature changed | ✅ Yes | `onHide: () => void` → `onOpenChange: (isOpen: boolean) => void` |
 | Two props merged into one | ✅ Yes | `onShow`/`onHide` → `onOpenChange` |
 | New required prop added | ⚠️ Maybe | If there's a sensible default, no codemod needed |
+| Experimental API changed or removed | ⚠️ When useful | Optional when the rewrite is mechanical and materially reduces caller work |
 | New optional prop | ❌ No | Additive, non-breaking |
 | New component | ❌ No | Additive |
 | Bug fix | ❌ No | Unless it changes expected behavior |
@@ -279,7 +282,7 @@ pnpm install --frozen-lockfile    # verify it matches (this is what CI + release
 | Section | `#### Breaking Changes` (h4) | `#### Fixes` |
 | Divider | `---` between versions | `---` |
 
-Category sections render in canonical order (Breaking Changes → New Components → New Features → Fixes → Performance → Documentation → Other Changes). The formatter is **idempotent** and has a `--check` mode (`node scripts/format-changelogs.mjs --check`) for CI drift detection. You normally don't touch CHANGELOGs by hand — just review the generated output.
+Category sections render in canonical order (Breaking Changes → Experimental APIs → New Components → New Features → Fixes → Performance → Documentation → Other Changes). The formatter is **idempotent** and has a `--check` mode (`node scripts/format-changelogs.mjs --check`) for CI drift detection. You normally don't touch CHANGELOGs by hand — just review the generated output.
 
 This aligns with the doc site's `Markdown` rendering which uses `headingLevelStart={1}`, giving version numbers prominent h1 sizing.
 
@@ -374,7 +377,7 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    manual step. The
    release notes are compiled from the per-package `CHANGELOG.md` entries for
    the version just shipped, grouped by package in the same canonical category
-   order the formatter uses (Breaking Changes → New Components → New Features →
+   order the formatter uses (Breaking Changes → Experimental APIs → New Components → New Features →
    Fixes → Performance → Documentation → Other Changes — see
    [CHANGELOG formatting](#changelog-formatting-automatic)), plus the contributor
    list and a compare link.
