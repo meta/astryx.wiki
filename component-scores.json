@@ -4841,6 +4841,121 @@
       "notes": "Night Watch mode N selected CheckboxIndicator from the fresh canonical queue after skipping Lab rows and the already-owned ChatMessage audit. The objective documentation mismatch was corrected across the component JSDoc, consumer docs, public isRenderable helper JSDoc, and published type guidance; no runtime, API, styling, story, or compatibility behavior changed. Empty React-container replacement semantics remain an explicitly unsettled, unscored owner decision rather than an invented audit requirement. The unsupported hostile-spread tabIndex route remains one NIT under rubric 1.16.6's reachable-victim rule; the typed API rejects focus props and no current call site or consumer guidance uses that route. Landed bytes at a078d7aaf73c4897a2d1f02de56fc668f56567d2 match the reviewed head."
     },
     {
+      "component": "CheckboxInput",
+      "package": "core",
+      "status": "audited",
+      "score": 90.8,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "Ceiling 3 from one retained BLOCK. A controlled CheckboxInput with neither onChange nor changeAction is inert but remains exposed as editable; the checked-in shared checkbox contract exercises this exact WCAG 2.2 4.1.2 failure. Issue #6165 records the owner hold: read-only, unavailable, or invalid usage must be chosen by accepted authority before implementation. The audit deliberately left the exact known-failure record in place. The other 37 shared checkbox a11y tests pass, exact-head pr-a11y is green without a baseline addition, focus stays on the native input, explicit disabled/read-only/loading/required/invalid states are wired, and the official stable visual/forced-colors lane is green. No real-AT claim or trigger applies."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Targets and ownership are complete and guarded: checkbox-input on the field, checkbox-label on the label owner, and the built-in CheckboxIndicator's canonical checkbox-indicator target plus legacy checkbox alias. The source comment now names the canonical target. The draft contract explicitly does not promise target-class forwarding from custom indicator replacements, which the existing prop-dropping replacement test proves. Theming-target and derived-variable guards pass, focus and pressed paint remain on their owning indicator element, and no new token or visual surface was introduced."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "The released controlled API is typed and reachable; BaseProps passthrough, ref forwarding, callback ordering, onChange/changeAction composition, size/width, required/optional state and ReactNode composition are covered. The generated docs now match the shipped labelIcon type, ReactNode | IconType, and a custom ReactNode regression test proves it. Held at 4 because the public meaning of omitting both change paths remains unresolved; this audit records the boundary in a draft observational contract rather than silently creating policy."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "The controlled true/false/indeterminate states, label and pointer activation, onChange-first ordering, preventDefault behavior, changeAction-only editing, optimistic loading, native and focusable disabled paths, explicit read-only behavior, form participation, description/status composition and replacement indicators are covered by focused tests. The audit changed no runtime behavior and preserved the handlerless owner hold rather than inferring a new state."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Indicator sizing, spacing, focus outline, pressed overlay, disabled treatment and status composition use the existing token and shared-state contracts. No raw visual value, style-only wrapper, duplicate state mechanism or changed visual decision was introduced. The canonical indicator target wording now matches the shipped theming inventory."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "This audit has no rendered delta: the only source edit is a comment, while the other changes are docs, tests, a draft contract and a changeset. Exact-head Stable visual regression passed, along with Storybook production build, pr-a11y, forced-colors coverage and all scoped RTL lanes. The visual obligation is therefore verified N/A for changed pixels, with the unchanged component states covered by the repository's stable browser fixtures."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Up from 4.5. CheckboxInput now has 47 focused component tests, including a changeAction-only editable path and custom ReactNode labelIcon content; the shared checkbox suite contributes 38 exact contract tests. The focused component/indicator/theming run passed 653 assertions. Full build, strict lint, Core docs/package typechecks, Storybook typecheck and production build, knowledge/sync/changeset/client-boundary checks all passed locally; exact-head GitHub Actions also passed build, test-ui, test-node, test-build, Storybook, sandbox, docsite, registry, a11y, visual and RTL jobs."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The audit adds no runtime branch, state, Effect, listener, observer or workaround. The sole source change corrects a stale ownership comment. Existing control flow remains direct, callback composition stays tested, and strict lint reports zero errors."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Up from 3. English, Chinese and dense generated guidance now describes the full shipped labelIcon contract instead of narrowing it to IconType. The canonical checkbox-indicator target is named consistently. The existing component docs retain complete usage, prop, anatomy, theming, accessibility and story coverage, and a schema-v3/template-v6 draft observational contract now maps shipped behavior, evidence and ownership while keeping the handlerless question explicitly open. Docs typecheck and knowledge validation pass."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "CheckboxInput introduces no component-owned user string or directional behavior. Chinese prop guidance was updated alongside English, logical styling and indicator ownership remain unchanged, and exact-head pr-rtl plus the core, charts, lab, richtext and vega RTL lanes all pass."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Field width and sm/md geometry remain owned by the existing responsive component contract; this audit changes no layout or pixels. Focused size/direction assertions, Storybook, stable visual regression and browser CI all pass with no new overflow or clipped-control path."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A3",
+            "summary": "A controlled CheckboxInput with neither onChange nor changeAction cannot persist user activation but is exposed as an ordinary editable checkbox. The public meaning is an owner decision: read-only, unavailable, or invalid usage.",
+            "issue": 6165
+          }
+        ]
+      },
+      "distinct_defects": 1,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-09-29",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "e86aa19ecb7e8204c8b5b430bb61a971b813d137",
+      "evidence": [
+        {
+          "label": "Audit PR",
+          "note": "https://github.com/facebook/astryx/pull/6747 — before 86.8 C with 1 BLOCK, after 90.8 arithmetic / C with the same owner-held BLOCK. Merged as e86aa19ecb7e8204c8b5b430bb61a971b813d137."
+        },
+        {
+          "label": "Independent exact-head review",
+          "note": "Private review of 665387f75a0c1e7e28272288076116981d315caf found one overbroad draft target guarantee; the contract was narrowed and the exact amended head re-review was clean. The handlerless owner hold remained intentionally unresolved and unimplemented."
+        },
+        {
+          "label": "Actions-owned review status",
+          "note": "https://github.com/facebook/astryx/actions/runs/36559791293 — review-required=success on exact PR head 665387f75a0c1e7e28272288076116981d315caf, emitted by github-actions[bot]; the matching Review signal job is GitHub Actions App 15368."
+        },
+        {
+          "label": "Automated evidence",
+          "note": "653 focused assertions passed locally; full build, strict lint, Core and Storybook typechecks, Storybook production build, knowledge, changeset, sync and client-boundary checks passed. Exact-head CI passed all build, test, lint, docsite, registry, Vercel, CLA, spec-owner, stable visual, pr-a11y and RTL gates."
+        },
+        {
+          "label": "Owner hold",
+          "note": "https://github.com/facebook/astryx/issues/6165 — closed pending accepted authority that chooses read-only, unavailable, or invalid usage for a controlled checkbox with neither change path. The checked-in exact known failure remains active."
+        }
+      ],
+      "notes": "Post-fix score for the 2026-09-29 Night Watch audit under rubric 1.16.6, recorded only after guarded squash merge, landed-byte verification and current-main verification. 90.8 = (3x16 + 5x14 + 4x14 + 5x12 + 5x6 + 5x4 + 5x8 + 5x8 + 5x8 + 5x5 + 5x5) / 5. The letter remains C because any open BLOCK caps the grade. Before was 86.8 C: docs 3 and testing 4.5 improved to 5 through corrected labelIcon/target guidance, a draft observational contract and focused regression tests. One proposed runtime remediation was withdrawn before publication after issue #6165 confirmed that handlerless semantics are an owner decision, not an objective correction. Sensitivity: settle and fix the one open BLOCK with no other score change -> 97.2 A."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
