@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-09-27",
+  "updated": "2026-09-29",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -4727,6 +4727,118 @@
         }
       ],
       "notes": "Second Night Watch audit under rubric 1.16.6. Pre-fix score 78.3 (C), with ignored public label behavior, focusable collapsed descendants, missing focus rings, neutral metadata contrast failures, and documentation/evidence drift. Post-fix arithmetic score 90.6 is capped to C by two explicit owner decisions: a system semantic text token for signed statistics and a visible distinction between pending and running. Delta +12.3; six objective defects were fixed and merged by PR #6680."
+    },
+    {
+      "component": "CheckboxIndicator",
+      "package": "core",
+      "status": "audited",
+      "score": 97.2,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "The indicator remains decorative, the owning control retains semantics and focus, focused DOM assertions pass, and exact-head Chromium accessibility CI reports no violation."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Semantic tokens, canonical checkbox-indicator targets, legacy checkbox compatibility, reflected state, forced-colors treatment, and theme guards pass. Consumer guidance now names the canonical target."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "The released export, closed state/size vocabulary, BaseProps passthrough, ref, styling composition, and typed focus-prop omission pass. Held at 4 while the new observational component contract remains draft."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Unchecked, checked, indeterminate, disabled, size, empty-scalar, visible-child, registry-replacement, and legacy-target paths pass. Shallow container behavior is documented as observed and explicitly not promoted to settled policy."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Size, radius, borders, colors, opacity, transition, marks, forced colors, and reduced motion use current tokens and objective platform behavior."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Exact-head Linux Chromium stable visual regression passed for the shared Indicator surface. The audit changes no rendered source, styles, or stories."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The shared colocated Indicator suite covers every CheckboxIndicator contract partition; 568 focused assertions pass, plus exact-head full UI, Node, build, accessibility, visual, and RTL CI."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The component is a direct pure render with no state, effects, observers, timers, DOM reads, or duplicated control semantics; shared helpers own theming, merging, and replacement detection."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Typed consumer docs, dense output, source JSDoc, public helper JSDoc, examples, anatomy, canonical target guidance, focus-ring ownership, shallow replacement behavior, changeset, and draft observational contract now agree with shipped behavior."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No text or directional behavior exists. The checked-in core/Indicator verified-N/A reason covers centered marks, and exact-head core plus aggregate RTL CI passes."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The fixed 20px and 24px decorative marks own no responsive layout or touch target; exact-head Storybook and visual checks pass."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 1,
+      "lastAudited": "2026-09-29",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "a078d7aaf73c4897a2d1f02de56fc668f56567d2",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/6745",
+          "note": "Rubric 1.16.6: before 94.0 A with zero BLOCKs; after 97.2 A with zero BLOCKs. Docs moved 3 to 5; API remains 4 while the observational contract is draft."
+        },
+        {
+          "label": "Exact-head CI",
+          "path": "https://github.com/facebook/astryx/actions/runs/36554943798",
+          "note": "Exact head e58492b23ea9ba3df6b1ba13f7086133173bf52e passed full build, UI and Node tests, accessibility, stable visual regression, RTL, Storybook, docsite, registry, and scope checks."
+        },
+        {
+          "label": "Trusted Review signal",
+          "path": "https://github.com/facebook/astryx/actions/runs/36555043493",
+          "note": "Workflow dispatch on main emitted review-required=success for the exact PR head through GitHub Actions App 15368."
+        },
+        {
+          "label": "Independent exact-head self-review",
+          "note": "A separate private review found three documentation mismatches; all were corrected, and the final review of e58492b23ea9ba3df6b1ba13f7086133173bf52e was clean."
+        },
+        {
+          "label": "Focused component and theme evidence",
+          "note": "568 focused Indicator, registry, target, and derived-variable assertions pass; Core docs, Core, and Storybook typechecks and strict lint pass."
+        }
+      ],
+      "notes": "Night Watch mode N selected CheckboxIndicator from the fresh canonical queue after skipping Lab rows and the already-owned ChatMessage audit. The objective documentation mismatch was corrected across the component JSDoc, consumer docs, public isRenderable helper JSDoc, and published type guidance; no runtime, API, styling, story, or compatibility behavior changed. Empty React-container replacement semantics remain an explicitly unsettled, unscored owner decision rather than an invented audit requirement. The unsupported hostile-spread tabIndex route remains one NIT under rubric 1.16.6's reachable-victim rule; the typed API rejects focus props and no current call site or consumer guidance uses that route. Landed bytes at a078d7aaf73c4897a2d1f02de56fc668f56567d2 match the reviewed head."
     },
     {
       "component": "Indicator",
