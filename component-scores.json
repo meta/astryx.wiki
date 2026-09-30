@@ -5085,6 +5085,135 @@
       "notes": "Post-fix score for the 2026-09-30 Night Watch audit under rubric 1.16.6, recorded after merge and landed-byte verification at 85bdae5352558063f961d6c7ad58bf0246d682f4. 82.0 = (3x16 + 3x14 + 4x14 + 4.5x12 + 5x6 + 4.5x4 + 5x8 + 4.5x8 + 4.5x8 + 5x5 + 5x5) / 5. The letter is C because two open BLOCKs cap the grade; the arithmetic grade is B. Before was 72.2 C with 3 BLOCKs, including the read-only onClick loop in behavior. Open FIXes: doubled focus ring (a11y), ARIA pass-through target (api), error-status invalid semantics (behavior), unconditional disabled-reason listeners (code_health); NIT: inline callback ref. Unscored authority gap: checked-row hover and pressed feedback (contract OQ5). Sensitivity: resolve the two owner-held BLOCKs and change nothing else -> 90.8 / A. Shared advisories, not scored: CheckboxIndicator unchecked-boundary contrast (#4652), Item string truncation at narrow widths, FieldLabel disabled dimming, the neutral dark checked-row fill matching the surface, and useClickableContainer treating an aria-readonly delegation target as non-interactive."
     },
     {
+      "component": "CheckboxListItem",
+      "package": "core",
+      "status": "audited",
+      "score": 84,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "state": "scored",
+          "note": "Ceiling 3 from one retained BLOCK (A3): a standalone item with isChecked and no onCheck is inert but exposed as an editable checkbox, the exact spec:AST-021 known failure list-item-handlerless-read-only (WCAG 2.2 4.1.2); inside a CheckboxList without value its row also delegates clicks. The native checkbox, one tab stop, name and description relationships, and busy, disabled, and read-only semantics pass; the shared checkbox contract passes 10/10 CheckboxListItem Chromium bindings and scoped axe reports 0 new violations. One open FIX: one keyboard focus move paints both Item's row ring and CheckboxInput's indicator ring (architecture:interaction-modality/INV3).",
+          "weight": 16
+        },
+        "theming": {
+          "score": 3,
+          "state": "scored",
+          "note": "Ceiling 3 from one retained BLOCK (T6): the item paints the checked-row fill without reflecting a selection state on its list-item/item targets (architecture:component-theming-surface/INV6), so a theme cannot restyle checked rows apart from unchecked rows. Semantic tokens and the composed List, CheckboxInput, and Spinner targets pass.",
+          "weight": 14
+        },
+        "api": {
+          "score": 4,
+          "state": "scored",
+          "note": "Export, props type, ref, and className/style/xstyle composition pass. One open FIX: consumer DOM inputs split between two elements; data attributes and ARIA reach the row while onClick runs on the checkbox under a handler typed for the row, so event.currentTarget lacks the row's data attributes (architecture:public-component-api/INV5; any move or retype needs INV9). The observational contract is a draft.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "Collection, standalone (in List and in a CheckboxList without value), mixed, disabled, busy, pending, and read-only paths pass, and the item's own onClick fires once per direct, keyboard, or row-surface click (base behavior from #6777). Ancestor propagation on read-only items with onClick is an unscored authority gap (contract OQ4) with a shared clickable-container advisory. Error-status invalid semantics are scored on the CheckboxList row.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "Semantic tokens, logical layout, and shared density; no raw component values.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "64/64 receipted frames and 640/640 canonical sensor rows pass on the before and after heads, and all 64 frames are byte-identical between them. The by-eye state-visual conformance matrix covers 33 option-row states: 31 pass, and 2 are unscored authority gaps (checked-row hover and pressed). Held below 5 by the doubled focus ring scored in a11y. D7: item-owned and composed text passes; the unchecked CheckboxIndicator boundary (1.18-2.20:1) is known systemic #4652.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "note": "Two documented rules gained mutation-sensitive tests (a parent value array owns checked state; compact density renders the sm checkbox), each failing under recorded mutants; 741 focused assertions and full exact-head CI pass, including the shared checkbox contract bindings.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "note": "No Effects, observers, or timers; the SYNC header now lists the item's own doc file.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "JSDoc and English, Chinese, and dense docs now state that isChecked and onCheck apply in standalone mode, including inside a CheckboxList without value, and that value is required only with a parent value array; a dense grammar slip is fixed; the draft contract is added and the CheckboxList draft keeps only group-level facts (architecture:knowledge-contracts/INV2). Held at 4.5 because the ReadOnly story presents handlerless standalone items, the A3 pattern, as the read-only recipe; that is downstream of the a11y BLOCK and cross-referenced, not counted again. Sub-component usage, anatomy, and block structure are unscored authority gaps.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "The Core RTL coverage gap is closed: a curated D2 target on the rich-descriptions story passes (LTR 36 < 1054, RTL 1064 > 46) and rolls up RTL-ready; library coverage gaps fall from 109 to 108. The hidden-label word is cataloged, CSS is logical, and RTL frames mirror.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "320px long content with a coarse pointer: no horizontal overflow, rich labels wrap, string labels truncate with the full accessible name preserved (Item-owned behavior), and checkbox targets are 24x24.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 2,
+        "open": [
+          {
+            "id": "A3",
+            "summary": "a11y: a standalone CheckboxListItem with isChecked and no onCheck is inert but exposed as an ordinary editable checkbox (spec:AST-021 known failure list-item-handlerless-read-only; WCAG 2.2 4.1.2); inside a CheckboxList without value its row also delegates clicks. The owner must choose read-only, unavailable, or invalid usage, consistent with the CheckboxInput question in #6165.",
+            "issue": null
+          },
+          {
+            "id": "T6",
+            "summary": "theming: CheckboxListItem paints the checked-row fill without reflecting a selection state on its list-item/item targets (architecture:component-theming-surface/INV6), so a theme cannot restyle checked rows apart from unchecked rows. Exposing it needs an owner target or state decision.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 4,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-09-30",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "0550afdf4b18fd6864ebd0f2f56e14adf56fe7d2",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/6778",
+          "note": "Rubric 1.16.6: before 81.4 C with 2 BLOCKs, 5 FIXes, and 2 NITs; after 84.0 (arithmetic B), capped to C by 2 retained owner-held BLOCKs. Merged as 0550afdf4b18fd6864ebd0f2f56e14adf56fe7d2; exact reviewed head d27cb26fc17c1bbbb169a41b3ed90736708c4002; landed bytes of the PR's files match."
+        },
+        {
+          "label": "Exact-head CI",
+          "path": "https://github.com/facebook/astryx/actions/runs/36730101837",
+          "note": "Exact head d27cb26fc17c1bbbb169a41b3ed90736708c4002 passed build, lint, UI, Node, and build tests, docsite, registry, smoke, fixture contrast, pr-a11y (scoped axe, receipt matrix, shared checkbox contract), all five pr-rtl shards, and stable visual regression; its 11 changed shots match unrelated PR #6774 drift."
+        },
+        {
+          "label": "Exact-head Chromium receipts",
+          "path": "https://github.com/facebook/astryx/actions/runs/36730101837/artifacts/11104513086",
+          "note": "64/64 frames and 640/640 canonical sensor rows; failClosed and matrixComplete are true; every frame is byte-identical to the before head."
+        },
+        {
+          "label": "Before receipts",
+          "path": "https://github.com/facebook/astryx/actions/runs/36721401304/artifacts/11101145752",
+          "note": "Evidence-gate-only head 9c7617a787ce3ba4eb9cc0bb705ba6f2eec88e85 (product bytes identical to the base): 64/64 frames; its Core RTL report listed core/CheckboxListItem as a coverage gap."
+        },
+        {
+          "label": "Exact-head Core RTL",
+          "path": "https://github.com/facebook/astryx/actions/runs/36730101837/job/109939535344",
+          "note": "core/CheckboxListItem is measured: curated D2 passes and rolls up RTL-ready."
+        },
+        {
+          "label": "Independent exact-head self-review",
+          "note": "A separate private review found three score and contract issues; all were fixed at d27cb26fc17c1bbbb169a41b3ed90736708c4002 before merge."
+        }
+      ],
+      "notes": "Post-fix score for the 2026-09-30 Night Watch audit under rubric 1.16.6, recorded after merge and landed-byte verification at 0550afdf4b18fd6864ebd0f2f56e14adf56fe7d2. 84.0 = (3x16 + 3x14 + 4x14 + 5x12 + 5x6 + 4.5x4 + 5x8 + 5x8 + 4.5x8 + 5x5 + 5x5) / 5. The letter is C because two open BLOCKs cap the grade; the arithmetic grade is B. Before was 81.4 C with 2 BLOCKs, 5 FIXes (standalone and value docs, untested documented rules, RTL coverage gap, doubled focus ring, consumer DOM-input split), and 2 NITs (dense grammar, SYNC header). Open FIXes: doubled focus ring (a11y) and consumer DOM-input split (api). Unscored authority gaps: read-only click propagation to React ancestors (contract OQ4) and checked-row hover and pressed feedback (OQ5). Cross-referenced to the CheckboxList row: error-status invalid semantics and disabled-reason tooltip listeners. Sensitivity: resolve the two owner-held BLOCKs and change nothing else -> 92.8 / A. Shared advisories, not scored: CheckboxIndicator unchecked-boundary contrast (#4652), useClickableContainer re-delegating clicks from aria-readonly delegate targets, Item string truncation at narrow widths, the CheckboxInput read-only pointer cursor, and the neutral dark checked-row fill matching the surface."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
