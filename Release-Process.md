@@ -12,10 +12,10 @@
 - **Minor-release communication:** every minor release requires a public docsite blog post covering the complete change range since the previous minor, including the upgrade command and all breaking migrations. Prepare and validate the post before the cut, but merge it only after npm and the GitHub Release exist. The minor-release process is not complete—and its release tracker must remain open—until the deployed blog URL returns successfully.
 - **Stable scope:** packages marked `astryx.canaryOnly: true` are outside the stable cut. Their findings remain quality work but do not block stable npm publishing.
 - **Release gate:** every pending stable Changeset must resolve to its introducing PR, and that exact final PR head must have complete `pr-a11y` and `pr-visual` CI evidence. The detailed contract is in Step 1.
-- **Branch cut:** at the release window, cut exactly one `release/vX.Y.Z` branch from exact then-current `main`. Commit `.release/active.json` on that branch with the version, branch, cut SHA, and active state. That branch and its explicit release tracker are the release authority until closure.
-- **Inclusion boundary:** Changesets and code present at the cut SHA belong to this release. Later `main` changes belong to the next release and neither retrigger nor invalidate the active release. Add a post-cut change only through an explicit owner-authorized cherry-pick onto the release branch; every cherry-pick changes the authoritative branch head and reruns the required branch gates.
-- **Release identity:** the version PR targets the active release branch. One exact merged version-bump commit owns the consumed Changesets, lockfile, changelogs, package versions, immutable `vX.Y.Z` tag, release-check receipts, dry run, publish run, GitHub Release, and deployment verification. Never publish stable from `main`.
-- **CI authority:** release CI accepts only the single marked active release branch and its exact recorded head. It rejects `main`, an unmarked or wrong branch, a stale head, or ambiguous active branches. Every release artifact and result is bound to the release branch plus commit. Ordinary PR CI remains unchanged.
+- **Branch cut:** at the release window, cut exactly one `release/vX.Y.Z` branch from exact then-current `main`. Commit `.release/active.json` and `.release/plan.json` on that branch with the version, branch, cut SHA, frozen Changeset paths and content hashes, active state, and canonical plan digest. That branch and its explicit release tracker are the release authority until closure.
+- **Inclusion boundary:** Changesets and code present at the cut SHA belong to this release. Later `main` changes belong to the next release and neither retrigger nor invalidate the active release. Add a post-cut change only through an explicit owner-authorized cherry-pick onto the release branch; every cherry-pick changes the authoritative branch head, explicitly revises the plan digest when release inputs change, and reruns the required branch gates.
+- **Release identity:** the version PR targets the active release branch and consumes exactly its frozen Changesets. One exact merged version-bump commit owns the lockfile, changelogs, release notes, package versions, manifests/codemods, immutable `vX.Y.Z` tag, release-check receipts, dry run, publish run, GitHub Release, and deployment verification. Never regenerate from moving `main`, and never publish stable from `main`.
+- **CI authority:** release CI accepts only the single marked active release branch and exact matching branch name, version, immutable tag, head SHA, marker, and plan digest. It rejects `main`, an unmarked or wrong branch, a stale head, a wrong version/tag/package/plan, or ambiguous active branches. Stable builds fresh from the tag and cannot consume canary artifacts. `main` continues independent canary publication from its current package version; canaries neither mutate nor authorize the active stable release. Ordinary PR CI remains unchanged.
 - **Branch protection and closure:** while active, the release branch and its worktree are protected from force-push, deletion, age/capacity cleanup, and generic cleanup. Missing or uncertain marker/tracker state fails closed. The branch becomes inactive only after npm, the immutable tag, GitHub Release, package and docsite deployment verification, and the post-release sync to `main` are recorded complete. Generic cleanup may then remove the local worktree; the remote branch is removed only by the explicit release-close step unless a recorded release decision preserves it.
 - **Patch communication:** the npm publication, immutable tag, and GitHub Release are the durable public record. Internal announcement mechanics are operational details, not public release policy.
 
@@ -62,7 +62,21 @@ RELEASE_BRANCH="release/v$VERSION"
 git push origin "$CUT_SHA:refs/heads/$RELEASE_BRANCH"
 ```
 
-Create `.release/active.json` on that branch before any release mutation:
+Create `.release/plan.json` on that branch before any release mutation. It freezes the release inputs rather than referring back to moving `main`:
+
+```json
+{
+  "schemaVersion": 1,
+  "version": "X.Y.Z",
+  "branch": "release/vX.Y.Z",
+  "cutSha": "<40-character main SHA at the window>",
+  "changesets": [
+    {"path": ".changeset/example.md", "sha256": "<64-character content digest>"}
+  ]
+}
+```
+
+Create `.release/active.json` beside it with the canonical digest of that complete plan:
 
 ```json
 {
@@ -70,13 +84,14 @@ Create `.release/active.json` on that branch before any release mutation:
   "state": "active",
   "version": "X.Y.Z",
   "branch": "release/vX.Y.Z",
-  "cutSha": "<40-character main SHA at the window>"
+  "cutSha": "<40-character main SHA at the window>",
+  "planDigest": "<64-character canonical plan digest>"
 }
 ```
 
-The release tracker records the same branch, cut SHA, exact current branch head, and sole owner. There must be exactly one active marker/tracker pair. Protect the branch against force-push and deletion while active. A missing, malformed, mismatched, stale, or ambiguous marker holds the release and cleanup.
+The release tracker records the same branch, version, cut SHA, exact current branch head, plan digest, and sole owner. There must be exactly one active marker/tracker pair. Protect the branch against force-push and deletion while active. A missing, malformed, mismatched, stale, or ambiguous marker or plan holds the release and cleanup.
 
-Everything after the cut operates from this branch. Later `main` code, `package.json` edits, and Changesets are next-release input; they do not retrigger release CI or invalidate the active branch. A post-cut cherry-pick requires an explicit recorded owner decision, then updates the recorded branch head and reruns the branch's required checks. Never silently merge or rebase moving `main` into the release branch.
+Everything after the cut operates from this branch and consumes exactly the frozen Changeset paths and hashes. Later `main` code, `package.json` edits, canary publication, and Changesets are next-release input; they do not retrigger release CI or invalidate the active branch. A post-cut cherry-pick requires an explicit recorded owner decision. If it changes release inputs, revise the plan and digest explicitly; in every case record the new branch head and rerun the branch gates. Never silently merge or rebase moving `main` into the release branch.
 
 The generated version step should take roughly 30–38 seconds. Its PR uses a generated-only CI lane targeted at 3–5 minutes: marker/plan/head validation, allowed-path validation, lockfile install, version/Changeset/changelog checks, and focused codemod tests. After merge, run canonical visual, accessibility, and RTL exactly once on the final release branch head. Artifacts may be reused only when branch, exact head, and plan digest all match; any cherry-pick invalidates them. Metadata-only reuse remains disabled until a full semantic digest and mutation suite proves it safe.
 
@@ -355,39 +370,51 @@ All npm publishing lives in the dedicated **Release workflow** (`release.yml`) �
 **Merging the version-bump PR does NOT publish the stable release.** It lands the bumped `package.json` versions and CHANGELOGs only on the active release branch. First dispatch the release-time visual, accessibility, and RTL projection against the exact recorded branch head. Then tag that same commit and dispatch the Release workflow from the tag:
 
 ```bash
-RELEASE_BRANCH=release/vX.X.X
+RELEASE_VERSION=X.X.X
+RELEASE_BRANCH="release/v$RELEASE_VERSION"
+RELEASE_TAG="v$RELEASE_VERSION"
 BUMP_SHA=$(git ls-remote origin "refs/heads/$RELEASE_BRANCH" | awk '{print $1}')
+PLAN_DIGEST=$(git show "$BUMP_SHA:.release/active.json" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).planDigest))")
 
-# Exact branch-head release checks
+# Exact branch-head release checks.
 gh workflow run ci.yml --ref "$RELEASE_BRANCH" \
   -f operation=release-check \
   -f release-branch="$RELEASE_BRANCH" \
-  -f expected-head="$BUMP_SHA"
+  -f release-version="$RELEASE_VERSION" \
+  -f expected-head="$BUMP_SHA" \
+  -f plan-digest="$PLAN_DIGEST"
 
 # After the release-check receipt is green, create the tag on the same commit.
-git tag vX.X.X "$BUMP_SHA"
-git push origin vX.X.X
+git tag "$RELEASE_TAG" "$BUMP_SHA"
+git push origin "$RELEASE_TAG"
 
 # Optional dry-run first: build + resolve what would publish, publish nothing.
-gh workflow run release.yml --ref vX.X.X \
+gh workflow run release.yml --ref "$RELEASE_TAG" \
   -f release-branch="$RELEASE_BRANCH" \
+  -f release-version="$RELEASE_VERSION" \
+  -f release-tag="$RELEASE_TAG" \
   -f expected-head="$BUMP_SHA" \
+  -f plan-digest="$PLAN_DIGEST" \
   -f dry-run=true
-# Real publish from the same immutable tag and branch-head receipt.
-gh workflow run release.yml --ref vX.X.X \
+# Real publish from the same immutable tag and authority tuple.
+gh workflow run release.yml --ref "$RELEASE_TAG" \
   -f release-branch="$RELEASE_BRANCH" \
-  -f expected-head="$BUMP_SHA"
+  -f release-version="$RELEASE_VERSION" \
+  -f release-tag="$RELEASE_TAG" \
+  -f expected-head="$BUMP_SHA" \
+  -f plan-digest="$PLAN_DIGEST"
 # Watch it
 gh run list --workflow=release.yml -L 3
 ```
 
-The workflows validate the single active marker, release branch, expected head, checked-out commit, target version, and consumed Changesets. A dispatch from `main`, an unmarked or wrong branch, a stale head, or ambiguous active branches fails before build or publication. Package/version changes landing on `main` after the cut are not release inputs. You can also dispatch from the GitHub UI, but the same branch and expected-head inputs are required.
+The workflows require exact agreement among the single active marker, frozen plan, release branch, package version, explicit dispatch version/tag/head/plan inputs, checked-out tag commit, and remote branch head. A caller cannot override marker authority. A dispatch from `main`, an unmarked or wrong branch, a stale head, a wrong tag/version/package/plan, or ambiguous active branches fails before build or publication. Package/version changes and canaries landing on `main` after the cut are not release inputs. The stable job builds fresh from the immutable tag and never downloads or consumes canary artifacts. You can also dispatch from the GitHub UI, but the same complete authority tuple is required.
 
 What the stable `publish` job does:
 
-1. Checks out the dispatched ref and builds all packages (`pnpm build`)
-2. For each `@astryxdesign/*` package, publishes the current `package.json` version via `pnpm publish ... --tag latest --provenance --access public --no-git-checks`
-3. **Version-gated + idempotent**: any version already on the registry is skipped, so re-running (or running `dry-run` first) is safe
+1. Checks out the immutable tag, revalidates the complete authority tuple, and builds all packages fresh (`pnpm build`); it never consumes canary artifacts
+2. Scans exactly the files included by `npm pack` for forbidden internal references before publication
+3. For each public `@astryxdesign/*` package, publishes the tag's current `package.json` version via `pnpm publish ... --tag latest --provenance --access public --no-git-checks`
+4. **Version-gated + idempotent**: any version already on the registry is skipped, so re-running (or running `dry-run` first) is safe
 
 **No manual `npm publish` needed. No npm auth tokens — anywhere.** Publishing uses npm **trusted publishing (OIDC)**:
 
@@ -421,10 +448,9 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
 
 ## Step 5: Post-Release
 
-1. **Tag the release** in git:
+1. **Verify the immutable tag** still resolves to the exact gated release-branch head. The tag was created before publication; do not move or recreate it:
    ```bash
-   git tag vX.X.X
-   git push --tags
+   test "$(git rev-parse vX.X.X^{commit})" = "$(git rev-parse origin/release/vX.X.X)"
    ```
 
 2. **Create the GitHub Release** on that tag, with release notes. The Release
@@ -459,9 +485,9 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    > GitHub `@handles` for contributor credit are fine. Publish as a normal
    > (non-draft, non-prerelease) release.
 
-3. **Sync released bookkeeping back to `main`.** Create a separate release-owned PR from current `main` that applies the exact version-bump commit: released package versions, changelogs, lockfile, promoted codemods, and deletion of only the Changesets present at the cut. Preserve every post-cut Changeset and product commit. Conflicts fail closed and are resolved by comparing the release tag, cut branch, and current `main`; never regenerate the published bytes. Merge this bookkeeping PR before closing the release.
+3. **Sync released bookkeeping back to `main`.** Create one release-owned `chore/sync-vX.Y.Z-to-main` PR from current `main`. Copy the exact released package metadata, versions, changelogs, release notes, lockfile, manifests, and promoted codemods from the immutable tag; delete only the frozen Changesets recorded in its plan. Preserve every post-cut Changeset and product commit. Never regenerate from moving `main`. The `release-sync` CI lane fails closed unless the diff is bookkeeping-only, each frozen Changeset deletion is exact and hash-bound, every post-cut Changeset is byte-identical, generated release outputs equal the tag, the tag equals the still-active release branch head, and a second/idempotent run produces no extra mutation. Merge this PR before closing the release.
 
-4. **Verify packages and deployment.** Check all publishable npm packages at `X.Y.Z`, their `latest` dist-tags and provenance, the immutable tag and GitHub Release source commit, and the public docsite/changelog built after the bookkeeping sync. Expected content comes from the active branch marker and tagged commit—not from version diffs on moving `main`. Record the branch, commit, workflow run, package results, and deployed URL in the release tracker.
+4. **Verify packages and deployment.** From a detached checkout of the immutable tag, build and compare every `npm pack` file byte-for-byte with the corresponding public npm tarball (`node scripts/release/verify-published.mjs --version X.Y.Z`). Also check every public package's `latest` dist-tag and provenance, the GitHub Release source commit, and the public docsite/changelog built after the bookkeeping sync. Expected content comes from the active branch marker and tag—not from version diffs on moving `main`. Record the branch, tag commit, plan digest, workflow run, package parity results, and deployed URL in the release tracker.
 
 5. **For a minor release, publish the required docsite blog post.** The post is a
    concise `type: 'update'` digest covering the complete range from the previous
@@ -543,7 +569,7 @@ Write every line item from the **builder's perspective** — how they experience
 
 ## Canary Builds
 
-The `canary` job in **`release.yml`** publishes a canary version on **every push to `main`** (automatically — this is the one publish path that needs no manual dispatch). The `@canary` dist-tag always points at the latest `main` commit. `facebook/astryx` is public, so canary publishes carry `--provenance`.
+The `canary` job in **`release.yml`** publishes a canary version on **every push to `main`** (automatically — this is the one publish path that needs no manual dispatch). It derives the canary from `main`'s current package version, builds in that ephemeral checkout, and updates only the `@canary` dist-tag. It does not read, write, authorize, block, or produce receipts for the active stable marker/plan. A canary after a release cut has no effect on that release. `facebook/astryx` is public, so canary publishes carry `--provenance`.
 
 ### Version format
 
@@ -591,11 +617,11 @@ Both stable and canary publishes attach **provenance** — a signed, cryptograph
 
 ### After merge — publish + post-release
 
-- [ ] Exactly one active `release/vX.X.X` marker/tracker pair exists and the recorded head equals the remote branch head
-- [ ] Dispatch `ci.yml` `release-check` against that branch and expected head; visual, a11y, and RTL receipts bind the same branch/head/plan digest
-- [ ] Tag the same branch head: `git tag vX.X.X "$BUMP_SHA" && git push origin vX.X.X`
-- [ ] Dispatch `release.yml` from the tag with `release-branch` and `expected-head` inputs (optionally dry-run first)
-- [ ] Verify all publishable packages: versions, `latest` dist-tags, provenance, and source commit
+- [ ] Exactly one active `release/vX.X.X` marker/tracker pair exists; branch, version, cut SHA, frozen Changeset hashes, plan digest, and recorded head all agree
+- [ ] Dispatch `ci.yml` `release-check` with explicit branch, version, expected head, and plan digest; visual, a11y, and RTL receipts bind the same authority tuple
+- [ ] Tag the same branch head and verify tag source equality: `git tag vX.X.X "$BUMP_SHA" && git push origin vX.X.X`
+- [ ] Dispatch `release.yml` from the tag with explicit branch, version, tag, head, and plan-digest inputs (optionally dry-run first)
+- [ ] Verify all public packages: byte parity with the tag, versions, `latest` dist-tags, provenance, and source commit
 - [ ] GitHub Release created on the immutable tag with compiled release notes (`gh release create vX.X.X --notes-file …`)
 - [ ] Released bookkeeping synced to `main` without consuming post-cut Changesets
 - [ ] Public docsite/changelog deployment verified from the tagged release content
@@ -609,13 +635,18 @@ Both stable and canary publishes attach **provenance** — a signed, cryptograph
 
 ## Republishing an Older Version
 
-**⚠️ Never publish old version numbers from current `main`.** A republish is a new, explicitly tracked recovery cycle for the original immutable tag. For a branch-era release, recreate and protect its exact `release/vX.Y.Z` branch at the tagged commit, reopen the marker/tracker as the single active release, validate the tag/branch/head/plan receipt, then dispatch `release.yml` from the tag with the required branch and head inputs. Close the recovery cycle afterward. A legacy tag with no release marker cannot use the stable publish job until an owner-approved migration supplies equivalent fail-closed authority; never bypass the validator.
+**⚠️ Never publish old version numbers from current `main`.** A republish is a new, explicitly tracked recovery cycle for the original immutable tag. For a branch-era release, recreate and protect its exact `release/vX.Y.Z` branch at the tagged commit, reopen the marker/tracker as the single active release, validate the branch/version/tag/head/marker/plan tuple, then dispatch `release.yml` from the tag with every authority input. Close the recovery cycle afterward. A legacy tag with no release marker cannot use the stable publish job until an owner-approved migration supplies equivalent fail-closed authority; never bypass the validator.
 
 ```bash
 # After the explicit recovery tracker has reactivated release/vX.Y.Z at the tag:
 BUMP_SHA=$(git rev-parse vX.Y.Z^{commit})
+PLAN_DIGEST=$(git show vX.Y.Z:.release/active.json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).planDigest))")
 gh workflow run release.yml --ref vX.Y.Z \
-  -f release-branch=release/vX.Y.Z -f expected-head="$BUMP_SHA"
+  -f release-branch=release/vX.Y.Z \
+  -f release-version=X.Y.Z \
+  -f release-tag=vX.Y.Z \
+  -f expected-head="$BUMP_SHA" \
+  -f plan-digest="$PLAN_DIGEST"
 gh run list --workflow=release.yml -L 3
 ```
 
@@ -643,16 +674,26 @@ pnpm install --frozen-lockfile
 # Create the version-bump PR targeting release/vX.X.X; merging bumps only that branch.
 
 # Final exact-head branch gate.
-BUMP_SHA=$(git ls-remote origin refs/heads/release/vX.X.X | awk '{print $1}')
-gh workflow run ci.yml --ref release/vX.X.X \
-  -f operation=release-check -f release-branch=release/vX.X.X -f expected-head="$BUMP_SHA"
+RELEASE_VERSION=X.X.X
+RELEASE_BRANCH="release/v$RELEASE_VERSION"
+RELEASE_TAG="v$RELEASE_VERSION"
+BUMP_SHA=$(git ls-remote origin "refs/heads/$RELEASE_BRANCH" | awk '{print $1}')
+PLAN_DIGEST=$(git show "$BUMP_SHA:.release/active.json" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).planDigest))")
+gh workflow run ci.yml --ref "$RELEASE_BRANCH" \
+  -f operation=release-check -f release-branch="$RELEASE_BRANCH" \
+  -f release-version="$RELEASE_VERSION" -f expected-head="$BUMP_SHA" \
+  -f plan-digest="$PLAN_DIGEST"
 
 # Tag the gated branch head, then dry-run and publish from that immutable tag.
-git tag vX.X.X "$BUMP_SHA" && git push origin vX.X.X
-gh workflow run release.yml --ref vX.X.X \
-  -f release-branch=release/vX.X.X -f expected-head="$BUMP_SHA" -f dry-run=true
-gh workflow run release.yml --ref vX.X.X \
-  -f release-branch=release/vX.X.X -f expected-head="$BUMP_SHA"
+git tag "$RELEASE_TAG" "$BUMP_SHA" && git push origin "$RELEASE_TAG"
+gh workflow run release.yml --ref "$RELEASE_TAG" \
+  -f release-branch="$RELEASE_BRANCH" -f release-version="$RELEASE_VERSION" \
+  -f release-tag="$RELEASE_TAG" -f expected-head="$BUMP_SHA" \
+  -f plan-digest="$PLAN_DIGEST" -f dry-run=true
+gh workflow run release.yml --ref "$RELEASE_TAG" \
+  -f release-branch="$RELEASE_BRANCH" -f release-version="$RELEASE_VERSION" \
+  -f release-tag="$RELEASE_TAG" -f expected-head="$BUMP_SHA" \
+  -f plan-digest="$PLAN_DIGEST"
 gh run list --workflow=release.yml -L 3                  # watch
 # (canary publishes automatically on every push to main — no dispatch needed)
 
