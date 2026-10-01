@@ -5328,6 +5328,114 @@
       "notes": "Night Watch mode N first audit. The objective docs defect was the shared anatomy claiming persistent chrome without excluding CheckIndicator; the landed correction names chrome only for checkbox and radio. The observational draft records the shipped contract and the remaining public-ref owner question. Pre-fix 92.8 C to post-fix 94.4 C; one retained BLOCK keeps the grade capped at C. Fixing that BLOCK with no other score change projects 100 A. Merged by guarded squash as PR #6847 and verified byte-for-byte on current main. No ordinary issues were filed."
     },
     {
+      "component": "Citation",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "note": "Accepted destinations remain native doc-noteref links. Missing and rejected destinations now expose the existing translated citation name through a noninteractive group role, including the number-only state; exact-head accessibility CI passed.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "note": "Citation keeps one public root target on the painting element, uses semantic tokens, composes xstyle, and adds no internal target.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "note": "The package export, required source/number props, label default, root ref, supported DOM props, className, style, xstyle, and component-owned role/name precedence are verified across anchor and span roots.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "Accepted, missing, and normalized blocked destinations; label/number variants; image/node icon precedence; and linked/inert rendering all have source and regression evidence.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "Inline geometry uses logical spacing and semantic tokens; the restoration changes no visual representation, layout, or interaction model.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "note": "Exact-head Linux Chromium Stable visual regression and Storybook production build passed with the linked and inert presentation unchanged.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "note": "22 focused Citation tests pass, including mutation-sensitive number-only inert naming and both root contracts; exact-head unit, build, browser a11y, RTL, visual, and docsite gates are green.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "note": "Pure render with no state, Effect, listener, observer, timer, or external resource lifecycle; destination and icon precedence remain explicit.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "Consumer anatomy now distinguishes accepted-link anchors from missing/rejected inert spans, and the observational component record maps the shipped contract, authority, evidence, and naming decision.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "Component-authored citation names use the translator. A source-hashed verified-N/A record explains the direction-neutral geometry, and exact-head RTL CI passed.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "Citation is an inline chip or superscript badge with truncation on the label path; exact-head Storybook, docsite browser, and visual gates passed without overflow or viewport regressions.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 4,
+      "fixes": 4,
+      "nits": 0,
+      "lastAudited": "2026-10-01",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "34e0ad3cba3cea0e5024bb77c13ba5a48eb31523",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/6849",
+          "note": "Before 93.0 A; after 100 A. Restored inert citation naming and closed objective documentation, public-contract evidence, and RTL evidence gaps."
+        },
+        {
+          "label": "Exact-head CI",
+          "path": "https://github.com/facebook/astryx/actions/runs/36853094777",
+          "note": "Tests, builds, lint, docsite browser, accessibility, every RTL shard and aggregate, and Stable visual regression passed on head e941aa4fc4902b4a445bfd2c7cee646dedaf2911."
+        },
+        {
+          "label": "Independent exact-head self-review",
+          "note": "Private read-only review was clean after every finding was resolved; the number-only inert naming restoration was mutation-checked and no public human approval or external reviewer was requested."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/36853242471",
+          "note": "The official workflow_dispatch completed successfully and review-required succeeded on the exact head from GitHub Actions App 15368; spec-owner-approval and CLA also succeeded."
+        }
+      ],
+      "notes": "Night Watch mode N second audit. A roleless inert span carried aria-label even though generic spans cannot be named, so screen-reader users of number-only missing or rejected citations heard only the digit. The landed fix gives that existing span a noninteractive group role, keeps it unfocusable and non-navigating, and records the component-local decision and reconsideration boundary. The same atomic PR corrected the misleading interactive-wrapper documentation, added mutation-sensitive anchor/span root-contract evidence, and added source-hashed RTL verified-N/A evidence. Pre-fix 93.0 A to post-fix 100 A with no BLOCKs. Guarded squash-merged as PR #6849 and verified byte-for-byte on current main. No ordinary issues were filed."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
