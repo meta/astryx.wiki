@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-09-30",
+  "updated": "2026-10-01",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -5212,6 +5212,120 @@
         }
       ],
       "notes": "Post-fix score for the 2026-09-30 Night Watch audit under rubric 1.16.6, recorded after merge and landed-byte verification at 0550afdf4b18fd6864ebd0f2f56e14adf56fe7d2. 84.0 = (3x16 + 3x14 + 4x14 + 5x12 + 5x6 + 4.5x4 + 5x8 + 5x8 + 4.5x8 + 5x5 + 5x5) / 5. The letter is C because two open BLOCKs cap the grade; the arithmetic grade is B. Before was 81.4 C with 2 BLOCKs, 5 FIXes (standalone and value docs, untested documented rules, RTL coverage gap, doubled focus ring, consumer DOM-input split), and 2 NITs (dense grammar, SYNC header). Open FIXes: doubled focus ring (a11y) and consumer DOM-input split (api). Unscored authority gaps: read-only click propagation to React ancestors (contract OQ4) and checked-row hover and pressed feedback (OQ5). Cross-referenced to the CheckboxList row: error-status invalid semantics and disabled-reason tooltip listeners. Sensitivity: resolve the two owner-held BLOCKs and change nothing else -> 92.8 / A. Shared advisories, not scored: CheckboxIndicator unchecked-boundary contrast (#4652), useClickableContainer re-delegating clicks from aria-readonly delegate targets, Item string truncation at narrow widths, the CheckboxInput read-only pointer cursor, and the neutral dark checked-row fill matching the surface."
+    },
+    {
+      "component": "CheckIndicator",
+      "package": "core",
+      "status": "audited",
+      "score": 94.4,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "note": "Decorative ownership and hostile aria-hidden precedence pass on both rendered paths; exact-head a11y CI is green.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "note": "CheckIndicator delegates paint to Icon and host-owned classes, uses semantic colors, and introduces no parallel target.",
+          "weight": 14
+        },
+        "api": {
+          "score": 3,
+          "state": "scored",
+          "note": "One retained BLOCK under architecture:public-component-api/INV8: the declared ref reaches replacement content but remains null on the checked Icon path.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "Checked, unchecked, replacement-content, falsy-content, disabled, and size behavior are covered by source, tests, and stories.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "No persistent chrome or wrapper; paint is tokenized and geometry is direction-neutral.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "note": "Exact-head Linux Chromium stable visual regression passed alongside Storybook production build.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "note": "46 focused Indicator and registry tests pass; exact-head test, a11y, RTL, visual, build, and docsite gates are green.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "note": "Pure render with no state, Effect, listener, observer, timer, or external resource.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "Shared anatomy now assigns chrome only to checkbox and radio, and the observational draft closes the shipped-surface inventory without settling open API questions.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "No authored strings or directional behavior; core/Indicator has a specific verified-N/A rationale and exact-head RTL CI passed.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "The decorative mark owns no interaction or responsive layout; exact-head Storybook and visual gates passed.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "P15",
+            "summary": "The released IndicatorProps ref is HTMLSpanElement, but CheckIndicator drops it on the checked Icon path; fixing it requires an owner decision between a stable span root and a changed public ref contract.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 2,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-10-01",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "084045f386ae17ff6b490a3c80c530829496d4a8",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/6847",
+          "note": "Before 92.8 C; after 94.4 C; one pre-existing ref BLOCK retained and one objective docs defect fixed."
+        },
+        {
+          "label": "Exact-head CI",
+          "path": "https://github.com/facebook/astryx/actions/runs/36848373240",
+          "note": "Tests, builds, lint, docsite browser, accessibility, RTL, and Stable visual regression passed on head 56a5642b304e308811e4dc29abf707928247cf49."
+        },
+        {
+          "label": "Independent exact-head self-review",
+          "note": "Private read-only review was clean after all findings were resolved; no public human approval or external reviewer was requested."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/36848381993",
+          "note": "review-required succeeded on the exact head from GitHub Actions App 15368; spec-owner-approval and CLA also succeeded."
+        }
+      ],
+      "notes": "Night Watch mode N first audit. The objective docs defect was the shared anatomy claiming persistent chrome without excluding CheckIndicator; the landed correction names chrome only for checkbox and radio. The observational draft records the shipped contract and the remaining public-ref owner question. Pre-fix 92.8 C to post-fix 94.4 C; one retained BLOCK keeps the grade capped at C. Fixing that BLOCK with no other score change projects 100 A. Merged by guarded squash as PR #6847 and verified byte-for-byte on current main. No ordinary issues were filed."
     },
     {
       "component": "Indicator",
