@@ -12,11 +12,11 @@
 - **Minor-release communication:** every minor release requires a public docsite blog post covering the complete change range since the previous minor, including the upgrade command and all breaking migrations. Prepare and validate the post before the cut, but merge it only after npm and the GitHub Release exist. The minor-release process is not complete—and its release tracker must remain open—until the deployed blog URL returns successfully.
 - **Stable scope:** packages marked `astryx.canaryOnly: true` are outside the stable cut. Their findings remain quality work but do not block stable npm publishing.
 - **Release gate:** every pending stable Changeset must resolve to its introducing PR, and that exact final PR head must have complete `pr-a11y` and `pr-visual` CI evidence. The detailed contract is in Step 1.
-- **Branch cut:** at the release window, cut exactly one `release/vX.Y.Z` branch from exact then-current `main`. Commit `.release/active.json` and `.release/plan.json` on that branch with the version, branch, cut SHA, frozen Changeset paths and content hashes, active state, and canonical plan digest. That branch and its explicit release tracker are the release authority until closure.
+- **Branch cut:** at the release window, cut exactly one `release/vX.Y.Z` branch from exact then-current `main`. Commit `.release/active.json` and `.release/plan.json` on that branch with the version, branch, cut SHA, frozen Changeset paths and content hashes, active state, and canonical plan digest. That branch and its explicit release tracker are the release authority until closure. One branch owns one version and one lifecycle: never reuse, retarget, rename, or roll it forward. A retry stays on that branch and plan unless an explicitly authorized same-release revision updates the plan digest; the next release always gets a new branch and version.
 - **Inclusion boundary:** Changesets and code present at the cut SHA belong to this release. Later `main` changes belong to the next release and neither retrigger nor invalidate the active release. Add a post-cut change only through an explicit owner-authorized cherry-pick onto the release branch; every cherry-pick changes the authoritative branch head, explicitly revises the plan digest when release inputs change, and reruns the required branch gates.
 - **Release identity:** the version PR targets the active release branch and consumes exactly its frozen Changesets. One exact merged version-bump commit owns the lockfile, changelogs, release notes, package versions, manifests/codemods, immutable `vX.Y.Z` tag, release-check receipts, dry run, publish run, GitHub Release, and deployment verification. Never regenerate from moving `main`, and never publish stable from `main`.
 - **CI authority:** release CI accepts only the single marked active release branch and exact matching branch name, version, immutable tag, head SHA, marker, and plan digest. It rejects `main`, an unmarked or wrong branch, a stale head, a wrong version/tag/package/plan, or ambiguous active branches. Stable builds fresh from the tag and cannot consume canary artifacts. `main` continues independent canary publication from its current package version; canaries neither mutate nor authorize the active stable release. Ordinary PR CI remains unchanged.
-- **Branch protection and closure:** while active, the release branch and its worktree are protected from force-push, deletion, age/capacity cleanup, and generic cleanup. Missing or uncertain marker/tracker state fails closed. The branch becomes inactive only after npm, the immutable tag, GitHub Release, package and docsite deployment verification, and the post-release sync to `main` are recorded complete. Generic cleanup may then remove the local worktree; the remote branch is removed only by the explicit release-close step unless a recorded release decision preserves it.
+- **Branch protection and closure:** while active, the release branch and its worktree are protected from force-push, deletion, age/capacity cleanup, and generic cleanup. Missing or uncertain marker/tracker state fails closed. Never prune an active, failed, partially published, rollback-investigation, or unresolved release branch. Closure requires verified npm packages, immutable tag, GitHub Release, deployed public package/docsite surfaces, detached-tag published-byte parity, generated consumed-Changeset sync merged to `main`, durable release metadata and verification record, and a closed release tracker. Only then remove cleanup protection and delete the remote/local branch through the explicit supported close flow. Every release branch is eventually pruned; none is preserved as a substitute for missing terminal evidence.
 - **Patch communication:** the npm publication, immutable tag, and GitHub Release are the durable public record. Internal announcement mechanics are operational details, not public release policy.
 
 ## Overview
@@ -90,6 +90,8 @@ Create `.release/active.json` beside it with the canonical digest of that comple
 ```
 
 The release tracker records the same branch, version, cut SHA, exact current branch head, plan digest, and sole owner. There must be exactly one active marker/tracker pair. Protect the branch against force-push and deletion while active. A missing, malformed, mismatched, stale, or ambiguous marker or plan holds the release and cleanup.
+
+The branch is not a rolling release channel. Its version, name, and cut SHA are immutable for the lifecycle. The authority creator refuses an existing marker/plan and refuses a version that already has an immutable tag. `refresh` is only an explicit same-release plan revision: it requires an active marker/plan and cannot change version, branch, or cut SHA or revive a closed release. After closure, use the next version on a new branch.
 
 Everything after the cut operates from this branch and consumes exactly the frozen Changeset paths and hashes. Later `main` code, `package.json` edits, canary publication, and Changesets are next-release input; they do not retrigger release CI or invalidate the active branch. A post-cut cherry-pick requires an explicit recorded owner decision. If it changes release inputs, revise the plan and digest explicitly; in every case record the new branch head and rerun the branch gates. Never silently merge or rebase moving `main` into the release branch.
 
@@ -533,7 +535,7 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    Only close the milestone once it has no open issues left (everything is either closed
    or moved forward).
 
-9. **Close the active branch.** Only after npm, tag, GitHub Release, package and docsite verification, the `main` bookkeeping sync, milestone reconciliation, and any minor-release blog are complete: record terminal verification, mark the tracker closed, clear the active marker authority, remove branch protection, and remove the local worktree. Delete the remote branch in this explicit close step unless a recorded release decision preserves it. Generic cleanup never performs active release closure.
+9. **Close and prune the active branch.** Only after npm, the immutable tag, GitHub Release, deployed package/docsite surfaces, detached-tag published-byte parity, the generated consumed-Changeset `main` sync, milestone reconciliation, durable verification record, closed tracker, and any minor-release blog are complete: record terminal verification, mark the checked-in marker closed, clear cleanup protection, delete the remote branch, and remove the local worktree through the supported close flow. Active, failed, partially published, rollback-investigation, and unresolved branches remain protected. Generic cleanup never performs release closure.
 
 ---
 
@@ -627,28 +629,15 @@ Both stable and canary publishes attach **provenance** — a signed, cryptograph
 - [ ] Public docsite/changelog deployment verified from the tagged release content
 - [ ] **Minor releases only:** public docsite blog post merged after npm/GitHub Release publication, and its deployed URL verified successfully
 - [ ] Version milestone `X.X.X` closed and the next version's milestone created (PM role stamps issues onto it)
-- [ ] Active release tracker closed and branch protection/cleanup exemption removed only after terminal verification
+- [ ] Active release tracker closed and terminal verification recorded; branch protection/cleanup exemption removed, then remote/local release branch pruned through the supported close flow
 - [ ] Internal sync diff submitted
 - [ ] Release announcement posted
 
 ---
 
-## Republishing an Older Version
+## Correcting an Older Version
 
-**⚠️ Never publish old version numbers from current `main`.** A republish is a new, explicitly tracked recovery cycle for the original immutable tag. For a branch-era release, recreate and protect its exact `release/vX.Y.Z` branch at the tagged commit, reopen the marker/tracker as the single active release, validate the branch/version/tag/head/marker/plan tuple, then dispatch `release.yml` from the tag with every authority input. Close the recovery cycle afterward. A legacy tag with no release marker cannot use the stable publish job until an owner-approved migration supplies equivalent fail-closed authority; never bypass the validator.
-
-```bash
-# After the explicit recovery tracker has reactivated release/vX.Y.Z at the tag:
-BUMP_SHA=$(git rev-parse vX.Y.Z^{commit})
-PLAN_DIGEST=$(git show vX.Y.Z:.release/active.json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).planDigest))")
-gh workflow run release.yml --ref vX.Y.Z \
-  -f release-branch=release/vX.Y.Z \
-  -f release-version=X.Y.Z \
-  -f release-tag=vX.Y.Z \
-  -f expected-head="$BUMP_SHA" \
-  -f plan-digest="$PLAN_DIGEST"
-gh run list --workflow=release.yml -L 3
-```
+**Never republish an old version number and never recreate a pruned release branch.** npm versions and release tags are immutable. A retry before verified closure remains on the still-protected original branch and frozen plan. After closure, any correction is a new release version with a new `release/vX.Y.Z` branch, plan, tag, publication, verification record, and bookkeeping sync. Historical or legacy tags with no active lifecycle cannot bypass this rule or the stable validator.
 
 ---
 
