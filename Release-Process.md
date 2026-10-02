@@ -4,8 +4,11 @@
 
 ## Public release policy
 
-- **Cadence:** evaluate and cut releases daily, including weekends. The normal cut is **8:00 AM Pacific Time**.
-- **Fallback:** a red 8:00 AM preflight opens one fallback window from **11:00 AM through 4:59 PM Pacific Time** that day. Resume as soon as the complete release is verified. Never begin a cut at or after **5:00 PM**. If the release is still blocked, roll the complete scope to the next daily window.
+- **Scheduled authority:** Astryx has one scheduled release attempt each day, including weekends, through the normal release automation at **8:00 AM Pacific Time**. This scheduled tick is the only automatic authority to begin a release.
+- **Human-activated deviations:** every additional or off-schedule attempt requires explicit human activation immediately before execution. This includes hotfixes, retries, recuts, reruns, resuming a failed or partial cut, and manual tag, npm, GitHub Release, deployment, or bookkeeping actions. Activation names one attempt and is consumed by that attempt. Standing authorization, prior approval, an automated inference, a severity label, or a prepared branch or PR is not activation. If schedule or authority is ambiguous, do not release.
+- **Failed scheduled attempt:** do not retry or resume automatically. A specifically activated retry may run from **11:00 AM through 4:59 PM Pacific Time** that day. Never begin a cut at or after **5:00 PM**. Without activation, roll the complete scope to the next scheduled daily tick.
+- **Impact classification:** before using any urgency, hotfix, or release path, classify the affected surface from the code and package graph: shipped npm package, public docsite, internal Storybook, sandbox, or tests/tooling. Release or hotfix evaluation begins only for actual shipped or public user impact. Internal Storybook, sandbox, and tests/tooling-only changes are routine maintenance: no Changeset, release note, urgency, or release.
+- **Cancellation and steering:** new owner direction applies to the active release work immediately. A cancellation or incompatible objective first disarms every pending merge, tag, publish, deploy, and sync action; verification and cleanup come after containment.
 - **Safety:** skipping a release is better than publishing broken or incompletely described bytes. A hold must identify the concrete failed check or unresolved public contract.
 - **Version selection:** pending Changesets determine the version. While packages are `0.x`, `[breaking]` entries produce a minor release; `[experimental]` entries and every other published category produce a patch. An incompatible change confined to an explicitly experimental surface stays patch-level. Never downgrade or omit a valid stable breaking entry to force a patch.
 - **Minor-release frequency:** while packages are `0.x`, publish at most one minor release in any rolling seven-day period. Minor releases have no weekday restriction. If a pending `[breaking]` Changeset would violate that interval, roll the complete scope forward until the interval opens; do not selectively consume other Changesets around it.
@@ -16,7 +19,7 @@
 - **Inclusion boundary:** Changesets and code present at the cut SHA belong to this release. Later `main` changes belong to the next release and neither retrigger nor invalidate the active release. Add a post-cut change only through an explicit owner-authorized cherry-pick onto the release branch; every cherry-pick changes the authoritative branch head, explicitly revises the plan digest when release inputs change, and reruns the required branch gates.
 - **Release identity:** the version PR targets the active release branch and consumes exactly its frozen Changesets. One exact merged version-bump commit owns the lockfile, changelogs, release notes, package versions, manifests/codemods, immutable `vX.Y.Z` tag, release-check receipts, dry run, publish run, GitHub Release, and deployment verification. Never regenerate from moving `main`, and never publish stable from `main`.
 - **CI authority:** release CI accepts only the single marked active release branch and exact matching branch name, version, immutable tag, head SHA, marker, and plan digest. It rejects `main`, an unmarked or wrong branch, a stale head, a wrong version/tag/package/plan, or ambiguous active branches. Stable builds fresh from the tag and cannot consume canary artifacts. `main` continues independent canary publication from its current package version; canaries neither mutate nor authorize the active stable release. Ordinary PR CI remains unchanged.
-- **Branch protection and closure:** while active, the release branch and its worktree are protected from force-push, deletion, age/capacity cleanup, and generic cleanup. Missing or uncertain marker/tracker state fails closed. Never prune an active, failed, partially published, rollback-investigation, or unresolved release branch. Closure requires verified npm packages, immutable tag, GitHub Release, deployed public package/docsite surfaces, detached-tag published-byte parity, generated consumed-Changeset sync merged to `main`, durable release metadata and verification record, and a closed release tracker. Only then remove cleanup protection and delete the remote/local branch through the explicit supported close flow. Every release branch is eventually pruned; none is preserved as a substitute for missing terminal evidence.
+- **Branch protection and closure:** while active, the release branch and its worktree are protected from force-push, deletion, age/capacity cleanup, and generic cleanup. Missing or uncertain marker/tracker state fails closed. Never prune an active, failed, partially published, rollback-investigation, or unresolved release branch. A cancellation first enters `cancelling`, disarms every pending merge, tag, publish, deploy, and sync action, and records an `aborted` terminal receipt before audit or cleanup. An aborted, never-published branch may be pruned only after durable proof that no tag, npm version, GitHub Release, deployment, or bookkeeping sync exists. A completed release requires verified npm packages, immutable tag, GitHub Release, deployed public package/docsite surfaces, detached-tag published-byte parity, generated consumed-Changeset sync merged to `main`, durable release metadata and verification record, and a closed release tracker. Only a complete released or aborted terminal receipt permits removing cleanup protection and deleting the remote/local branch through the explicit supported close flow. Every release branch is eventually pruned; none is preserved as a substitute for missing terminal evidence.
 - **Patch communication:** the npm publication, immutable tag, and GitHub Release are the durable public record. Internal announcement mechanics are operational details, not public release policy.
 
 ## Overview
@@ -94,6 +97,8 @@ The release tracker records the same branch, version, cut SHA, exact current bra
 The branch is not a rolling release channel. Its version, name, and cut SHA are immutable for the lifecycle. The authority creator refuses an existing marker/plan and refuses a version that already has an immutable tag. `refresh` is only an explicit same-release plan revision: it requires an active marker/plan and cannot change version, branch, or cut SHA or revive a closed release. After closure, use the next version on a new branch.
 
 Everything after the cut operates from this branch and consumes exactly the frozen Changeset paths and hashes. Later `main` code, `package.json` edits, canary publication, and Changesets are next-release input; they do not retrigger release CI or invalidate the active branch. A post-cut cherry-pick requires an explicit recorded owner decision. If it changes release inputs, revise the plan and digest explicitly; in every case record the new branch head and rerun the branch gates. Never silently merge or rebase moving `main` into the release branch.
+
+Before the cut and before each later release mutation, the release loop must consume execution authority from the authoritative schedule/run record. The scheduled daily tick authorizes only its first normal attempt. Every deviation requires a fresh, one-use human activation bound to the named attempt and action. Missing, stale, reused, mismatched, or ambiguous authority stops before mutation. This execution receipt is separate from the public branch marker so recording or consuming it cannot move an already-gated branch head.
 
 The generated version step should take roughly 30–38 seconds. Its PR uses a generated-only CI lane targeted at 3–5 minutes: marker/plan/head validation, allowed-path validation, lockfile install, version/Changeset/changelog checks, and focused codemod tests. After merge, run canonical visual, accessibility, and RTL exactly once on the final release branch head. Artifacts may be reused only when branch, exact head, and plan digest all match; any cherry-pick invalidates them. Metadata-only reuse remains disabled until a full semantic digest and mutation suite proves it safe.
 
@@ -181,9 +186,10 @@ The bare `pnpm changeset` CLI still works, but then you must follow the body con
 | Prop rename | `breaking` | minor | Yes — also needs a codemod |
 | Component removal | `breaking` | minor | Yes — also needs a codemod |
 | Perf improvement | `perf` | patch | Yes |
-| Docs only | — | — | No |
-| Tests only | — | — | No |
-| Internal tooling (storybook, vibe-tests) | — | — | No (these are in `ignore` list) |
+| Public docsite example or other user-consumed documented package surface | evaluate; usually the affected public package | Yes when user-facing behavior or guidance changes |
+| Internal Storybook story only | — | — | No |
+| Sandbox only | — | — | No |
+| Tests/tooling only | — | — | No |
 
 ### Changeset conventions
 
@@ -345,6 +351,10 @@ The `#### Contributors` section is generated from the `@handle` lines captured i
 
 > If a contributor is missing (e.g. an old-format changeset slipped through), add their `@handle` to the relevant changeset body and re-run `pnpm version-packages`, or edit the generated `#### Contributors` list directly.
 
+### Public editorial review
+
+Before committing generated changelogs or release notes, review the complete public text. Remove internal-only references and sensitive metadata while preserving legitimate user-facing changes and contributor credit. The same review applies to the GitHub Release notes and, for a minor release, the public blog. Record the review before the version PR can merge; publishing or syncing without it fails closed.
+
 ### Create a version bump PR
 
 ```bash
@@ -409,14 +419,13 @@ gh workflow run release.yml --ref "$RELEASE_TAG" \
 gh run list --workflow=release.yml -L 3
 ```
 
-The workflows require exact agreement among the single active marker, frozen plan, release branch, package version, explicit dispatch version/tag/head/plan inputs, checked-out tag commit, and remote branch head. A caller cannot override marker authority. A dispatch from `main`, an unmarked or wrong branch, a stale head, a wrong tag/version/package/plan, or ambiguous active branches fails before build or publication. Package/version changes and canaries landing on `main` after the cut are not release inputs. The stable job builds fresh from the immutable tag and never downloads or consumes canary artifacts. You can also dispatch from the GitHub UI, but the same complete authority tuple is required.
+The workflows require exact agreement among the single active marker, frozen plan, release branch, package version, explicit dispatch version/tag/head/plan inputs, checked-out tag commit, and remote branch head. They also require a current execution-authority receipt: the scheduled daily record for the first normal attempt, or a fresh one-use human activation for the exact named deviation and action. A caller cannot override either authority. A dispatch from `main`, an unmarked or wrong branch, a stale head, a wrong tag/version/package/plan, ambiguous active branches, or missing/ambiguous execution authority fails before build or publication. Package/version changes and canaries landing on `main` after the cut are not release inputs. The stable job builds fresh from the immutable tag and never downloads or consumes canary artifacts. You can also dispatch from the GitHub UI, but the same complete authority tuple and execution receipt are required.
 
 What the stable `publish` job does:
 
-1. Checks out the immutable tag, revalidates the complete authority tuple, and builds all packages fresh (`pnpm build`); it never consumes canary artifacts
-2. Scans exactly the files included by `npm pack` for forbidden internal references before publication
-3. For each public `@astryxdesign/*` package, publishes the tag's current `package.json` version via `pnpm publish ... --tag latest --provenance --access public --no-git-checks`
-4. **Version-gated + idempotent**: any version already on the registry is skipped, so re-running (or running `dry-run` first) is safe
+1. Checks out the immutable tag, revalidates the complete authority tuple and execution receipt, and builds all packages fresh (`pnpm build`); it never consumes canary artifacts
+2. For each public `@astryxdesign/*` package, publishes the tag's current `package.json` version via `pnpm publish ... --tag latest --provenance --access public --no-git-checks`
+3. **Version-gated + idempotent**: any version already on the registry is skipped, so re-running (or running `dry-run` first) is safe
 
 **No manual `npm publish` needed. No npm auth tokens — anywhere.** Publishing uses npm **trusted publishing (OIDC)**:
 
@@ -482,10 +491,7 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    gh release create vX.X.X --title vX.X.X --notes-file /tmp/notes.md --verify-tag
    ```
 
-   > **Public-repo hygiene:** release notes are a public surface. Scrub any
-   > internal references (task/diff numbers, internal infra, unixnames) — public
-   > GitHub `@handles` for contributor credit are fine. Publish as a normal
-   > (non-draft, non-prerelease) release.
+   > **Public editorial gate:** before release notes, generated changelogs, or a release blog are committed, published, or synced, a human reviews the complete public text. Remove internal-only references and sensitive metadata without deleting legitimate user-facing changes or contributor credit. Record this review before publication; missing or incomplete review holds the release. This is an editorial policy gate, not a literal-specific scanner.
 
 3. **Sync released bookkeeping back to `main`.** Create one release-owned `chore/sync-vX.Y.Z-to-main` PR from current `main`. Copy the exact released package metadata, versions, changelogs, release notes, lockfile, manifests, and promoted codemods from the immutable tag; delete only the frozen Changesets recorded in its plan. Preserve every post-cut Changeset and product commit. Never regenerate from moving `main`. The `release-sync` CI lane fails closed unless the diff is bookkeeping-only, each frozen Changeset deletion is exact and hash-bound, every post-cut Changeset is byte-identical, generated release outputs equal the tag, the tag equals the still-active release branch head, and a second/idempotent run produces no extra mutation. Merge this PR before closing the release.
 
@@ -637,7 +643,7 @@ Both stable and canary publishes attach **provenance** — a signed, cryptograph
 
 ## Correcting an Older Version
 
-**Never republish an old version number and never recreate a pruned release branch.** npm versions and release tags are immutable. A retry before verified closure remains on the still-protected original branch and frozen plan. After closure, any correction is a new release version with a new `release/vX.Y.Z` branch, plan, tag, publication, verification record, and bookkeeping sync. Historical or legacy tags with no active lifecycle cannot bypass this rule or the stable validator.
+**Never republish an old version number and never recreate a pruned release branch.** npm versions and release tags are immutable. A retry before verified closure remains on the still-protected original branch and frozen plan, but it is a deviation and requires fresh one-use human activation for that named attempt. After closure, any correction is a new release version with a new `release/vX.Y.Z` branch, plan, tag, publication, verification record, and bookkeeping sync. Historical or legacy tags with no active lifecycle cannot bypass this rule or the stable validator.
 
 ---
 
