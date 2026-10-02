@@ -372,7 +372,11 @@ Merge the PR into `release/vX.X.X` with an exact-head guard. Merging bumps versi
 
 ## Step 4: Publish (manual dispatch of the Release workflow)
 
-All npm publishing lives in the dedicated **Release workflow** (`release.yml`) — *not* `deploy.yml` (which is website-only: it builds Storybook + Sandbox to GitHub Pages and publishes nothing to npm). `release.yml` has two jobs, selected by trigger:
+Merging the version PR only prepares the exact release-branch head and runs ordinary PR CI; it does not publish or deploy. The scheduled daily Automation supplies the authoritative schedule record to the release loop, but it does not call GitHub Actions itself. The scheduled loop owner explicitly dispatches the exact-head `release-check`, creates and pushes the immutable tag after that gate passes, and dispatches `release.yml` from the tag. For an off-schedule attempt, those same actions cannot begin until the named attempt has fresh human activation.
+
+`release.yml` publishes stable npm packages only. It does not create the GitHub Release and it does not deploy the public site. After npm verification, the loop creates the GitHub Release explicitly. Public docs, Storybook, and Sandbox deploy through the Vercel project from `main` after the reviewed bookkeeping sync lands; `deploy.yml` validates main and does not perform that deployment. Stable publication does not use Pages or Conveyor.
+
+All npm publishing lives in the dedicated **Release workflow** (`release.yml`) — *not* `deploy.yml` (which runs post-merge validation and publishes nothing to npm). `release.yml` has two jobs, selected by trigger:
 
 | Job | Trigger | dist-tag | Notes |
 |-----|---------|----------|-------|
