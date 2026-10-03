@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-01",
+  "updated": "2026-10-03",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -5434,6 +5434,114 @@
         }
       ],
       "notes": "Night Watch mode N second audit. A roleless inert span carried aria-label even though generic spans cannot be named, so screen-reader users of number-only missing or rejected citations heard only the digit. The landed fix gives that existing span a noninteractive group role, keeps it unfocusable and non-navigating, and records the component-local decision and reconsideration boundary. The same atomic PR corrected the misleading interactive-wrapper documentation, added mutation-sensitive anchor/span root-contract evidence, and added source-hashed RTL verified-N/A evidence. Pre-fix 93.0 A to post-fix 100 A with no BLOCKs. Guarded squash-merged as PR #6849 and verified byte-for-byte on current main. No ordinary issues were filed."
+    },
+    {
+      "component": "ClickableCard",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Disabled action and navigation paths are inoperable while retaining their native or explicit role, accessible name, and disabled state. The link path has no href or target, leaves the tab order, cancels direct activation, and passed exact-head pr-a11y."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "The clickable-card target stays on the painted Card root, variant reflection and semantic tokens remain intact, and the shared focus outline still paints for the hidden semantic owner."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "No prop, type, export, default, ref target, or enabled behavior changed. BaseProps and className/style/xstyle composition remain covered."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Surface, keyboard, accepted and blocked navigation, text-selection, nested-control, action, enabled-link, disabled-action, and disabled-link paths are covered with one callback and no disabled activation."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Logical geometry, tokenized paint, pointer-capability hover guards, and Card composition remain unchanged."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "The destination-only repair changes no visible pixels. Exact-head Linux Chromium Stable visual regression passed on the existing state matrix."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The disabled-link test was red on the retained href and now mutation-sensitively proves role/name, aria-disabled, no destination or target, canceled direct activation, and no surface callback. Exact-head unit, browser, and build gates passed."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "One local disabled-link guard, no new state, Effect, listener, observer, timer, or navigation mechanism."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Consumer docs and the existing Disabled story state the destination and tab-order outcome, and a draft observational component contract closes the shipped-surface inventory without settling the actionless-card API question."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The required caller label and logical layout remain unchanged; exact-head pr-rtl and every RTL shard passed."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The whole card remains the target, no geometry changed, hover stays capability-guarded, and exact-head Storybook, docsite, visual, and browser gates passed."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 3,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-10-03",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "5cdaa53cdfb544f2444055a1fda2bd48f0cffa3f",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/6913",
+          "note": "Before 88.4 C with two BLOCKs; after 100 A with zero. Guarded squash-merged as 5cdaa53cdfb544f2444055a1fda2bd48f0cffa3f and landed bytes match exact reviewed head 2624127f221c34c0c2bb0af2d62ba0f3719a36f2."
+        },
+        {
+          "label": "Exact-head CI",
+          "path": "https://github.com/facebook/astryx/actions/runs/37116577577",
+          "note": "Build, lint, UI, Node, build tests, docsite, registry, smoke, fixture contrast, pr-a11y, every pr-rtl shard, aggregate RTL, and Stable visual regression passed on 2624127f221c34c0c2bb0af2d62ba0f3719a36f2."
+        },
+        {
+          "label": "Independent exact-head self-review",
+          "note": "A separate private read-only review found the first inert-anchor role regression and story-coverage gap; both were fixed, and the final review of 2624127f221c34c0c2bb0af2d62ba0f3719a36f2 was clean. No public human approval or external reviewer was requested."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/37116668323",
+          "note": "The official workflow_dispatch completed successfully and review-required succeeded on the exact PR head from GitHub Actions App 15368; spec-owner-approval and CLA also succeeded."
+        }
+      ],
+      "notes": "Night Watch mode N first audit under rubric 1.16.6. Before, a disabled link card exposed aria-disabled while retaining a live destination, and its existing test asserted state without proving inoperability. The landed repair removes href and target, cancels direct activation, retains explicit link role/name/disabled semantics, strengthens the critical partition, aligns docs, and adds a draft observational contract. Pre-fix 88.4 C with two BLOCKs and one FIX to post-fix 100 A with zero open findings. No ordinary issues were filed. OQ1 records the pre-existing actionless ClickableCard compatibility question without changing it."
     },
     {
       "component": "Indicator",
