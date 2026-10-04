@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-03",
+  "updated": "2026-10-04",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -5650,6 +5650,120 @@
         }
       ],
       "notes": "Night Watch mode N second audit under rubric 1.16.6. Before, canonical discovery omitted the released color and size props and Code-owned theming metadata; the target metadata was assigned to CodeBlock; and tests froze a private size-class difference while leaving public root passthrough without mutation-sensitive evidence. The landed correction adds the canonical complete ComponentDoc and observational draft contract, removes the legacy nested descriptor, restores deterministic ownership, replaces the private assertion with public-seam coverage, and adds required Chromium assertions for color, inherited typography, and long-content containment. Runtime types, defaults, component styles, and production output remain unchanged. Pre-fix 89.0 C with two BLOCKs and three FIXes to post-fix 100 A with zero open findings. No ordinary issues were filed."
+    },
+    {
+      "component": "CodeBlock",
+      "package": "core",
+      "status": "audited",
+      "score": 93.2,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "state": "scored",
+          "weight": 16,
+          "note": "Empty and whitespace-only disclosure titles now receive the localized Code name; Enter, Space, aria-expanded, aria-controls, inert collapse, and control-removal recovery have focused evidence, and exact-head pr-a11y passed. One BLOCK remains: the code viewport is always in sequential navigation even when neither axis effectively overflows, contrary to spec:AST-025/FR12."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "Root, header, title, and copy targets remain on their painters with current and deprecated names. Header Title now owns the code-block-title anatomy mapping; theming guards, knowledge checks, strict lint, and exact-head visual regression passed."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "Released props, defaults, exports, and runtime types remain compatible. The public root ref is documented and a focused regression proves ref reachability plus DOM, ARIA, className, style, and xstyle composition on the pre root."
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "weight": 12,
+          "note": "Numeric maxHeight zero now emits a zero-pixel bound. Collapse requires a visible header, and removing the controlling header from a collapsed block expands the region before the control disappears. Copy, syntax, line, ordinary collapse, and omitted-height paths remain unchanged."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "The repair adds no visual language, raw value, physical geometry, motion, or new surface. Existing tokenized paint and direction-neutral layout remain intact."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "note": "Exact-head Linux Chromium Stable visual regression passed with accessibility and RTL browser gates. The corrections add no subjective visual treatment; held below 5 because this pass did not add a separate unaided visual judgment beyond the stable pixel gate."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Thirty-one focused CodeBlock tests and 489 related tests pass. Red-before-green cases cover the accessible name and zero height; mutation-sensitive cases cover whitespace naming, root ref/prop composition, Enter/Space, and collapse-control removal. Exact-head Node, UI, build, browser, accessibility, RTL, and visual gates passed."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "The height fix uses nullish semantics, and collapse recovery derives identity from control eligibility without an Effect, listener, observer, or parallel scroll detector. The retained scroll-focus gap stays with the shared AST-025 owner."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Consumer metadata now documents the released root ref, visible-header collapse prerequisite, recovery behavior, and Header Title anatomy. The draft observational contract closes the public concept and evidence inventory, and docs typecheck, knowledge validation, CLI metadata, and docsite gates passed."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "The fallback accessible name uses the existing translator key, no caller code or language identifier is localized, and no physical direction was added. Every exact-head RTL shard and the aggregate RTL gate passed."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "Width, wrapping, line presentation, and bounded-height behavior remain responsive and touch-neutral. The zero-height boundary is now preserved, and exact-head Storybook, docsite, visual, and browser gates passed."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "AST-025/FR12",
+            "summary": "The code viewport remains in sequential keyboard navigation when neither axis effectively overflows; CodeBlock must integrate the shared effective-scroll focus mechanism rather than add a component-local detector.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 7,
+      "fixes": 4,
+      "nits": 0,
+      "lastAudited": "2026-10-04",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "cc640c96fbca7ff9e46d26493e8c9a77454537ea",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/6930",
+          "note": "Before 83.2 C with three BLOCKs; after 93.2 C with one retained BLOCK. Guarded squash-merged as cc640c96fbca7ff9e46d26493e8c9a77454537ea, and all landed audit-owned bytes match exact reviewed head 6e82842f75df339a778427eda5efa75e555a5d69."
+        },
+        {
+          "label": "Exact-head CI",
+          "path": "https://github.com/facebook/astryx/actions/runs/37195484967",
+          "note": "Build, lint, UI, Node, Storybook, docsite, registry, smoke, fixture contrast, pr-a11y, every pr-rtl shard, aggregate RTL, Stable visual regression, CLA, and spec-owner approval passed on 6e82842f75df339a778427eda5efa75e555a5d69."
+        },
+        {
+          "label": "Independent exact-head self-review",
+          "note": "A separate private read-only review found collapse-control recovery, standing-record narration, missing root/ref and whitespace-title evidence, and a formatting tagalong. Every finding was fixed; the final review of 6e82842f75df339a778427eda5efa75e555a5d69 was clean."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/37195498797",
+          "note": "The official workflow_dispatch completed successfully; review-required succeeded on the exact PR head, and the workflow check was created by GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Night Watch mode N first audit under rubric 1.16.6. Pre-fix, empty or whitespace-only collapsible titles could produce an unnamed disclosure, a collapsed block could remain inert after its controlling header disappeared, numeric maxHeight zero was discarded, and keyboard/ref/anatomy evidence was incomplete. The landed repair names empty disclosures, restores access when the collapse control disappears, preserves zero height, documents the released root ref and title anatomy, strengthens focused evidence, and adds a draft observational contract. Pre-fix 83.2 C with three BLOCKs and four FIXes to post-fix 93.2 C with one retained AST-025/FR12 BLOCK. Resolving only that retained BLOCK with section 1 at 5 and no other movement projects 99.6 A. No ordinary issues were filed."
     },
     {
       "component": "Indicator",
