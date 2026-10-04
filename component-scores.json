@@ -5766,6 +5766,114 @@
       "notes": "Night Watch mode N first audit under rubric 1.16.6. Pre-fix, empty or whitespace-only collapsible titles could produce an unnamed disclosure, a collapsed block could remain inert after its controlling header disappeared, numeric maxHeight zero was discarded, and keyboard/ref/anatomy evidence was incomplete. The landed repair names empty disclosures, restores access when the collapse control disappears, preserves zero height, documents the released root ref and title anatomy, strengthens focused evidence, and adds a draft observational contract. Pre-fix 83.2 C with three BLOCKs and four FIXes to post-fix 93.2 C with one retained AST-025/FR12 BLOCK. Resolving only that retained BLOCK with section 1 at 5 and no other movement projects 99.6 A. No ordinary issues were filed."
     },
     {
+      "component": "Collapsible",
+      "package": "core",
+      "status": "audited",
+      "score": 99.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "weight": 16,
+          "note": "The disclosure pattern is named in the current contract and six standalone states cover controlled, uncontrolled, enabled, disabled, start, end, LTR, and RTL behavior. Exact-head pr-a11y passed."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "Container, trigger, content, and conditional group targets now have an exact anatomy owner. Divided, chevron-position, open, disabled, and density selectors are reflected on their owning targets; Icon retains chevron ownership. The theming guard passed."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "No public prop, default, export, or compatibility promise changed. Consumer docs now describe the existing root and conditional group-wrapper customization surface plus group precedence over local item state."
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "weight": 12,
+          "note": "Controlled, uncontrolled, disabled, single-group, multiple-group, nested, and chevron-position paths remain unchanged and focused tests pass. The repair adds selector reflection only."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "The audit changes no StyleX rule, token choice, geometry, motion, or visual representation. Existing tokenized paint and direction-aware chevron behavior remain intact."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "note": "Exact-head Linux Chromium Stable visual regression passed with accessibility and every RTL browser shard. Held below 5 because this non-visual pass did not add a separate unaided visual judgment beyond the stable pixel gate."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Ninety focused Collapsible tests and 508 related Collapsible plus theming assertions pass. Red-before-green evidence proved the missing reflection; mutation controls cover grouped and standalone positive and negative states. Exact-head Node, UI, browser, accessibility, RTL, build, and visual gates passed."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Existing state is reflected directly through themeProps without an Effect, observer, duplicate state machine, wrapper, or new target. The exact reviewed head passed strict lint and the full build."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Consumer docs now explain accessible trigger naming, grouped state ownership, local callbacks, root and conditional wrapper props, and all five anatomy parts. The current component contract owns the exact theming map, and docs typecheck plus knowledge validation passed."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "No runtime string or locale-sensitive behavior changed. Leading chevron direction remains covered in LTR and RTL, the new naming guidance is present in dense and Chinese docs, and every exact-head RTL shard passed."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "No layout, width, breakpoint, pointer, or responsive behavior changed. Existing full-width trigger and content paths remain stable, and exact-head Storybook, docsite, browser, and visual gates passed."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-10-04",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "6802a9fde0a734dbb58cdd5ef98e32f2e510b181",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/6933",
+          "note": "Before 91.6 C with one BLOCK; after 99.6 A with no open findings. Guarded squash-merged as 6802a9fde0a734dbb58cdd5ef98e32f2e510b181, and all landed audit-owned bytes match exact reviewed head e5ce96ae451e29334d7fb0ac7e0e71c1a6f30f18."
+        },
+        {
+          "label": "Exact-head CI",
+          "path": "https://github.com/facebook/astryx/actions/runs/37198581233",
+          "note": "Build, lint, UI, Node, Storybook, docsite, registry, smoke, fixture contrast, pr-a11y, every pr-rtl shard, aggregate RTL, Stable visual regression, CLA, Vercel, and spec-owner approval passed on e5ce96ae451e29334d7fb0ac7e0e71c1a6f30f18."
+        },
+        {
+          "label": "Independent exact-head self-review",
+          "note": "A separate private read-only review found one mutation-coverage gap. Grouped density and standalone negative controls were added; the final review of e5ce96ae451e29334d7fb0ac7e0e71c1a6f30f18 was clean."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/37198607212",
+          "note": "The official workflow_dispatch completed successfully; review-required succeeded on the exact PR head, and the workflow check was created by GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Night Watch mode N second audit under rubric 1.16.6. Pre-fix, existing Collapsible targets exposed density but omitted reachable divided, chevron-position, open, and disabled selectors; consumer docs also omitted grouped state ownership, accessible custom-trigger naming, root and conditional wrapper props, and exact anatomy ownership. The landed repair adds selector reflection, mutation-sensitive evidence, complete consumer docs, and the current anatomy map without changing API, defaults, styles, DOM structure, or interaction behavior. Pre-fix 91.6 C with one BLOCK and documentation FIXes to post-fix 99.6 A with zero open findings. No ordinary issues were filed."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
