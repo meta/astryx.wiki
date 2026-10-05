@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-04",
+  "updated": "2026-10-05",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -5872,6 +5872,114 @@
         }
       ],
       "notes": "Night Watch mode N second audit under rubric 1.16.6. Pre-fix, existing Collapsible targets exposed density but omitted reachable divided, chevron-position, open, and disabled selectors; consumer docs also omitted grouped state ownership, accessible custom-trigger naming, root and conditional wrapper props, and exact anatomy ownership. The landed repair adds selector reflection, mutation-sensitive evidence, complete consumer docs, and the current anatomy map without changing API, defaults, styles, DOM structure, or interaction behavior. Pre-fix 91.6 C with one BLOCK and documentation FIXes to post-fix 99.6 A with zero open findings. No ordinary issues were filed."
+    },
+    {
+      "component": "CollapsibleGroup",
+      "package": "core",
+      "status": "audited",
+      "score": 99.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "weight": 16,
+          "note": "The component-owned matrix routes the grouped disclosure contract directly. Exact-head accessibility audit reports zero violations across single and multiple coordination, expanded and collapsed rows, leading and trailing chevrons, light and dark, LTR and RTL."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "The current inherited targets and selector ownership are documented without changing the theme contract. Exact-head divided balanced, divided compact, default unpadded, and spacious plain receipts pass in light and dark."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "No public prop, type, export, default, DOM, or compatibility contract changed. The observational draft records the existing single and multiple coordination, conditional wrapper, density, and chevron delegation surfaces."
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "weight": 12,
+          "note": "Single, multiple, controlled, uncontrolled, nested, divider, density, and chevron-position paths pass. An unchanged controlled string now preserves coordination context identity, avoiding unnecessary grouped-item rerenders without changing state or callbacks."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "The runtime repair changes no StyleX rule, token, geometry, motion, or representation. Logical direction and tokenized density, divider, text, and chevron paint remain intact."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "note": "Six exact-head frames and state rows cover the full shipped variant matrix at wide LTR, wide RTL, and 320px widths in light and dark. All 162 meaningful pairs pass: 54 chevrons at 3:1 and 108 text pairs at 4.5:1, ranging from 4.79:1 to 18.59:1."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "The pre-fix owned browser commands resolved zero CollapsibleGroup stories. The landed route closes V10; 531 focused tests, the red-first context identity test, exact-head Node, UI, build, Storybook, accessibility, RTL, and visual gates pass."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Memoizing controlled-value normalization preserves render-derived state and stable context without an Effect, observer, new state machine, or public surface. Strict lint, knowledge checks, typechecks, and the full build pass."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "The component-owned Storybook route is directly auditable, and the schema-v3 template-v7 draft contract records verified shipped behavior, delegated Collapsible semantics, theming anatomy, and the closed verification map."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "No component-authored strings or locale-sensitive behavior changed. Exact-head light and dark RTL frames verify both divided groups and all nine controls with no direction mismatch."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "The group owns no pointer-only interaction. Exact-head 320px light and dark frames cover every variant with positive geometry and no horizontal overflow."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-10-05",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "b9f454beff8f28ebf391298d2164e4fb34d542be",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/6944",
+          "note": "Before 92.0 C with one BLOCK and one FIX; after 99.6 A with no open findings. Guarded squash-merged as b9f454beff8f28ebf391298d2164e4fb34d542be, and all seven landed audit-owned blobs match exact reviewed head d7c7827e91694d6e99a412772fc82c7486eec20b."
+        },
+        {
+          "label": "Exact-head CI and browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/37341908119",
+          "note": "Every repository check passed on d7c7827e91694d6e99a412772fc82c7486eec20b. The retained artifact has six frames, six full-variant state rows, and 162 passing text and chevron contrast pairs, with exact checkout and Storybook source stamps."
+        },
+        {
+          "label": "Independent exact-head self-review",
+          "note": "A separate private read-only review found missing state and contrast matrices, incomplete plain and spacious coverage, omitted chevron pairs, and one SVG receipt crash. Every finding was fixed; the final review of d7c7827e91694d6e99a412772fc82c7486eec20b was clean."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/37346258010",
+          "note": "The official workflow_dispatch completed successfully; review-required status 55624358406 succeeded on the exact PR head, and the workflow check suite was created by GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Night Watch mode N first audit under rubric 1.16.6. Pre-fix, both scoped browser commands resolved zero component-owned stories, and unchanged controlled string values recreated normalized state, callbacks, and context, rerendering every group consumer. The landed repair adds a bounded full-variant Storybook and exact-head Chromium evidence route, records shipped behavior in an observational draft contract, and preserves context identity when controlled string state is unchanged. Pre-fix 92.0 C with one BLOCK and one FIX to post-fix 99.6 A with zero open findings. No ordinary issues were filed."
     },
     {
       "component": "Indicator",
