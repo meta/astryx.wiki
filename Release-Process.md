@@ -303,7 +303,7 @@ Contributors are credited from the `@handle` lines in changesets, and the versio
    git log vPREV.."$CUT_SHA" --oneline       # everything in this release branch
    ls .changeset/*.md                      # the changesets that will be consumed
    ```
-2. **Reconcile the two.** Every merged PR that changes published package behavior (see the "When to create a changeset" table — new component/feature/fix/perf/breaking) must be represented by a changeset. Changes that legitimately need none (docs-only, tests-only, ignored/private packages) can be skipped.
+2. **Reconcile the two.** Every merged PR that changes what a published package ships (see the "When to create a changeset" table) must be represented by a changeset. That includes documentation shipped inside a package, such as `packages/cli/assets/docs` and `*.doc.mjs`. Changes that legitimately need none (repository-only docs, tests, stories, sandbox, CI and tooling, ignored/private/canary-only packages) can be skipped. `node scripts/release/changeset-coverage.mjs release --since vPREV --until "$CUT_SHA"` runs the same classifier pull-request CI runs on every PR and lists any commit that shipped without one, plus any released CLI JSON id missing at the cut without a `[breaking]` Changeset or `Compatibility:` note.
 3. **Check attribution.** Each qualifying changeset must carry a correct `@handle` contributor line (space-separated for multiple authors). Watch for old-format changesets that predate the convention, squashed PRs that folded in co-authors, and community contributions where the author isn't the merger.
 
 **If anything is missing or miscredited, fix the changeset first — via a PR, before you bump:**
