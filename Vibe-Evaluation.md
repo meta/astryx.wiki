@@ -269,14 +269,7 @@ Output JSON to: {result_path}
 
 ## Trend Tracking
 
-Results are posted as GitHub issues with the `vibe-test` label. Track trends across runs:
-
-| Date | Astryx | Baseline | HTML | Notes |
-|------|-----|----------|------|-------|
-| Feb 23 | 92 | 88 | — | Astryx wins 6/10 |
-| Feb 24 | 90 | 90 | — | First tie. Astryx +7 accessibility, baseline +efficiency |
-| Feb 26 | 90 | 91 | — | Baseline edges ahead. StyleX overhead drags efficiency |
-| Feb 28 | 94 | 92 | 77 | Astryx bounces back. HTML added as third target |
+For current nightly scores and historical runs, see [[Vibe Test Scores]]. The scores page is updated automatically by the Night Watch Vibe Test Runner.
 
 The trend matters more than any single run. If baseline is catching up, investigate — stale docs? Growing complexity? Wrong defaults?
 
