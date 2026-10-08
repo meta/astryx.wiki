@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-07",
+  "updated": "2026-10-08",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -6093,6 +6093,110 @@
         }
       ],
       "notes": "Night Watch mode N second audit under rubric 1.16.6. Pre-fix, the worked example taught ignored CommandPalette children, critical footer promises lacked mutation-sensitive and browser evidence, and expanded translated labels overflowed a 320px dialog. The landed repair corrects the example, adds owned default, custom, and expanded-text routes, records current behavior in the draft aggregate contract, adds exact-head browser receipts, and wraps translated guidance. Pre-fix 89.2 C with two BLOCKs and three FIXes to post-fix 100 A with zero open component findings. One shared-primitive Kbd issue was filed."
+    },
+    {
+      "component": "CommandPaletteGroup",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Named group semantics are asserted in focused tests; exact-head component-scoped axe passes with no baseline entry."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Semantic tokens and the documented group and group-heading painting targets pass inventory checks and exact-head default/custom-theme fixtures."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Published subpath export, BaseProps surface, ref contract, required heading/children, and consumer docs align; the audit changes no public API."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "The component is a presentational labeled group; required heading and child rendering are covered without state or interaction drift."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Logical spacing, supporting typography, and secondary text color use semantic tokens with no motion or off-scale geometry."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Exact-head Stable visual regression passed for the new visual-theme-matrix fixtures. Product visual delta is N/A because component source and styles are unchanged."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The owned route resolves two bounded fixtures; 451 focused assertions pass; exact-head a11y, RTL, visual, build, and full CI are green."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Stateless presentational implementation with no effects, state, observers, listeners, DOM reads, or resource lifecycle."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The aggregate CommandPalette docs own anatomy and both targets; the dedicated component route now supplies the missing browser evidence surface."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The component authors no strings beyond caller-provided heading and uses logical layout. Exact-head RTL passes with a hash-bound verified-N/A receipt."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Block-axis grouping and logical padding remain bounded; exact-head visual and Storybook checks pass with no component-owned touch interaction."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-10-08",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "dc3a939c9ab82a0809067bc2f7c90e99f30a4bef",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/7166",
+          "note": "Before 85.6/C with one owned-browser-route BLOCK and rendered design unmeasured; after 100/A with zero open BLOCKs."
+        },
+        {
+          "label": "Exact-head CI",
+          "path": "https://github.com/facebook/astryx/actions/runs/37762066888",
+          "note": "A11y, RTL, stable visual regression, builds, tests, lint, and all other checks passed on dcb1292ddf759b7e15880d115b6d2a817681b6a3."
+        },
+        {
+          "label": "Owner-exempt Review signal",
+          "path": "https://github.com/facebook/astryx/actions/runs/37762421665",
+          "note": "Official workflow_dispatch emitted review-required success from GitHub Actions App 15368 for the exact PR head."
+        }
+      ],
+      "notes": "Night Watch skipped ten leading Lab queue rows, then skipped prior open audit components and selected the first eligible new non-Lab component. The only pre-fix defect was canonical owner-to-story routing resolving zero stories (V10/X9, cross-referenced by A18 and I17). The landed audit adds a bounded owned fixture and a hash-bound RTL verified-N/A receipt without changing runtime, API, styles, targets, defaults, or compatibility."
     },
     {
       "component": "Indicator",
