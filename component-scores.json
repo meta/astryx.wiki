@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-08",
+  "updated": "2026-10-09",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -6197,6 +6197,114 @@
         }
       ],
       "notes": "Night Watch skipped ten leading Lab queue rows, then skipped prior open audit components and selected the first eligible new non-Lab component. The only pre-fix defect was canonical owner-to-story routing resolving zero stories (V10/X9, cross-referenced by A18 and I17). The landed audit adds a bounded owned fixture and a hash-bound RTL verified-N/A receipt without changing runtime, API, styles, targets, defaults, or compatibility."
+    },
+    {
+      "component": "ContextMenuItem",
+      "package": "core",
+      "status": "audited",
+      "score": 97.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "weight": 16,
+          "note": "The public alias now has a component-owned open-menu route. Exact-head axe waited for the visible role=menu surface, audited the owned story, and reported zero violations; shared ContextMenu and DropdownMenu keyboard, focus, disabled, link, and touch-presentation tests pass."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "ContextMenuItem preserves DropdownMenuItem's painting-target ownership. Exact-head Neutral and Probe light/dark frames reach the complete row anatomy without adding or changing a public target."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "No public prop, type, export, default, ref target, or compatibility contract changed. The closed inventory traces label, icon, description, trailing content, variants, disabled state, links, close behavior, size, ref, className, style, and touch-sheet use through the shared owner."
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "weight": 12,
+          "note": "The fixture exercises the alias in its supported ContextMenu compound composition. Six hundred nineteen focused ContextMenu, DropdownMenu, and theming tests preserve activation, disabled, destructive, link, close-on-select, inherited-size, and bottom-sheet behavior."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "No product StyleX rule, token, geometry, motion, representation, or target changed. Shared Item layout, semantic destructive paint, logical spacing, description hierarchy, and trailing-content alignment remain intact."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "note": "Four exact-head newly added frames were reviewed by eye in Neutral and Probe light/dark. Enabled-rest, focused/hovered, disabled, destructive, icon, description, and trailing-keyboard treatment are coherent and unclipped; held at 4.5 because no active-state receipt or versioned baseline comparison exists."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Before the repair, component-scoped axe and RTL stopped because no owned story resolved. The landed route closes that BLOCK; focused axe, measured D2 RTL, visual capture, fourteen accessibility-harness tests, 619 owner tests, and every exact-head repository CI owner pass. Mutation checks kill deleted, reordered, and weakened readiness waits."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Product implementation remains untouched. The evidence repair adds one optional fail-closed readiness selector to the existing audit owner, a title-bounded lane, and focused tests, with no state machine, Effect, observer, wrapper, or public runtime mechanism."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "The alias now owns a stable autodocs and visual-theme-matrix route while retaining the shared ContextMenu and DropdownMenu consumer documentation. The route exposes the materially distinct enabled, disabled, destructive, icon, description, and trailing-content states without one-story-per-prop enumeration."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "No component-authored string or locale-sensitive behavior changed. Exact-head D2 proves logical inline order with LTR centers 60<223 and RTL centers 240>77; coverage is measured and every RTL shard passes."
+        },
+        "responsive": {
+          "score": 3,
+          "state": "scored",
+          "weight": 5,
+          "note": "Shared owner tests cover touch-sheet composition and no product responsive mechanism changed, but this component-owned route has no 320px coarse-pointer screenshot. R1/R11 remains a non-blocking evidence FIX, so the 5/5 anchor is not claimed."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-10-09",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "7c8ddf211857860971bf3c57d755742bc52bcad1",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/7237",
+          "note": "Before 85.6 C with one browser-evidence BLOCK; after 97.6 A with zero open BLOCKs and one responsive-evidence FIX. Guarded squash-merged as 7c8ddf211857860971bf3c57d755742bc52bcad1, and all five landed audit-owned blobs match exact reviewed head 5aa4ecdb105603133d9294cd56c2c10a8df576aa."
+        },
+        {
+          "label": "Exact-head CI and browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/37921254553",
+          "note": "Every repository check passed on 5aa4ecdb105603133d9294cd56c2c10a8df576aa. Focused axe waited for the open menu and reported zero violations; D2 RTL passed with measured coverage; four Neutral/Probe light/dark frames were retained and reviewed by eye."
+        },
+        {
+          "label": "Independent exact-head self-review",
+          "note": "A separate private read-only review found missing focused axe scope, overclaimed score evidence, an incomplete public-surface inventory, the draft-authority gap, and a mutation-insensitive ordering test. Every source blocker was fixed; the final review of 5aa4ecdb105603133d9294cd56c2c10a8df576aa was clean."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/37924718070",
+          "note": "The official workflow_dispatch completed successfully; review-required succeeded on exact PR head 5aa4ecdb105603133d9294cd56c2c10a8df576aa, and the workflow check suite was created by GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Night Watch mode N first audit under rubric 1.16.6. Pre-fix, both scoped browser commands resolved zero component-owned stories, leaving axe, RTL, and rendered evidence unreachable. The landed repair adds one bounded compound fixture, a real D2 measurement, and a focused axe lane that waits for the open menu. Pre-fix 85.6 C with one BLOCK to post-fix 97.6 A with zero open BLOCKs. One R1/R11 evidence FIX remains because no component-owned 320px coarse-pointer screenshot was retained. ContextMenu and DropdownMenu direct records remain draft; this is reported as an authority gap and no product decision was made. No ordinary issues were filed."
     },
     {
       "component": "Indicator",
