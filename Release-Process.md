@@ -368,7 +368,11 @@ The `#### Contributors` section is generated from the `@handle` lines captured i
 
 ### Public editorial review
 
-Before committing generated changelogs or release notes, review the complete public text. Remove internal-only references and sensitive metadata while preserving legitimate user-facing changes and contributor credit. The same review applies to the GitHub Release notes and, for a minor release, the public blog. Record the review before the version PR can merge; publishing or syncing without it fails closed.
+Before committing generated changelogs or release notes, review the complete public text. Remove internal-only references and sensitive metadata while preserving legitimate user-facing changes and contributor credit.
+
+For a **patch release**, the release owner self-grades the complete generated changelogs and draft GitHub Release notes together using the `update` profile in the [[Blog Review Rubric]]. The release receipt records the stated purpose and takeaways, all five category scores and maxima, total score and grade, accuracy-gate result, each applicable criterion's pass/fail result, quoted findings, fixes, and the final overall pass/fail. Passing requires no blocking accuracy error and no failed criterion. If any criterion fails, fix the notes on the release branch through the generated-output lane, regenerate as required, and grade the complete text again. If it still cannot pass, stop and report the blocker to Cindy. A passing recorded self-grade replaces human editorial approval for a patch. For this release gate, its pass/fail result is binding even though the rubric is advisory for ordinary blog reviews.
+
+For a **minor release**, Cindy reviews and explicitly approves the complete generated changelogs, GitHub Release notes, and public release blog. That editorial approval is separate from her fresh version-specific sign-off immediately before the minor branch is cut; both are required. Record the applicable review before the version PR can merge. Publishing or syncing without it fails closed.
 
 ### Create a version bump PR
 
@@ -510,7 +514,7 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    gh release create vX.X.X --title vX.X.X --notes-file /tmp/notes.md --verify-tag
    ```
 
-   > **Public editorial gate:** before release notes, generated changelogs, or a release blog are committed, published, or synced, a human reviews the complete public text. Remove internal-only references and sensitive metadata without deleting legitimate user-facing changes or contributor credit. Record this review before publication; missing or incomplete review holds the release. This is an editorial policy gate, not a literal-specific scanner.
+   > **Public editorial gate:** for a patch, self-grade the complete generated changelogs and draft release notes with the `update` profile in the [[Blog Review Rubric]], record the full scorecard and criterion-level pass/fail receipt, and fix/regenerate/re-grade until there is no blocking accuracy error or failed criterion. If the text still cannot pass, stop and report Cindy. For a minor, Cindy must explicitly approve the complete changelogs, release notes, and blog; that approval is separate from the fresh version-specific cut sign-off. Missing or incomplete evidence holds the release.
 
 3. **Sync released bookkeeping back to `main`.** Create one release-owned `chore/sync-vX.Y.Z-to-main` PR from current `main`. Copy the exact released changelogs, release notes, and promoted codemods from the immutable tag; delete only the frozen Changesets recorded in its plan. Apply package versions and generated internal `@astryxdesign/*` pins field-by-field onto current `main` manifests, preserving every other newer manifest field. Refresh the lockfile from that preserved current-main manifest state rather than copying the tag lockfile wholesale. Preserve every post-cut Changeset and product commit. The `release-sync` CI lane fails closed unless the diff is bookkeeping-only, each frozen Changeset deletion is exact and hash-bound, every post-cut Changeset is byte-identical, tag-owned text/codemod outputs equal the tag, manifest changes are version-only, the lockfile is coherent, the tag equals the still-active release branch head, and a second/idempotent run produces no extra mutation. Merge this PR before closing the release.
 
@@ -636,6 +640,7 @@ Both stable and canary publishes attach **provenance** — a signed, cryptograph
 - [ ] Attribution coverage verified: pending changesets account for every published change since `vPREV`, each with a correct `@handle` (missing/incorrect ones fixed via PR before the bump)
 - [ ] All breaking changes have codemods with tests
 - [ ] CHANGELOGs follow the standard format
+- [ ] Editorial gate recorded: patch self-grade against the [[Blog Review Rubric]] passes every criterion with no accuracy block, or Cindy explicitly approves the complete minor changelogs, release notes, and blog
 - [ ] All packages at the same version number
 - [ ] Any **new** package has been bootstrapped + trust-configured by an npm org owner (`pnpm run setup-trusted-publishing ... --workflow release.yml`)
 - [ ] Previous release is tagged
