@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-09",
+  "updated": "2026-10-10",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -6305,6 +6305,114 @@
         }
       ],
       "notes": "Night Watch mode N first audit under rubric 1.16.6. Pre-fix, both scoped browser commands resolved zero component-owned stories, leaving axe, RTL, and rendered evidence unreachable. The landed repair adds one bounded compound fixture, a real D2 measurement, and a focused axe lane that waits for the open menu. Pre-fix 85.6 C with one BLOCK to post-fix 97.6 A with zero open BLOCKs. One R1/R11 evidence FIX remains because no component-owned 320px coarse-pointer screenshot was retained. ContextMenu and DropdownMenu direct records remain draft; this is reported as an authority gap and no product decision was made. No ordinary issues were filed."
+    },
+    {
+      "component": "DateRangeInput",
+      "package": "core",
+      "status": "audited",
+      "score": 93.1,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 16,
+          "note": "The existing button trigger now conveys resolved required state through a localized visually hidden description instead of invalid aria-required. Its accessible name tracks the optimistic visible range, and exact-head scoped axe passes after removing the stale critical baseline row. The released button role, Enter/Space activation, expanded, invalid, busy, disabled, and described-by semantics remain intact."
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14,
+          "note": "No StyleX rule, token, target, visual prop, or theme contract changed. Current date-range-input and toggle-icon ownership remains intact, and exact-head Stable visual regression passes."
+        },
+        "api": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14,
+          "note": "DateRangeInput adds no prop, export, default, role, ref, or caller decision. Calendar value is additively typed and documented to accept null as the explicit controlled-empty state already handled at runtime; undefined remains the uncontrolled sentinel."
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "weight": 12,
+          "note": "DateRangeInput now passes its optimistic controlled value to both the trigger name and Calendar. Clearing cannot revive Calendar internal selection, and pending preset selection stays visibly and programmatically aligned. Focused clear, pending, selection, disabled-reason, and PowerSearch paths pass."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "No visible geometry, representation, token, motion, overlay, or stacking rule changed. The repair is semantic and state-owning only."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "note": "Exact-head Stable visual regression passes with no unintended pixel delta. The corrected clear path removes a stale selected-range representation; no subjective visual direction was introduced."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Three mutation-sensitive DateRangeInput regressions fail on the base behavior and pass after the repair. The final exact head has 170 focused Calendar, DateRangeInput, and PowerSearch assertions plus green Linux UI, Node, build, Storybook, docsite, axe, RTL, and visual jobs."
+        },
+        "code_health": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "note": "The repair reuses VisuallyHidden and the established input-family required-description pattern, derives all state from existing controlled or optimistic owners, and adds no Effect, listener, observer, wrapper mechanism, or duplicated state machine."
+        },
+        "docs": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Calendar consumer docs now distinguish null controlled-empty state from undefined uncontrolled mode in English and Chinese. DateRangeInput docs continue to describe the preserved button trigger; no unsupported role or keyboard promise was added."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "Required text reuses the localized @astryx.field.required key, range formatting remains provider-locale based, and every exact-head RTL shard passes."
+        },
+        "responsive": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 5,
+          "note": "No layout or pointer behavior changed. Existing responsive Calendar composition remains intact and exact-head visual and core RTL coverage pass."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 3,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-10-10",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "0d8dadb0d815cbd3091a5e93a8e98095651b840b",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/7297",
+          "note": "Pre-fix 80.3/C with three BLOCKs to post-fix 93.1/A with zero open BLOCKs. Guarded squash-merged as 0d8dadb0d815cbd3091a5e93a8e98095651b840b; all seven landed blobs match exact reviewed head 94f81034f22306ca4329c111c6c2df0224ef1cfe."
+        },
+        {
+          "label": "Exact-head CI and browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/38049482134",
+          "note": "Every repository check passed on 94f81034f22306ca4329c111c6c2df0224ef1cfe, including scoped axe, all RTL shards, Stable visual regression, UI and Node tests, builds, Storybook, docsite, lint, CLA, and Vercel."
+        },
+        {
+          "label": "Independent exact-head self-review",
+          "note": "A separate private read-only review rejected an unowned combobox role change and false viewport evidence. Those deltas were removed; the final review of 94f81034f22306ca4329c111c6c2df0224ef1cfe was clean."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/38049490005",
+          "note": "The official workflow_dispatch completed successfully. review-required succeeded on the exact PR head, and the workflow check suite was created by GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Night Watch mode N first audit under rubric 1.16.6. Pre-fix, the button trigger carried unsupported aria-required, its accessible name lagged optimistic visible state, and a cleared Calendar could revive its prior internal range. The landed repair uses a localized required description, aligns the trigger and Calendar on the optimistic controlled value, and documents null as Calendar controlled-empty state. Pre-fix 80.3/C with three BLOCKs to post-fix 93.1/A with zero open component findings. No ordinary issues were filed."
     },
     {
       "component": "Indicator",
