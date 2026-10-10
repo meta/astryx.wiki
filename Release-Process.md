@@ -70,7 +70,11 @@ git fetch origin main
 git merge-base --is-ancestor "$CUT_SHA" origin/main
 ```
 
-A failed, cancelled, incomplete, or non-ancestor exact-main receipt holds the cut. After the receipt is green and `CUT_SHA` is still an ancestor of remote `main`, create exactly one branch from that checked commit:
+A failed, cancelled, incomplete, or non-ancestor exact-main receipt holds the cut.
+
+A minor release (`x.Y.0`) is cut only after Cindy's explicit sign-off naming that version, given immediately before the cut; scheduled or standing activation never covers a minor.
+
+After the receipt is green and `CUT_SHA` is still an ancestor of remote `main`, create exactly one branch from that checked commit:
 
 ```bash
 VERSION=X.Y.Z
