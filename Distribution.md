@@ -8,13 +8,13 @@ How Astryx packages are structured, built, versioned, and shipped. Covers the mo
 
 Astryx is a pnpm workspaces monorepo. The published packages (all versioned together as a Changesets `fixed` group) are `@astryxdesign/core`, `@astryxdesign/cli`, `@astryxdesign/build`, and the public themes (`@astryxdesign/theme-neutral`, `@astryxdesign/theme-butter`, `@astryxdesign/theme-chocolate`, `@astryxdesign/theme-gothic`, `@astryxdesign/theme-matcha`, `@astryxdesign/theme-stone`, `@astryxdesign/theme-y2k`):
 
-| Package | Purpose | Current Version |
-|---------|---------|-----------------|
-| `@astryxdesign/core` | Components, hooks, utilities, tokens, CSS | 0.1.1 |
-| `@astryxdesign/cli` | CLI tooling (`npx astryx component`, `npx astryx theme build`, etc.) | 0.1.1 |
-| `@astryxdesign/build` | Shared StyleX build plugins (Babel, PostCSS, Vite, Next) | 0.1.1 |
-| `@astryxdesign/theme-neutral` | Default theme (ships with core) | 0.1.1 |
-| `@astryxdesign/theme-*` | Additional published themes (butter, chocolate, gothic, matcha, stone, y2k) | 0.1.1 |
+| Package | Purpose |
+|---------|---------|
+| `@astryxdesign/core` | Components, hooks, utilities, tokens, CSS |
+| `@astryxdesign/cli` | CLI tooling (`npx astryx component`, `npx astryx theme build`, etc.) |
+| `@astryxdesign/build` | Shared StyleX build plugins (Babel, PostCSS, Vite, Next) |
+| `@astryxdesign/theme-neutral` | Default theme (ships with core) |
+| `@astryxdesign/theme-*` | Additional published themes (butter, chocolate, gothic, matcha, stone, y2k) |
 
 All published packages are versioned together — a single version bump applies to all. See the [[Release Process]] for the `fixed`-group mechanics. (`@astryxdesign/lab` and `@astryxdesign/vega` are private and not published.)
 
@@ -196,15 +196,15 @@ Key commands:
 
 ## Versioning
 
-All packages are versioned together on the same number. This keeps dependency alignment simple — if you're on `@astryxdesign/core@0.1.1`, you use `@astryxdesign/theme-neutral@0.1.1`.
+All packages are versioned together on the same number, with exact internal package pins. This keeps dependency alignment simple. Read npm `latest` or the newest GitHub Release for the current published version rather than copying a number into this page.
 
 ### 0.x versioning
 
-Current versions are `0.1.x`. We follow standard semver for the `0.x.y` range: a **breaking** change bumps the **minor** (`0.x.y → 0.(x+1).0`, the breaking tier under caret ranges like `^0.1.8`), and everything else bumps the **patch**. The [[Release Process]] documents the full workflow: changesets, version bumps, build, publish, tag.
+While packages are `0.x`, the stable breaking tier is the next **minor** and compatible work ships in a **patch**. Main's fixed-group version is the owner-declared next plan: a `[breaking]` Changeset is admitted only while that declaration is the next minor, and a Changeset never chooses or bumps the version. Releases cut from an exact green main commit, consolidate on a marked release branch, publish and tag that branch, squash its exact outputs back to main, then declare the next plan separately—patch successor by default. The [[Release Process]] is authoritative.
 
 ### Registry
 
-Packages are published to the registry. CI publishes automatically when a version bump merges to main — no manual publish step needed.
+Stable packages publish from the immutable release tag through `.github/workflows/release.yml` with npm trusted publishing (OIDC) and provenance. Merging to main never publishes a stable version. Eligible main pushes publish canaries only while main's declaration is strictly above the newest stable tag; trusted merge-back equality publishes nothing.
 
 ---
 
@@ -236,6 +236,6 @@ The shift to pre-compiled CSS (issue [#506](https://github.com/facebook/astryx/i
 ## Related
 
 - [[Why StyleX]] — Why StyleX is the right internal authoring tool
-- [[Release Process]] — Version bumps, changesets, publishing workflow
+- [[Release Process]] — Declared versions, release branches, publishing, merge-back, and next-plan workflow
 - [[System Architecture]] — Overall system design
 - [[API Conventions]] — The three styling escape hatches (`className`, `style`, `xstyle`)

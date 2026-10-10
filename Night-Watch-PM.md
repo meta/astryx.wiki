@@ -442,29 +442,32 @@ This step runs right after step 4 (you already have the merged-PR -> issue match
 
 ### Core principle
 
-**Milestone membership is decided by where the fix landed, NOT by the close date.** An issue belongs on milestone `X.Y.Z` only if its fix sits in the **unreleased range** `vPREV..origin/main`, i.e. merged after the last release tag and shipping in the next release. Closed-after-the-tag is necessary but not sufficient: a fix can land in the previous release yet the issue gets closed later, and issues get closed as `not planned` or as duplicates with no fix at all. Those do NOT go on the next milestone.
+**Milestone membership is decided by where the fix landed, not by close date.** When no release branch is active, an issue belongs on the version declared by current `main` only if its fix sits in the unreleased range `vPREV..origin/main`. Closed-after-tag is necessary but not sufficient: a fix can have shipped in the previous release, or an issue can close without a fix. Those do not go on the next milestone.
 
-### 5a. Determine the next version and ensure its milestone exists
+If a marked `release/vX.Y.Z` attempt is active, defer new next-release stamping until its merge-back and separate next-plan PR are complete. The cut froze what ships in `X.Y.Z`; post-cut main changes belong to the following release, whose version is not authoritative until that owner PR lands. The release process reconciles shipped, partial, and slipped issues before closing the current milestone.
 
-The unreleased changesets decide the version number, do not assume. Run on the `xds` node from a fresh `origin/main`:
+### 5a. Read the declared next version and ensure its milestone exists
 
-```bash
-cd /vercel/sandbox/repos/xds && git fetch origin main -q
-VPREV=$(git tag -l 'v*' | sort -V | tail -1)        # last release tag, e.g. v0.1.1
-# bump level: if every unreleased changeset is patch -> patch bump; any minor/major -> bump that
-for f in .changeset/*.md; do [ "$(basename "$f")" = README.md ] && continue; \
-  sed -n '2,10p' "$f" | grep -oiE 'patch|minor|major' | head -1; done | sort | uniq -c
-```
-
-Compute the next version from `$VPREV` + the highest bump level present (all patch -> `Z+1`; any minor -> `Y+1.0`; any major -> `X+1.0.0`). Then ensure the milestone exists (create once, reuse thereafter):
+Changesets never choose the version. Read the fixed-group declaration from fresh `origin/main`, and verify the repository guard before creating or reusing its milestone:
 
 ```bash
-NEXT="0.1.2"   # computed above
-NUM=$(gh api repos/facebook/astryx/milestones --jq ".[] | select(.title==\"$NEXT\") | .number")
+cd /vercel/sandbox/repos/xds && git fetch origin main --tags -q
+VPREV=$(git tag -l 'v*' | sort -V | tail -1)
+NEXT=$(git show origin/main:packages/core/package.json | \
+  node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>console.log(JSON.parse(s).version))")
+
+# Do not stamp while a release attempt is active; wait for merge-back + next-plan.
+test -z "$(git ls-remote --heads origin 'release/v*')" || {
+  echo 'active release branch: defer milestone stamping'
+  exit 0
+}
+
+NUM=$(gh api repos/facebook/astryx/milestones \
+  --jq ".[] | select(.title==\"$NEXT\") | .number")
 if [ -z "$NUM" ]; then
   NUM=$(gh api -X POST repos/facebook/astryx/milestones \
     -f title="$NEXT" -f state=open \
-    -f description="Next release. Issues whose fixes merged to main after $VPREV." --jq '.number')
+    -f description="Next release declared by main after $VPREV." --jq '.number')
 fi
 echo "milestone $NEXT = #$NUM"
 ```
@@ -499,7 +502,7 @@ Even if closed in the right window, do NOT put these on the milestone:
 
 - **Default to the milestone as the signal.** Do NOT bulk-comment on every resolved issue, it spams watchers, and the milestone already shows the version on each issue.
 - **Do** leave a short comment on an **external bug report** where a reporter is actively waiting and the fix has merged, pointing them at the version: e.g. `Fixed on main (#PR); tracked for X.Y.Z, ships in the next release.`
-- When the release publishes, the milestone is closed by whoever runs the release; the published CHANGELOG (generated from the changesets) is the durable record. PM does not publish releases or close milestones, that is a human-driven release step.
+- When the release publishes, the milestone is closed by the release owner; the published changelogs are the durable record. PM does not publish releases, merge release branches, declare versions, or close milestones.
 
 ### Verify
 
@@ -561,7 +564,7 @@ Track state in `memory/xds-night-watch-state.json`:
   "wikiCheckedAt": null,
   "runsToday": 0,
   "milestones": {
-    "nextVersion": "0.1.2",
+    "nextVersion": "<main declaration>",
     "milestoneNumber": 10,
     "lastStampedAt": null,
     "stampedIssues": []

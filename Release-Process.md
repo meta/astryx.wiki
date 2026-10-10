@@ -5,21 +5,21 @@
 ## Public release policy
 
 - **Scheduled authority:** Astryx has one scheduled release attempt each day, including weekends, through the normal release automation at **8:00 AM Pacific Time**. This scheduled tick is the only automatic authority to begin a release. Before it creates a branch, it dispatches the canonical full-scope `release-check` on an exact commit from current `main` and waits for visual, accessibility, and RTL success. The cut SHA must equal that green receipt's head and remain in current remote `main` history. Later fast-forward movement does not invalidate the receipt; a rewrite or divergence that removes the checked commit does.
-- **Human-activated deviations:** every additional or off-schedule attempt requires explicit human activation immediately before execution. This includes hotfixes, retries, recuts, reruns, resuming a failed or partial cut, and manual tag, npm, GitHub Release, deployment, or bookkeeping actions. Activation names one attempt and is consumed by that attempt. Standing authorization, prior approval, an automated inference, a severity label, or a prepared branch or PR is not activation. If schedule or authority is ambiguous, do not release.
-- **Failed scheduled attempt:** do not retry or resume automatically. A specifically activated retry may run from **11:00 AM through 4:59 PM Pacific Time** that day. Never begin a cut at or after **5:00 PM**. At the daily cutoff, an unresolved attempt with proven absence of tag, exact npm version, GitHub Release, stable dispatch, production deployment, and bookkeeping sync is cancelled, recorded as terminally aborted, and cleaned up through the supported closure flow. The next day's scheduled tick may start one fresh attempt for the same unpublished version from a new exact-main cut; it never reopens or reuses the aborted attempt. A partial or uncertain publication state remains protected and requires an explicit human decision.
+- **Human-activated deviations:** every additional or off-schedule attempt requires explicit human activation immediately before execution. This includes hotfixes, retries, recuts, reruns, resuming a failed or partial cut, and manual tag, npm, GitHub Release, deployment, merge-back, or next-plan actions. Activation names one attempt and is consumed by that attempt. Standing authorization, prior approval, an automated inference, a severity label, or a prepared branch or PR is not activation. If schedule or authority is ambiguous, do not release.
+- **Failed scheduled attempt:** do not retry or resume automatically. A specifically activated retry may run from **11:00 AM through 4:59 PM Pacific Time** that day. Never begin a cut at or after **5:00 PM**. At the daily cutoff, an unresolved attempt with proven absence of tag, exact npm version, GitHub Release, stable dispatch, production deployment, merge-back, and next-plan effects is cancelled, recorded as terminally aborted, and cleaned up through the supported closure flow. The next day's scheduled tick may start one fresh attempt for the same unpublished version from a new exact-main cut; it never reopens or reuses the aborted attempt. A partial or uncertain publication state remains protected and requires an explicit human decision.
 - **Impact classification:** before using any urgency, hotfix, or release path, classify the affected surface from the code and package graph: shipped npm package, public docsite, internal Storybook, sandbox, or tests/tooling. Release or hotfix evaluation begins only for actual shipped or public user impact. Internal Storybook, sandbox, and tests/tooling-only changes are routine maintenance: no Changeset, release note, urgency, or release.
 - **Cancellation and steering:** new owner direction applies to the active release work immediately. A cancellation or incompatible objective first disarms every pending merge, tag, publish, deploy, and sync action; verification and cleanup come after containment.
 - **Safety:** skipping a release is better than publishing broken or incompletely described bytes. A hold must identify the concrete failed check or unresolved public contract.
-- **Version selection:** pending Changesets determine the version. While packages are `0.x`, `[breaking]` entries produce a minor release; `[experimental]` entries and every other published category produce a patch. An incompatible change confined to an explicitly experimental surface stays patch-level. Never downgrade or omit a valid stable breaking entry to force a patch.
-- **Minor-release frequency:** while packages are `0.x`, publish at most one minor release in any rolling seven-day period. Minor releases have no weekday restriction. If a pending `[breaking]` Changeset would violate that interval, roll the complete scope forward until the interval opens; do not selectively consume other Changesets around it.
+- **Version selection:** `main`'s fixed-group `package.json` version is the owner-declared next plan, and a release branch ships exactly the version frozen at its cut. Before a cut, the plan may rise or fall while it remains strictly above the newest stable tag. While an untagged cut is active, main may stay equal to that cut or rise, but cannot fall below it. Once the tag exists, ordinary main PRs must be strictly above stable; trusted merge-back is the only equality exception and publishes no canary. Pending Changesets never choose the plan. While packages are `0.x`, `[breaking]` work is admitted only when main already declares the next minor; a patch plan refuses it, and a minor-to-patch lowering PR is itself refused while breaking work is pending. Deprecate to keep a patch compatible, or explicitly plan the minor. After publication, exact branch outputs squash back without changing main's declaration, then a separate owner PR declares the next version—patch successor by default, minor only when the owner names it. The governing rule is [`spec:AST-017`](https://github.com/facebook/astryx/blob/main/docs/specs/AST-017/spec.md) FR46–FR51.
+- **Minor-release frequency:** while packages are `0.x`, publish at most one minor release in any rolling seven-day period. Minor releases have no weekday restriction. Do not declare a minor whose cut would violate that interval. If `[breaking]` work is held by a patch plan, keep it pending until the owner plans an eligible minor; do not selectively consume other Changesets around it.
 - **Minor-release communication:** every minor release requires a public docsite blog post covering the complete change range since the previous minor, including the upgrade command and all breaking migrations. Prepare and validate the post before the cut, but merge it only after npm and the GitHub Release exist. The minor-release process is not complete—and its release tracker must remain open—until the deployed blog URL returns successfully.
 - **Stable scope:** packages marked `astryx.canaryOnly: true` are outside the stable cut. Their findings remain quality work but do not block stable npm publishing.
 - **Release gate:** every pending stable Changeset must resolve to its introducing PR, and that exact final PR head must have complete `pr-a11y` and `pr-visual` CI evidence. The detailed contract is in Step 1.
-- **Branch cut and attempt identity:** after the canonical check is green, cut exactly one active `release/vX.Y.Z` branch from that exact checked SHA while it remains in current `main` history. The checked SHA need not still be the tip; later fast-forward commits are next-release input. Commit `.release/active.json` and `.release/plan.json` on that branch with the version, branch, cut SHA, frozen Changeset paths and content hashes, active state, and canonical plan digest. That active attempt and its explicit release tracker are the release authority until closure. An attempt is distinct from its semantic version: one active attempt owns one branch, head, plan, and receipt at a time. Never reopen, retarget, rename, or roll a terminal attempt forward. A retry before closure stays on that attempt's branch and plan unless an explicitly authorized same-release revision updates the plan digest. A completely aborted, never-published attempt may be followed by either the next daily scheduled attempt or an explicitly human-activated same-day attempt at the same version, but only after durable proof that the tag, exact npm version, GitHub Release, stable dispatch, production deployment, bookkeeping sync, branch, worktree, and active marker are all absent. The new attempt recreates the conventional branch name from a fresh checked `main` commit with a new attempt ID, head, plan digest, and timestamps; the prior terminal receipt remains immutable. Any published or partially published effect permanently blocks version reuse.
+- **Branch cut and attempt identity:** after the canonical check is green, cut exactly one active `release/vX.Y.Z` branch from that exact checked SHA while it remains in current `main` history. The checked SHA need not still be the tip; later fast-forward commits are next-release input. Commit `.release/active.json` and `.release/plan.json` on that branch with the version, branch, cut SHA, frozen Changeset paths and content hashes, active state, and canonical plan digest. That active attempt and its explicit release tracker are the release authority until closure. An attempt is distinct from its semantic version: one active attempt owns one branch, head, plan, and receipt at a time. Never reopen, retarget, rename, or roll a terminal attempt forward. A retry before closure stays on that attempt's branch and plan unless an explicitly authorized same-release revision updates the plan digest. A completely aborted, never-published attempt may be followed by either the next daily scheduled attempt or an explicitly human-activated same-day attempt at the same version, but only after durable proof that the tag, exact npm version, GitHub Release, stable dispatch, production deployment, merge-back, next-plan declaration, branch, worktree, and active marker are all absent. The new attempt recreates the conventional branch name from a fresh checked `main` commit with a new attempt ID, head, plan digest, and timestamps; the prior terminal receipt remains immutable. Any published or partially published effect permanently blocks version reuse.
 - **Inclusion boundary:** Changesets and code present at the cut SHA belong to this release. Later `main` changes belong to the next release and neither retrigger nor invalidate the active release. Add a post-cut change only through an explicit owner-authorized cherry-pick onto the release branch; every cherry-pick changes the authoritative branch head, explicitly revises the plan digest when release inputs change, and reruns the required branch gates.
-- **Release identity:** the version PR targets the active release branch and consumes exactly its frozen Changesets. One exact merged version-bump commit owns the lockfile, changelogs, release notes, package versions, manifests/codemods, immutable `vX.Y.Z` tag, release-check receipts, dry run, publish run, GitHub Release, and deployment verification. Never regenerate from moving `main`, and never publish stable from `main`.
-- **CI authority:** the canonical `release-check` has two read-only modes. Before a cut, exact-main mode accepts only `main` when the dispatch ref, checkout SHA, and requested head agree and that exact checked SHA remains an ancestor of current remote `main` at startup and completion. Normal fast-forward movement does not invalidate the receipt. After the generated bump merges, release-branch mode accepts only the single marked active release branch and exact matching branch name, version, head SHA, marker, and plan digest. Stable publication still rejects `main`, an unmarked or wrong branch, a stale head, a wrong version/tag/package/plan, or ambiguous active branches. Stable builds fresh from the tag and cannot consume canary artifacts. `main` continues independent canary publication from its current package version; canaries neither mutate nor authorize the active stable release. Ordinary PR CI remains unchanged.
-- **Branch protection and closure:** while active, the release branch and its worktree are protected from force-push, deletion, age/capacity cleanup, and generic cleanup. Missing or uncertain marker/tracker state fails closed. Never prune an active, failed, partially published, rollback-investigation, or unresolved release branch before terminal handling. A cancellation first enters `cancelling`, disarms every pending merge, tag, publish, deploy, and sync action, and records an `aborted` terminal receipt before audit or cleanup. An aborted, never-published branch may be pruned only after durable proof that no tag, exact npm version, GitHub Release, stable dispatch, production deployment, or bookkeeping sync exists. That terminal receipt is immutable. The next daily scheduled tick may start a fresh same-version attempt after complete cleanup; any same-day or off-schedule restart still requires explicit human activation. Every restart also requires live proof that the prior branch, worktree, and active marker were cleaned up, and repeated aborts each retain separate attempt IDs and receipts. A completed release requires verified npm packages, immutable tag, GitHub Release, deployed public package/docsite surfaces, detached-tag published-byte parity, generated consumed-Changeset sync merged to `main`, durable release metadata and verification record, and a closed release tracker. Only a complete released or aborted terminal receipt permits removing cleanup protection and deleting the remote/local branch through the explicit supported close flow. Every release branch is eventually pruned; none is preserved as a substitute for missing terminal evidence.
+- **Release identity:** the Version Packages PR targets the active release branch and consumes exactly its frozen Changesets. One exact merged consolidation commit owns the lockfile, changelogs, release notes, declared package versions, manifests/codemods, immutable `vX.Y.Z` tag, release-check receipts, dry run, publish run, GitHub Release, and deployment verification. Never regenerate from moving `main`, and never publish stable from `main`.
+- **CI authority:** the canonical `release-check` has two read-only modes. Before a cut, exact-main mode accepts only `main` when the dispatch ref, checkout SHA, and requested head agree and that exact checked SHA remains an ancestor of current remote `main` at startup and completion. Normal fast-forward movement does not invalidate the receipt. After the generated consolidation merges, release-branch mode accepts only the single marked active release branch and exact matching branch name, version, head SHA, marker, and plan digest. Stable publication still rejects `main`, an unmarked or wrong branch, a stale head, a wrong version/tag/package/plan, or ambiguous active branches. Stable builds fresh from the tag and cannot consume canary artifacts. `main` continues independent canary publication from its declared next version only while that declaration is strictly above newest stable; an equality push succeeds without publishing. Canaries neither mutate nor authorize the active stable release. Ordinary PR CI remains unchanged.
+- **Branch protection and closure:** while active, the release branch and its worktree are protected from force-push, deletion, age/capacity cleanup, and generic cleanup. Missing or uncertain marker/tracker state fails closed. Never prune an active, failed, partially published, rollback-investigation, or unresolved release branch before terminal handling. A cancellation first enters `cancelling`, disarms every pending merge, tag, publish, deploy, merge-back, and next-plan action, and records an `aborted` terminal receipt before audit or cleanup. An aborted, never-published branch may be pruned only after durable proof that no tag, exact npm version, GitHub Release, stable dispatch, production deployment, merge-back, or next-plan declaration exists. That terminal receipt is immutable. The next daily scheduled tick may start a fresh same-version attempt after complete cleanup; any same-day or off-schedule restart still requires explicit human activation. Every restart also requires live proof that the prior branch, worktree, and active marker were cleaned up, and repeated aborts each retain separate attempt IDs and receipts. A completed release requires verified npm packages, immutable tag, GitHub Release, deployed public package/docsite surfaces, detached-tag published-byte parity, trusted release-branch merge-back plus the separate next-plan declaration merged to `main`, durable release metadata and verification record, and a closed release tracker. Only a complete released or aborted terminal receipt permits removing cleanup protection and deleting the remote/local branch through the explicit supported close flow. Every release branch is eventually pruned; none is preserved as a substitute for missing terminal evidence.
 - **Patch communication:** the npm publication, immutable tag, and GitHub Release are the durable public record. Internal announcement mechanics are operational details, not public release policy.
 
 ## Overview
@@ -29,9 +29,9 @@ Astryx releases all packages at the same version number for clear compatibility.
 0. **Prove and cut the release head** — run the canonical full-scope check on an exact commit from current `main`, then create the single marked `release/vX.Y.Z` branch from that checked commit while it remains in `main` history; later fast-forward movement is next-release input
 1. **Clear constituent evidence** — verify exact-head `pr-a11y` and `pr-visual` evidence for every PR represented by the branch's stable Changesets
 2. **Identify codemods** — Breaking changes get AST-based codemods
-3. **Version bump on the branch** — `pnpm version-packages` applies only the cut branch's Changesets, refresh the lockfile, create a PR targeting the release branch
-4. **Merge, gate, tag, then publish** — merge the version PR to the release branch, dispatch exact-head release checks, tag that commit, and dispatch the Release workflow from the immutable tag
-5. **Post-release** — Create the GitHub Release, sync the released bookkeeping back to `main` while preserving post-cut Changesets, verify packages and docsite, publish the required blog post for a minor release, then close the release branch
+3. **Consolidate on the branch** — `pnpm version-packages` admits the frozen Changesets against the cut declaration, writes changelogs, promotes codemods, refreshes internal pins, and deletes only those Changesets without bumping the version; refresh the lockfile and review all outputs in a PR targeting the release branch
+4. **Merge, gate, tag, then publish** — merge the generated PR to the release branch, dispatch exact-head release checks, tag that commit, and dispatch the Release workflow from the immutable tag
+5. **Merge back, then plan next** — after the GitHub Release, squash the exact published branch outputs back into current `main` while preserving post-cut work and main's declaration; then declare the next version in a separate owner PR (patch successor by default), verify packages and docsite, publish the required blog for a minor, and close the branch
 
 ---
 
@@ -49,7 +49,7 @@ All non-private packages are published together at the same version (a Changeset
 
 `@astryxdesign/lab` and `@astryxdesign/vega`, and the apps/internal packages are **private** and never published. `@astryxdesign/storybook` and `@astryxdesign/sandbox` are in the changesets `ignore` list. (Source of truth: the `fixed` array in `.changeset/config.json`.)
 
-**Rule: All packages bump to the same version.** This is enforced by the `fixed` group — a single changeset co-bumps every publishable package, so if you're on `@astryxdesign/core@0.1.1`, you use `@astryxdesign/theme-neutral@0.1.1`.
+**Rule: All stable packages carry the same declared version.** The Changesets `fixed` group enforces alignment, and exact internal dependencies pin that same number. Read npm `latest` for the current published version rather than copying an example here.
 
 ---
 
@@ -123,7 +123,7 @@ The generated version step should take roughly 30–38 seconds. Its PR uses a ge
 
 ## Step 1: The Release Gate
 
-The release gate has two layers. Before the branch exists, exact-main `release-check` runs the canonical full-scope visual, accessibility, and RTL owners and proves the cut SHA is releasable. After the branch is cut, every pending stable Changeset still needs exact-head CI evidence on its introducing PR. The generated bump does not replace either layer.
+The release gate has two layers. Before the branch exists, exact-main `release-check` runs the canonical full-scope visual, accessibility, and RTL owners and proves the cut SHA is releasable. After the branch is cut, every frozen stable Changeset still needs exact-head CI evidence on its introducing PR. Branch consolidation does not replace either layer.
 
 Each referenced PR must be merged with:
 
@@ -147,8 +147,8 @@ on new violations against the checked-in baseline. External assistive-technology
 review can provide follow-up evidence, but it is not an Astryx release gate.
 
 Any missing, pending, cancelled, or failed applicable workflow holds the cut and
-gets its own release-blocker record. The version-bump PR's CI validates generated
-release bookkeeping; it does not replace the constituent PR receipts.
+gets its own release-blocker record. The Version Packages PR's CI validates generated
+release outputs; it does not replace the constituent PR receipts.
 
 ---
 
@@ -277,7 +277,7 @@ Codemods live under `packages/cli/assets/codemods/transforms/`. Each transform i
 
 **Author new codemods in the `transforms/next/` folder — NOT a `v{VERSION}` folder.**
 
-Why: the folder that ships a codemod is the **target package version** that will include the breaking change, and a feature PR usually doesn't know that version yet — the Version Packages PR decides it after `changeset version` resolves all pending changesets. So codemods stage in `next/` (like Changesets stages changelog entries), and the release step promotes them into the real versioned folder.
+Why: the folder that ships a codemod is the **target package version** that includes the change, and a feature PR does not choose that version. Main's fixed-group declaration is the owner plan, and the marked release branch freezes it at cut. Codemods stage in `next/`; the release step promotes them into the exact declared version folder.
 
 ### Registering a codemod
 
@@ -286,7 +286,7 @@ Why: the folder that ships a codemod is the **target package version** that will
 3. Add it to `transforms/next/index.mjs` so it's exported in the order it should run.
 4. **Do not** guess a future `v{VERSION}` folder, and **do not** hand-edit `codemods/registry.mjs` for it.
 
-At release time, `pnpm version-packages` runs `scripts/promote-codemod-next.mjs` (after `changeset version`), which copies everything in `transforms/next/` — except its README — into `transforms/v{new-version}/` and clears `next/`. The Version Packages PR then reviews the generated version folder and, if it's a brand-new version directory, adds it to `codemods/registry.mjs`.
+On the marked release branch, `pnpm version-packages` writes changelogs under the cut's declared version, then runs `scripts/promote-codemod-next.mjs`. Promotion copies everything in `transforms/next/` except its README into `transforms/v{declared-version}/`, clears the staged files, and registers the version. The Version Packages PR reviews the generated folder with the changelogs; trusted merge-back later carries those exact files to main without regenerating them.
 
 ### Testing codemods
 
@@ -296,11 +296,11 @@ pnpm test --run packages/cli/assets/codemods/
 
 ---
 
-## Step 3: Version Bump
+## Step 3: Consolidate the Release Branch
 
-### Verify attribution coverage (before you bump)
+### Verify attribution coverage (before consolidation)
 
-Contributors are credited from the `@handle` lines in changesets, and the version bump **consumes and deletes** those changesets — so any published change without a changeset (or with a missing/wrong `@handle`) is silently uncredited in the CHANGELOG forever. Before running the bump, confirm the pending changesets account for **every** published change and credit the right people.
+Contributors are credited from the `@handle` lines in Changesets, and branch consolidation **consumes and deletes** the frozen Changesets—so any published change without one, or with a missing/wrong handle, is silently uncredited in the changelog forever. Before running it, confirm the frozen Changesets account for **every** published change and credit the right people.
 
 1. **List what merged since the last release** and what's staged to be credited:
    ```bash
@@ -321,34 +321,34 @@ gh pr create --title "docs: fix changeset attribution for v<X.X.X>" \
   --body "Add/correct changeset attribution so v<X.X.X> credits all contributors."
 ```
 
-Merge that PR **before** running `pnpm version-packages` so the bump consumes the corrected changesets. (If a bad changeset is only caught after the bump, you can still add the `@handle` to the generated `#### Contributors` list by hand — see *Contributors (automatic)* above — but fixing it at the changeset stage is cleaner and keeps CHANGELOG and credit in sync.)
+Merge that PR **before** running `pnpm version-packages` so branch consolidation consumes the corrected Changesets. (If a bad Changeset is only caught after consolidation, you can still add the `@handle` to the generated `#### Contributors` list by hand—see *Contributors (automatic)* above—but fixing it at the Changeset stage is cleaner and keeps changelog and credit in sync.)
 
-### Run the bump
+### Run consolidation
 
-Once all PRs are merged, attribution is verified, and codemods are ready:
+Once attribution is verified and codemods are ready on the marked release branch:
 
 ```bash
 pnpm version-packages
 ```
 
-This runs `changeset version` (bumps versions, generates CHANGELOGs, deletes the consumed changesets) and then `scripts/format-changelogs.mjs` to format the output.
+This assembles the frozen Changesets with the pinned Changesets libraries, pins every stable fixed-group release to the version already declared at cut, writes and formats changelogs under that version, deletes the consumed Changesets, promotes staged codemods, and refreshes exact internal pins. It refuses the wrong branch, marker, plan, tier, or version. It never chooses or increments the stable version.
 
-All publishable packages are a Changesets `fixed` group, so a single changeset co-bumps **all of them to the same version** automatically — no need to manually bump packages to match. Only genuinely-affected packages receive a changelog entry; the rest get a clean version-only bump.
+All publishable packages remain a Changesets `fixed` group and must already share the declared version. Only genuinely affected packages receive changelog entries; the others keep the same version without synthetic entries.
 
 ### Update the lockfile (required)
 
-The version bump rewrites every publishable `package.json` version, but `pnpm version-packages` does **not** touch `pnpm-lock.yaml`. The lockfile still pins the *old* workspace versions (e.g. `@astryxdesign/core@0.1.1`), so it drifts out of sync the moment you bump. Refresh it and commit it in the same version-bump PR:
+`pnpm version-packages` refreshes exact internal workspace pins but does **not** touch `pnpm-lock.yaml`. Refresh it after consolidation and commit it in the same release-branch PR:
 
 ```bash
 pnpm install --lockfile-only      # rewrite pnpm-lock.yaml to the new versions; no node_modules churn
 pnpm install --frozen-lockfile    # verify it matches (this is what CI + release.yml run)
 ```
 
-> **⚠️ Don't skip this.** CI and **both** `release.yml` jobs install with `--frozen-lockfile`. A stale lockfile fails with `ERR_PNPM_OUTDATED_LOCKFILE` ("specifiers in the lockfile don't match specifiers in package.json"), which blocks the version-bump PR's CI **and** the publish job. Always commit the refreshed `pnpm-lock.yaml` alongside the bumped `package.json`/CHANGELOG files.
+> **⚠️ Don't skip this.** CI and **both** `release.yml` jobs install with `--frozen-lockfile`. A stale lockfile fails with `ERR_PNPM_OUTDATED_LOCKFILE` ("specifiers in the lockfile don't match specifiers in package.json"), which blocks the Version Packages PR's CI **and** the publish job. Always commit the refreshed `pnpm-lock.yaml` with the branch-owned release outputs.
 
 ### CHANGELOG formatting (automatic)
 
-`pnpm version-packages` already runs `scripts/format-changelogs.mjs`, which rewrites each just-bumped package CHANGELOG into the doc-site format:
+`pnpm version-packages` already runs `scripts/format-changelogs.mjs`, which rewrites each affected package changelog into the doc-site format:
 
 | Element | Heading level | Example |
 |---------|--------------|---------|
@@ -372,37 +372,37 @@ Before committing generated changelogs or release notes, review the complete pub
 
 For a **patch release**, the release owner self-grades the complete generated changelogs and draft GitHub Release notes together using the `update` profile in the [[Blog Review Rubric]]. The release receipt records the stated purpose and takeaways, all five category scores and maxima, total score and grade, accuracy-gate result, each applicable criterion's pass/fail result, quoted findings, fixes, and the final overall pass/fail. Passing requires no blocking accuracy error and no failed criterion. If any criterion fails, fix the notes on the release branch through the generated-output lane, regenerate as required, and grade the complete text again. If it still cannot pass, stop and report the blocker to Cindy. A passing recorded self-grade replaces human editorial approval for a patch. For this release gate, its pass/fail result is binding even though the rubric is advisory for ordinary blog reviews.
 
-For a **minor release**, Cindy reviews and explicitly approves the complete generated changelogs, GitHub Release notes, and public release blog. That editorial approval is separate from her fresh version-specific sign-off immediately before the minor branch is cut; both are required. Record the applicable review before the version PR can merge. Publishing or syncing without it fails closed.
+For a **minor release**, Cindy reviews and explicitly approves the complete generated changelogs, GitHub Release notes, and public release blog. That editorial approval is separate from her fresh version-specific sign-off immediately before the minor branch is cut; both are required. Record the applicable review before the Version Packages PR can merge. Publishing or merge-back without it fails closed.
 
-### Create a version bump PR
+### Create the Version Packages PR
 
 ```bash
 git checkout -b chore/release-vX.X.X
-git add .   # bumped package.json + CHANGELOGs + the refreshed pnpm-lock.yaml
+git add .   # changelogs + frozen Changeset deletions + promoted codemods + lockfile
 git commit -m "chore: version packages for vX.X.X"
 git push -u origin chore/release-vX.X.X
 gh pr create --base release/vX.X.X --title "chore: version packages for vX.X.X" \
-  --body "Version bump for release X.X.X"
+  --body "Consolidate the frozen Changesets and generated outputs for X.X.X"
 ```
 
-Merge the PR into `release/vX.X.X` with an exact-head guard. Merging bumps versions on the active branch but does **not** publish. Record the merged branch head as `BUMP_SHA`; it is the only commit allowed to own the release tag and release checks. Movement on `main` is irrelevant. If the release branch itself moves, the old receipt is stale: verify the authorized cherry-pick, update the recorded head, and rerun the branch gates before continuing.
+Merge the PR into `release/vX.X.X` with an exact-head guard. Merging consolidates the frozen release outputs on the active branch but does **not** change the declared version, publish, or deploy. Record the merged branch head as `BUMP_SHA`; it is the only commit allowed to own the release tag and release checks. Movement on `main` is irrelevant. If the release branch itself moves, the old receipt is stale: verify the authorized cherry-pick, update the recorded head, and rerun the branch gates before continuing.
 
 ---
 
 ## Step 4: Publish (manual dispatch of the Release workflow)
 
-Merging the version PR only prepares the exact release-branch head and runs ordinary PR CI; it does not publish or deploy. The scheduled daily Automation supplies the authoritative schedule record to the release loop, but it does not call GitHub Actions itself. The scheduled loop owner explicitly dispatches the exact-head `release-check`, creates and pushes the immutable tag after that gate passes, and dispatches `release.yml` from the tag. For an off-schedule attempt, those same actions cannot begin until the named attempt has fresh human activation.
+Merging the Version Packages PR only prepares the exact release-branch head and runs ordinary PR CI; it does not publish or deploy. The scheduled daily Automation supplies the authoritative schedule record to the release loop, but it does not call GitHub Actions itself. The scheduled loop owner explicitly dispatches the exact-head `release-check`, creates and pushes the immutable tag after that gate passes, and dispatches `release.yml` from the tag. For an off-schedule attempt, those same actions cannot begin until the named attempt has fresh human activation.
 
-`release.yml` publishes stable npm packages only. It does not create the GitHub Release and it does not deploy the public site. After npm verification, the loop creates the GitHub Release explicitly. Public docs, Storybook, and Sandbox deploy through the Vercel project from `main` after the reviewed bookkeeping sync lands; `deploy.yml` validates main and does not perform that deployment. Stable publication does not use Pages or Conveyor.
+`release.yml` publishes stable npm packages only. It does not create the GitHub Release and it does not deploy the public site. After npm verification, the loop creates the GitHub Release explicitly. Public docs, Storybook, and Sandbox deploy through the Vercel project from `main` after the reviewed branch merge-back and next-plan PR land; `deploy.yml` validates main and does not perform that deployment. Stable publication does not use Pages or Conveyor.
 
 All npm publishing lives in the dedicated **Release workflow** (`release.yml`) — *not* `deploy.yml` (which runs post-merge validation and publishes nothing to npm). `release.yml` has two jobs, selected by trigger:
 
 | Job | Trigger | dist-tag | Notes |
 |-----|---------|----------|-------|
 | `publish` (stable) | **`workflow_dispatch` only** | `latest` | Manual, on-demand. Version-gated + idempotent. Supports a `dry-run` input. |
-| `canary` | push to `main` (automatic) | `canary` | Publishes `0.x.y-canary.<short-sha>` on every push. |
+| `canary` | push to `main` (automatic) | `canary` | Publishes `<declared>-canary.<short-sha>` only when main is strictly above newest stable; equality succeeds without publishing. |
 
-**Merging the version-bump PR does NOT publish the stable release.** It lands the bumped `package.json` versions and CHANGELOGs only on the active release branch. First dispatch the release-time visual, accessibility, and RTL projection against the exact recorded branch head. Then tag that same commit and dispatch the Release workflow from the tag:
+**Merging the Version Packages PR does NOT publish the stable release.** It consolidates changelogs, codemods, the lockfile, and frozen Changeset deletions only on the active release branch; the version was already declared at cut. First dispatch the release-time visual, accessibility, and RTL projection against the exact recorded branch head. Then tag that same commit and dispatch the Release workflow from the tag:
 
 ```bash
 RELEASE_VERSION=X.X.X
@@ -516,11 +516,13 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
 
    > **Public editorial gate:** for a patch, self-grade the complete generated changelogs and draft release notes with the `update` profile in the [[Blog Review Rubric]], record the full scorecard and criterion-level pass/fail receipt, and fix/regenerate/re-grade until there is no blocking accuracy error or failed criterion. If the text still cannot pass, stop and report Cindy. For a minor, Cindy must explicitly approve the complete changelogs, release notes, and blog; that approval is separate from the fresh version-specific cut sign-off. Missing or incomplete evidence holds the release.
 
-3. **Sync released bookkeeping back to `main`.** Create one release-owned `chore/sync-vX.Y.Z-to-main` PR from current `main`. Copy the exact released changelogs, release notes, and promoted codemods from the immutable tag; delete only the frozen Changesets recorded in its plan. Apply package versions and generated internal `@astryxdesign/*` pins field-by-field onto current `main` manifests, preserving every other newer manifest field. Refresh the lockfile from that preserved current-main manifest state rather than copying the tag lockfile wholesale. Preserve every post-cut Changeset and product commit. The `release-sync` CI lane fails closed unless the diff is bookkeeping-only, each frozen Changeset deletion is exact and hash-bound, every post-cut Changeset is byte-identical, tag-owned text/codemod outputs equal the tag, manifest changes are version-only, the lockfile is coherent, the tag equals the still-active release branch head, and a second/idempotent run produces no extra mutation. Merge this PR before closing the release.
+3. **Squash the published release branch back into `main`.** Create `chore/merge-vX.Y.Z-to-main` from current main and apply the release branch's exact generated changelogs, promoted codemods, lockfile output, and frozen Changeset deletions as one three-way squash projection. Do not regenerate them. Exclude `.release/active.json` and `.release/plan.json`. Preserve every post-cut main commit, every post-cut Changeset byte, every unrelated newer field, and main's current declaration. The required `release-merge-back` validator binds the PR to the immutable tag, active branch head, and plan digest; rejects extra paths, altered release bytes, imprecise deletions, and version overwrite; and verifies the tag's package bytes against npm. Merge-back may preserve equality with the released tag only on this trusted route.
 
-4. **Verify packages and deployment.** From a detached checkout of the immutable tag, build and compare every `npm pack` file byte-for-byte with the corresponding public npm tarball (`node scripts/release/verify-published.mjs --version X.Y.Z`). Also check every public package's `latest` dist-tag and provenance, the GitHub Release source commit, and the public docsite/changelog built after the bookkeeping sync. Expected content comes from the active branch marker and tag—not from version diffs on moving `main`. Record the branch, tag commit, plan digest, workflow run, package parity results, and deployed URL in the release tracker.
+4. **Declare the next plan separately.** Immediately after merge-back, open an ordinary owner PR that changes every fixed-group version, every exact internal `@astryxdesign/*` pin, and `pnpm-lock.yaml` together. Use the released version's patch successor by default. Use a minor successor only when the owner explicitly names it; pending `[breaking]` Changesets never choose it. Until this PR lands, other main changes remain held and the canary job publishes nothing from equality.
 
-5. **For a minor release, publish the required docsite blog post.** The post is a
+5. **Verify packages and deployment.** From a detached checkout of the immutable tag, build and compare every `npm pack` file byte-for-byte with the corresponding public npm tarball (`node scripts/release/verify-published.mjs --version X.Y.Z`). Also check every public package's `latest` dist-tag and provenance, the GitHub Release source commit, and the public docsite/changelog built after merge-back and the next-plan PR. Expected content comes from the active branch marker and tag—not from version diffs on moving `main`. Record the branch, tag commit, plan digest, workflow run, package parity results, and deployed URL in the release tracker.
+
+6. **For a minor release, publish the required docsite blog post.** The post is a
    concise `type: 'update'` digest covering the complete range from the previous
    minor through the new minor. It must include the exact install/upgrade command,
    every breaking migration, the highest-impact builder changes, contributor
@@ -530,14 +532,14 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    until that check passes; the npm publication alone does not complete a minor
    release.
 
-6. **Update agent docs** in consumer projects (the agent-docs step is now part of `init`):
+7. **Update agent docs** in consumer projects (the agent-docs step is now part of `init`):
    ```bash
    npx astryx init
    ```
 
-7. **Notify consumers** — post in the Astryx chat spaces with a summary of changes and the upgrade command.
+8. **Notify consumers** — post in the Astryx chat spaces with a summary of changes and the upgrade command.
 
-8. **Close the version milestone, open the next one.** Each release has a GitHub
+9. **Close the version milestone, open the next one.** Each release has a GitHub
    milestone (`X.Y.Z`) that the Night Watch PM role stamps onto resolved issues so
    reporters know which version ships their fix (see [[Night Watch PM]] section 5).
    On publish, close the shipped milestone and create the next one so PM keeps
@@ -547,7 +549,7 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    NUM=$(gh api repos/facebook/astryx/milestones --jq '.[] | select(.title=="X.Y.Z") | .number')
    gh api -X PATCH repos/facebook/astryx/milestones/$NUM -f state=closed
 
-   # Create the next version's milestone (compute NEXT from the pending changeset bump levels)
+   # Create the next version's milestone from main's owner-declared plan
    gh api -X POST repos/facebook/astryx/milestones \
      -f title="NEXT" -f state=open \
      -f description="Next release. Issues whose fixes merged to main after vX.X.X."
@@ -564,7 +566,7 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    Only close the milestone once it has no open issues left (everything is either closed
    or moved forward).
 
-9. **Close and prune the active branch.** Only after npm, the immutable tag, GitHub Release, deployed package/docsite surfaces, detached-tag published-byte parity, the generated consumed-Changeset `main` sync, milestone reconciliation, durable verification record, closed tracker, and any minor-release blog are complete: record terminal verification, mark the checked-in marker closed, clear cleanup protection, delete the remote branch, and remove the local worktree through the supported close flow. Active, failed, partially published, rollback-investigation, and unresolved branches remain protected. Generic cleanup never performs release closure.
+10. **Close and prune the active branch.** Only after npm, the immutable tag, GitHub Release, deployed package/docsite surfaces, detached-tag published-byte parity, trusted branch merge-back, the separate next-plan declaration, milestone reconciliation, durable verification record, closed tracker, and any minor-release blog are complete: record terminal verification, mark the checked-in marker closed, clear cleanup protection, delete the remote branch, and remove the local worktree through the supported close flow. Active, failed, partially published, rollback-investigation, and unresolved branches remain protected. Generic cleanup never performs release closure.
 
 ---
 
@@ -600,7 +602,7 @@ Write every line item from the **builder's perspective** — how they experience
 
 ## Canary Builds
 
-The `canary` job in **`release.yml`** publishes a canary version on **every push to `main`** (automatically — this is the one publish path that needs no manual dispatch). It derives the canary from `main`'s current package version, builds in that ephemeral checkout, and updates only the `@canary` dist-tag. It does not read, write, authorize, block, or produce receipts for the active stable marker/plan. A canary after a release cut has no effect on that release. `facebook/astryx` is public, so canary publishes carry `--provenance`.
+The `canary` job in **`release.yml`** runs on every push to `main`, but publishes only when main's declared version is strictly above the newest stable tag. It versions the canary as `<declared>-canary.<short-sha>`, builds in that ephemeral checkout, and updates only the `@canary` dist-tag. A trusted merge-back push that leaves main equal to the released tag succeeds without building or publishing a canary; the separate next-plan PR exits equality. Canary never reads, writes, authorizes, blocks, or produces receipts for stable release state. `facebook/astryx` is public, so canary publishes carry `--provenance`.
 
 ### Version format
 
@@ -641,11 +643,11 @@ Both stable and canary publishes attach **provenance** — a signed, cryptograph
 - [ ] All breaking changes have codemods with tests
 - [ ] CHANGELOGs follow the standard format
 - [ ] Editorial gate recorded: patch self-grade against the [[Blog Review Rubric]] passes every criterion with no accuracy block, or Cindy explicitly approves the complete minor changelogs, release notes, and blog
-- [ ] All packages at the same version number
+- [ ] All stable fixed-group packages and exact internal pins carry the cut's declared version
 - [ ] Any **new** package has been bootstrapped + trust-configured by an npm org owner (`pnpm run setup-trusted-publishing ... --workflow release.yml`)
 - [ ] Previous release is tagged
-- [ ] Lockfile refreshed (`pnpm install --lockfile-only`) and committed in the version-bump PR; `pnpm install --frozen-lockfile` passes
-- [ ] Version bump PR created and reviewed
+- [ ] Lockfile refreshed (`pnpm install --lockfile-only`) and committed in the Version Packages PR; `pnpm install --frozen-lockfile` passes
+- [ ] Version Packages PR targets the marked release branch and is reviewed
 
 ### After merge — publish + post-release
 
@@ -655,7 +657,8 @@ Both stable and canary publishes attach **provenance** — a signed, cryptograph
 - [ ] Dispatch `release.yml` from the tag with explicit branch, version, tag, head, and plan-digest inputs (optionally dry-run first)
 - [ ] Verify all public packages: byte parity with the tag, versions, `latest` dist-tags, provenance, and source commit
 - [ ] GitHub Release created on the immutable tag with compiled release notes (`gh release create vX.X.X --notes-file …`)
-- [ ] Released bookkeeping synced to `main` without consuming post-cut Changesets
+- [ ] Exact published branch outputs merged back through `chore/merge-vX.X.X-to-main`; frozen Changesets deleted; post-cut work, lifecycle-file exclusion, and main declaration verified by `release-merge-back`
+- [ ] Separate owner PR declares the next fixed-group version, exact internal pins, and lockfile (patch successor by default; minor only when explicitly named)
 - [ ] Public docsite/changelog deployment verified from the tagged release content
 - [ ] **Minor releases only:** public docsite blog post merged after npm/GitHub Release publication, and its deployed URL verified successfully
 - [ ] Version milestone `X.X.X` closed and the next version's milestone created (PM role stamps issues onto it)
@@ -667,7 +670,7 @@ Both stable and canary publishes attach **provenance** — a signed, cryptograph
 
 ## Correcting an Older Version
 
-**Never republish an old version number.** npm versions, release tags, GitHub Releases, deployments, and partially published versions are immutable and permanently block semantic-version reuse. A retry before terminal closure remains on the still-protected original attempt's branch and frozen plan, but it is a deviation and requires fresh one-use human activation for that named attempt. A completely aborted attempt that provably produced none of those effects is different from a published version: after its terminal receipt is durable and its branch, worktree, and active marker are absent, an explicitly activated new attempt may recreate the conventional `release/vX.Y.Z` branch from fresh exact `main`. It must receive a new attempt ID, cut SHA, head, plan, timestamps, and receipt; the aborted receipt is never edited or reopened. Any correction to a released or partially published version uses a new semantic version with a new branch, plan, tag, publication, verification record, and bookkeeping sync. Historical or legacy tags with no active lifecycle cannot bypass these rules or the stable validator.
+**Never republish an old version number.** npm versions, release tags, GitHub Releases, deployments, and partially published versions are immutable and permanently block semantic-version reuse. A retry before terminal closure remains on the still-protected original attempt's branch and frozen plan, but it is a deviation and requires fresh one-use human activation for that named attempt. A completely aborted attempt that provably produced none of those effects is different from a published version: after its terminal receipt is durable and its branch, worktree, and active marker are absent, an explicitly activated new attempt may recreate the conventional `release/vX.Y.Z` branch from fresh exact `main`. It must receive a new attempt ID, cut SHA, head, plan, timestamps, and receipt; the aborted receipt is never edited or reopened. Any correction to a released or partially published version uses a new semantic version with a new branch, plan, tag, publication, verification record, merge-back, and next-plan declaration. Historical or legacy tags with no active lifecycle cannot bypass these rules or the stable validator.
 
 ---
 
@@ -683,14 +686,15 @@ ls .changeset/*.md
 # Validate changesets (category, contributor, category↔bump coupling) — also runs in CI
 pnpm check:changesets
 
-# Version bump (changeset version + CHANGELOG formatting)
+# On the marked release branch: changelogs under the frozen declaration,
+# codemod promotion, exact internal pins, and frozen Changeset deletion
 pnpm version-packages
 
-# Refresh the lockfile to the new versions (required — version-packages doesn't) and verify
+# Refresh and verify the branch lockfile
 pnpm install --lockfile-only
 pnpm install --frozen-lockfile
 
-# Create the version-bump PR targeting release/vX.X.X; merging bumps only that branch.
+# Create the Version Packages PR targeting release/vX.X.X; merging consolidates only that branch.
 
 # Final exact-head branch gate.
 RELEASE_VERSION=X.X.X
@@ -714,10 +718,11 @@ gh workflow run release.yml --ref "$RELEASE_TAG" \
   -f release-tag="$RELEASE_TAG" -f expected-head="$BUMP_SHA" \
   -f plan-digest="$PLAN_DIGEST"
 gh run list --workflow=release.yml -L 3                  # watch
-# (canary publishes automatically on every push to main — no dispatch needed)
+# (canary checks run automatically on main pushes; equality exits without publishing)
 
-# After publish: create the GitHub Release, sync bookkeeping to main, verify packages/docsite,
-# then close the active release tracker and branch.
+# After publish: create the GitHub Release, squash the exact branch outputs back
+# through chore/merge-vX.X.X-to-main, then declare the next plan in a separate PR.
+# Verify packages/docsite, then close the active tracker and branch.
 gh release create vX.X.X --title vX.X.X --notes-file /tmp/notes.md --verify-tag
 
 # Adding a NEW package: an npm org owner bootstraps + registers trust (one-time, local)
