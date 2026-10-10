@@ -6415,6 +6415,114 @@
       "notes": "Night Watch mode N first audit under rubric 1.16.6. Pre-fix, the button trigger carried unsupported aria-required, its accessible name lagged optimistic visible state, and a cleared Calendar could revive its prior internal range. The landed repair uses a localized required description, aligns the trigger and Calendar on the optimistic controlled value, and documents null as Calendar controlled-empty state. Pre-fix 80.3/C with three BLOCKs to post-fix 93.1/A with zero open component findings. No ordinary issues were filed."
     },
     {
+      "component": "DateTimeInput",
+      "package": "core",
+      "status": "audited",
+      "score": 95,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 16,
+          "note": "Date and time segments retain distinct accessible names, required/invalid/busy/disabled state, picker semantics, keyboard behavior, and focus coverage. Exact-head scoped axe passed, and the controlled-clear regression leaves no stale aria-selected gridcell. Held at 4.5 because no assistive-technology session was run."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "Every shipped DateTimeInput target is documented and mapped to exact anatomy, including the unbordered segment row, both segment wrappers, toggle and clock icons, time listbox, and time options. All 421 theming-target tests and the exact-head Stable visual regression passed."
+        },
+        "api": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14,
+          "note": "No prop, value, default, role, callback, ref, or export changed. The repair uses Calendar's already-landed null controlled-empty contract internally; undefined remains DateTimeInput's public cleared value, and AST-043 presentation compatibility is unchanged."
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "weight": 12,
+          "note": "Clearing after a Calendar selection keeps the field and reopened Calendar aligned on one empty controlled value. The regression was red with one stale selected gridcell on the base and green with zero after the repair; the exact-head browser story reproduced both endpoints."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "No CSS, token, geometry, motion, overlay, stacking, or state representation mechanism changed. Existing tokenized segment and picker composition remains intact."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "note": "A deterministic visual-baseline story selects March 20, clears, and reopens the pinned March 2026 Calendar. Independent real-Chrome light/dark replay showed no selected day at the exact head and a visibly selected March 20 with the production fix reverted; exact-head Stable visual regression passed."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "The mutation-sensitive select-clear-reopen test fails on the base behavior and passes after the one-line repair. All 212 focused DateTimeInput tests and 421 theming-target tests passed locally; exact-head Linux UI, Node, build, Storybook, docsite, axe, RTL, and visual jobs all passed."
+        },
+        "code_health": {
+          "score": 4,
+          "state": "scored",
+          "weight": 8,
+          "note": "The repair is one derived boundary value plus a public-state regression and adds no state, Effect, listener, observer, or wrapper. Three pre-existing documented FIX groups remain: touch-draft synchronization, prop-driven layer closure, and trigger registration expressed through Effects."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Consumer docs have complete props, usage, best practices, stories, and exact anatomy for every current theme target. The required draft observational component contract maps released behavior and inherited current authority without claiming a new decision; knowledge validation and writing rubric R1-R6 pass."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "All user- and assistive-facing strings remain catalog-backed, locale formatting is unchanged, and every exact-head RTL shard passed, including the Core scope that exercises the new cleared-state story."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "Fine-pointer, native, forced, adaptive, and coordinated touch-sheet paths have focused coverage. The visual fixture forces a deterministic popover endpoint, while all touch-surface tests and exact-head browser/RTL jobs passed; rendered narrow-row geometry remains explicitly marked for review in the draft contract rather than overstated."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-10-10",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "d49061c83ae3b76a8255c09dc7dc4067a1a8e0ae",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/7298",
+          "note": "Pre-fix 88.6/C with one BLOCK to post-fix 95.0/A with zero open BLOCKs. Guarded squash-merged as d49061c83ae3b76a8255c09dc7dc4067a1a8e0ae; all six landed blobs match exact reviewed head 5e000a582a7b33e0643c974df8ec3147015b41cc."
+        },
+        {
+          "label": "Exact-head CI and browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/38053959946",
+          "note": "Every repository check passed on 5e000a582a7b33e0643c974df8ec3147015b41cc, including scoped axe, all RTL shards, Stable visual regression, UI and Node tests, builds, Storybook, docsite, lint, CLA, and Vercel."
+        },
+        {
+          "label": "Independent exact-head self-review",
+          "note": "A private read-only review replayed the deterministic story in real Chrome, verified the red-before/green-after regression, and found four documentation/evidence precision issues. They were corrected; final review of 5e000a582a7b33e0643c974df8ec3147015b41cc was CLEAN."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/38053978444",
+          "note": "The official workflow_dispatch completed successfully. review-required succeeded on the exact PR head, and the workflow check suite was created by GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Night Watch mode N second audit under rubric 1.16.6. Pre-fix, clearing after a Calendar pick left a stale selected gridcell because undefined released Calendar into uncontrolled mode. The landed repair preserves DateTimeInput's public undefined clear value while passing explicit null at the Calendar boundary, adds red-before/green-after unit and visual evidence, completes documented theming anatomy, and adds the required draft observational contract. Pre-fix 88.6/C with one BLOCK to post-fix 95.0/A with zero open BLOCKs. Three non-blocking code-health FIX groups remain recorded; no ordinary issues were filed."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
