@@ -1,6 +1,6 @@
 How we review Astryx docsite blog posts (`apps/docsite/src/content/blog/posts/<slug>.md`). Blog posts are **human-authored prose** (see the blog folder README); this rubric protects that bar. It is **advisory** — a review produces a scorecard and specific, quotable findings with concrete fixes. It never auto-blocks merge and never rewrites the author's voice.
 
-The same rubric backs three surfaces so a post gets the same read everywhere: this page (canonical), the Copilot reviewer at `.github/instructions/blog.instructions.md` (auto-applies to blog-post PRs), and the `blog-review` reviewer skill for local/interactive checks.
+This page is canonical. Every reviewer, release prompt, runbook, automation, and local skill must link here and explicitly require the three scored criteria—**Human language**, **Visible user impact**, and **Visual evidence**—without copying their definitions. This prevents reviewer instructions from drifting when the rubric changes.
 
 > **Do not detect "AI vs human."** LLMs are unreliable at authorship detection, and "this feels AI-written" is neither verifiable nor actionable. Judge *observable writing quality* — generic, low-effort, unsupported, repetitive, off-voice — and give the author something concrete to fix. Never output a human-vs-AI verdict.
 
@@ -85,6 +85,14 @@ Grade after the gate: **A** 90+, **B** 75+, **C** 60+, **D** 40+, **F** <40.
 - Community-forward where it fits (especially `perspective`/`story`/`update`), or does it read as corporate broadcast?
 - **Relax on clearly human, distinctive posts.** A strong idiosyncratic voice outranks the rubric — reserve notes for genuinely off moments (a personal post that lurches into press-release register, jarring shifts).
 
+### Three required scored criteria
+
+Every review reports **Pass** or **Needs work** for each criterion below and cites the lines behind the result. A **Needs work** result deducts from the named score categories; binding release self-grades must fix all three before they pass.
+
+1. **Human language** — scored under **Information efficiency** and **Craft**. Write for people, not for agents or internal process. Prefer words a product builder would use. Avoid agent/process jargon such as *seam*, *parts*, *projection*, *lane*, *gate*, *record*, *authority*, *invariant*, and FR/DEC identifiers unless an exact public API or quoted source requires the term. Replace it with the concrete capability or action.
+2. **Visible user impact** — scored under **Substance & purpose** and **Information efficiency**. Lead with what readers can do now, or what they will notice is better. Keep implementation detail only when a reader needs it to use or migrate the feature. A mechanism without a clear capability or visible improvement needs work.
+3. **Visual evidence** — scored under **Substance & purpose** and **Craft**. When a change is visual or behavioral, show it with a screenshot, animation, or short demo that makes the claimed improvement visible. Use accurate alt text and a caption only when it adds information. If a visual would not clarify the change, say why in the review rather than adding decoration.
+
 ## Reader reflection (unscored — a mirror for the author)
 
 Give the author a mirror. These two notes are **not graded** and never change the score — they just report, honestly and briefly, how the piece is likely to land. Keep them descriptive, not prescriptive.
@@ -117,6 +125,11 @@ Give the author a mirror. These two notes are **not graded** and never change th
 | Voice & fit | X | <weight> |
 | Total | X | 100 |
 Gate applied? <no / capped at C / capped at D — and why>
+
+## Required scored criteria
+- Human language: <Pass / Needs work> — <evidence and category deduction, if any>
+- Visible user impact: <Pass / Needs work> — <evidence and category deduction, if any>
+- Visual evidence: <Pass / Needs work / Not applicable with reason> — <evidence and category deduction, if any>
 
 ## Findings
 - Accuracy (report FIRST): what you checked against the repo — verified / stale / unverifiable

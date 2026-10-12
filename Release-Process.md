@@ -370,7 +370,7 @@ The `#### Contributors` section is generated from the `@handle` lines captured i
 
 Before committing generated changelogs or release notes, review the complete public text. Remove internal-only references and sensitive metadata while preserving legitimate user-facing changes and contributor credit.
 
-For a **patch release**, the release owner self-grades the complete generated changelogs and draft GitHub Release notes together using the `update` profile in the [[Blog Review Rubric]]. The release receipt records the stated purpose and takeaways, all five category scores and maxima, total score and grade, accuracy-gate result, each applicable criterion's pass/fail result, quoted findings, fixes, and the final overall pass/fail. Passing requires no blocking accuracy error and no failed criterion. If any criterion fails, fix the notes on the release branch through the generated-output lane, regenerate as required, and grade the complete text again. If it still cannot pass, stop and report the blocker to Cindy. A passing recorded self-grade replaces human editorial approval for a patch. For this release gate, its pass/fail result is binding even though the rubric is advisory for ordinary blog reviews.
+For a **patch release**, the release owner self-grades the complete generated changelogs and draft GitHub Release notes together using the `update` profile in the [[Blog Review Rubric#three-required-scored-criteria|Blog Review Rubric]]. The release receipt records the stated purpose and takeaways, all five category scores and maxima, total score and grade, accuracy-gate result, each applicable criterion's pass/fail result—including **Human language**, **Visible user impact**, and **Visual evidence**—quoted findings, fixes, and the final overall pass/fail. Passing requires no blocking accuracy error and no failed criterion. If any criterion fails, fix the notes on the release branch through the generated-output lane, regenerate as required, and grade the complete text again. If it still cannot pass, stop and report the blocker to Cindy. A passing recorded self-grade replaces human editorial approval for a patch. For this release gate, its pass/fail result is binding even though the rubric is advisory for ordinary blog reviews.
 
 For a **minor release**, Cindy reviews and explicitly approves the complete generated changelogs, GitHub Release notes, and public release blog. That editorial approval is separate from her fresh version-specific sign-off immediately before the minor branch is cut; both are required. Record the applicable review before the Version Packages PR can merge. Publishing or merge-back without it fails closed.
 
@@ -514,7 +514,7 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    gh release create vX.X.X --title vX.X.X --notes-file /tmp/notes.md --verify-tag
    ```
 
-   > **Public editorial gate:** for a patch, self-grade the complete generated changelogs and draft release notes with the `update` profile in the [[Blog Review Rubric]], record the full scorecard and criterion-level pass/fail receipt, and fix/regenerate/re-grade until there is no blocking accuracy error or failed criterion. If the text still cannot pass, stop and report Cindy. For a minor, Cindy must explicitly approve the complete changelogs, release notes, and blog; that approval is separate from the fresh version-specific cut sign-off. Missing or incomplete evidence holds the release.
+   > **Public editorial gate:** for a patch, self-grade the complete generated changelogs and draft release notes with the `update` profile in the [[Blog Review Rubric#three-required-scored-criteria|Blog Review Rubric]]. Record the full scorecard and criterion-level pass/fail receipt, including **Human language**, **Visible user impact**, and **Visual evidence**, and fix/regenerate/re-grade until there is no blocking accuracy error or failed criterion. If the text still cannot pass, stop and report Cindy. For a minor, Cindy must explicitly approve the complete changelogs, release notes, and blog; that approval is separate from the fresh version-specific cut sign-off. Missing or incomplete evidence holds the release.
 
 3. **Squash the published release branch back into `main`.** Create `chore/merge-vX.Y.Z-to-main` from current main and apply the release branch's exact generated changelogs, promoted codemods, lockfile output, and frozen Changeset deletions as one three-way squash projection. Do not regenerate them. Exclude `.release/active.json` and `.release/plan.json`. Preserve every post-cut main commit, every post-cut Changeset byte, every unrelated newer field, and main's current declaration. The required `release-merge-back` validator binds the PR to the immutable tag, active branch head, and plan digest; rejects extra paths, altered release bytes, imprecise deletions, and version overwrite; and verifies the tag's package bytes against npm. Merge-back may preserve equality with the released tag only on this trusted route.
 
@@ -526,11 +526,15 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    concise `type: 'update'` digest covering the complete range from the previous
    minor through the new minor. It must include the exact install/upgrade command,
    every breaking migration, the highest-impact builder changes, contributor
-   credit, and links to the GitHub Release. Prepare and validate it before the cut,
-   but do not merge it until npm and the GitHub Release exist. After merge, verify
-   the deployed public URL returns successfully. Keep the release tracker open
-   until that check passes; the npm publication alone does not complete a minor
-   release.
+   credit, and links to the GitHub Release. Review it against the [[Blog Review
+   Rubric#three-required-scored-criteria|three required scored criteria]]: use
+   **Human language**, lead with **Visible user impact**, and include **Visual
+   evidence** for visual or behavioral changes. Each image or animation needs
+   accurate alt text; if a visual would not clarify a section, record why.
+   Prepare and validate the post before the cut, but do not merge it until npm
+   and the GitHub Release exist. After merge, verify the deployed public URL
+   returns successfully. Keep the release tracker open until that check passes;
+   the npm publication alone does not complete a minor release.
 
 7. **Update agent docs** in consumer projects (the agent-docs step is now part of `init`):
    ```bash
@@ -642,7 +646,7 @@ Both stable and canary publishes attach **provenance** — a signed, cryptograph
 - [ ] Attribution coverage verified: pending changesets account for every published change since `vPREV`, each with a correct `@handle` (missing/incorrect ones fixed via PR before the bump)
 - [ ] All breaking changes have codemods with tests
 - [ ] CHANGELOGs follow the standard format
-- [ ] Editorial gate recorded: patch self-grade against the [[Blog Review Rubric]] passes every criterion with no accuracy block, or Cindy explicitly approves the complete minor changelogs, release notes, and blog
+- [ ] Editorial gate recorded: patch self-grade against the [[Blog Review Rubric#three-required-scored-criteria|Blog Review Rubric]] passes every criterion—including **Human language**, **Visible user impact**, and **Visual evidence**—with no accuracy block, or Cindy explicitly approves the complete minor changelogs, release notes, and blog
 - [ ] All stable fixed-group packages and exact internal pins carry the cut's declared version
 - [ ] Any **new** package has been bootstrapped + trust-configured by an npm org owner (`pnpm run setup-trusted-publishing ... --workflow release.yml`)
 - [ ] Previous release is tagged
