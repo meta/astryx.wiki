@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-10",
+  "updated": "2026-10-12",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -6197,6 +6197,126 @@
         }
       ],
       "notes": "Night Watch skipped ten leading Lab queue rows, then skipped prior open audit components and selected the first eligible new non-Lab component. The only pre-fix defect was canonical owner-to-story routing resolving zero stories (V10/X9, cross-referenced by A18 and I17). The landed audit adds a bounded owned fixture and a hash-bound RTL verified-N/A receipt without changing runtime, API, styles, targets, defaults, or compatibility."
+    },
+    {
+      "component": "CommandPaletteList",
+      "package": "core",
+      "status": "audited",
+      "score": 79.2,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 2.5,
+          "state": "scored",
+          "note": "The named listbox (label or the translated default) and the query-field aria-controls relationship are asserted in focused tests; exact-head pr-a11y audited both owned stories with 0 violations. Two BLOCKs remain: a standalone list exposes options with no keyboard model (WCAG 2.2 SC 2.1.1; owner decision OQ1), and an empty palette keeps role=listbox around a non-option message (WAI-ARIA 1.2 required owned elements; axe aria-required-children; owned by open PR #6950).",
+          "weight": 16
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "note": "Spacing tokens only; the documented command-palette-list target sits on the single painting and scrolling root; className, style, and xstyle merge through mergeProps, now covered by a focused test.",
+          "weight": 14
+        },
+        "api": {
+          "score": 3,
+          "state": "scored",
+          "note": "BaseProps surface, ref, rest spread, and owned role and name after rest are sound. One BLOCK: a standalone caller id is replaced by the absent context id (architecture:public-component-api/INV5), fixed by open contributor PR #6988.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 4,
+          "state": "scored",
+          "note": "Children, naming, context id, and the overflow container behave as documented; held below 5 by the standalone id drop cross-referenced from api (B15) and the empty-state semantics cross-referenced from a11y (B9).",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "limited",
+          "note": "Only on-scale spacing (padding --spacing-1, gap --spacing-0-5) is non-vacuous; no radius, height, type, colour, motion, or elevation.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": null,
+          "state": "not_measured",
+          "note": "No unaided pixel review: the audit host cannot launch a browser. Exact-head CI rendered both owned stories for axe and RTL; Stable visual regression reported only pre-existing baseline drift, identical on an unrelated PR at the same base.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "note": "The owned Storybook route now resolves two stories; new focused tests for the query-field relationship, ref, and styling inputs are each red under their own mutation; exact-head a11y, RTL (verified-na), build, and full CI are green.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "limited",
+          "note": "Stateless: no effects, state, observers, listeners, or DOM reads; translator and context hooks only.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "The composition hint now matches the public API (CommandPalette renders its own list; standalone use renders the list directly); docs, blocks, and the owned stories agree; a draft observational contract records the List root.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "The default name is a catalog key with a description, and layout is logical and direction-neutral. Exact-head RTL reports core/CommandPaletteList verified-na with a hash-bound receipt (previously a coverage gap).",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "limited",
+          "note": "No responsive logic; the root grows within a flex parent, caps at the parent height, and scrolls overflow.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 3,
+        "open": [
+          {
+            "id": "A4/WCAG-2.1.1",
+            "summary": "A standalone CommandPaletteList exposes options with no keyboard model, so choosing an option is pointer-only; owner decision OQ1.",
+            "issue": null
+          },
+          {
+            "id": "A2/ARIA-listbox",
+            "summary": "In CommandPalette empty states the list keeps role=listbox around a non-option message (axe aria-required-children); owned by open PR #6950.",
+            "issue": null
+          },
+          {
+            "id": "P2/INV5",
+            "summary": "A standalone caller id is replaced by the absent context id; owned by open PR #6988.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 6,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-10-12",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "1e883f86e7aa5c2be376671f746d79e5cfae769b",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/7370",
+          "note": "Before 69.6/D with 4 BLOCKs; after 79.2/C with 3 BLOCKs outside audit scope; sensitivity 100/A."
+        },
+        {
+          "label": "Exact-head CI",
+          "path": "https://github.com/facebook/astryx/actions/runs/38237833607",
+          "note": "All checks green on 159e7bdaf30c66954e2b0d808ebfd5d44ee6b4f6; pr-a11y 0 violations on both owned stories; pr-rtl verified-na."
+        },
+        {
+          "label": "Owner-exempt Review signal",
+          "path": "https://github.com/facebook/astryx/actions/runs/38241346244",
+          "note": "workflow_dispatch emitted review-required=success from github-actions[bot] (GitHub Actions app 15368) on the exact head."
+        }
+      ],
+      "notes": "Night Watch mode N first audit under rubric 1.16.6, recorded after merge and landed-byte verification at 1e883f86e7aa5c2be376671f746d79e5cfae769b. Pre-fix 69.6/D with 4 BLOCKs: no owned Storybook route, so component-scoped axe, RTL, and rendered evidence could not run, plus the three BLOCKs still open. Fixed: owned stories and a verified-N/A RTL record, focused relationship, ref, and styling tests, the composition-hint doc drift, and a draft observational contract. Open BLOCKs are outside audit scope: the standalone keyboard model (owner decision OQ1), empty-palette listbox semantics (PR #6950), and the standalone id passthrough (PR #6988). 79.2 = (2.5x16 + 5x14 + 3x14 + 4x12 + 5x8 + 5x8 + 5x5) / 385 with design_objective, code_health, and responsive limited and design_rendered not measured; scoring the limited sections as ordinary gives 83.3. Sensitivity: resolve the 3 open BLOCKs and change nothing else -> 100/A."
     },
     {
       "component": "ContextMenuItem",
