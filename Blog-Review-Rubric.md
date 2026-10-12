@@ -87,7 +87,7 @@ Grade after the gate: **A** 90+, **B** 75+, **C** 60+, **D** 40+, **F** <40.
 
 ### Three required scored criteria
 
-Every review reports **Pass** or **Needs work** for each criterion below and cites the lines behind the result. A **Needs work** result deducts from the named score categories; binding release self-grades must fix all three before they pass.
+These criteria apply only to version-update and release posts (`type: update`); they do not apply to other blog posts. Every such review reports **Pass** or **Needs work** for each criterion below and cites the lines behind the result. A **Needs work** result deducts from the named score categories; binding release self-grades must fix all three before they pass.
 
 1. **Human language** — scored under **Information efficiency** and **Craft**. Write for people, not for agents or internal process. Prefer words a product builder would use. Avoid agent/process jargon such as *seam*, *parts*, *projection*, *lane*, *gate*, *record*, *authority*, *invariant*, and FR/DEC identifiers unless an exact public API or quoted source requires the term. Replace it with the concrete capability or action.
 2. **Visible user impact** — scored under **Substance & purpose** and **Information efficiency**. Lead with what readers can do now, or what they will notice is better. Keep implementation detail only when a reader needs it to use or migrate the feature. A mechanism without a clear capability or visible improvement needs work.
