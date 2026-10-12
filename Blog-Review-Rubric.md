@@ -1,6 +1,6 @@
 How we review Astryx docsite blog posts (`apps/docsite/src/content/blog/posts/<slug>.md`). Blog posts are **human-authored prose** (see the blog folder README); this rubric protects that bar. It is **advisory** — a review produces a scorecard and specific, quotable findings with concrete fixes. It never auto-blocks merge and never rewrites the author's voice.
 
-This page is canonical. Every reviewer, release prompt, runbook, automation, and local skill must link here and explicitly require the three scored criteria—**Human language**, **Visible user impact**, and **Visual evidence**—without copying their definitions. This prevents reviewer instructions from drifting when the rubric changes.
+This page is canonical. Every reviewer, release prompt, runbook, automation, and local skill must link here and apply the current rubric without copying its criteria into another instruction. This prevents reviewer guidance from drifting when the rubric changes.
 
 > **Do not detect "AI vs human."** LLMs are unreliable at authorship detection, and "this feels AI-written" is neither verifiable nor actionable. Judge *observable writing quality* — generic, low-effort, unsupported, repetitive, off-voice — and give the author something concrete to fix. Never output a human-vs-AI verdict.
 
