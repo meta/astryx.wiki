@@ -6759,6 +6759,122 @@
       "notes": "Night Watch mode N audit under rubric 1.16.6. The base silently replaced accepted consumer onClick handlers with Dialog's built-in backdrop handler. The landed repair composes Dialog-owned dismissal first and then the consumer observer, with a red-before/green-after test that proves order and non-cancellability. Pre-fix 80.4/C with two BLOCK roots to post-fix 87.6/C with one retained focus-entry/restoration BLOCK root. The retained root is already owned by #6607 and #5642; the objective purpose=form docs drift remains one non-blocking FIX. No ordinary issues were filed."
     },
     {
+      "component": "DialogHeader",
+      "package": "core",
+      "status": "audited",
+      "score": 88.4,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "state": "scored",
+          "weight": 16,
+          "note": "DialogHeader provides a named h2, Dialog labelling, a localized close action, preserved heading semantics, and focused accessibility coverage. One BLOCK root remains in the parent focus lifecycle: conditional focus-moving content can enter before native modality is established and can displace focus restoration on close. The exact known-failure contracts remain owned by #6607 and #5642 rather than duplicated here."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "All five current module targets are documented, mapped to exact anatomy, and verified by source, generated theme CSS, focused tests, and the repository target inventory. Numeric zero now remains inside the start-content and end-content wrappers instead of escaping or missing their approved theme targets."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "The public ReactNode slots now preserve every value React renders while continuing to omit null, undefined, booleans, and empty strings. Ref, BaseProps forwarding, callback, title/subtitle, divider, compensation, defaults, types, and exports are unchanged. Direct module FR9 and FR10 govern the restored slot presence; no routed global claim owns it."
+        },
+        "behavior": {
+          "score": 4,
+          "state": "scored",
+          "weight": 12,
+          "note": "Start and end content, close-only, combined content, compensation-axis, subtitle, inline, and divider paths behave as documented. The repair makes numeric zero follow the same wrapper contract as other rendered content without changing close-button behavior. Held at 4 because the overlapping parent focus-entry/restoration root remains open."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "Spacing, title alignment, logical edge compensation, icon sizing, typography, and token usage follow current module and system authority. The repair changes no CSS, token, geometry, or state representation."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "note": "Existing Dialog stories cover basic, subtitle, close, start/end content, automatic and explicit edge compensation, fullscreen, light/dark, and probe-theme states. Exact-head Stable visual regression passed with no visual delta; held at 4.5 because this audit did not add a dedicated rendered numeric-zero fixture."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "The mutation-sensitive regression is red on the base and green after the repair. It proves zero remains inside both target-owning wrappers, while a five-value matrix proves empty scalar values add no wrapper. All 531 focused tests, core typecheck, repository checks, exact-head UI/Node/build suites, axe, RTL, and Stable visual jobs passed."
+        },
+        "code_health": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Subtitle and both slots now share the small isRenderable utility instead of maintaining three presence definitions. The repair adds no state, Effect, listener, observer, wrapper, or abstraction. Held at 4.5 because the pre-existing title-focus Effect participates in the parent focus-ordering path recorded by the retained BLOCK."
+        },
+        "docs": {
+          "score": 4,
+          "state": "scored",
+          "weight": 8,
+          "note": "Consumer docs cover every public prop, title and subtitle constraints, slot usage, close behavior, anatomy, examples, dense and Chinese variants, and all five theme targets. One separable FIX remains: hasDivider is documented with default true, while standalone runtime defaults false and composed runtime inherits LayoutDividerContext."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "The close action is catalog-backed, edge compensation uses logical inline properties, and the repair adds no strings or directional behavior. Every exact-head RTL shard passed."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "Title flex, slot shrink behavior, fullscreen and narrow Dialog compositions remain unchanged. Exact-head browser, visual, and RTL coverage passed without responsive regressions."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A-focus-ordering",
+            "section": "§1 Accessibility & operable paths",
+            "summary": "When focus-moving content mounts only while Dialog opens, focus can enter before native modality is established and closing can restore focus to the document body instead of the still-connected invoker. DialogHeader's title-focus path overlaps the two exact known-failure contracts already owned by #6607 and #5642.",
+            "evidence": "packages/core/src/Dialog/__tests__/Dialog.a11y.known-failures.ts",
+            "issue": 6607
+          }
+        ]
+      },
+      "distinct_defects": 2,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-10-13",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "675b29d76ce4ecb2b832e849f11124d9cd00115e",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/facebook/astryx/pull/7454",
+          "note": "Pre-fix 80.4/C with two BLOCK roots to post-fix 88.4/C with one retained BLOCK root. Guarded squash-merged as 675b29d76ce4ecb2b832e849f11124d9cd00115e; all three landed blobs match exact reviewed head aa5bba123ac739c694cfbfe7c3f6b1e5dd3624ed."
+        },
+        {
+          "label": "Exact-head CI and browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/38386742385",
+          "note": "Every repository check passed on aa5bba123ac739c694cfbfe7c3f6b1e5dd3624ed, including scoped axe, every RTL shard, Stable visual regression, UI and Node tests, typecheck, builds, Storybook, docsite, fixture contrast, lint, CLA, and preview deployment."
+        },
+        {
+          "label": "Independent exact-head self-review",
+          "note": "A private read-only review found three test and public-wording precision issues on the first head. The old zero behavior, empty-scalar proof, and global-authority receipt were corrected; final review of aa5bba123ac739c694cfbfe7c3f6b1e5dd3624ed was CLEAN."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/38386855592",
+          "note": "The official workflow_dispatch completed successfully. review-required succeeded on the exact PR head, and the workflow check suite was created by GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Night Watch mode N audit under rubric 1.16.6. The base used truthiness for both public content slots: startContent=0 escaped as a bare anonymous flex item outside its wrapper and target, while endContent=0 disappeared without a close action. The landed repair uses the shared React-slot predicate, keeps zero inside both approved wrappers, and adds red-before/green-after zero and empty-scalar coverage. Pre-fix 80.4/C with two BLOCK roots to post-fix 88.4/C with one retained focus-entry/restoration BLOCK root. The retained root is already owned by #6607 and #5642; the inaccurate standalone hasDivider default remains one non-blocking docs FIX. No ordinary issues were filed."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
