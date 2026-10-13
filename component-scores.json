@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-12",
+  "updated": "2026-10-13",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -6641,6 +6641,122 @@
         }
       ],
       "notes": "Night Watch mode N second audit under rubric 1.16.6. Pre-fix, clearing after a Calendar pick left a stale selected gridcell because undefined released Calendar into uncontrolled mode. The landed repair preserves DateTimeInput's public undefined clear value while passing explicit null at the Calendar boundary, adds red-before/green-after unit and visual evidence, completes documented theming anatomy, and adds the required draft observational contract. Pre-fix 88.6/C with one BLOCK to post-fix 95.0/A with zero open BLOCKs. Three non-blocking code-health FIX groups remain recorded; no ordinary issues were filed."
+    },
+    {
+      "component": "Dialog",
+      "package": "core",
+      "status": "audited",
+      "score": 87.6,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "state": "scored",
+          "weight": 16,
+          "note": "Dialog keeps native modal semantics, names through DialogHeader or caller ARIA, required-purpose alertdialog behavior, and exact-head axe coverage. One BLOCK root remains: when focus-moving content mounts only while opening, focus may enter before the browser establishes the native modal boundary and may restore to the document body on close. Both exact known-failure contracts remain public and are already owned by #6607 and #5642 rather than duplicated here."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "The component's documented theme target, anatomy, state inputs, tokenized styling, custom-theme rendering, and theming-target tests are complete. The repair changes no styles, target placement, tokens, variants, or theme state."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "The accepted BaseProps onClick handler now reaches the native dialog root and deliberately composes after Dialog-owned backdrop dismissal, satisfying architecture:public-component-api INV5 and INV7. No prop, type, default, export, ref, callback name, or cancellation contract changed."
+        },
+        "behavior": {
+          "score": 4,
+          "state": "scored",
+          "weight": 12,
+          "note": "Backdrop, Escape, required, form, fullscreen, controlled, and inline paths retain their existing behavior. The repaired root click path dismisses first and then lets the consumer observe the event even when the consumer calls preventDefault. Held at 4 because the retained focus-entry/restoration root still affects opening and closing behavior."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "No CSS, token, geometry, motion, state representation, overlay paint, or layout mechanism changed. Existing objective design conventions remain intact."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "note": "Existing neutral light/dark and probe-theme Dialog baselines cover the default and fullscreen presentations. Exact-head Stable visual regression passed with no visual delta; held at 4.5 because this audit did not add a new rendered state fixture."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "The mutation-sensitive regression is red on the base and green after the repair. It proves the consumer handler runs exactly once, Dialog dismissal still runs, Dialog runs first, and consumer preventDefault cannot cancel component-owned behavior. All 526 focused tests, core typecheck, repository checks, exact-head UI/Node/build suites, axe, RTL, and Stable visual jobs passed."
+        },
+        "code_health": {
+          "score": 4,
+          "state": "scored",
+          "weight": 8,
+          "note": "The repair reuses the shared chainEventHandlers helper, adds no state, Effect, listener, observer, wrapper, or public abstraction, and preserves the inline path. Held at 4 by the pre-existing trigger-capture ordering path behind the retained focus-entry/restoration BLOCK."
+        },
+        "docs": {
+          "score": 4,
+          "state": "scored",
+          "weight": 8,
+          "note": "Consumer docs cover props, purposes, usage, best practices, examples, related modules, and theme anatomy. One accurate but separable FIX remains: the purpose=form description says backdrop dismissal changes after interaction, while implementation disables backdrop dismissal for the entire form purpose. It was intentionally not bundled into this behavior PR."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "The repair adds no user-facing text or physical-direction behavior. Catalog-backed strings and logical positioning are unchanged, and every exact-head RTL shard passed."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "Standard, fullscreen, positioned, narrow, and touch-related presentation paths are unchanged. Exact-head browser, visual, and RTL coverage passed without responsive regressions."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A-focus-ordering",
+            "section": "§1 Accessibility & operable paths",
+            "summary": "When focus-moving content mounts only while Dialog opens, focus can enter before native modality is established and closing can restore focus to the document body instead of the still-connected invoker. The two exact known-failure contracts share the trigger-capture ordering path already owned by #6607 and #5642.",
+            "evidence": "packages/core/src/Dialog/__tests__/Dialog.a11y.known-failures.ts",
+            "issue": 6607
+          }
+        ]
+      },
+      "distinct_defects": 2,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-10-13",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "0675971ec1db8b53241bf7de4dcf7491ef463ea6",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/facebook/astryx/pull/7452",
+          "note": "Pre-fix 80.4/C with two BLOCK roots to post-fix 87.6/C with one retained BLOCK root. Guarded squash-merged as 0675971ec1db8b53241bf7de4dcf7491ef463ea6; all three landed blobs match exact reviewed head eacd264a0055037c9e8d9141d91025b3c7be4e70."
+        },
+        {
+          "label": "Exact-head CI and browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/38383087547",
+          "note": "Every repository check passed on eacd264a0055037c9e8d9141d91025b3c7be4e70, including scoped axe, every RTL shard, Stable visual regression, UI and Node tests, typecheck, builds, Storybook, docsite, fixture contrast, lint, CLA, and preview deployment."
+        },
+        {
+          "label": "Independent exact-head self-review",
+          "note": "A private read-only review found three scope, typing, and test-precision issues on the first head. The unsupported onCancel expansion and separable docs edit were removed, the ordering/cancellation test was strengthened, and the final review of eacd264a0055037c9e8d9141d91025b3c7be4e70 was CLEAN."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/38383223899",
+          "note": "The official workflow_dispatch completed successfully. review-required succeeded on the exact PR head, and the workflow check suite was created by GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Night Watch mode N audit under rubric 1.16.6. The base silently replaced accepted consumer onClick handlers with Dialog's built-in backdrop handler. The landed repair composes Dialog-owned dismissal first and then the consumer observer, with a red-before/green-after test that proves order and non-cancellability. Pre-fix 80.4/C with two BLOCK roots to post-fix 87.6/C with one retained focus-entry/restoration BLOCK root. The retained root is already owned by #6607 and #5642; the objective purpose=form docs drift remains one non-blocking FIX. No ordinary issues were filed."
     },
     {
       "component": "Indicator",
