@@ -6086,6 +6086,115 @@
       "notes": "Night Watch mode N first audit under rubric 1.16.6. Pre-fix, both scoped browser commands resolved zero component-owned stories, and unchanged controlled string values recreated normalized state, callbacks, and context, rerendering every group consumer. The landed repair adds a bounded full-variant Storybook and exact-head Chromium evidence route, records shipped behavior in an observational draft contract, and preserves context identity when controlled string state is unchanged. Pre-fix 92.0 C with one BLOCK and one FIX to post-fix 99.6 A with zero open findings. No ordinary issues were filed."
     },
     {
+      "component": "CommandPalette",
+      "package": "core",
+      "status": "audited",
+      "score": 99.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "weight": 16,
+          "note": "Shared topmost Escape ownership, native Home/End text editing, IME composition, active-descendant validity, populated-only listbox semantics, a fixed localized query name, and rendered empty-state announcements are covered by mutation-sensitive tests and exact-head Chromium evidence."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "Existing CommandPalette targets, documented axes, semantic tokens, and exact-head visual coverage remain intact; this repair changes no public theme surface or visual styling."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "The public props, exports, defaults, ref surface, BaseProps behavior, and released CommandPaletteContext shape are unchanged."
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "weight": 12,
+          "note": "Nested layers receive the first Escape, editable text retains native Home/End and active IME keys, pending search avoids premature empty announcements, and focus remains valid across populated, empty, and repopulated results."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "The change alters no spacing, token, geometry, motion, layering representation, or other visual design mechanism."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "note": "Exact-head light, dark, RTL, and 320px Chromium receipts cover grouped results, rich empty search, and pending bootstrap with no visual regression. Held at 4.5 because the audit does not include separate unaided contact-sheet judgment."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Eighty-four focused tests, shared dismissal coverage, six Chromium evidence cases, scoped axe, all RTL shards, Stable visual regression, and complete exact-head Linux CI passed. Every objective correction carries mutation-sensitive proof."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "State derivation and event routing remain cohesive; the fixes reuse the shared layer owner and add no parallel state machine, observer, timer, or resource lifecycle."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Consumer docs, changeset, draft component records, list and input records, current search-system authority, and the durable AT matrix agree on the fixed localized query name and listbox/empty behavior."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "The query field uses a catalog-backed fixed label, rich empty content is announced as rendered, and exact-head RTL coverage passed."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "The component-owned 320px fixture, nested surfaces, pending state, and text-entry behavior passed exact-head browser and visual checks without overflow or touch regressions."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 8,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-10-15",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "2710a135aacce913bb335ae1352ef83bf28a2ff4",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/6950",
+          "note": "Pre-fix 83.3/C with eight BLOCK roots to post-fix 99.6/A with zero open BLOCKs. Guarded squash-merged as 2710a135aacce913bb335ae1352ef83bf28a2ff4 after exact-head CI and owner gates passed."
+        },
+        {
+          "label": "Exact-head CI and browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/38685141505",
+          "note": "Every repository check passed on exact head 4462334636ce1004f0d5ad4b96dec3bbb899b6d2, including scoped axe, all RTL shards, Stable visual regression, UI and Node tests, builds, Storybook, docsite, fixture contrast, lint, CLA, and preview deployment."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/38688453486",
+          "note": "The official Review signal workflow completed successfully on exact head 4462334636ce1004f0d5ad4b96dec3bbb899b6d2 and projected review-required success through GitHub Actions."
+        },
+        {
+          "label": "Spec owner approval",
+          "path": "https://github.com/facebook/astryx/actions/runs/38685249879/attempts/1",
+          "note": "The exact component and shared-authority head was approved by cixzhang before merge."
+        }
+      ],
+      "notes": "Night Watch mode N audit under rubric 1.16.6. The landed repair gives nested surfaces the first Escape press, preserves native text editing and IME composition, keeps active descendants valid as result sets change, removes empty listbox semantics, gives the query a fixed localized name independent of placeholder, announces rich empty content as rendered, and adds a component-owned exact-head browser fixture. Pre-fix 83.3/C with eight BLOCK roots to post-fix 99.6/A with zero open BLOCKs. Public API and visual styling are unchanged. The durable AST-009 matrix retains pending NVDA plus Chrome and VoiceOver plus Safari release receipts; they gate the first affected stable release rather than this patch merge. No ordinary issues were filed."
+    },
+    {
       "component": "CommandPaletteFooter",
       "package": "core",
       "status": "audited",
