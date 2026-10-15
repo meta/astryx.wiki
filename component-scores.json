@@ -7201,6 +7201,120 @@
       "notes": "Night Watch mode N first audit under rubric 1.16.6. The landed repair keeps numeric-zero labels visible and named, removes empty spacing for skipped scalar labels, aligns the downstream ChatSystemMessage contract, and adds mutation-sensitive component/downstream proof plus owned browser evidence. Pre-fix 79.2/C with two BLOCK roots to post-fix 91.6/C with one retained BLOCK. OQ1 asks whether Rule or Label should gain stable public targets; OQ2 asks whether the open variant axis closes or which painting part owns its safe fallback. No ordinary issues were filed."
     },
     {
+      "component": "DropdownMenuCheckboxItem",
+      "package": "core",
+      "status": "audited",
+      "score": 88.8,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "One retained A4 BLOCK: disabled menu rows expose aria-disabled and block activation, but shared arrow-key navigation skips them instead of keeping them keyboard-discoverable and inert. Exact-head pr-a11y passes and checked, unchecked, described, handlerless, and disabled menu-item states use the real component."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Semantic tokens, the dropdown-menu-item painting target, delegated checkbox-indicator ownership, size reflection, disabled paint, theming target guards, and exact-head visual regression pass without a new theme seam."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps pass-through, ref, controlled checked state, defaults, styling composition, and consumer click and pointer-move handler composition are now covered. Held at 4 while the canonical DropdownMenu observational contract remains draft."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Mouse and keyboard activation, callback order, hover focus, disabled blocking, default stay-open behavior, explicit close-on-select, checked state, and marker sizing pass in focused tests."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "No product StyleX, token, geometry, representation, or motion changed. Existing logical marker placement and semantic paint remain intact."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "The owned open-menu story exposes unchecked, checked, icon, badge, and disabled states in the visual-theme matrix; exact-head stable visual scouts and regression pass. Product rendered structure and styles are unchanged by the handler fix."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Red-before evidence showed exactly two dropped consumer callbacks. Fourteen focused tests now cover mouse, keyboard, handler ordering, disabled, close, marker, role, state, and ref paths; 647 wider focused assertions and every exact-head build, UI, Node, accessibility, RTL, and visual gate pass."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The fix uses the shared event-composition contract and one direct click handler, with no state, Effect, observer, timer, wrapper, or duplicated navigation mechanism. Strict lint and typechecks pass."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Consumer docs now include usage, anatomy, accurate disabled behavior, theming metadata, and dense guidance; source JSDoc and the focused parent observational contract agree with shipped behavior. Knowledge and docs validation pass."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No component-authored string changed. The new component-owned D2 target measures icon-to-end-content order in the open checkbox story, and every exact-head RTL shard passes."
+        },
+        "responsive": {
+          "score": 3,
+          "weight": 5,
+          "state": "scored",
+          "note": "Logical layout and coarse-pointer marker placement remain intact, but no dedicated 320px coarse-pointer receipt is retained for this subcomponent."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A4",
+            "summary": "Disabled menu rows are skipped by shared arrow-key navigation instead of remaining keyboard-discoverable and inert; the shared owner must choose a menu-specific path without changing non-menu useListFocus consumers.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 4,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-10-15",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "21fa6032b5d4a7307e2b04e65a65cce69fef76dc",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/7573",
+          "note": "Before 72.0 C with two BLOCKs; after 88.8 arithmetic B, capped to C by one retained accessibility BLOCK. Guarded squash-merged as 21fa6032b5d4a7307e2b04e65a65cce69fef76dc; all seven landed blobs match exact reviewed head f9cc818e1eb0f4a3dcf60aea8a985a8a41ef53eb."
+        },
+        {
+          "label": "Exact-head CI",
+          "path": "https://github.com/facebook/astryx/actions/runs/38731260866",
+          "note": "Exact head passed build, lint, UI, Node, Storybook, docsite, pr-a11y, all RTL shards, stable visual scouts and regression, CLA, preview, and repository checks."
+        },
+        {
+          "label": "Trusted Review signal",
+          "path": "https://github.com/facebook/astryx/actions/runs/38731303524",
+          "note": "Official workflow dispatch emitted review-required=success on the exact PR head through GitHub Actions App 15368."
+        },
+        {
+          "label": "Independent exact-head review",
+          "note": "A separate private review found documentation, handler-order, keyboard, RTL, and evidence-citation gaps. All were resolved; final review of f9cc818e1eb0f4a3dcf60aea8a985a8a41ef53eb was clean."
+        }
+      ],
+      "notes": "Night Watch mode N under rubric 1.16.6. Pre-fix 72.0 C: Public API 3, Behavior 4, Testing 3, Docs 1, i18n/RTL 3, with the dropped-handler and disabled-row BLOCKs. Post-fix 88.8 = (3x16 + 5x14 + 4x14 + 5x12 + 5x6 + 5x4 + 5x8 + 5x8 + 5x8 + 5x5 + 3x5) / 5. Public API 4, Behavior 5, Testing 5, Docs 5, and i18n/RTL 5. The letter remains C because one open BLOCK caps the grade. Sensitivity: resolve the retained A4 BLOCK and change nothing else -> 95.2 A."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
