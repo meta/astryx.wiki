@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-13",
+  "updated": "2026-10-15",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -3991,6 +3991,110 @@
         }
       ],
       "notes": "Audited under rubric 1.16.6, mode N. Before 71.0 (C, 4 BLOCKs, 8 distinct defects) -> after 74.2 (C, 3 BLOCKs, 6 distinct defects). Only one BLOCK was closed: the INV4 theming-target placement. Grade stays C because open BLOCKs cap it there regardless of arithmetic. SENSITIVITY: fix the 3 open BLOCKs, change nothing else -> projected 84.0 / B. All three retained BLOCKs are inherited and none is introduced or worsened by this PR; each needs an owner decision (public theming surface, released-prop compatibility, rendered geometry) rather than a settled correction, so spec:AST-029/FR7 objective remediation did not apply. code_health is limited and its weight is redistributed; X3/X4 and the isVisible naming convention are authority gaps and are not scored. Two shared-CI gaps are disclosed in the PR and are not scored against this component: analyze-pr.js cannot scope a component inside a multi-component directory, so every Chat/* change plans the full visual surface; and published evidence expires on a 30-day window while the ledger row citing it does not."
+    },
+    {
+      "component": "ChatMessage",
+      "package": "core",
+      "status": "audited",
+      "score": 98,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "weight": 16,
+          "note": "Translated fallback labels and rendered-name overrides are verified for every sender and slot partition. The landed fix preserves aria-label behind aria-labelledby so an empty rendered name remains named in Chromium."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "The chat-message target remains on the article and reflects sender and resolved density; semantic tokens, target inventory, neutral/probe themes, and exact-head visual checks passed. OQ1 remains an unscored public-theming question."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "Exports, required props, BaseProps, ref, DOM/data/ARIA, className, style, xstyle, and target composition are preserved and verified."
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "weight": 12,
+          "note": "Sender suppression, logical alignment, density precedence, descendant context, and all avatar/name/metadata partitions are verified. Skipped scalars create no slot; other content that renders nothing collapses through the rendered DOM."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "Logical alignment, semantic spacing and type tokens, bounded content, and stable DOM ownership pass current applicable authority."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "note": "One complete owned story matrix and exact-head Chromium frames cover neutral/probe light/dark, RTL, and narrow content with no visual failure. Held at 4.5 because no separate contact-sheet attachment was produced."
+        },
+        "testing": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Mutation-sensitive red-before/green-after slot tests, 41 focused tests, component-owned Storybook coverage, scoped axe, RTL, visual, and repository CI passed. Held at 4.5 because the nonvisual slot repair has no direct before/after browser pair."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "The component derives state, memoizes context, and owns no Effect, listener, observer, timer, or external resource. The repair uses shared isRenderable and CSS :empty instead of inspecting React children."
+        },
+        "docs": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Consumer props/defaults, slot behavior, reusable Storybook coverage, dense and Chinese descriptions, and a schema-valid draft observational contract are present. The separate built-in-name theming question remains intentionally unresolved."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "Sender fallback text is catalog-backed and exact-head RTL D2 mirroring passed for assistant/user logical alignment."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "A dedicated 320px long-content state stays within its container, and ChatMessage owns no touch interaction or target."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 3,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-10-15",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "550b88e3d39595ea4a5182909f93fc1b240b4e4d",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/6597",
+          "note": "Pre-fix 84.2/C with three BLOCK roots to post-fix 98.0/A with zero open BLOCKs. Guarded squash-merged as 550b88e3d39595ea4a5182909f93fc1b240b4e4d; landed component, tests, docs, contract, story, and RTL bytes match exact reviewed head 94566b16eefc264353c4dfc00f10687601c2a736."
+        },
+        {
+          "label": "Exact-head CI and browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/38539451157",
+          "note": "Every repository check passed on exact head 94566b16eefc264353c4dfc00f10687601c2a736, including scoped axe, every RTL shard, Stable visual regression, UI and Node tests, builds, Storybook, docsite, lint, CLA, and preview deployment."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/38703933157",
+          "note": "The official Review signal workflow completed successfully on the exact head and projected review-required success through GitHub Actions."
+        }
+      ],
+      "notes": "Night Watch mode N first audit under rubric 1.16.6. The landed repair removes empty avatar, name, and metadata chrome without inspecting React children, preserves numeric content, restores an accessible fallback name, adds mutation-sensitive tests and owned browser evidence, and backfills the draft observational contract. Pre-fix 84.2/C with three BLOCK roots to post-fix 98.0/A with zero open BLOCKs. OQ1 about a separate public theme target for the built-in name remains an unscored manual API question. No ordinary issues were filed."
     },
     {
       "component": "ChatMessageBubble",
