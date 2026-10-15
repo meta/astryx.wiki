@@ -7088,6 +7088,119 @@
       "notes": "Night Watch mode N audit under rubric 1.16.6. The base used truthiness for both public content slots: startContent=0 escaped as a bare anonymous flex item outside its wrapper and target, while endContent=0 disappeared without a close action. The landed repair uses the shared React-slot predicate, keeps zero inside both approved wrappers, and adds red-before/green-after zero and empty-scalar coverage. Pre-fix 80.4/C with two BLOCK roots to post-fix 88.4/C with one retained focus-entry/restoration BLOCK root. The retained root is already owned by #6607 and #5642; the inaccurate standalone hasDivider default remains one non-blocking docs FIX. No ordinary issues were filed."
     },
     {
+      "component": "Divider",
+      "package": "core",
+      "status": "audited",
+      "score": 91.6,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Numeric zero now stays inside one visible label wrapper and names the separator in both Divider and its ChatSystemMessage composition. Scoped axe and exact-head browser evidence passed; held at 4.5 because no real-AT pass was run.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 3,
+          "state": "scored",
+          "note": "Built-in subtle and strong paint, target reflection, tokens, and exact-head visual checks pass. One retained BLOCK remains: the open custom variant path has no deterministic visible inner-rule fallback, while a naive fallback can hide existing aggregate-target theme paint.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "note": "The released ReactNode label surface now preserves numeric zero and skips booleans and empty strings without changing public props, exports, defaults, ref, or BaseProps composition.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "Label presence follows the shared renderable-value predicate: renderable content produces one labelled separator and skipped scalars leave one continuous unnamed rule.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "Logical rule geometry, semantic tokens, built-in variant paint, and full-bleed container inset behavior remain unchanged and aligned with current authority.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Component-owned horizontal and vertical stories, including numeric zero, passed exact-head Stable visual regression. Held at 4.5 because no separate contact-sheet attachment was produced.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Mutation-sensitive red-before/green-after Divider and downstream ChatSystemMessage tests, scoped axe, RTL, Stable visual regression, UI and Node suites, builds, and exact-head CI passed. Held at 4.5 because the nonvisual repair has no direct before/after browser pair.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "note": "The component derives label presence through shared isRenderable and owns no Effect, state, listener, observer, timer, or external resource.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "Consumer docs, JSDoc, Storybook, Divider's schema-v7 draft contract, ChatSystemMessage's delegated observation, changeset, and runtime behavior agree.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "Divider owns no text, uses symmetric rules and logical full-bleed geometry, and every exact-head RTL shard passed.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "Horizontal and vertical compositions remain bounded; the noninteractive separator introduces no touch target, gesture, or viewport-specific behavior.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "T19",
+            "section": "§2 Theming & token integrity",
+            "summary": "Theme-added Divider variants have no deterministic visible inner-rule fallback without a settled painting owner.",
+            "evidence": "Divider reflects the requested custom variant on its aggregate target, but lineStyles[variant] has no base paint for an unmatched value; adding subtle inner paint can cover existing aggregate-target background paint.",
+            "fix": "Choose whether the open variant axis closes or which painting part owns custom paint and its deterministic fallback, then implement that owner without removing existing theme reachability.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 2,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-10-15",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "c9dfc7a816191c3553398b2b04c000277049c063",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/7572",
+          "note": "Pre-fix 79.2/C with two BLOCK roots to post-fix 91.6/C with one retained theming BLOCK. Guarded squash-merged as c9dfc7a816191c3553398b2b04c000277049c063 after every exact-head gate passed; all eight landed files match reviewed head eac8e2516cd4747a08405a368fc66affb8908a46."
+        },
+        {
+          "label": "Exact-head CI and browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/38723338015/attempts/2",
+          "note": "Exact-head CI passed after an owned rerun of one unrelated flaky node watch-mode test, including scoped axe, every RTL shard, Stable visual regression, UI and Node suites, builds, Storybook, docsite, fixture contrast, lint, CLA, and preview deployment."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/38723445170",
+          "note": "The official Review signal workflow completed successfully for exact head eac8e2516cd4747a08405a368fc66affb8908a46 and emitted review-required success through GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Night Watch mode N first audit under rubric 1.16.6. The landed repair keeps numeric-zero labels visible and named, removes empty spacing for skipped scalar labels, aligns the downstream ChatSystemMessage contract, and adds mutation-sensitive component/downstream proof plus owned browser evidence. Pre-fix 79.2/C with two BLOCK roots to post-fix 91.6/C with one retained BLOCK. OQ1 asks whether Rule or Label should gain stable public targets; OQ2 asks whether the open variant axis closes or which painting part owns its safe fallback. No ordinary issues were filed."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
