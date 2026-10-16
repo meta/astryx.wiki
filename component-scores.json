@@ -7313,6 +7313,118 @@
       "notes": "Post-fix Night Watch result at verified landed commit 738e671cab61de96811ca52366682c678d3b1b8f. The objective pre-fix I15 direction finding is closed; score moved from 95.0/A to 96.8/A with 0 BLOCKs and 0 open FIXes."
     },
     {
+      "component": "DrawerHeader",
+      "package": "core",
+      "status": "audited",
+      "score": 98,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 16,
+          "blocks": [],
+          "note": "The translated close action, delegated Button semantics, no-mount-focus behavior, and 24px target geometry passed; exact-head axe found zero violations across both owned stories."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "All five documented targets remain synchronized and tokenized; every renderable start and end value now stays within its named slot target."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "No prop, type, default, export, ref, or passthrough changed; existing ReactNode slot values now retain their established representation."
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "weight": 12,
+          "blocks": [],
+          "note": "The B15 blocker is closed: numeric zero start content no longer bypasses its slot, and numeric zero end content is preserved when no close action renders."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "blocks": [],
+          "note": "Tokenized spacing, typography, logical compensation, and delegated controls remain intact."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "blocks": [],
+          "note": "Twelve exact-head frames passed sensors and visual inspection across light, dark, custom-theme, RTL, 320px, focus-visible, with-close, and no-close states."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Eight focused tests pass, including the red-before-green zero-slot regression; the component-owned Chromium matrix and axe pass cover both Storybook endpoints."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "The repair reuses isRenderable with no new state, Effect, listener, observer, wrapper, or public surface."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Consumer docs, anatomy, runnable blocks, and theming targets remain accurate; the dedicated story provides a routable browser evidence surface."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "blocks": [],
+          "note": "The translated close label and logical slot order are retained; exact-head component and aggregate RTL gates passed."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "blocks": [],
+          "note": "Exact-head 320px light and dark frames have no horizontal overflow, preserve both slot values, and retain the close target geometry."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-10-16",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "b790a9e316ebdde52907864668a3f0c51c57afe5",
+      "evidence": [
+        {
+          "label": "Exact-head private review and local validation",
+          "note": "Independent private review was clean at 1509f918d082064737a76b1905c359939fc95483 after all reporting and evidence findings were resolved; focused tests, Core typecheck/build, strict lint, sync, knowledge, changeset, docs typecheck, and Storybook build passed. PR: https://github.com/facebook/astryx/pull/7635"
+        },
+        {
+          "label": "Exact-head GitHub Actions browser evidence",
+          "note": "CI run https://github.com/facebook/astryx/actions/runs/38892876869 passed every check, zero axe violations across two DrawerHeader stories, 12 of 12 SHA-bound sensor frames with visual acceptance, Core and aggregate RTL, Stable visual regression, builds, tests, lint, Vercel, and CLA."
+        },
+        {
+          "label": "Owner-exempt review signal",
+          "note": "Workflow-dispatch run https://github.com/facebook/astryx/actions/runs/38895169218 completed successfully; review-required=success was written to exact head 1509f918d082064737a76b1905c359939fc95483 by GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Post-fix Night Watch result at verified landed commit b790a9e316ebdde52907864668a3f0c51c57afe5. The objective pre-fix B15 blocker is closed; score moved from 93.2/C-capped to 98.0/A with zero open BLOCKs."
+    },
+    {
       "component": "DropdownMenuCheckboxItem",
       "package": "core",
       "status": "audited",
