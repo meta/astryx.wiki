@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-15",
+  "updated": "2026-10-16",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -7199,6 +7199,118 @@
         }
       ],
       "notes": "Night Watch mode N first audit under rubric 1.16.6. The landed repair keeps numeric-zero labels visible and named, removes empty spacing for skipped scalar labels, aligns the downstream ChatSystemMessage contract, and adds mutation-sensitive component/downstream proof plus owned browser evidence. Pre-fix 79.2/C with two BLOCK roots to post-fix 91.6/C with one retained BLOCK. OQ1 asks whether Rule or Label should gain stable public targets; OQ2 asks whether the open variant axis closes or which painting part owns its safe fallback. No ordinary issues were filed."
+    },
+    {
+      "component": "Drawer",
+      "package": "core",
+      "status": "audited",
+      "score": 96.8,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 16,
+          "blocks": [],
+          "note": "Native modal dialog, non-modal popover-dialog, alertdialog purpose, focus lifecycle, and stacked-layer paths are retained; the exact-head Drawer accessibility audit found zero violations across all 15 owned stories."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "The root target, semantic tokens, container padding, and state ownership remain intact; exact-head neutral and custom-theme frames passed in light and dark."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "No public API or default changed; BaseProps direction passthrough, root ref, event composition, exports, and experimental width namespace retain their established contract."
+        },
+        "behavior": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 12,
+          "blocks": [],
+          "note": "Both logical sides, modal and non-modal presentation, purpose dismissal, width budgets, container composition, and stacked layers remain covered; motion now follows the nearest effective DOM dir."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "blocks": [],
+          "note": "Logical inset placement and slide direction now agree for self-applied, inherited, and nested opposite directions under the current bidirectionality authority."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "blocks": [],
+          "note": "Twenty-eight exact-head light/dark frames were sensor-bound and visually accepted across logical sides, themes, modal modes, narrow widths, purpose, padding, and stacking with no endpoint regression."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Seventy-nine focused tests pass; red-before-green runtime coverage spans both sides and nested direction overrides, source-structure checks pin all four closed and @starting-style transforms, and the 28-frame Chromium matrix passed."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "The repair uses the CSS-native :dir(rtl) primitive with no runtime branch, Effect, listener, observer, or DOM node; Core typecheck, build, strict lint, and repository checks pass."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Consumer docs, stories, and the existing draft observational contract cover the shipped surface; AR6 and its verification map now state the supported DOM-dir contract precisely."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "blocks": [],
+          "note": "The one pre-fix RTL finding is closed: own, inherited, and nested opposite DOM directions match logical placement on both sides; exact-head core and aggregate RTL gates passed."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "blocks": [],
+          "note": "Exact-head 320px light/dark evidence proves both the default 56px page reveal and experimental full-width mode without horizontal overflow; desktop width budgets remain intact."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-10-16",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "738e671cab61de96811ca52366682c678d3b1b8f",
+      "evidence": [
+        {
+          "label": "Exact-head private review and repository checks",
+          "note": "Independent private review was clean at 344930285549563614a5cdb7be50e88bf231947c after all findings were resolved; 79 focused tests, Core typecheck/build, strict lint, knowledge and changeset checks passed. PR: https://github.com/facebook/astryx/pull/7634"
+        },
+        {
+          "label": "Exact-head GitHub Actions browser evidence",
+          "note": "CI run https://github.com/facebook/astryx/actions/runs/38888327384 passed pr-a11y with zero Drawer violations, all 28 sensor-bound frames, core and aggregate RTL, Stable visual regression, and every build/test/status gate on the exact head."
+        },
+        {
+          "label": "Owner-exempt review signal",
+          "note": "Workflow-dispatch run https://github.com/facebook/astryx/actions/runs/38890299238 completed successfully; review-required=success was written to the exact PR head by GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Post-fix Night Watch result at verified landed commit 738e671cab61de96811ca52366682c678d3b1b8f. The objective pre-fix I15 direction finding is closed; score moved from 95.0/A to 96.8/A with 0 BLOCKs and 0 open FIXes."
     },
     {
       "component": "DropdownMenuCheckboxItem",
