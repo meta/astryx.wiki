@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-16",
+  "updated": "2026-10-17",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -7537,6 +7537,121 @@
         }
       ],
       "notes": "Night Watch mode N under rubric 1.16.6. Pre-fix 72.0 C: Public API 3, Behavior 4, Testing 3, Docs 1, i18n/RTL 3, with the dropped-handler and disabled-row BLOCKs. Post-fix 88.8 = (3x16 + 5x14 + 4x14 + 5x12 + 5x6 + 5x4 + 5x8 + 5x8 + 5x8 + 5x5 + 3x5) / 5. Public API 4, Behavior 5, Testing 5, Docs 5, and i18n/RTL 5. The letter remains C because one open BLOCK caps the grade. Sensitivity: resolve the retained A4 BLOCK and change nothing else -> 95.2 A."
+    },
+    {
+      "component": "EmptyState",
+      "package": "core",
+      "status": "audited",
+      "score": 96.9,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 16,
+          "blocks": [],
+          "note": "Status semantics, configurable heading levels, decorative icon treatment, caller-owned actions, and exact-head axe passed. Held at 4.5 because no real assistive-technology pass was run."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "Container, title, and description targets are synchronized with their anatomy map; caller-owned icon and actions retain their own styling ownership, and exact-head visual coverage passed."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "Exports, props, ref, DOM/data/ARIA/events, className, style, and xstyle compose on the status root; no public prop, type, export, or default changed."
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "weight": 12,
+          "blocks": [],
+          "note": "Boolean and empty-string optional values no longer create icon or action gaps; an empty description omits its theme target. The red-before regression produced three direct children instead of one."
+        },
+        "design_objective": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 6,
+          "blocks": [],
+          "note": "Semantic tokens, logical padding, fixed block-axis reading order, and no raw component colors or motion. Held at 4.5 because no current component-specific design record governs subjective tuning."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "blocks": [],
+          "note": "Stable visual regression accepted default, title-only, icon, actions, compact, compact-actions, full, and shallow-empty states at the exact head. Held at 4.5 because no separate contact-sheet attachment was produced."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Twenty-three focused tests pass, including red-before/green-after shallow-empty behavior, root composition, all heading levels, theming targets, compact reflection, and slot order; exact-head CI passed."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "The repair reuses isRenderable, clears all three focused nullish-guard warnings, and adds no state, Effect, listener, observer, timer, wrapper, or external resource."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Heading-level prose, Container anatomy, public theming metadata, focused Storybook regression state, changeset, and schema-v7 observational draft contract agree with the shipped surface."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "blocks": [],
+          "note": "Product strings remain caller-owned; all exact-head RTL shards passed and the verified N/A receipt records that EmptyState owns no directional glyph, inline placement, ordering, scroll, drag, overlay, or horizontal keyboard behavior."
+        },
+        "responsive": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 5,
+          "blocks": [],
+          "note": "Centered block flow, logical padding, wrapping text, and compact action stacking passed exact-head visual coverage. Held at 4.5 because no separate coarse-pointer-specific rendered matrix was needed for this noninteractive container."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-10-17",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "e2909cf48e4b0e221dabbca4805451eec9611122",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/7654",
+          "note": "Pre-fix 86.8/B over 96 measured weight to post-fix 96.9/A with zero open BLOCKs. Guarded squash-merged as e2909cf48e4b0e221dabbca4805451eec9611122; every landed audit file matches reviewed head 1aa8ee33ed3ff67c6cd6728f1b88c4ceef643eb5."
+        },
+        {
+          "label": "Exact-head CI and browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/39024710590",
+          "note": "Exact-head CI passed scoped axe, every RTL shard, Stable visual regression, UI and Node suites, builds, Storybook, docsite, fixture contrast, lint, Vercel, and CLA."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/39024723488",
+          "note": "The official Review signal workflow completed successfully for exact head 1aa8ee33ed3ff67c6cd6728f1b88c4ceef643eb5 and emitted review-required success through GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Night Watch mode N first audit under rubric 1.16.6. The landed repair removes shallow-empty icon and action gaps, omits an empty description target, aligns heading and theming anatomy docs, and adds mutation-sensitive component proof. Pre-fix 86.8/B over 96 measured weight to post-fix 96.9/A with zero open BLOCKs."
     },
     {
       "component": "Indicator",
