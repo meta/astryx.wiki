@@ -7654,6 +7654,132 @@
       "notes": "Night Watch mode N first audit under rubric 1.16.6. The landed repair removes shallow-empty icon and action gaps, omits an empty description target, aligns heading and theming anatomy docs, and adds mutation-sensitive component proof. Pre-fix 86.8/B over 96 measured weight to post-fix 96.9/A with zero open BLOCKs."
     },
     {
+      "component": "Field",
+      "package": "core",
+      "status": "audited",
+      "score": 91.2,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 16,
+          "blocks": [],
+          "note": "Native single-control labels, grouped labels, hidden labels/descriptions, explicit and generated description IDs, and persistent live-region status announcements are covered; exact-head axe passed. Held at 4.5 because no real assistive-technology pass was run."
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "All six documented Field/shared-input targets map to consumer anatomy, including the Text-owned horizontal description and Icon/Tooltip label-tooltip paths; the ordinary description remains a recorded reachability gap."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "blocks": [],
+          "note": "Root ref, class, style, xstyle, data, ARIA, and events compose while Field-owned horizontal data-layout stays authoritative; public docs now match ReactNode | IconType and every status-placement literal."
+        },
+        "behavior": {
+          "score": 3,
+          "state": "scored",
+          "weight": 12,
+          "blocks": [
+            "B15"
+          ],
+          "note": "Horizontal isLabelHidden now hides both label and description, and caller data cannot replace the horizontal layout marker. One retained BLOCK remains: released statusVariant still defaults attached for arbitrary custom children against family:input-fields/FR8."
+        },
+        "design_objective": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 6,
+          "blocks": [],
+          "note": "Semantic tokens, logical and block-flow layout, bounded local stacking, and label/control/status hierarchy remain intact. Held at 4.5 because the current family explicitly leaves the attached-default migration unresolved."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "blocks": [],
+          "note": "Exact-head Stable visual regression accepted default, description, hidden-label, optional/required, tooltip, icon, status, structural, and responsive Field stories. Held at 4.5 because no separate contact-sheet attachment was produced."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Two mutation-sensitive red-before/green-after regressions cover the authoritative layout marker and hidden horizontal description; 52 focused tests plus exact-head UI, Node, accessibility, RTL, and visual suites passed."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "The repair reorders one prop spread and reuses VisuallyHidden; it adds no state, Effect, listener, observer, timer, or custom accessibility primitive."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "blocks": [],
+          "note": "Consumer prop types/literals, attached-status guidance, complete anatomy, focused structural story, changeset, and schema-v7 observational worksheet agree with shipped behavior and current authority."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "blocks": [],
+          "note": "Optionality remains catalog-backed; all exact-head RTL shards passed and the verified-N/A receipt remains accurate because Field owns only block/logical flow with no directional glyph, ordering, scrolling, dragging, overlay, or horizontal keyboard behavior."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "blocks": [],
+          "note": "Existing 390px, 768px, full-width, and no-wrap filter-bar fixtures plus narrow-row shrink tests passed exact-head visual and test coverage."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "B15",
+            "section": "§4 Behavior correctness & state coverage",
+            "summary": "Field defaults attached status for arbitrary custom children without proving that their surface can safely support overlap.",
+            "evidence": "Field.tsx defaults statusVariant to attached for every child, while current family:input-fields/FR8 limits attached to opaque, bordered, fixed-height controls with reliable size reflection and names custom, tall, wrapped, translucent, and non-bordered surfaces as detached or component-owned.",
+            "fix": "Choose a compatibility-safe migration for the released attached default, or a settled capability model that does not infer unsupported child geometry, then implement and verify every affected composition.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 6,
+      "fixes": 5,
+      "nits": 0,
+      "lastAudited": "2026-10-17",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "1c8993588180768c75d93e46386a9c40f467ac5f",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/7655",
+          "note": "Pre-fix 83.3/C over 96 measured weight to post-fix 91.2/C with one retained BLOCK. Guarded squash-merged as 1c8993588180768c75d93e46386a9c40f467ac5f; every landed audit file matches privately reviewed head dc3d749b0569b78d55a2c9f3b4d54fb756538b67."
+        },
+        {
+          "label": "Exact-head CI and browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/39027356147",
+          "note": "Exact-head CI passed scoped axe, every RTL shard, Stable visual regression, UI and Node suites, builds, Storybook, docsite, fixture contrast, lint, Vercel, and CLA."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/39027361485",
+          "note": "The official Review signal workflow completed successfully for exact head dc3d749b0569b78d55a2c9f3b4d54fb756538b67 and emitted review-required success through GitHub Actions App 15368."
+        }
+      ],
+      "notes": "Night Watch mode N first audit under rubric 1.16.6. The landed repair protects the horizontal layout marker, keeps hidden horizontal descriptions visually hidden, corrects public docs and theming anatomy, and adds focused structural browser coverage. Pre-fix 83.3/C over 96 measured weight to post-fix 91.2/C with one retained B15 BLOCK for the released attached-status default."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
