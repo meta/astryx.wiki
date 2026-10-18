@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-17",
+  "updated": "2026-10-18",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -6410,6 +6410,125 @@
         }
       ],
       "notes": "Night Watch skipped ten leading Lab queue rows, then skipped prior open audit components and selected the first eligible new non-Lab component. The only pre-fix defect was canonical owner-to-story routing resolving zero stories (V10/X9, cross-referenced by A18 and I17). The landed audit adds a bounded owned fixture and a hash-bound RTL verified-N/A receipt without changing runtime, API, styles, targets, defaults, or compatibility."
+    },
+    {
+      "component": "CommandPaletteInput",
+      "package": "core",
+      "status": "audited",
+      "score": 94.4,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "weight": 16,
+          "note": "Keyboard focus now uses the shared visible focus treatment, while pointer focus remains unringed despite text inputs matching :focus-visible after a click. Exact-head scoped axe reports zero violations in standalone and popup contexts."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "The fix composes the shared focusOutlineProps treatment and follows semantic accent tokens in Neutral and the non-default Butter theme, in light and dark modes, without adding a target or public theme axis."
+        },
+        "api": {
+          "score": 3,
+          "state": "scored",
+          "weight": 14,
+          "note": "BaseProps, ref, rest props, focus and blur handlers, exports, defaults, and popup semantics are preserved. One BLOCK remains: the released primary callback is onValueChange rather than the shared onChange grammar; current component OQ1 owns the migration decision."
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "weight": 12,
+          "note": "The ring is decided when focus arrives: keyboard acquisition rings, pointer acquisition does not, typing after pointer focus does not retroactively ring, and caller focus and blur handlers still run."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "The component now uses the sanctioned 2px solid shared focus ring at 3px offset with no new spacing, colour, radius, motion, or elevation mechanism."
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "weight": 4,
+          "note": "Twenty exact-head Chromium screenshots and sensor receipts were inspected across standalone and popup contexts, light and dark, Butter, RTL, 320x720, keyboard focus, pointer focus, and aggregate grouped, empty, and pending states. All pass."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Forty-five focused unit tests include durable modality and handler-composition coverage; the exact-head 20-frame browser manifest, scoped axe, full UI and Node suites, builds, RTL shards, and Stable visual regression pass."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "The repair reuses the document-wide interaction-modality tracker and shared focus-outline helper, adds one local focus-state bit, and preserves existing value and keyboard behavior without a parallel mechanism."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Consumer docs, component authority, story fixtures, changeset, and implementation agree. The audit changes no public API or documented callback contract."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "The component authors no new string, keeps the catalog-backed label, uses direction-neutral shared outlines, and passes exact-head RTL in both wide and focused component evidence."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "The 320x720 light and dark focus frames retain positive geometry with document scroll width equal to viewport width; the full exact-head RTL and visual lanes also pass."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "P5",
+            "summary": "The released primary callback remains onValueChange rather than the shared onChange grammar; current component OQ1 owns the compatibility and migration decision.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 2,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-10-18",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "f986eb6f08822d4fa7de89101143feb8a25f9a50",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/7682",
+          "note": "Pre-fix 87.5/C with two open BLOCKs to post-fix 94.4/C with the focus BLOCK closed and the released callback BLOCK retained. Guarded squash-merged as f986eb6f08822d4fa7de89101143feb8a25f9a50."
+        },
+        {
+          "label": "Exact-head CI and 20-frame browser evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/39124976112",
+          "note": "All checks passed on 197c166b7385153e86c2e1b8290f3cbfebc7517b. Keyboard frames show the shared 2px ring at 3px offset, pointer frames stay unringed, narrow frames do not overflow, and scoped axe reports zero violations."
+        },
+        {
+          "label": "Complete before evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/39122878087",
+          "note": "All 20 pre-fix frames were retained on 8ac20b576ee95424d571a851549fc4c31e625380: exactly the 10 keyboard-focus frames failed with outline-style none, while the 10 rest, pointer, and aggregate controls passed."
+        },
+        {
+          "label": "Actions-owned owner exemption",
+          "path": "https://github.com/facebook/astryx/actions/runs/39126263412",
+          "note": "The official Review signal workflow completed successfully and emitted review-required success on exact head 197c166b7385153e86c2e1b8290f3cbfebc7517b from GitHub Actions App 15368."
+        },
+        {
+          "label": "Independent exact-head self-review",
+          "note": "A separate private read-only review found pointer-modality, evidence-retention, and popup pointer-acquisition gaps. All were repaired; final exact-head review was clean."
+        }
+      ],
+      "notes": "Night Watch mode N first audit under rubric 1.16.6, recorded only after merge and landed-byte verification. The landed repair closes the missing-visible-focus BLOCK with the shared keyboard-only ring, retains pointer behavior, adds durable modality tests, and records complete exact-head rendered evidence. Pre-fix 87.5/C to post-fix 94.4/C. Grade remains C because P5 is still open: changing the released onValueChange callback requires the compatibility and migration decision already held by component OQ1. No ordinary issue was filed."
     },
     {
       "component": "CommandPaletteList",
