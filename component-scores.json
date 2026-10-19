@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-18",
+  "updated": "2026-10-19",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -6649,6 +6649,116 @@
         }
       ],
       "notes": "Night Watch mode N first audit under rubric 1.16.6, recorded after merge and landed-byte verification at 1e883f86e7aa5c2be376671f746d79e5cfae769b. Pre-fix 69.6/D with 4 BLOCKs: no owned Storybook route, so component-scoped axe, RTL, and rendered evidence could not run, plus the three BLOCKs still open. Fixed: owned stories and a verified-N/A RTL record, focused relationship, ref, and styling tests, the composition-hint doc drift, and a draft observational contract. Open BLOCKs are outside audit scope: the standalone keyboard model (owner decision OQ1), empty-palette listbox semantics (PR #6950), and the standalone id passthrough (PR #6988). 79.2 = (2.5x16 + 5x14 + 3x14 + 4x12 + 5x8 + 5x8 + 5x5) / 385 with design_objective, code_health, and responsive limited and design_rendered not measured; scoring the limited sections as ordinary gives 83.3. Sensitivity: resolve the 3 open BLOCKs and change nothing else -> 100/A."
+    },
+    {
+      "component": "ContextMenu",
+      "package": "core",
+      "status": "audited",
+      "score": 82.5,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 4,
+          "weight": 16,
+          "state": "scored",
+          "note": "Named menu/dialog surfaces, keyboard operation, focus return, disabled/selectable semantics, and component-scoped axe all pass; the retained touch-path failure is owned and scored in behavior."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "The context-menu target stays on the painted pointer and touch surfaces. Exact-head Neutral and Butter frames pass in light and dark."
+        },
+        "api": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "The released subpath, props, refs, passthrough, and discriminated data/compound content modes remain intact; no public API changed."
+        },
+        "behavior": {
+          "score": 3,
+          "weight": 12,
+          "state": "scored",
+          "note": "One BLOCK remains: a long press can open and then close on finger lift (#7308). Pointer-open focus starts on the first row before movement (#7303) and remains a separate objective fix."
+        },
+        "design_objective": {
+          "score": 4.5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Semantic tokens, logical layout, and delegated DropdownMenu, BottomSheet, and List ownership hold. No component runtime styling changed."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Eighteen exact-head Chromium frames were reviewed across themes, modes, directions, selectable states, pointer and sheet presentations, inline/scroll triggers, and 320px. No clipping or horizontal overflow was observed."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The title-gated exact-head lane runs axe plus 18 fail-closed screenshot/sensor receipts. It now uses real right-clicks and asserts LTR left-edge and RTL right-edge pointer alignment."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "No production code changed. Existing state, effect, listener, observer, and delegated layer boundaries remain bounded and readable."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Consumer docs now state that items and menuContent are mutually exclusive choices, matching the public TypeScript union; a docs Changeset publishes the correction."
+        },
+        "i18n_rtl": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Catalog-backed labels remain intact. Exact-head RTL CI passes, and real pointer frames prove the menu aligns its left edge in LTR and right edge in RTL."
+        },
+        "responsive": {
+          "score": 3,
+          "weight": 5,
+          "state": "scored",
+          "note": "320x720 pointer and BottomSheet frames pass without horizontal overflow. The retained long-press close failure keeps the touch path below the complete bar."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "architecture:interaction-modality/INV4",
+            "summary": "A long press can open ContextMenu and then close it as the finger lifts, removing the touch path; the separate objective fix remains PR #7308.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 4,
+      "fixes": 3,
+      "nits": 3,
+      "lastAudited": "2026-10-19",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "9b8b7232fa1178b9320b5e85937b42454d2758aa",
+      "evidence": [
+        {
+          "label": "Merged ContextMenu Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/7691",
+          "note": "Before 80.0/C with one BLOCK and rendered design not measured; landed 82.5/C with the same retained BLOCK."
+        },
+        {
+          "label": "Exact-head CI and 18-frame Chromium evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/39242500398",
+          "note": "All repository CI, axe, RTL, visual, CLA, docs, and integration checks passed at bcb6130def046671741c9216258018ba5cb2144c."
+        },
+        {
+          "label": "Owner-exempt Review signal dispatch",
+          "path": "https://github.com/facebook/astryx/actions/runs/39242509674",
+          "note": "review-required succeeded on the exact PR head from GitHub Actions App 15368 after an independent private self-review returned clean."
+        }
+      ],
+      "notes": "Guarded squash merge 9b8b7232fa1178b9320b5e85937b42454d2758aa. The audit corrected mutually exclusive content-mode docs and the Storybook pointer fixture, then bound 18 real-right-click screenshot receipts to the exact head. Retained objective work stays separate: #7303 fixes pointer-open focus and #7308 fixes the long-press close. Fixing the retained BLOCK with no other score movement removes the grade cap and projects 82.5/B."
     },
     {
       "component": "ContextMenuItem",
