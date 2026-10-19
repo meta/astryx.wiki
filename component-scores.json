@@ -7768,6 +7768,110 @@
       "notes": "Night Watch mode N under rubric 1.16.6. Pre-fix 72.0 C: Public API 3, Behavior 4, Testing 3, Docs 1, i18n/RTL 3, with the dropped-handler and disabled-row BLOCKs. Post-fix 88.8 = (3x16 + 5x14 + 4x14 + 5x12 + 5x6 + 5x4 + 5x8 + 5x8 + 5x8 + 5x5 + 3x5) / 5. Public API 4, Behavior 5, Testing 5, Docs 5, and i18n/RTL 5. The letter remains C because one open BLOCK caps the grade. Sensitivity: resolve the retained A4 BLOCK and change nothing else -> 95.2 A."
     },
     {
+      "component": "DropdownMenuDivider",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Horizontal separator semantics, no tab stop, arrow-key exclusion, and pointer data/compound parity are asserted; exact-head component-scoped axe reports zero violations."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Semantic spacing and delegated Divider paint remain intact; both divider and dropdown-menu-divider targets stay on the visible root across Neutral and Butter frames."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "The DropdownMenu export, ContextMenu and Breadcrumb aliases, props aliases, BaseProps surface, and ref contract align; the audit changes no public API."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "The presentational pointer-menu separator renders identically through data and compound modes and remains outside row operation and focus order."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Block-axis spacing uses a semantic token, the rule delegates token paint and geometry to Divider, and the component adds no motion or off-scale values."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Eight exact-head Chromium frames were reviewed across Neutral/Butter, light/dark, LTR/RTL, wide and 320px; the separator remains visible and proportionate with no clipping or overflow."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The owned route resolves one bounded fixture; focused runtime and alias suites pass; exact-head axe, RTL, stable visual, build, test-node, test-ui, and all required CI are green."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Stateless presentational implementation with no effects, state, observers, listeners, DOM reads, or resource lifecycle."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The hidden subcomponent docs and aggregate DropdownMenu docs describe its purpose and target; the dedicated component route supplies the missing browser evidence surface, and the draft contract records aliases and presentation boundaries."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The component authors no strings and owns only direction-neutral full-width geometry with logical block spacing. Exact-head RTL passes with a hash-bound verified-N/A receipt and rendered RTL frames."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The full-width rule remains bounded inside its menu; exact-head 320px light and dark frames pass without horizontal overflow, and the component owns no touch interaction."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-10-19",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "6d4f178a24a8fee1f201911a55f595db9e5ae117",
+      "evidence": [
+        {
+          "label": "Merged DropdownMenuDivider Night Watch audit PR",
+          "path": "https://github.com/facebook/astryx/pull/7693",
+          "note": "Before 85.6/C with one owned-browser-route BLOCK and rendered design unmeasured; landed 100/A with zero open BLOCKs."
+        },
+        {
+          "label": "Exact-head CI and eight-frame Chromium evidence",
+          "path": "https://github.com/facebook/astryx/actions/runs/39248255313",
+          "note": "All required repository CI, scoped axe, RTL, stable visual, CLA, docs, and integration checks passed at 6da539818cd807f84ce65bdb094fe0bab7c55382."
+        },
+        {
+          "label": "Owner-exempt Review signal dispatch",
+          "path": "https://github.com/facebook/astryx/actions/runs/39248285446",
+          "note": "The official workflow_dispatch completed successfully through GitHub Actions App 15368 and emitted exact-head review-required success after the independent private self-review returned clean."
+        }
+      ],
+      "notes": "Guarded squash merge 6d4f178a24a8fee1f201911a55f595db9e5ae117. The only pre-fix defect was canonical owner-to-story routing resolving zero stories (V10/X9, cross-referenced by A18 and I17). The landed audit adds a bounded open pointer-menu fixture, scoped axe plus eight fail-closed screenshot/sensor receipts, a hash-bound RTL verified-N/A receipt, complete root and alias regression tests, and a draft observational contract. Touch and bottom-sheet data dividers remain correctly delegated to Divider under their parent menu contracts. No runtime, public API, style, token, target, default, compatibility, or product visual behavior changed."
+    },
+    {
       "component": "EmptyState",
       "package": "core",
       "status": "audited",
