@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-19",
+  "updated": "2026-10-20",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -8111,6 +8111,117 @@
         }
       ],
       "notes": "Night Watch mode N first audit under rubric 1.16.6. The landed repair protects the horizontal layout marker, keeps hidden horizontal descriptions visually hidden, corrects public docs and theming anatomy, and adds focused structural browser coverage. Pre-fix 83.3/C over 96 measured weight to post-fix 91.2/C with one retained B15 BLOCK for the released attached-status default."
+    },
+    {
+      "component": "FieldLabel",
+      "package": "core",
+      "status": "audited",
+      "score": 87.6,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "state": "scored",
+          "note": "Open BLOCK: labelTooltip is anchored to an anonymous, nonfocusable icon, so keyboard and screen-reader users cannot reach its content. The audit records the gap against WCAG 2.2 SC 2.1.1 without duplicating the existing fix in PR #6414. Native-label, group-label, hidden-label, description, optionality, and disabled semantics pass exact-head browser evidence.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "note": "FieldLabel remains token-driven and uses the documented field-label target; the audit changes no runtime style or target behavior. Exact-head Neutral, Butter, light, and dark frames passed.",
+          "weight": 14
+        },
+        "api": {
+          "score": 3,
+          "state": "scored",
+          "note": "Open BLOCK under the established public-component API contract: isGroupLabel renders a span while BaseProps and the forwarded ref promise HTMLLabelElement. The audit documents the shipped behavior and leaves the breaking public-type or runtime decision to the owner.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "Optionality precedence, FormLayout defaults, description activation, native and group label modes, and delegated icon/tooltip slots are covered without changing runtime behavior.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "Logical flex layout and semantic typography, color, and spacing tokens satisfy the objective design rows. No new literals or physical-direction assumptions were introduced.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Exact-head Linux Chromium produced eight component-owned frames: light and dark across Neutral, Butter, RTL, and 320px. All sensor assertions and the stable visual gate passed; the score stays below 5 because no additional human visual judgment changed the audited pixels.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "note": "The audit adds a bounded Storybook fixture, scoped axe execution, and fail-closed Chromium sensors for native/group semantics, hidden geometry, theme, direction, viewport, fonts, overflow, page errors, and the known tooltip-anchor gap. Exact-head pr-a11y, visual, RTL, typecheck, and aggregate tests passed.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "note": "No runtime source, Effect, observer, listener, state machine, or resource lifecycle changed. The only maintained baseline edit removes four obsolete public-prop known-drift entries now that the docs match.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "English, Chinese, and dense CLI projections now cover labelID, isGroupLabel, description, descriptionID, ref, xstyle, className, style, and the shipped ReactNode | IconType labelIcon type. The CLI prop-drift guard passes with the four resolved exceptions removed.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "Localized required/optional indicators remain intact. A source-hashed verified-N/A receipt records that the horizontal label row uses logical layout and the tooltip opens on the block axis; exact-head RTL gates passed.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "Exact-head 320px evidence shows no overflow and preserves every audited label state. FieldLabel owns no touch interaction, so touch-specific rows are not applicable.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 2,
+        "open": [
+          {
+            "id": "WCAG-2.1.1",
+            "summary": "labelTooltip content is unavailable by keyboard and is not announced with the field",
+            "issue": 6413
+          },
+          {
+            "id": "P15",
+            "summary": "group mode renders a span while public BaseProps and ref promise HTMLLabelElement",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 4,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-10-20",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "0da784d3cc5",
+      "evidence": [
+        {
+          "label": "Audit PR #7727 merged at exact reviewed head 725ed9d6edcbd19418ae91b2a45876621b1ae4fc",
+          "note": "https://github.com/facebook/astryx/pull/7727"
+        },
+        {
+          "label": "Exact-head Linux CI passed FieldLabel browser evidence, scoped accessibility, stable visual, RTL, typecheck, CLA, spec-owner, and aggregate test gates",
+          "note": "https://github.com/facebook/astryx/actions/runs/39416502816"
+        },
+        {
+          "label": "Independent private exact-head self-review was CLEAN; review-required succeeded from GitHub Actions App 15368"
+        }
+      ],
+      "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 78.8 / C with 3 BLOCKs. The +8.8 delta closes the missing component-owned browser route and completes the public prop documentation; two pre-existing BLOCKs remain, so the overall grade stays C. Sensitivity: resolving both retained BLOCKs with no other score movement projects 99.6 / A. The tooltip gap is tracked by issue #6413 and existing PR #6414; this audit does not duplicate that runtime fix. The group-label span versus HTMLLabelElement BaseProps/ref mismatch remains one owner decision: use a discriminated span-element contract or one stable runtime label element. Landed commit 0da784d3cc59322a34c73af7b41e0aa0a64d4dfe."
     },
     {
       "component": "Indicator",
