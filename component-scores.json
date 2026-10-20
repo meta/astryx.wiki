@@ -7872,6 +7872,113 @@
       "notes": "Guarded squash merge 6d4f178a24a8fee1f201911a55f595db9e5ae117. The only pre-fix defect was canonical owner-to-story routing resolving zero stories (V10/X9, cross-referenced by A18 and I17). The landed audit adds a bounded open pointer-menu fixture, scoped axe plus eight fail-closed screenshot/sensor receipts, a hash-bound RTL verified-N/A receipt, complete root and alias regression tests, and a draft observational contract. Touch and bottom-sheet data dividers remain correctly delegated to Divider under their parent menu contracts. No runtime, public API, style, token, target, default, compatibility, or product visual behavior changed."
     },
     {
+      "component": "DropdownMenuGroup",
+      "package": "core",
+      "status": "audited",
+      "score": 87.6,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "state": "scored",
+          "note": "Open BLOCK: title accepts any ReactNode, so a focusable descendant can render inside role=menu while remaining outside the menu arrow-key and typeahead model. Named and unnamed group semantics, group-boundary navigation, and heading exclusion otherwise pass exact-head browser evidence.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "note": "DropdownMenuGroup remains token-driven and keeps the documented dropdown-menu-section-heading target. Exact-head Neutral, Butter, light, and dark frames passed without runtime style changes.",
+          "weight": 14
+        },
+        "api": {
+          "score": 3,
+          "state": "scored",
+          "note": "Open BLOCK: the stable title?: ReactNode contract permits interactive content but does not integrate it into menu keyboard operation. The audit documents non-interactive title guidance and leaves the breaking public-type or composition-model decision to the owner.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "Named and unnamed groups, accessible-name wiring, navigation across group boundaries, heading exclusion, typeahead behavior, and ref forwarding are covered without changing runtime behavior.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "Logical block flow, symmetric inline padding, and semantic typography, color, and spacing tokens satisfy the objective design rows. No new literal or physical-direction assumption was introduced.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Exact-head Linux Chromium produced eight component-owned frames: light and dark across Neutral, Butter, RTL, and 320px. All sensor assertions and the stable visual gate passed; the score stays below 5 because no additional human visual judgment changed the audited pixels.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "note": "The audit adds a bounded Storybook fixture, scoped axe execution, and fail-closed Chromium sensors for group semantics, keyboard exclusion, target paint, geometry, theme, direction, viewport, fonts, overflow, page errors, and exact build identity. Exact-head accessibility, visual, RTL, typecheck, node/UI, and aggregate gates passed.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "note": "The runtime remains stateless with no Effect, observer, listener, DOM read, or resource lifecycle. The maintained baseline edit removes three obsolete docsDense type-drift entries now that the translation doc matches its schema.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "English, Chinese, and dense CLI projections now cover usage, anatomy, do/don't guidance, title, children, xstyle, className, style, and ref. The source no longer calls an arbitrary ReactNode title plain text, and the docs-type baseline shrank by three resolved entries.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "The component authors no strings and owns direction-neutral block flow with logical inline padding. A source-hashed verified-N/A receipt and exact-head RTL frames passed.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "Exact-head 320px light and dark evidence shows no horizontal overflow and preserves both groups and all rows. DropdownMenuGroup owns no touch interaction.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "WCAG-2.1.1/P8",
+            "summary": "title permits interactive descendants that remain outside menu keyboard operation",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 3,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-10-20",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "22c592a7a5a",
+      "evidence": [
+        {
+          "label": "Merged DropdownMenuGroup Night Watch audit PR #7729",
+          "note": "https://github.com/facebook/astryx/pull/7729"
+        },
+        {
+          "label": "Exact-head CI passed eight-frame Chromium evidence, scoped accessibility, stable visual, RTL, typecheck, CLA, spec-owner, node/UI, and aggregate gates",
+          "note": "https://github.com/facebook/astryx/actions/runs/39428157772"
+        },
+        {
+          "label": "Independent private exact-head self-review was CLEAN; review-required succeeded from GitHub Actions App 15368",
+          "note": "https://github.com/facebook/astryx/actions/runs/39428307610"
+        }
+      ],
+      "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 78.8 / C with 2 BLOCKs. The +8.8 delta closes the missing component-owned browser route, completes the consumer docs, and removes three resolved docs-type baseline entries; one pre-existing BLOCK remains, so the overall grade stays C. Sensitivity: resolving the retained BLOCK with no other score movement projects 99.6 / A. DropdownMenuGroup title?: ReactNode permits focusable descendants inside role=menu, but the menu arrow-key and typeahead model excludes the heading. The owner decision is to constrain title to non-interactive content or choose a composition model that places rich interactive heading controls outside role=menu and inside the keyboard path. This audit changes neither runtime nor public API. Landed commit 22c592a7a5a911945c0c53204e4daa09a349843d."
+    },
+    {
       "component": "EmptyState",
       "package": "core",
       "status": "audited",
