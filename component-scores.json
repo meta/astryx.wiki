@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-20",
+  "updated": "2026-10-21",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -8329,6 +8329,131 @@
         }
       ],
       "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 78.8 / C with 3 BLOCKs. The +8.8 delta closes the missing component-owned browser route and completes the public prop documentation; two pre-existing BLOCKs remain, so the overall grade stays C. Sensitivity: resolving both retained BLOCKs with no other score movement projects 99.6 / A. The tooltip gap is tracked by issue #6413 and existing PR #6414; this audit does not duplicate that runtime fix. The group-label span versus HTMLLabelElement BaseProps/ref mismatch remains one owner decision: use a discriminated span-element contract or one stable runtime label element. Landed commit 0da784d3cc59322a34c73af7b41e0aa0a64d4dfe."
+    },
+    {
+      "component": "FormLayout",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "Layout remains nonsemantic, DOM and logical order stay intact, and required-default controls expose truthful aria-required; focused tests and exact-head accessibility CI passed.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "The form-layout target reflects direction on the painting layout root, and the consumer anatomy now names that root without claiming caller-owned fields, titles, or footers.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "BaseProps, ref, DOM/data/ARIA/events, className, style, and xstyle compose on the root; landed PR #7785 makes component-owned data-direction authoritative with red-before-green coverage.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "Vertical, horizontal, horizontal-labels, optionality defaults, nesting, and the 480/481px boundary behave as documented and passed browser/unit evidence.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "Spacing is tokenized, layout uses logical CSS, and the component introduces no color, radius, elevation, or motion mechanism.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": null,
+          "state": "not_measured",
+          "blocks": [],
+          "note": "Not measured: exact-head browser geometry and CI passed, but the rubric's complete light/dark/custom-theme screenshot judgment matrix was not attached. Narrow label/control grouping remains an unscored human-design question.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "Focused tests, a bounded AuditMatrix play, six required-CI FormLayout story guards, and a mutation-sensitive RTL direction assertion cover the distinct public partitions.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "The component remains render-derived and effect-free; context identity is memoized and root prop precedence is explicit.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "English, Chinese, dense, source, context, and draft observational contract now agree on fractional tracks, logical order, viewport collapse, optionality, and theming anatomy.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "No user-visible strings; logical CSS and exact-head LTR/RTL browser guards prove mirrored order, and removing the RTL setting makes both RTL guards fail.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "Exact-head 320px, 481px, and wide Chromium coverage verifies no overflow and the horizontal-label collapse boundary; the component has no touch-specific interaction.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-10-21",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "6c792d8f83eb5c8e76e1847ff5c780911483d866",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR #7784",
+          "path": "https://github.com/facebook/astryx/pull/7784",
+          "note": "Before 88.0/C with one P3 BLOCK and §5b not measured; after 100.0/A with zero BLOCKs and §5b still honestly not measured."
+        },
+        {
+          "label": "Atomic direction-precedence restoration PR #7785",
+          "path": "https://github.com/facebook/astryx/pull/7785",
+          "note": "Landed red-before-green restoration at 081cceaf60c13310cc22491125ef2a3515b50c67 before the audit PR rebased."
+        },
+        {
+          "label": "Exact-head CI",
+          "path": "https://github.com/facebook/astryx/actions/runs/39589600893",
+          "note": "All CI, accessibility, RTL, stable visual, CLA, preview, and mergeability checks passed on 31a34c830f79b97f674c7699d2a3ed8d6fe0688f."
+        },
+        {
+          "label": "Owner-exempt Review signal",
+          "path": "https://github.com/facebook/astryx/actions/runs/39590019544",
+          "note": "Official workflow_dispatch emitted review-required=success on the exact head from GitHub Actions App 15368 after independent private review returned clean."
+        },
+        {
+          "label": "Draft observational contract",
+          "path": "packages/core/src/FormLayout/FormLayout.spec.md",
+          "note": "Closed public-surface inventory with OQ1 preserving the unresolved collapsed label/control grouping decision."
+        }
+      ],
+      "notes": "Night Watch mode N first audit under rubric 1.16.6, recorded after guarded squash merge and landed-tree verification at 6c792d8f83eb5c8e76e1847ff5c780911483d866. Pre-fix 88.0/C with one P3 BLOCK and design_rendered not measured; landed 100.0/A with zero BLOCKs and design_rendered still not measured. Objective repairs: authoritative direction metadata (#7785), target anatomy, documentation drift, bounded browser coverage, responsive boundary evidence, and mutation-sensitive RTL verification. Unresolved and unscored human-design question OQ1: at 480px and below, should each horizontal-label pair preserve a smaller label-to-control gap than the gap between adjacent fields?"
     },
     {
       "component": "Indicator",
