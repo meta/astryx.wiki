@@ -8456,6 +8456,131 @@
       "notes": "Night Watch mode N first audit under rubric 1.16.6, recorded after guarded squash merge and landed-tree verification at 6c792d8f83eb5c8e76e1847ff5c780911483d866. Pre-fix 88.0/C with one P3 BLOCK and design_rendered not measured; landed 100.0/A with zero BLOCKs and design_rendered still not measured. Objective repairs: authoritative direction metadata (#7785), target anatomy, documentation drift, bounded browser coverage, responsive boundary evidence, and mutation-sensitive RTL verification. Unresolved and unscored human-design question OQ1: at 480px and below, should each horizontal-label pair preserve a smaller label-to-control gap than the gap between adjacent fields?"
     },
     {
+      "component": "Grid",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "Grid and GridSpan remain nonsemantic layout wrappers, preserve DOM order, and passed exact-head accessibility CI with bounded LTR/RTL browser evidence.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "The grid and grid-span targets remain exact, documented painting surfaces; landed PR #7788 makes Grid-owned reflected axes authoritative with red-before-green coverage.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "BaseProps, ref, DOM/data/ARIA/events, className, style, and xstyle compose on the root; owned data-columns, data-gap, data-align, and data-justify now win over conflicting caller markers.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "Fixed 1fr tracks, responsive fill/fit/capped tracks, uniform and axis gaps, row height, and numeric/full spans match released behavior and passed exact source and browser evidence.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "Grid owns tokenized geometry only, uses logical CSS, and introduces no color, radius, elevation, typography, or motion mechanism.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": null,
+          "state": "not_measured",
+          "blocks": [],
+          "note": "Not measured: exact-head geometry, visual-regression, and browser guards passed, but the rubric's complete light/dark/custom-theme screenshot judgment matrix was not attached.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "Unit, theming, doc-contract, AuditMatrix, and required story-play evidence cover fixed, capped narrow/wide, fill, fit, full-span, LTR, and RTL partitions; the resolved rowHeight drift exception was removed.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "Grid and GridSpan remain render-derived and effect-free; CSS owns layout and the root precedence order is explicit.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "English, Chinese, dense, source, stories, and the template-v7 draft contract now agree on 1fr minimum-content behavior, rowHeight, responsive repeat semantics, and explicit-column full spans.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "No user-visible strings; logical layout and exact-head LTR/RTL browser guards prove order mirroring and explicit-span coverage.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "blocks": [],
+          "note": "AuditMatrix evidence across 14 widths from 320 to 1280px verifies fixed tracks stay fixed, responsive counts change at their real container thresholds, capped lone tracks fill, and no supported case overflows.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-10-21",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "577a62e5901911a24b5a485ac4c0bdf5fca4ef1f",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR #7789",
+          "path": "https://github.com/facebook/astryx/pull/7789",
+          "note": "Before 89.8/C with one P3 BLOCK and §5b not measured; after 100.0/A with zero BLOCKs and §5b still honestly not measured."
+        },
+        {
+          "label": "Atomic metadata-precedence restoration PR #7788",
+          "path": "https://github.com/facebook/astryx/pull/7788",
+          "note": "Landed the red-before-green owned-metadata restoration at 72db6f9220cf7c24010ff4a6f47a8935ef274ba7 before the audit branch rebased."
+        },
+        {
+          "label": "Exact-head CI",
+          "path": "https://github.com/facebook/astryx/actions/runs/39612973376",
+          "note": "All CI, accessibility, RTL, stable visual, CLA, preview, and mergeability checks passed on 303aeecd7f2f384b55edddf1f1ab2e62ba4fcc98."
+        },
+        {
+          "label": "Owner-exempt Review signal",
+          "path": "https://github.com/facebook/astryx/actions/runs/39613647741",
+          "note": "Official workflow_dispatch emitted review-required=success on the exact head from GitHub Actions App 15368 after independent private review returned clean."
+        },
+        {
+          "label": "Draft observational contract",
+          "path": "packages/core/src/Grid/Grid.spec.md",
+          "note": "Closed public-concept and verification inventory for Grid and GridSpan with no unresolved owner decision."
+        }
+      ],
+      "notes": "Night Watch mode N second audit under rubric 1.16.6, recorded after guarded squash merge and landed-byte verification at 577a62e5901911a24b5a485ac4c0bdf5fca4ef1f. Pre-fix 89.8/C with one P3 BLOCK and design_rendered not measured; landed 100.0/A with zero BLOCKs and design_rendered still not measured. Objective repairs: authoritative reflected metadata (#7788), exact 1fr and explicit-column documentation, rowHeight coverage, a corrected auto-fit story, template-v7 observational contract, bounded responsive/RTL browser evidence, and removal of the resolved rowHeight known-drift exception. No unresolved owner decision remains."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
