@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-21",
+  "updated": "2026-10-22",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -8093,6 +8093,115 @@
         }
       ],
       "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 82.9 / C with 3 observations rooted in 2 distinct BLOCK defects. The +8.3 delta closes the missing component-owned browser route, completes consumer guidance, adds exact-head visual/RTL/responsive evidence, and removes resolved CLI drift entries. Two pre-existing accessibility BLOCKs remain, so the grade stays C. Sensitivity: resolving both retained BLOCKs with no other score movement projects 99.2 / A. The audit deliberately makes no runtime or public API change: disabled-item keyboard discoverability requires a shared owner decision, and forced-colors focus requires confirmation of the shared visual boundary. Exact audit head f7442939d926d3b405b8f9952df1430e84998fb9; landed bytes verified at squash commit 948e75d3626b80b69deb0188a94bbe81f70d2398."
+    },
+    {
+      "component": "DropdownMenuRadioGroup",
+      "package": "core",
+      "status": "audited",
+      "score": 99.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "note": "The required label owns one role=group name while each child keeps menuitemradio and aria-checked semantics. Scoped exact-head axe audited the owned controlled-selection route plus two reusable menu-radio routes and found zero violations; parent DropdownMenu remains the sole keyboard owner.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "note": "The group owns only logical column layout and the semantic spacing-0-5 gap. Exact-head Neutral and Butter light/dark sensors prove its 2px computed row gap equals the parent menu gap while item and indicator paint remain delegated to DropdownMenuRadioItem.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "note": "The audit closes architecture:public-component-api/INV8 by adding an additive React 19 ref and forwarding it to the existing role=group root. Tests pin required label ownership, role/name precedence, BaseProps, data attributes, className, style, events, and the exact HTMLDivElement ref target.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "Controlled matching, unmatched values, callback delivery, default close, and retained-open selection are explicit. Unit tests prove ignored onChange leaves the prior item checked; exact-head receipts prove selection updates without any close request when hasCloseOnSelect=false.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "The component is one logical block-axis group with a semantic gap and no component-owned paint, physical-direction rule, local motion, raw spacing value, overlay placement, or competing interaction model.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Eight retained exact-head PNG/sensor receipts cover Neutral and Butter, light and dark, RTL, and 320px. Geometry, selected state, delegated indicator paint, fonts, overflow, page errors, close requests, and build identity all pass; held at 4.5 because this observational audit adds no versioned pixel baseline.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "note": "Focused suites cover root ref/name/input composition, unmatched values, controlled updates, and both close policies. The title-gated CI lane adds scoped axe and eight fail-closed exact-head Chromium frames; all 61 check runs and aggregate gates passed.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "note": "The runtime change is one typed ref prop forwarded to the existing root. The component keeps one memoized context value and adds no Effect, listener, observer, timer, request, DOM read, wrapper, or resource owner; resolved docs drift entries were removed.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "English, Chinese, and dense CLI projections now cover controlled selection, required naming, close policy, root composition, ref, usage, best practices, anatomy, and required props. A draft observational contract records current behavior without claiming authority.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "The component authors no strings and owns only logical block flow. A source-hashed verified-N/A receipt records the absent directional surfaces, while exact-head RTL light/dark frames confirm inherited direction and preserved group geometry.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "Exact-head 320x720 light and dark frames preserve all three rows, selected state, 2px logical gap, and zero horizontal overflow. Touch presentation, placement, and touch-target sizing remain parent and item ownership.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 6,
+      "nits": 0,
+      "lastAudited": "2026-10-22",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "2f47a4afe886130fdfa2a862cc0c2cc45c93ebb4",
+      "evidence": [
+        {
+          "label": "Merged DropdownMenuRadioGroup Night Watch audit PR #7911",
+          "note": "https://github.com/facebook/astryx/pull/7911"
+        },
+        {
+          "label": "Exact-head CI passed 61 checks, eight-frame Chromium evidence, scoped axe with zero violations, stable visual, RTL, typecheck, CLA, spec-owner, node/UI, CLI smoke, and aggregate gates",
+          "note": "https://github.com/facebook/astryx/actions/runs/39787023129"
+        },
+        {
+          "label": "Retained dropdown-menu-radio-group-audit-evidence-f09ddd0 artifact: 8/8 receipts passed with exact expected/observed head, zero close requests, exact menu gap, and no page errors",
+          "note": "GitHub Actions artifact 12430426881 on run 39787023129"
+        },
+        {
+          "label": "Independent private exact-head self-review was CLEAN; dispatched review-required succeeded from GitHub Actions App 15368",
+          "note": "https://github.com/facebook/astryx/actions/runs/39787365703"
+        },
+        {
+          "label": "All 11 changed paths were byte-identical between reviewed head and squash merge",
+          "note": "Reviewed f09ddd0a3c924eae919ef7998e3fb128f4bb40a1; landed 2f47a4afe886130fdfa2a862cc0c2cc45c93ebb4"
+        }
+      ],
+      "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 87.1 / C with one public-API BLOCK. The +12.5 delta closes the missing React 19 ref, completes controlled-selection and root-composition guidance, adds mutation-sensitive unit coverage, and adds exact-head accessibility, visual, RTL, and responsive evidence. No BLOCK remains. The ref is patch-compatible and reaches the existing named role=group root without changing selection, close policy, exports, defaults, keyboard ownership, theme surfaces, or item paint. The observational component contract remains draft. Exact audit head f09ddd0a3c924eae919ef7998e3fb128f4bb40a1; all 11 changed paths were byte-identical at squash commit 2f47a4afe886130fdfa2a862cc0c2cc45c93ebb4."
     },
     {
       "component": "EmptyState",
