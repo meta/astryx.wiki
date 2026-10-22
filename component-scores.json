@@ -7979,6 +7979,122 @@
       "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 78.8 / C with 2 BLOCKs. The +8.8 delta closes the missing component-owned browser route, completes the consumer docs, and removes three resolved docs-type baseline entries; one pre-existing BLOCK remains, so the overall grade stays C. Sensitivity: resolving the retained BLOCK with no other score movement projects 99.6 / A. DropdownMenuGroup title?: ReactNode permits focusable descendants inside role=menu, but the menu arrow-key and typeahead model excludes the heading. The owner decision is to constrain title to non-interactive content or choose a composition model that places rich interactive heading controls outside role=menu and inside the keyboard path. This audit changes neither runtime nor public API. Landed commit 22c592a7a5a911945c0c53204e4daa09a349843d."
     },
     {
+      "component": "DropdownMenuItem",
+      "package": "core",
+      "status": "audited",
+      "score": 91.2,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 2.5,
+          "state": "scored",
+          "note": "Two pre-existing objective BLOCKs remain. Disabled rows are inert and expose aria-disabled, but the shared menu keyboard model skips them, so keyboard users cannot discover unavailable commands. Focus uses background paint only and can disappear in forced-colors mode. Exact-head scoped axe found zero additional violations across the owned five-row fixture.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "note": "Semantic tokens, the stable astryx-dropdown-menu-item target, and size/variant reflection remain exact. English, Chinese, and dense CLI docs now expose data-size and data-variant. Exact-head Neutral and Butter light/dark frames passed without runtime style changes.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "note": "Released action/link props, ref, BaseProps composition, root handlers, role, tab stop, defaults, destination handling, and target surface remain unchanged. This audit changes no runtime or public API.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "Action, real destination, modified and middle click, disabled inertness, destructive state, close policy, supporting content, and hover focus are covered by the focused suite and the component-owned browser fixture.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "Logical insets and start alignment use semantic spacing, type, and color tokens. Content slots remain subordinate to one row target; no physical-direction or raw-value mechanism was added.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4,
+          "state": "scored",
+          "note": "Measured in exact-head Linux Chromium with twelve retained PNG/sensor receipts: Neutral and Butter, light and dark, rest, focus, hover, RTL, and 320px. Every geometry, paint, font, overflow, page-error, and build-identity check passed. Held below 5 because forced-colors focus remains an objective gap.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "note": "The audit adds one bounded component-owned story, title-gated scoped axe, and twelve fail-closed exact-head Chromium frames. Sensors prove row branches, root class, disabled/destructive/link state, geometry, paint, visible focus/hover contrast, fonts, overflow, errors, screenshots, and exact build identity. All node, UI, typecheck, build, visual, RTL, accessibility, CLI smoke, and aggregate gates passed.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "note": "DropdownMenuItem delegates press lifetime to the shared counted controller: the first mounted pressable installs the shared window listeners and the last removes them. The row adds no per-row listener, observer, timer, request, or local resource owner. The two resolved prop-doc drift entries and one docs-type drift entry were removed.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "English, Chinese, and dense CLI projections now cover action versus destination ownership, required label, disabled state, in-place results, non-interactive supporting content, anatomy, root inputs, and the exact theme target. A draft observational component contract records current behavior and the two unresolved owner decisions without claiming authority.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "The component authors no strings and uses logical insets/start alignment. A source-hashed verified-N/A receipt records that it owns no directional glyph, physical placement, reordered control, side overlay, horizontal scroll/drag, or horizontal keyboard behavior; exact-head RTL light/dark frames passed.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "Exact-head 320x720 light and dark frames preserve all five rows with no horizontal overflow. Touch presentation and touch-target sizing remain parent DropdownMenu and delegated primitive ownership.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 2,
+        "open": [
+          {
+            "id": "A4/A12/P8",
+            "summary": "Disabled menu items remain inert but outside the shared keyboard traversal path, so keyboard users cannot discover unavailable commands. Owner decision: choose the shared keyboard owner before changing the stable row or menu contract.",
+            "issue": null
+          },
+          {
+            "id": "A15/FR8",
+            "summary": "Focus uses background paint only and is not reliably perceivable in forced-colors mode. Owner decision: confirm the shared visual boundary for a modality-preserving treatment.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 2,
+      "fixes": 4,
+      "nits": 0,
+      "lastAudited": "2026-10-22",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "948e75d3626b80b69deb0188a94bbe81f70d2398",
+      "evidence": [
+        {
+          "label": "Merged DropdownMenuItem Night Watch audit PR #7907",
+          "note": "https://github.com/facebook/astryx/pull/7907"
+        },
+        {
+          "label": "Exact-head CI passed twelve-frame Chromium evidence, scoped axe with zero violations, stable visual, RTL, typecheck, CLA, spec-owner, node/UI, CLI smoke, and aggregate gates",
+          "note": "https://github.com/facebook/astryx/actions/runs/39766364585"
+        },
+        {
+          "label": "Retained dropdown-menu-item-audit-evidence-f744293 artifact: 12/12 sensor receipts passed and each expected/observed build is f7442939d926d3b405b8f9952df1430e84998fb9",
+          "note": "GitHub Actions artifact 12420678700 on run 39766364585"
+        },
+        {
+          "label": "Independent private exact-head self-review was CLEAN; dispatched review-required succeeded from GitHub Actions App 15368",
+          "note": "https://github.com/facebook/astryx/actions/runs/39766446906"
+        }
+      ],
+      "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 82.9 / C with 3 observations rooted in 2 distinct BLOCK defects. The +8.3 delta closes the missing component-owned browser route, completes consumer guidance, adds exact-head visual/RTL/responsive evidence, and removes resolved CLI drift entries. Two pre-existing accessibility BLOCKs remain, so the grade stays C. Sensitivity: resolving both retained BLOCKs with no other score movement projects 99.2 / A. The audit deliberately makes no runtime or public API change: disabled-item keyboard discoverability requires a shared owner decision, and forced-colors focus requires confirmation of the shared visual boundary. Exact audit head f7442939d926d3b405b8f9952df1430e84998fb9; landed bytes verified at squash commit 948e75d3626b80b69deb0188a94bbe81f70d2398."
+    },
+    {
       "component": "EmptyState",
       "package": "core",
       "status": "audited",
