@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-22",
+  "updated": "2026-10-23",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -6529,6 +6529,107 @@
         }
       ],
       "notes": "Night Watch mode N first audit under rubric 1.16.6, recorded only after merge and landed-byte verification. The landed repair closes the missing-visible-focus BLOCK with the shared keyboard-only ring, retains pointer behavior, adds durable modality tests, and records complete exact-head rendered evidence. Pre-fix 87.5/C to post-fix 94.4/C. Grade remains C because P5 is still open: changing the released onValueChange callback requires the compatibility and migration decision already held by component OQ1. No ordinary issue was filed."
+    },
+    {
+      "component": "CommandPaletteItem",
+      "package": "core",
+      "status": "audited",
+      "score": 81.8,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored"
+        },
+        "theming": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored"
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored"
+        },
+        "behavior": {
+          "score": 3,
+          "weight": 12,
+          "state": "scored"
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored"
+        },
+        "design_rendered": {
+          "score": 4,
+          "weight": 4,
+          "state": "scored"
+        },
+        "testing": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored"
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited"
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited"
+        }
+      },
+      "blocks": {
+        "count": 2,
+        "open": [
+          {
+            "id": "A4",
+            "summary": "Standalone item activation is pointer-only; current draft OQ1 needs a standalone keyboard owner or interaction-contract decision.",
+            "issue": null
+          },
+          {
+            "id": "B3",
+            "summary": "Selected item paint masks keyboard highlight; current draft OQ2 needs a visible-state representation decision.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 3,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-10-23",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "768c2f0f6c6a4fa9019389890fbd093812a3de91",
+      "evidence": [
+        {
+          "label": "Audit scores, current-authority findings, full section notes, and closed evidence inventory",
+          "note": "https://github.com/facebook/astryx/pull/7967"
+        },
+        {
+          "label": "38/38 identical before/after Chromium frames; all exact-head checks green",
+          "note": "https://github.com/facebook/astryx/actions/runs/39942181279"
+        },
+        {
+          "label": "Independent private exact-head self-review CLEAN; Actions App 15368 owner-exempt review-required success",
+          "note": "https://github.com/facebook/astryx/actions/runs/39944040959"
+        }
+      ],
+      "notes": "Pre-fix 73.8/C (3 BLOCKs, 10 distinct) -> landed 81.8/C (2 BLOCKs, 3 distinct). Objective 46/50 -> 50/50. Normalized over 90 weight; i18n/RTL and responsive limited. Sensitivity: resolve 2 retained BLOCKs only -> 90.7/A. A14 forced-colors visibility remains FIX; token-layer contrast known systemic https://github.com/facebook/astryx/issues/4652 and not scored. MediaTheme uncaptured keeps theming 4/5. Independent parent run 479 tests pass; all 38 frames inspected, passing sensors at before and after heads; 12 landed changed paths byte-identical to reviewed 2df5f92fdc6723212b950a3b0b6a7ecb909ed9d2. State reflection restores current INV6 on existing target; no prop/default/interaction/paint change. Normal guarded squash, no auto/admin; no public human review."
     },
     {
       "component": "CommandPaletteList",
