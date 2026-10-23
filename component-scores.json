@@ -6970,6 +6970,106 @@
       "notes": "Night Watch mode N first audit under rubric 1.16.6. Pre-fix, both scoped browser commands resolved zero component-owned stories, leaving axe, RTL, and rendered evidence unreachable. The landed repair adds one bounded compound fixture, a real D2 measurement, and a focused axe lane that waits for the open menu. Pre-fix 85.6 C with one BLOCK to post-fix 97.6 A with zero open BLOCKs. One R1/R11 evidence FIX remains because no component-owned 320px coarse-pointer screenshot was retained. ContextMenu and DropdownMenu direct records remain draft; this is reported as an authority gap and no product decision was made. No ordinary issues were filed."
     },
     {
+      "component": "DateInput",
+      "package": "core",
+      "status": "audited",
+      "score": 86.6,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored"
+        },
+        "theming": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored"
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored"
+        },
+        "behavior": {
+          "score": 4.5,
+          "weight": 12,
+          "state": "scored"
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored"
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored"
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored"
+        },
+        "responsive": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored"
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A5",
+            "summary": "Focused clear button unmounts on disablement or busy and drops focus to body (spec:AST-085 FR4). Focus retention or destination needs an input-family decision.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 4,
+      "fixes": 3,
+      "nits": 1,
+      "lastAudited": "2026-10-23",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "d648470ad49c921e0869ad0f95940ed4c6d12075",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, complete section notes and FR5 inventory",
+          "note": "https://github.com/facebook/astryx/pull/7968"
+        },
+        {
+          "label": "Exact-head CI; 72/72 passing Chromium sensor receipts, 60 identical before/after frames, 12 busy fixes; scoped axe zero",
+          "note": "https://github.com/facebook/astryx/actions/runs/39954244520"
+        },
+        {
+          "label": "Review signal workflow_dispatch on main; review-required success owned by Actions App15368; independent private review CLEAN",
+          "note": "https://github.com/facebook/astryx/actions/runs/39956555580"
+        },
+        {
+          "label": "Exact-head artifact digest matches independent download",
+          "note": "Artifact12501929246 sha256:ce4f46fcdb03b6b28328362a3ce2e3e90db6cdedd33e1eccc30049dbe94f67bc; observed build a6faf583af87ded4fcb5dbd73ca545ef7062202d"
+        }
+      ],
+      "notes": "Pre80.4/C (2 BLOCKs,9 distinct)->landed86.6/C (1 BLOCK,4 distinct). Objective96/102->100/102; sensitivity resolving A5 only->93.4/A. Busy paint restored on popover/native/sheet under current AST-085 FR6 without API/default/semantics/announcement change. All11 changed paths byte-identical to reviewed a6faf583af87ded4fcb5dbd73ca545ef7062202d. Retained FIXes: color-only invalid cue,320px coarse sheet clips Saturday column,render-time previous-value refs; token-layer contrast not scored while https://github.com/facebook/astryx/issues/4652 open. MediaTheme not captured keeps theming4. Process exception: pre-fix numeric scorecard was written after first uncommitted edits began; baseline runtime source and raw before evidence are frozen and genuine. No public human review,outreach,auto-merge,or admin bypass."
+    },
+    {
       "component": "DateRangeInput",
       "package": "core",
       "status": "audited",
