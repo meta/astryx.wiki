@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-23",
+  "updated": "2026-10-24",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -8403,6 +8403,121 @@
         }
       ],
       "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 87.1 / C with one public-API BLOCK. The +12.5 delta closes the missing React 19 ref, completes controlled-selection and root-composition guidance, adds mutation-sensitive unit coverage, and adds exact-head accessibility, visual, RTL, and responsive evidence. No BLOCK remains. The ref is patch-compatible and reaches the existing named role=group root without changing selection, close policy, exports, defaults, keyboard ownership, theme surfaces, or item paint. The observational component contract remains draft. Exact audit head f09ddd0a3c924eae919ef7998e3fb128f4bb40a1; all 11 changed paths were byte-identical at squash commit 2f47a4afe886130fdfa2a862cc0c2cc45c93ebb4."
+    },
+    {
+      "component": "DropdownMenuRadioItem",
+      "package": "core",
+      "status": "audited",
+      "score": 84.1,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "One component-owned BLOCK caps the section: A15/A14 focus paint is a 5% tint (1.11-1.15:1) with no forced-colors indicator. A4 disabled-row traversal lives in shared DropdownMenu navigation and is advisory (owner OQ1). Roles, names, aria-checked, aria-disabled, decorative marker, 36-56px full-width targets, disabled default cursor and no disabled hover paint measured; scoped axe 0 violations."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Semantic tokens only; dropdown-menu-item (size) and dropdown-menu-radio (size/checked/disabled) targets on painting elements; theming guards pass; Neutral/Butter light/dark measured. Advisory INV6: the shared row target does not reflect disabled."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "P3 fixed: caller onClick runs after selection/close and onPointerMove after hover focus through composeEventHandlers; disabled activation stops before the caller click. No public type changed."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "Every promised state renders correctly and the P3 latent drop is closed (focused tests plus browser counters). Retained FIX B4 and B11 need a shared row-visual decision."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing via Item, radius derived from the menu's private vars, semantic colors, alpha overlay, no motion. NIT: radius fallback is a spacing token (unreachable inside a menu)."
+        },
+        "design_rendered": {
+          "score": 3.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "26 exact-head Chromium frames with settled-geometry sensor receipts: Neutral light/dark for rest, hover, focus, pressed, select, disabled hover; Butter light/dark rest and light focus; RTL and 320px light/dark; sm/lg light/dark; coarse LTR/RTL; forced colors. Pixel-identical to the unchanged-source arm. Contrast and representation findings unchanged (cross-reference A15; pressed equals focus; unchecked ring known systemic)."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Red-before handler tests, keyboard activation, mutation-sensitive disabled guard (AT detail-0 click) and root-input composition; 21 tests in DropdownMenuSelectable, 358 focused tests across six suites; 26/26 exact-head receipts (24/26 on the unchanged-source arm, both select frames red); scoped axe 0; every exact-head check green."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "Limited: 4 of 22 items non-vacuous (C12 composes Item/Indicator/hover helper, C13 stable callbacks, C21 comments, C22 inline boundary); no state, Effect, listener, observer, or timer exists to fail. NIT C21: three stacked narration comments above the marker style."
+        },
+        "docs": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "Disabled behavior, required value/label, and caller-handler composition match shipped behavior in doc.mjs, dense docs, and JSDoc; two prop-doc drift entries removed; RowStates fixture reaches every row state. usage/anatomy remain an unowned rubric gap (not scored)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Limited (3 of 21 non-vacuous). Source-hashed verified-N/A confirmed by the exact-head RTL report; RTL and coarse-pointer RTL frames assert marker inline placement."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Limited (3 of 11 non-vacuous). 320px light/dark frames show no horizontal overflow with the long label truncated; coarse LTR/RTL frames put the marker at the inline end; owned fixture covers long text and narrow viewport."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A15/A14",
+            "summary": "Keyboard focus on a radio row is a 5% overlay tint only (1.11-1.15:1 against the menu surface, Neutral and Butter) and paints nothing under forced colors: WCAG 2.2 SC 2.4.7/1.4.11. Component-owned paint; remediation is a shared row-visual decision with DropdownMenuItem (OQ2).",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 1,
+      "fixes": 2,
+      "nits": 2,
+      "lastAudited": "2026-10-24",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "a8ef89f26ef9f0254e103018802c85ffbf227ded",
+      "evidence": [
+        {
+          "label": "Component audit and full before/after evidence",
+          "path": "https://github.com/facebook/astryx/pull/8191"
+        },
+        {
+          "label": "Private exact-head independent self-review",
+          "note": "Clean on b1ea54ef25755bbb4e417a3f1953d97439aa7a76; inherited findings remain recorded, not waived."
+        },
+        {
+          "label": "Official Review signal",
+          "path": "https://github.com/facebook/astryx/actions/runs/40092050613",
+          "note": "workflow_dispatch on main for this PR; exact-head review-required success from GitHub Actions App 15368 verified."
+        },
+        {
+          "label": "Advisory A4",
+          "note": "Disabled radio rows expose aria-disabled and block selection, but shared DropdownMenu arrow-key navigation skips them. Shared navigation owner decision (component:DropdownMenu OQ1); no current clause adopts disabled-focusable menu rows for this row, so it is advisory here (rubric shared-module findings; spec:AST-020 FR2)."
+        },
+        {
+          "label": "Advisory INV6",
+          "note": "The shared dropdown-menu-item target does not reflect the disabled state its rows paint; the target is owned by DropdownMenu (draft spec OQ1)."
+        }
+      ]
     },
     {
       "component": "EmptyState",
