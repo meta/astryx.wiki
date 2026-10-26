@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-24",
+  "updated": "2026-10-26",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -6193,6 +6193,104 @@
         }
       ],
       "notes": "Night Watch mode N audit under rubric 1.16.6. The landed repair gives nested surfaces the first Escape press, preserves native text editing and IME composition, keeps active descendants valid as result sets change, removes empty listbox semantics, gives the query a fixed localized name independent of placeholder, announces rich empty content as rendered, and adds a component-owned exact-head browser fixture. Pre-fix 83.3/C with eight BLOCK roots to post-fix 99.6/A with zero open BLOCKs. Public API and visual styling are unchanged. The durable AST-009 matrix retains pending NVDA plus Chrome and VoiceOver plus Safari release receipts; they gate the first affected stable release rather than this patch merge. No ordinary issues were filed."
+    },
+    {
+      "component": "CommandPaletteEmpty",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored"
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored"
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored"
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored"
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored"
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored"
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited"
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited"
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited"
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 1,
+      "lastAudited": "2026-10-26",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "9600039ee0d4a8d5eee638a635e4fbfdc2b2318d",
+      "evidence": [
+        {
+          "label": "Audit scores, limited-section adjudication, authority, findings and FR5 inventory",
+          "note": "https://github.com/facebook/astryx/pull/8516"
+        },
+        {
+          "label": "Before (pre-fix arm 25907ed, source == base): 34/46 receipts, exactly 12 content frames fail reflow; scoped axe zero",
+          "note": "https://github.com/facebook/astryx/actions/runs/40332477213"
+        },
+        {
+          "label": "Exact-head CI 816bed2: 46/46 Chromium sensor receipts (DPR, color-scheme, settle, stable geometry, non-blank), 33 identical frames, 12 intended reflow fixes; scoped axe zero",
+          "note": "https://github.com/facebook/astryx/actions/runs/40338379407"
+        },
+        {
+          "label": "Review signal workflow_dispatch on main; review-required success by Actions App 15368 on the exact head; independent private review CLEAN",
+          "note": "https://github.com/facebook/astryx/actions/runs/40346769038"
+        },
+        {
+          "label": "Exact-head artifact digest",
+          "note": "Artifact 12659949559 sha256:7d82c0eb303528a5b05d6975b99550e199d74c3e8e43f45f81f57c4b887eaa21; observed build 816bed274e4b85e6a3359b83c0d333ba837d88e0"
+        }
+      ],
+      "notes": "Pre 87.3/C (71.6 of 82 scored weight; 1 BLOCK, 3 distinct) -> landed 100/A (0 BLOCK, 0 distinct). Limited (information only, weight excluded): code_health 2/22, i18n_rtl 4/21, responsive 2/11 non-vacuous; a11y/theming kept scored per the N/A rule. Objective 38/48 -> 47/48; sensitivity resolving V10 only -> 91.2/A. Fixed: V10 owned browser fixture/route (axe and RTL now reach the component), B10 long unbroken token overflowed both inline edges (overflowWrap anywhere; WCAG 1.4.10), consumer-doc drift on when the empty state renders; RTL verified N/A added; observational draft contract added. Open NIT: P34 ref prop JSDoc. All 11 changed paths byte-identical to reviewed 816bed274e4b85e6a3359b83c0d333ba837d88e0. Local Chromium unavailable on the audit machine; every frame from exact-head Actions. No public human review, outreach, auto-merge, or admin bypass."
     },
     {
       "component": "CommandPaletteFooter",
