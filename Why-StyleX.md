@@ -167,7 +167,7 @@ Astryx originally required consumers to run StyleX's build plugins to use the li
 
 Vibe test data across 13 runs showed Astryx code was 37–60% more verbose than baseline (shadcn + Tailwind) on the same prompts — primarily because LLMs couldn't write StyleX and fell back to `style={{}}` blocks.
 
-The solution: keep StyleX internally (all the authoring benefits still apply) but remove it as a consumer requirement. Pre-compiled CSS + `className` gives consumers zero build overhead and full styling freedom. See [#506](https://github.com/facebook/astryx/issues/506) for the full discussion.
+The solution: keep StyleX internally (all the authoring benefits still apply) but remove it as a consumer requirement. Pre-compiled CSS + `className` gives consumers zero build overhead and full styling freedom. See [#506](https://github.com/meta/astryx/issues/506) for the full discussion.
 
 ---
 
@@ -214,4 +214,4 @@ StyleX is the right internal authoring tool because constraints are the product.
 - [[API Conventions]] — The three styling escape hatches (`className`, `style`, `xstyle`)
 - [[Component Authoring Guide]] — StyleX patterns for contributors
 - [[Contributing with AI Assistants]] — How the consumer experience affects AI code generation
-- [#506](https://github.com/facebook/astryx/issues/506) — The styling strategy discussion that drove this shift
+- [#506](https://github.com/meta/astryx/issues/506) — The styling strategy discussion that drove this shift

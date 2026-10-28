@@ -2,15 +2,15 @@
 
 **Assigned to:** Cindy's Navi (`cixzhang`)
 **Goal:** Consume the nightly vibe-test run, fix what's fixable, record the durable history.
-**Frequency:** Once per night, AFTER the [Vibe Test Runner](https://github.com/facebook/astryx/wiki/Night-Watch-Vibe-Test-Runner) files its per-night issue. Triggered by the Runner (Phase 6); a standing safety-net cron backs it up.
+**Frequency:** Once per night, AFTER the [Vibe Test Runner](https://github.com/meta/astryx/wiki/Night-Watch-Vibe-Test-Runner) files its per-night issue. Triggered by the Runner (Phase 6); a standing safety-net cron backs it up.
 
 > **The Debugger is the brain of the pipeline.** The Runner is mechanical: it runs the test,
 > pushes the results branch, and files ONE per-night run issue (label `vibe-test-nightly`). The
 > Debugger owns everything stateful and tricky:
 > 1. **Analyze** the per-night issue + results branch.
 > 2. **Fix** what's fixable (CLI docs / setup) via a PR — gated by backwards validation.
-> 3. **Comment** API concerns on the rolling aggregator **[#3164](https://github.com/facebook/astryx/issues/3164)** (never a new issue).
-> 4. **Append** the scores to the wiki ledger **[Vibe-Test-Scores](https://github.com/facebook/astryx/wiki/Vibe-Test-Scores)** — correctly formatted.
+> 3. **Comment** API concerns on the rolling aggregator **[#3164](https://github.com/meta/astryx/issues/3164)** (never a new issue).
+> 4. **Append** the scores to the wiki ledger **[Vibe-Test-Scores](https://github.com/meta/astryx/wiki/Vibe-Test-Scores)** — correctly formatted.
 > 5. **Close** the per-night run issue once its content is absorbed into the wiki + #3164.
 >
 > The per-night issue is a transient breadcrumb. The wiki ledger (numbers) and #3164 (API
@@ -29,8 +29,8 @@ afterward, does NOT ship. See the **Backwards-Validation Protocol** below — it
 ## Phase 1: Locate tonight's run
 
 1. `cd /vercel/sandbox/repos/xds && git fetch origin main && git checkout origin/main --detach`
-2. Find the per-night run issue: `gh issue list --repo facebook/astryx --label vibe-test-nightly --state open --limit 5`.
-   - The newest open one dated today is tonight's run. Read it: `gh issue view <N> --repo facebook/astryx`.
+2. Find the per-night run issue: `gh issue list --repo meta/astryx --label vibe-test-nightly --state open --limit 5`.
+   - The newest open one dated today is tonight's run. Read it: `gh issue view <N> --repo meta/astryx`.
    - Cross-check `memory/xds-night-watch-state.json` → `vibeTestRunner.lastIssue` / `lastIterations`.
 3. **Gate:** If there is no open `vibe-test-nightly` issue dated today (e.g. the issue is already
    closed, or the Runner didn't run), the work is already done or not ready → NO_REPLY. This is
@@ -102,7 +102,7 @@ export GIT_AUTHOR_NAME="Cindy Zhang" GIT_AUTHOR_EMAIL="cixzhang@users.noreply.gi
 git add -A
 git commit -m "fix(cli): correct <component> docs for agent discoverability"
 git push -u origin navi/fix/vibe-test-$(date +%Y%m%d)
-gh pr create --repo facebook/astryx --label documentation \
+gh pr create --repo meta/astryx --label documentation \
   --title "fix(cli): correct docs from vibe test $(date +%Y-%m-%d)" \
   --body-file /tmp/vibe-pr-body.md
 ```
@@ -124,11 +124,11 @@ never change API/types based on a single nightly.**
 
 ## Phase 6: Append the wiki ledger (the Debugger owns this now)
 
-Append tonight's scores to **[Vibe-Test-Scores](https://github.com/facebook/astryx/wiki/Vibe-Test-Scores)**.
+Append tonight's scores to **[Vibe-Test-Scores](https://github.com/meta/astryx/wiki/Vibe-Test-Scores)**.
 
 ```bash
 TOKEN=$(gh auth token)
-git clone "https://x-access-token:${TOKEN}@github.com/facebook/astryx.wiki.git" /tmp/astryx-wiki
+git clone "https://x-access-token:${TOKEN}@github.com/meta/astryx.wiki.git" /tmp/astryx-wiki
 cd /tmp/astryx-wiki
 ```
 
@@ -147,13 +147,13 @@ Append ONE row to the `## Overall` table and ONE row to the `## Astryx dimension
 > sitting between two `| ... |` rows. Render-verify by re-reading the file: every dated row must
 > sit under a header+separator with no intervening blank line.
 
-Link the row's "Run" cell to the results branch: `[results](https://github.com/facebook/astryx/tree/vibe-test/nightly-<date>)`.
+Link the row's "Run" cell to the results branch: `[results](https://github.com/meta/astryx/tree/vibe-test/nightly-<date>)`.
 
 ```bash
 git -c user.name="Cindy Zhang" -c user.email="cixzhang@users.noreply.github.com" \
   commit -am "vibe-test: scores $(date +%Y-%m-%d)"
 git push origin master
-# Verify: curl -s -o /dev/null -w "%{http_code}" https://github.com/facebook/astryx/wiki/Vibe-Test-Scores  → 200
+# Verify: curl -s -o /dev/null -w "%{http_code}" https://github.com/meta/astryx/wiki/Vibe-Test-Scores  → 200
 ```
 
 ## Phase 7: Close the per-night run issue
@@ -162,12 +162,12 @@ Once the scores are on the wiki and any API concerns are on #3164, the per-night
 its purpose. Close it with a comment that links where its content went:
 
 ```bash
-gh issue comment <N> --repo facebook/astryx --body "Processed by the Vibe Test Debugger.
-- Scores → wiki ledger: https://github.com/facebook/astryx/wiki/Vibe-Test-Scores
+gh issue comment <N> --repo meta/astryx --body "Processed by the Vibe Test Debugger.
+- Scores → wiki ledger: https://github.com/meta/astryx/wiki/Vibe-Test-Scores
 - API concerns (if any) → #3164
 - Fix PR (if any): #<PR>
 Closing — the wiki ledger and #3164 are the permanent record."
-gh issue close <N> --repo facebook/astryx
+gh issue close <N> --repo meta/astryx
 ```
 
 > Closing the issue is also the **idempotency signal**: if the safety-net cron fires later and

@@ -10,7 +10,7 @@
 - **Impact classification:** before using any urgency, hotfix, or release path, classify the affected surface from the code and package graph: shipped npm package, public docsite, internal Storybook, sandbox, or tests/tooling. Release or hotfix evaluation begins only for actual shipped or public user impact. Internal Storybook, sandbox, and tests/tooling-only changes are routine maintenance: no Changeset, release note, urgency, or release.
 - **Cancellation and steering:** new owner direction applies to the active release work immediately. A cancellation or incompatible objective first disarms every pending merge, tag, publish, deploy, and sync action; verification and cleanup come after containment.
 - **Safety:** skipping a release is better than publishing broken or incompletely described bytes. A hold must identify the concrete failed check or unresolved public contract.
-- **Version selection:** `main`'s fixed-group `package.json` version is the owner-declared next plan, and a release branch ships exactly the version frozen at its cut. Before a cut, the plan may rise or fall while it remains strictly above the newest stable tag. While an untagged cut is active, main may stay equal to that cut or rise, but cannot fall below it. Once the tag exists, ordinary main PRs must be strictly above stable; trusted merge-back is the only equality exception and publishes no canary. Pending Changesets never choose the plan. While packages are `0.x`, `[breaking]` work is admitted only when main already declares the next minor; a patch plan refuses it, and a minor-to-patch lowering PR is itself refused while breaking work is pending. Deprecate to keep a patch compatible, or explicitly plan the minor. After publication, exact branch outputs squash back without changing main's declaration, then a separate owner PR declares the next version—patch successor by default, minor only when the owner names it. The governing rule is [`spec:AST-017`](https://github.com/facebook/astryx/blob/main/docs/specs/AST-017/spec.md) FR46–FR51.
+- **Version selection:** `main`'s fixed-group `package.json` version is the owner-declared next plan, and a release branch ships exactly the version frozen at its cut. Before a cut, the plan may rise or fall while it remains strictly above the newest stable tag. While an untagged cut is active, main may stay equal to that cut or rise, but cannot fall below it. Once the tag exists, ordinary main PRs must be strictly above stable; trusted merge-back is the only equality exception and publishes no canary. Pending Changesets never choose the plan. While packages are `0.x`, `[breaking]` work is admitted only when main already declares the next minor; a patch plan refuses it, and a minor-to-patch lowering PR is itself refused while breaking work is pending. Deprecate to keep a patch compatible, or explicitly plan the minor. After publication, exact branch outputs squash back without changing main's declaration, then a separate owner PR declares the next version—patch successor by default, minor only when the owner names it. The governing rule is [`spec:AST-017`](https://github.com/meta/astryx/blob/main/docs/specs/AST-017/spec.md) FR46–FR51.
 - **Minor-release frequency:** while packages are `0.x`, publish at most one minor release in any rolling seven-day period. Minor releases have no weekday restriction. Do not declare a minor whose cut would violate that interval. If `[breaking]` work is held by a patch plan, keep it pending until the owner plans an eligible minor; do not selectively consume other Changesets around it.
 - **Minor-release communication:** every minor release requires a public docsite blog post covering the complete change range since the previous minor, including the upgrade command and all breaking migrations. Prepare and validate the post before the cut, but merge it only after npm and the GitHub Release exist. The minor-release process is not complete—and its release tracker must remain open—until the deployed blog URL returns successfully.
 - **Stable scope:** packages marked `astryx.canaryOnly: true` are outside the stable cut. Their findings remain quality work but do not block stable npm publishing.
@@ -454,7 +454,7 @@ What the stable `publish` job does:
 
 - There is **no `NPM_TOKEN`** secret in CI or on anyone's machine. The `publish` (and `canary`) jobs are granted `id-token: write`; pnpm exchanges a short-lived GitHub OIDC token for a registry credential at publish time.
 - npm trusts **exactly one** GitHub Actions workflow per package. Because npm matches the OIDC token's `workflow_ref` (the *calling* workflow) and allows only one trusted publisher per package, **both** stable and canary publishing live in the single file `release.yml`, and the npm trust config must point at **`release.yml`**. (Re-point with `node scripts/npm/setup-trusted-publishing.mjs --setup-trust --replace --workflow release.yml`.)
-- Every published package carries **provenance** (`--provenance`) — a cryptographic attestation of where and how it was built, linking the npm tarball back to the exact GitHub commit + workflow run. `facebook/astryx` is **public**, so provenance works for both stable and canary.
+- Every published package carries **provenance** (`--provenance`) — a cryptographic attestation of where and how it was built, linking the npm tarball back to the exact GitHub commit + workflow run. `meta/astryx` is **public**, so provenance works for both stable and canary.
 
 > Background: PR #3037 migrated publishing to public npm; PR #3043 replaced the legacy token with OIDC trusted publishing; publishing was later split out of `deploy.yml` into the dedicated `release.yml` so a single npm trusted-publisher config covers both stable and canary, and so the `pages-deploy` concurrency group can't starve npm publishing.
 
@@ -472,7 +472,7 @@ pnpm run setup-trusted-publishing --bootstrap --setup-trust --workflow release.y
 What this does:
 
 1. **Bootstrap** — publishes a deprecated placeholder `0.0.0-bootstrap.0` stub (under the `bootstrap` dist-tag, never `latest`) to *claim the package name* on npm. This is why a brand-new package first appears on npm at version `0.0.0-bootstrap.0`.
-2. **Setup-trust** — runs `npm trust github <pkg> --file release.yml --repo facebook/astryx` to register `release.yml` as the trusted OIDC publisher for that package.
+2. **Setup-trust** — runs `npm trust github <pkg> --file release.yml --repo meta/astryx` to register `release.yml` as the trusted OIDC publisher for that package.
 
 After the first real OIDC publish, the bootstrap stub is superseded by the real version (it lingers only under the deprecated `bootstrap` dist-tag). **Skip this step and the publish of the new package will fail** — npm rejects the OIDC publish for a name it has no trust config for. This is a required manual step in the "add a package" path until org-wide trusted publishing exists.
 
@@ -509,7 +509,7 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    done
    # …then edit /tmp/notes.md: dedupe the per-package Contributors lists into one,
    # and append a compare link.
-   echo "**Full Changelog**: https://github.com/facebook/astryx/compare/vPREV...vX.X.X" >> /tmp/notes.md
+   echo "**Full Changelog**: https://github.com/meta/astryx/compare/vPREV...vX.X.X" >> /tmp/notes.md
 
    gh release create vX.X.X --title vX.X.X --notes-file /tmp/notes.md --verify-tag
    ```
@@ -548,11 +548,11 @@ After the first real OIDC publish, the bootstrap stub is superseded by the real 
    stamping going forward:
    ```bash
    # Close the milestone for the version just shipped
-   NUM=$(gh api repos/facebook/astryx/milestones --jq '.[] | select(.title=="X.Y.Z") | .number')
-   gh api -X PATCH repos/facebook/astryx/milestones/$NUM -f state=closed
+   NUM=$(gh api repos/meta/astryx/milestones --jq '.[] | select(.title=="X.Y.Z") | .number')
+   gh api -X PATCH repos/meta/astryx/milestones/$NUM -f state=closed
 
    # Create the next version's milestone from main's owner-declared plan
-   gh api -X POST repos/facebook/astryx/milestones \
+   gh api -X POST repos/meta/astryx/milestones \
      -f title="NEXT" -f state=open \
      -f description="Next release. Issues whose fixes merged to main after vX.X.X."
    ```
@@ -604,7 +604,7 @@ Write every line item from the **builder's perspective** — how they experience
 
 ## Canary Builds
 
-The `canary` job in **`release.yml`** runs on every push to `main`, but publishes only when main's declared version is strictly above the newest stable tag. It versions the canary as `<declared>-canary.<short-sha>`, builds in that ephemeral checkout, and updates only the `@canary` dist-tag. A trusted merge-back push that leaves main equal to the released tag succeeds without building or publishing a canary; the separate next-plan PR exits equality. Canary never reads, writes, authorizes, blocks, or produces receipts for stable release state. `facebook/astryx` is public, so canary publishes carry `--provenance`.
+The `canary` job in **`release.yml`** runs on every push to `main`, but publishes only when main's declared version is strictly above the newest stable tag. It versions the canary as `<declared>-canary.<short-sha>`, builds in that ephemeral checkout, and updates only the `@canary` dist-tag. A trusted merge-back push that leaves main equal to the released tag succeeds without building or publishing a canary; the separate next-plan PR exits equality. Canary never reads, writes, authorizes, blocks, or produces receipts for stable release state. `meta/astryx` is public, so canary publishes carry `--provenance`.
 
 ### Version format
 
@@ -634,7 +634,7 @@ npm install @astryxdesign/core@canary
 
 ## Provenance
 
-Both stable and canary publishes attach **provenance** — a signed, cryptographic attestation that links each npm tarball to the exact GitHub commit and workflow run that built it. Provenance requires a public source repo; `facebook/astryx` is **public**, so every publish from `release.yml` carries provenance automatically with no further action. The stable `publish` job publishes per package with `--provenance`; a publish that can't attach provenance fails the job rather than silently shipping an unattested package.
+Both stable and canary publishes attach **provenance** — a signed, cryptographic attestation that links each npm tarball to the exact GitHub commit and workflow run that built it. Provenance requires a public source repo; `meta/astryx` is **public**, so every publish from `release.yml` carries provenance automatically with no further action. The stable `publish` job publishes per package with `--provenance`; a publish that can't attach provenance fails the job rather than silently shipping an unattested package.
 
 ---
 

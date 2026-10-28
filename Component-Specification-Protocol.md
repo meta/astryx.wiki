@@ -1,7 +1,7 @@
 # Component Specification Protocol
 
 > **Product authority lives in repository records.** Use the maintained
-> [component-specification guide](https://github.com/facebook/astryx/blob/main/docs/contributing/component-specs.md)
+> [component-specification guide](https://github.com/meta/astryx/blob/main/docs/contributing/component-specs.md)
 > and current template to author the colocated `<Name>.spec.md`. This wiki page
 > explains the workflow and research process; it is not a second component contract.
 

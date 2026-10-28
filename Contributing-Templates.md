@@ -501,7 +501,7 @@ For centering content (empty states, login forms, loading screens), use `Center`
 
 ### Why content-only? (background)
 
-Page templates used to wrap themselves in `AppShell`. As of [PR #2528](https://github.com/facebook/astryx/pull/2528) they no longer do, for two reasons:
+Page templates used to wrap themselves in `AppShell`. As of [PR #2528](https://github.com/meta/astryx/pull/2528) they no longer do, for two reasons:
 
 1. **Consistency.** Templates were inconsistent about whether they included navigation chrome. Some shipped a full sideNav, some a topNav, some none — so copying two templates into one app gave you mismatched, competing shells. Making every template content-only removes that variance: a template is always *just the page body*.
 
@@ -1005,7 +1005,7 @@ names or stopwords carrying the load, and the rewritten description you propose]
 
 Where the data lives, and how to publish a completed template review.
 
-**Storage.** `template-scores.json` in the **wiki repository** (`github.com/facebook/astryx.wiki.git`). It contains audited templates only. An unaudited template has no placeholder row to maintain.
+**Storage.** `template-scores.json` in the **wiki repository** (`github.com/meta/astryx.wiki.git`). It contains audited templates only. An unaudited template has no placeholder row to maintain.
 
 **Viewing.** The **[Template Audits page in the sandbox](https://facebook.github.io/astryx/sandbox/templates/)** joins the ledger to the current page and block roster under `packages/cli/assets/templates/`. A template with no ledger entry appears as **TBD**, and a newly added template appears automatically. The page fetches the wiki ledger at runtime, so publishing a score does not require rebuilding the sandbox.
 
@@ -1013,7 +1013,7 @@ Where the data lives, and how to publish a completed template review.
 
 #### The write path
 
-Use `scripts/template-score-ledger.mjs`, on `main` since [#4957](https://github.com/facebook/astryx/pull/4957). Run it from the Astryx repository root. Copy the exact `page/<slug>` or `block/<Slug>` ID from the Template Audits table or `--queue`; block IDs are case-sensitive.
+Use `scripts/template-score-ledger.mjs`, on `main` since [#4957](https://github.com/meta/astryx/pull/4957). Run it from the Astryx repository root. Copy the exact `page/<slug>` or `block/<Slug>` ID from the Template Audits table or `--queue`; block IDs are case-sensitive.
 
 ```bash
 # Pick an unaudited template first, then the oldest audits

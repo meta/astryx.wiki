@@ -224,7 +224,7 @@ GHA stores artifacts on Azure blob storage (`productionresultssa10.blob.core.win
 # 1. From sandbox: get the redirect URL
 TOKEN=$(gh auth token)
 curl -sI -H "Authorization: Bearer $TOKEN" \
-  "https://api.github.com/repos/facebook/astryx/actions/artifacts/<ID>/zip" \
+  "https://api.github.com/repos/meta/astryx/actions/artifacts/<ID>/zip" \
   | grep location:
 # Returns: https://productionresultssa10.blob.core.windows.net/...
 
@@ -250,7 +250,7 @@ gh release create design-judge-{id} --title "Design Judge — {id}" --draft
 gh release upload design-judge-{id} ideal-dd-2.png screenshot-dd-2-astryx.png ...
 
 # Reference in issue comment markdown
-![dd-2 ideal](https://github.com/facebook/astryx/releases/download/design-judge-{id}/ideal-dd-2.png)
+![dd-2 ideal](https://github.com/meta/astryx/releases/download/design-judge-{id}/ideal-dd-2.png)
 ```
 
 ## Known Calibration Issues
@@ -274,11 +274,11 @@ From the first real run (2026-04-01, iteration `7e7514ec`):
 
 - **Gemini judge script:** `internal/vibe-tests/src/design-judge-gemini.py`
 - **Results posting script:** `internal/vibe-tests/src/post-design-results.py`
-- **Anthropic judge:** `internal/vibe-tests/src/design-judge.ts` (PR [#863](https://github.com/facebook/astryx/pull/863))
+- **Anthropic judge:** `internal/vibe-tests/src/design-judge.ts` (PR [#863](https://github.com/meta/astryx/pull/863))
 - **Ideals directory:** `internal/vibe-tests/ideals/`
 - **Output:** `design-scores-gemini.json` on gh-pages alongside report
-- **Tracking issue:** [#733](https://github.com/facebook/astryx/issues/733)
-- **First real run:** [#1041 comment](https://github.com/facebook/astryx/issues/1041#issuecomment-4173566180)
+- **Tracking issue:** [#733](https://github.com/meta/astryx/issues/733)
+- **First real run:** [#1041 comment](https://github.com/meta/astryx/issues/1041#issuecomment-4173566180)
 
 ## Current Status
 

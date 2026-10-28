@@ -45,7 +45,7 @@ For each open, non-draft PR that hasn't been reviewed this shift:
 #### a. Read the Diff
 
 ```bash
-gh pr diff {number} --repo facebook/astryx
+gh pr diff {number} --repo meta/astryx
 ```
 
 Don't skim. Read the actual code changes. Understand what the PR does.
@@ -88,7 +88,7 @@ Apply these checks to the diff (derived from [[Bug Bash]] and project convention
 #### c. Check Cross-PR Conflicts
 
 ```bash
-gh pr list --repo facebook/astryx --state open --json number,title,headRefName
+gh pr list --repo meta/astryx --state open --json number,title,headRefName
 ```
 
 Look for PRs that touch the same components or rename the same APIs. Flag coordination needs.
@@ -106,7 +106,7 @@ Things CI won't catch:
 Use GitHub's review API for inline comments on specific lines:
 
 ```bash
-gh api repos/facebook/astryx/pulls/{number}/reviews \
+gh api repos/meta/astryx/pulls/{number}/reviews \
   --method POST \
   --field event=COMMENT \
   --field body="Review summary here." \

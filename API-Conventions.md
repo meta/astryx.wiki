@@ -664,7 +664,7 @@ export function SegmentedControl({value, onChange, label, xstyle, className, sty
 - Any component that extends `BaseProps` (or `Pick`/`Omit` of it) must destructure `...rest` and spread it onto the primary rendered element — the same element that carries `themeProps` / the interactive role, not a wrapper.
 - Place `{...rest}` *after* `mergeProps(...)` so it doesn't fight the merged `className`/`style` (which `mergeProps` already handled).
 - This is distinct from the [composed-component](#composed-component-prop-forwarding) rules below: there the risk is `{...rest}` *overwriting* explicit props; here the risk is having *no* `...rest` at all. Both are failures of the same contract — the consumer's pass-through props must reach the DOM intact.
-- Fixed in [#3738](https://github.com/facebook/astryx/pull/3738) (`CheckboxInput`) and [#3852](https://github.com/facebook/astryx/pull/3852) (`SegmentedControl` / `SegmentedControlItem`).
+- Fixed in [#3738](https://github.com/meta/astryx/pull/3738) (`CheckboxInput`) and [#3852](https://github.com/meta/astryx/pull/3852) (`SegmentedControl` / `SegmentedControlItem`).
 
 #### Precedence: combine, compose, or clobber
 
@@ -704,7 +704,7 @@ const handleClick = composeEventHandlers(onClickProp, () => {
 
 - **Default order is consumer-first** so a consumer can `preventDefault()` to cancel built-in behavior (matches the keyboard-nav pattern in `Toolbar` / `TabList`). Put the component's handler first only when its behavior must run unconditionally.
 - Destructure the consumer handler out of `...rest` — otherwise it also lands on the element via the spread and fires twice (or, if the component's own handler is placed after `{...rest}`, the consumer's is dropped entirely, which is the bug #3852 fixed for `SegmentedControlItem`).
-- Don't hand-roll `consumer?.(e); if (e.defaultPrevented) return; own(e);` in each component — that logic lived copy-pasted across `Button`, `ClickableCard`, `Toolbar`, `TabList`, and others; `composeEventHandlers` is the one place it belongs. Added in [#3863](https://github.com/facebook/astryx/pull/3863).
+- Don't hand-roll `consumer?.(e); if (e.defaultPrevented) return; own(e);` in each component — that logic lived copy-pasted across `Button`, `ClickableCard`, `Toolbar`, `TabList`, and others; `composeEventHandlers` is the one place it belongs. Added in [#3863](https://github.com/meta/astryx/pull/3863).
 
 ---
 
@@ -994,7 +994,7 @@ const handleClick = e => {
 
 **Key rule:** Busy behavior follows the kind of interaction without using native `disabled`. Inputs and other editing surfaces remain focusable while busy. Actions retain focus but block duplicate activation through `aria-disabled` plus complete pointer and keyboard guards; an explicit API such as `isInterruptible` is required when activation during loading has defined behavior. ARIA communicates state but does not suppress events, so the guards are mandatory. Loading visuals stay distinct from ordinary disabled styling: a meaningful spinner or progress indicator must retain its required contrast.
 
-> **Known deviation:** `Button` currently sets native `disabled` while a `clickAction` is pending (unless `isInterruptible` is set, or a `tooltip` forces the `aria-disabled` path), so it loses focus. The rule above is the intended contract; the Button behavior is tracked in [#4871](https://github.com/facebook/astryx/issues/4871). Do not copy it into new components.
+> **Known deviation:** `Button` currently sets native `disabled` while a `clickAction` is pending (unless `isInterruptible` is set, or a `tooltip` forces the `aria-disabled` path), so it loses focus. The rule above is the intended contract; the Button behavior is tracked in [#4871](https://github.com/meta/astryx/issues/4871). Do not copy it into new components.
 
 **Disabled with a reason:** When `disabledMessage` is set alongside `isDisabled`, the trigger drops the native `disabled` attribute and uses `aria-disabled="true"` with `tabIndex={0}` so keyboard and AT users can focus it and discover the reason (linked via `aria-describedby`). Activation stays blocked by the component's existing `isDisabled` guards — `aria-disabled` communicates the state without letting the interaction through. Without `disabledMessage`, disabled inputs use the native `disabled` attribute and are not focusable (the row above).
 

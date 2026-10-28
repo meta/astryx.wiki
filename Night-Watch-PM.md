@@ -12,7 +12,7 @@
 Review all open issues for completeness:
 
 ```bash
-gh issue list --repo facebook/astryx --state open --limit 100 \
+gh issue list --repo meta/astryx --state open --limit 100 \
   --json number,title,labels,body,comments,createdAt \
   --jq '.[] | {number, title, labels: [.labels[].name], bodyLength: (.body | length), commentCount: (.comments | length)}'
 ```
@@ -55,7 +55,7 @@ Once these are filled in, this is ready to build. Happy to help draft any of the
 - Unclear scope → `discussion`
 
 ```bash
-gh issue edit {number} --repo facebook/astryx --add-label "{label}"
+gh issue edit {number} --repo meta/astryx --add-label "{label}"
 ```
 
 **Pull requests** — every open PR should carry labels on three axes (see the
@@ -64,7 +64,7 @@ Find open PRs missing our taxonomy and tag them:
 
 ```bash
 # Open PRs that have no area:/type: label yet (ignore the CLA bot + dependabot labels)
-gh pr list --repo facebook/astryx --state open --limit 200 \
+gh pr list --repo meta/astryx --state open --limit 200 \
   --json number,title,labels \
   --jq '.[] | select([.labels[].name] | any(startswith("area:") or startswith("type:")) | not)
         | {number, title}'
@@ -91,7 +91,7 @@ For each, apply labels from the taxonomy based on the PR's files and title:
 (it resolves org reviewers). Use the REST issues-labels endpoint instead — it works for PRs:
 
 ```bash
-gh api -X POST "repos/facebook/astryx/issues/{number}/labels" \
+gh api -X POST "repos/meta/astryx/issues/{number}/labels" \
   -f "labels[]=area:core" -f "labels[]=type:fix" -f "labels[]=needs:design-review"
 ```
 
@@ -102,7 +102,7 @@ Skip PRs that already carry an `area:`/`type:` label (they were triaged on a pri
 Maintain the wiki as a clean, navigable knowledge base. Clone the wiki repo and run these checks:
 
 ```bash
-git clone https://github.com/facebook/astryx.wiki.git /tmp/xds-wiki
+git clone https://github.com/meta/astryx.wiki.git /tmp/xds-wiki
 cd /tmp/xds-wiki
 ```
 
@@ -226,7 +226,7 @@ This is the most important task hygiene step. Run it every night, no exceptions.
 
 ```bash
 # Step 1: Get PRs merged in the last 48 hours (covers gaps if a run was missed)
-MERGED_PRS=$(gh pr list --repo facebook/astryx --state merged --limit 50 \
+MERGED_PRS=$(gh pr list --repo meta/astryx --state merged --limit 50 \
   --json number,title,body,mergedAt,labels,files \
   --jq '[.[] | select(.mergedAt > (now - 172800 | strftime("%Y-%m-%dT%H:%M:%SZ")))]')
 echo "$MERGED_PRS" | jq '.[].title'
@@ -243,7 +243,7 @@ echo "$MERGED_PRS" | jq '.[].title'
 
 3. **Search open issues for matches:**
    ```bash
-   gh issue list --repo facebook/astryx --state open \
+   gh issue list --repo meta/astryx --state open \
      --search "<component or keyword from PR title>" \
      --json number,title,body,labels --limit 10
    ```
@@ -261,13 +261,13 @@ echo "$MERGED_PRS" | jq '.[].title'
 
 5. **Close matched issues:**
    ```bash
-   gh issue close <number> --repo facebook/astryx --reason completed \
+   gh issue close <number> --repo meta/astryx --reason completed \
      --comment "Resolved by #<PR number> (merged <date>)."
    ```
 
 6. **Partial matches** — PR addresses some but not all of what the issue asks:
    ```bash
-   gh issue comment <number> --repo facebook/astryx \
+   gh issue comment <number> --repo meta/astryx \
      --body "Partial progress: #<PR> shipped <what was done>. Remaining: <what's left>."
    ```
 
@@ -294,7 +294,7 @@ echo "$MERGED_PRS" | jq '.[].title'
 Search for open issues referenced in recently merged PR titles or bodies (e.g. "fixes #123", "closes #123", "resolves #123"). If the linked PR is merged and the issue is still open, close it:
 
 ```bash
-gh issue close <number> --repo facebook/astryx --reason completed \
+gh issue close <number> --repo meta/astryx --reason completed \
   --comment "Closing — completed by #<PR number> (merged <date>)."
 ```
 
@@ -304,7 +304,7 @@ For open issues requesting a component (e.g. "feat: Foo"), check if it already e
 
 ```bash
 # List open component/enhancement issues
-gh issue list --repo facebook/astryx --state open --label enhancement \
+gh issue list --repo meta/astryx --state open --label enhancement \
   --json number,title --limit 100
 
 # For each, check if the component directory exists
@@ -314,9 +314,9 @@ ls packages/lab/src/<ComponentName>/ 2>/dev/null
 
 If the component exists in core or lab, find the PR that added it and close the issue:
 ```bash
-gh pr list --repo facebook/astryx --state merged --search "<ComponentName>" \
+gh pr list --repo meta/astryx --state merged --search "<ComponentName>" \
   --limit 5 --json number,title,closedAt
-gh issue close <number> --repo facebook/astryx --reason completed \
+gh issue close <number> --repo meta/astryx --reason completed \
   --comment "Shipped in PR #<number>."
 ```
 
@@ -328,14 +328,14 @@ Only the most recent nightly vibe test results issue should stay open. Close all
 
 ```bash
 # Get all open vibe-test results issues (not feature requests)
-gh issue list --repo facebook/astryx --state open --label vibe-test \
+gh issue list --repo meta/astryx --state open --label vibe-test \
   --json number,title,createdAt \
   --jq '[.[] | select(.title | test("^Nightly Vibe Test|^Vibe Test Results"))] | sort_by(.createdAt) | reverse'
 ```
 
 Keep ONLY the newest results issue open. Close all others:
 ```bash
-gh issue close <number> --repo facebook/astryx --reason completed \
+gh issue close <number> --repo meta/astryx --reason completed \
   --comment "Superseded by newer vibe test results in #<newest_number>."
 ```
 
@@ -357,7 +357,7 @@ Each night, audit 5–10 open issues to determine if they've been resolved, supe
 
 ```bash
 # Get open issues (exclude vibe-test)
-gh issue list --repo facebook/astryx --state open --limit 100 \
+gh issue list --repo meta/astryx --state open --limit 100 \
   --json number,title,labels,body,createdAt \
   --jq '[.[] | select(.labels | map(.name) | index("vibe-test") | not)] | sort_by(.createdAt)'
 ```
@@ -386,20 +386,20 @@ Pick the next 5–10 issues from the queue that haven't been audited recently (c
 
 **For each resolved issue:**
 ```bash
-gh issue close <number> --repo facebook/astryx --reason completed \
+gh issue close <number> --repo meta/astryx --reason completed \
   --comment "Resolved by #<PR number> (merged <date>)."
 ```
 
 **For superseded issues:**
 ```bash
-gh issue close <number> --repo facebook/astryx --reason "not planned" \
+gh issue close <number> --repo meta/astryx --reason "not planned" \
   --comment "Superseded by #<newer_issue_number> which covers this with broader scope."
 ```
 
 **For partially addressed issues:**
 Don't close — comment noting what was shipped and what remains:
 ```bash
-gh issue comment <number> --repo facebook/astryx \
+gh issue comment <number> --repo meta/astryx \
   --body "Partial progress: #<PR> shipped <what was done>. Remaining: <what's left>."
 ```
 
@@ -462,10 +462,10 @@ test -z "$(git ls-remote --heads origin 'release/v*')" || {
   exit 0
 }
 
-NUM=$(gh api repos/facebook/astryx/milestones \
+NUM=$(gh api repos/meta/astryx/milestones \
   --jq ".[] | select(.title==\"$NEXT\") | .number")
 if [ -z "$NUM" ]; then
-  NUM=$(gh api -X POST repos/facebook/astryx/milestones \
+  NUM=$(gh api -X POST repos/meta/astryx/milestones \
     -f title="$NEXT" -f state=open \
     -f description="Next release declared by main after $VPREV." --jq '.number')
 fi
@@ -480,10 +480,10 @@ For every issue you closed in step 4 (and any still-open issue whose fix has mer
   - SHAs: `git log $VPREV..origin/main --format=%H`
   - PRs: `git log $VPREV..origin/main --oneline | grep -oE '\(#[0-9]+\)$' | tr -d '(#)' | sort -un`
 - **Per issue**, pull its timeline and intersect with that range:
-  `gh api repos/facebook/astryx/issues/<n>/timeline --paginate` -> take `cross-referenced` events whose `source.issue.pull_request` is set (the closing PRs) and `referenced` events' `commit_id` (closing commits). A PR-merge close usually records **no** `commit_id` on the `closed` event, so the cross-referenced PR is the dependable signal.
+  `gh api repos/meta/astryx/issues/<n>/timeline --paginate` -> take `cross-referenced` events whose `source.issue.pull_request` is set (the closing PRs) and `referenced` events' `commit_id` (closing commits). A PR-merge close usually records **no** `commit_id` on the `closed` event, so the cross-referenced PR is the dependable signal.
 - **If the closing PR/commit is in the unreleased range**, assign the milestone (note: `--milestone` / the API field wants the milestone NUMBER, not the title):
   ```bash
-  gh api -X PATCH repos/facebook/astryx/issues/<n> -F milestone=$NUM
+  gh api -X PATCH repos/meta/astryx/issues/<n> -F milestone=$NUM
   ```
   Open issues with a merged-but-unreleased fix go on the milestone too, kept open until the release ships.
 
@@ -507,7 +507,7 @@ Even if closed in the right window, do NOT put these on the milestone:
 ### Verify
 
 ```bash
-gh api repos/facebook/astryx/milestones/$NUM --jq '"\(.title): open=\(.open_issues) closed=\(.closed_issues)"'
+gh api repos/meta/astryx/milestones/$NUM --jq '"\(.title): open=\(.open_issues) closed=\(.closed_issues)"'
 ```
 
 > Public surface: milestone descriptions and any issue comments are public. Scrub internal references (task/diff/SEV numbers, internal infra, unixnames in prose) and add no AI attribution, per the [[Night Watch Overview]] constraints.
@@ -535,7 +535,7 @@ Once per week (and whenever a major theme clearly emerges), reconcile the quarte
 
 ```bash
 # What's on the quarterly milestone now
-gh issue list --repo facebook/astryx --milestone "Q3 2026" --state all --limit 50 \
+gh issue list --repo meta/astryx --milestone "Q3 2026" --state all --limit 50 \
   --json number,title,state --jq '.[] | "#\(.number) [\(.state)] \(.title)"'
 ```
 

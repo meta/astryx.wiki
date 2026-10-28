@@ -1,6 +1,6 @@
 # Night Watch — Overview
 
-Automated project stewardship for [facebook/astryx](https://github.com/facebook/astryx) outside business hours.
+Automated project stewardship for [meta/astryx](https://github.com/meta/astryx) outside business hours.
 
 Multiple Navis collaborate on the Night Watch, each with a distinct role. Roles are assigned to specific Navis and do not overlap.
 
@@ -43,7 +43,7 @@ Create an hourly cron job with this message template (fill in your role):
 ```
 Run Night Watch — {role} role for Astryx.
 
-1. Clone the wiki: `git clone https://github.com/facebook/astryx.wiki.git` to a temp directory
+1. Clone the wiki: `git clone https://github.com/meta/astryx.wiki.git` to a temp directory
 2. Read `Night-Watch-Roles.md` to confirm your role assignment is unchanged
 3. **HARD GATE:** If the role is NOT assigned to your human (check the table), STOP. Do not run any checks. Do not create PRs. Disable this scheduled job and respond with NO_REPLY. The role has been reassigned — it is no longer yours to run.
 4. Read `Night-Watch-Overview.md` for shared principles and constraints

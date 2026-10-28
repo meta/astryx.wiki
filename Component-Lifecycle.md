@@ -143,7 +143,7 @@ New components are expected to develop and harden in `@astryxdesign/lab` first, 
 | `@astryxdesign/lab` | Canary-only staging. Works, has basic props, maybe stories. API might change. **Not** accessibility-hardened, **not** vibe-tested, **not** fully themed. | Compose with core, follow naming conventions. No stability promise. |
 | `@astryxdesign/core` | Stable, shipped to consumers on `latest`. | Full keyboard/a11y, hover guards, theming story, status states, spec compliance, vibe tested. |
 
-**The gate:** a component graduates only after thorough engineering review confirms it meets the core bar above. That review is a full grading against the [[Component Audit Rubric]] — see [Promoting to core](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#promoting-to-core).
+**The gate:** a component graduates only after thorough engineering review confirms it meets the core bar above. That review is a full grading against the [[Component Audit Rubric]] — see [Promoting to core](https://github.com/meta/astryx/wiki/Component-Audit-Rubric#promoting-to-core).
 
 **Publishing guarantee (do not break):** `packages/lab/package.json` keeps `"private": true` plus `"astryx": { "canaryOnly": true }`. Lab publishes *only* under the `@canary` dist-tag and never as a stable `latest` release. The committed `private: true` is npm's hard guarantee against an accidental stable publish — **it must never be removed.** Graduation is a real move into `core`, not a flag flip on lab.
 
@@ -162,7 +162,7 @@ CLI templates and blocks under `packages/cli/assets/templates/` start life **hid
 
 ## Ongoing: The Nightly Auditor
 
-The [[Night Watch Component Auditor]] works through the components one per night. It runs [[Component Audit Rubric]] as [the nightly pass](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#the-nightly-pass) — the same checks Layer 1 of hardening runs, but continuously rather than only during a hardening pass.
+The [[Night Watch Component Auditor]] works through the components one per night. It runs [[Component Audit Rubric]] as [the nightly pass](https://github.com/meta/astryx/wiki/Component-Audit-Rubric#the-nightly-pass) — the same checks Layer 1 of hardening runs, but continuously rather than only during a hardening pass.
 
 ### What It Does
 
@@ -297,7 +297,7 @@ This routing keeps quality work focused while ensuring feature work goes through
 
 **API changes are allowed** when internal consistency motivates them — our API contradicting itself, a family contract gap, or the API disagreeing with its own tokens. They are **not** allowed to import a feature from elsewhere or add capability; that is the spec loop.
 
-**Naming is never settled by opinion** — not by engineering, not by design. Flag it, queue a [vibe test](https://github.com/facebook/astryx/wiki/Vibe-Tests), and let the results decide: a clear winner becomes a spec issue with the data behind it, an inconclusive result keeps the current name.
+**Naming is never settled by opinion** — not by engineering, not by design. Flag it, queue a [vibe test](https://github.com/meta/astryx/wiki/Vibe-Tests), and let the results decide: a clear winner becomes a spec issue with the data behind it, an inconclusive result keeps the current name.
 
 ---
 

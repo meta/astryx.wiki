@@ -289,7 +289,7 @@ The short version:
 1. One agent per (prompt × option) — 5 prompts × 3 options = 15 agents
 2. Each agent gets ONLY its option's skill doc. No knowledge of alternatives.
 3. Include the blank-slate constraint: "You have NO prior knowledge of any design system."
-4. After all agents complete, spawn a [judge agent](https://github.com/facebook/astryx/wiki/Vibe-Evaluation#judge-agent-evaluation) that sees all outputs side-by-side and scores comparatively.
+4. After all agents complete, spawn a [judge agent](https://github.com/meta/astryx/wiki/Vibe-Evaluation#judge-agent-evaluation) that sees all outputs side-by-side and scores comparatively.
 
 Single-model evaluation (one agent doing all options sequentially) is fine for quick directional signal, early exploration, or cases where the decision isn't high-stakes. Just acknowledge the contamination.
 

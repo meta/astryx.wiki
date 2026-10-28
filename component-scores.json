@@ -101,7 +101,7 @@
       "evidence": [
         {
           "label": "31 post-fix screenshots (24 before), real Chromium via Playwright against local Storybook with @astryxdesign/core rebuilt between passes: 7 stories at rest plus action hover, cancel hover, focus-visible, pressed, loading, custom cancel label, long content, inline, 320px, coarse pointer and a 400px-tall viewport, in neutral light, neutral dark and y2k",
-          "note": "https://github.com/facebook/astryx/tree/assets/pr-4887/pr-assets/after (before pass: .../pr-assets/before)"
+          "note": "https://github.com/meta/astryx/tree/assets/pr-4887/pr-assets/after (before pass: .../pr-assets/before)"
         },
         {
           "label": "No visual regression: every state captured in both passes is identical at 0.00% of pixels changed, except two animation-timing artifacts (loading spinner 0.02%, pressed transform 0.09%)"
@@ -431,10 +431,10 @@
         },
         {
           "label": "33 before and 33 after screenshots, real Chromium via Playwright against the built Storybook with @astryxdesign/core rebuilt between the passes",
-          "note": "https://github.com/facebook/astryx/tree/assets/pr-5030/pr-assets (before/ and after/). Every applicable state in light and dark, plus RTL, stone, y2k, forced-colors and 320px. 31 of the 33 pairs are byte-identical; the two that differ are the theming probe (the T7 fix) and the narrow-container capture (an honest 320px harness replacing a fixed-width one). Judgment rows graded from decoded pixel data rather than by eye, which is what holds design_rendered at 4."
+          "note": "https://github.com/meta/astryx/tree/assets/pr-5030/pr-assets (before/ and after/). Every applicable state in light and dark, plus RTL, stone, y2k, forced-colors and 320px. 31 of the 33 pairs are byte-identical; the two that differ are the theming probe (the T7 fix) and the narrow-container capture (an honest 320px harness replacing a fixed-width one). Judgment rows graded from decoded pixel data rather than by eye, which is what holds design_rendered at 4."
         },
         {
-          "label": "Fix PR https://github.com/facebook/astryx/pull/5030",
+          "label": "Fix PR https://github.com/meta/astryx/pull/5030",
           "note": "Six regression tests, each verified red against the unfixed component and green after: stash the component change and the suite reports 6 failed / 45 passed, restore it and 51 pass."
         },
         {
@@ -555,8 +555,8 @@
       "evidence": [
         {
           "label": "38 post-fix screenshots (38 before), real Chromium via Playwright against a static Storybook build with @astryxdesign/core rebuilt between the passes: all AvatarGroup stories in neutral light and neutral dark, plus overflow-button hover, focus-visible and pressed in both modes, plus 320px captures",
-          "path": "https://github.com/facebook/astryx/tree/assets/pr-5055/pr-assets",
-          "note": "Embedded pairs on https://github.com/facebook/astryx/pull/5055 are the ones that carry the argument; the branch holds the full set."
+          "path": "https://github.com/meta/astryx/tree/assets/pr-5055/pr-assets",
+          "note": "Embedded pairs on https://github.com/meta/astryx/pull/5055 are the ones that carry the argument; the branch holds the full set."
         },
         {
           "label": "Overflow label legibility and contrast, measured from decoded pixels of element crops before and after",
@@ -583,7 +583,7 @@
           "note": "Two packages/cli test failures are pre-existing and environmental, from a case-insensitive filesystem; verified by checking out e07f38ff68 with no changes and reproducing exactly the same two."
         }
       ],
-      "notes": "Post-fix score for the 2026-08-15 nightly pass, held back per the TL's standing amendment until the fixes were on main, which they are as of https://github.com/facebook/astryx/pull/5055. Replaces the pre-fix row of D 66.2 recorded the same night at wiki 100ff366b9. Delta +6.8 and 6 open BLOCKs to 2. Most of the move is ceilings lifting rather than anchors rising: one BLOCK caps a section at 3 and two cap it at 2.5, so closing A2 in a section that had two, and closing the single BLOCK in each of behavior, design_objective and docs, is worth more than the individual fixes look. The two BLOCKs left open are both decisions rather than corrections, and both are argued in the PR's Needs Review section: the size cascade, whose fix is a breaking change to a published type that has to move with Avatar while two PRs are open on it, and the xsm hit target, where every available fix changes how every facepile in the library looks."
+      "notes": "Post-fix score for the 2026-08-15 nightly pass, held back per the TL's standing amendment until the fixes were on main, which they are as of https://github.com/meta/astryx/pull/5055. Replaces the pre-fix row of D 66.2 recorded the same night at wiki 100ff366b9. Delta +6.8 and 6 open BLOCKs to 2. Most of the move is ceilings lifting rather than anchors rising: one BLOCK caps a section at 3 and two cap it at 2.5, so closing A2 in a section that had two, and closing the single BLOCK in each of behavior, design_objective and docs, is worth more than the individual fixes look. The two BLOCKs left open are both decisions rather than corrections, and both are argued in the PR's Needs Review section: the size cascade, whose fix is a breaking change to a published type that has to move with Avatar while two PRs are open on it, and the xsm hit target, where every available fix changes how every facepile in the library looks."
     },
     {
       "component": "AvatarGroupOverflow",
@@ -673,12 +673,12 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/6120",
+          "path": "https://github.com/meta/astryx/pull/6120",
           "note": "Rubric 1.16: before 88.8 C with two objective coverage BLOCKs; after 96.4 A with zero open BLOCKs. Observational draft contract and corrected story fixtures are on visual-evidence head c898931c77c4."
         },
         {
           "label": "Exact-head browser evidence and sensor receipts",
-          "path": "https://github.com/facebook/astryx/tree/assets/pr-6120/pr-assets/after",
+          "path": "https://github.com/meta/astryx/tree/assets/pr-6120/pr-assets/after",
           "note": "26 real-Chromium frames plus light/dark contact sheets. Every receipt carries resolvable full commit c898931c77c44099d99e5cd047b88528d2d40a30 and asserts nine static stories render SPAN while only Clickable renders BUTTON."
         },
         {
@@ -794,12 +794,12 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/6162",
+          "path": "https://github.com/meta/astryx/pull/6162",
           "note": "Corrected authority classification: before 86.2 C, after 90.6 C, with exactly one inherited INV14 BLOCK. Human-reviewed landing is allowed because the PR does not introduce or worsen it."
         },
         {
           "label": "Exact-head browser evidence and sensor receipts",
-          "path": "https://github.com/facebook/astryx/tree/assets/pr-6162",
+          "path": "https://github.com/meta/astryx/tree/assets/pr-6162",
           "note": "Corrected exact-head frames plus matched baseline/after pairs. Receipts assert commit d2b95a5a004a09485310a0018e9fb82a220f87a1, intended story/state/theme/direction, visible geometry, loaded fonts, zero animations, and no errors."
         },
         {
@@ -1009,7 +1009,7 @@
       "evidence": [
         {
           "label": "Before and after screenshots",
-          "path": "https://github.com/facebook/astryx/tree/assets/pr-5096/pr-assets",
+          "path": "https://github.com/meta/astryx/tree/assets/pr-5096/pr-assets",
           "note": "Four before/after pairs embedded in PR #5096. Warning, error and success captures are 0.00% pixels changed in both themes and both modes; neutral info is 98.81% light and 98.74% dark; the long-word capture grew from 64px to 124px tall as the text began wrapping."
         },
         {
@@ -1123,14 +1123,14 @@
             "id": "A4",
             "section": "§1 Accessibility & operable paths",
             "summary": "A pending search result can reopen the popup after Escape; changing dismissal and async completion semantics needs owned remediation.",
-            "evidence": "https://github.com/facebook/astryx/blob/d39ed3262601f1292890841cf7158e25bc89133c/pr-6179/BaseTypeahead/after/BaseTypeahead.escape-gap.test.txt",
+            "evidence": "https://github.com/meta/astryx/blob/d39ed3262601f1292890841cf7158e25bc89133c/pr-6179/BaseTypeahead/after/BaseTypeahead.escape-gap.test.txt",
             "issue": null
           },
           {
             "id": "A11",
             "section": "§1 Accessibility & operable paths",
             "summary": "An already-open combobox that becomes focusable-disabled can still select the highlighted option with Enter; PRs #5999 and #6000 already own the source fix.",
-            "evidence": "https://github.com/facebook/astryx/blob/d39ed3262601f1292890841cf7158e25bc89133c/pr-6179/BaseTypeahead/after/BaseTypeahead.focusable-disabled-gap.test.txt",
+            "evidence": "https://github.com/meta/astryx/blob/d39ed3262601f1292890841cf7158e25bc89133c/pr-6179/BaseTypeahead/after/BaseTypeahead.focusable-disabled-gap.test.txt",
             "issue": null
           },
           {
@@ -1152,29 +1152,29 @@
       "evidence": [
         {
           "label": "Final scorecard, closed inventory, command receipts, and browser evidence",
-          "path": "https://github.com/facebook/astryx/blob/d39ed3262601f1292890841cf7158e25bc89133c/pr-6179/BaseTypeahead/README.md"
+          "path": "https://github.com/meta/astryx/blob/d39ed3262601f1292890841cf7158e25bc89133c/pr-6179/BaseTypeahead/README.md"
         },
         {
           "label": "Merged audit pull request and trusted machine report",
-          "path": "https://github.com/facebook/astryx/pull/6179",
+          "path": "https://github.com/meta/astryx/pull/6179",
           "note": "Reviewed exact head dc02cb01275f4b616a08533295db7c2a2b6fc814 landed as 18781904cb07904c51f273aaaed272ec62d669b1; all 12 PR-owned files matched byte-for-byte."
         },
         {
           "label": "Independent exact-head approval",
-          "path": "https://github.com/facebook/astryx/pull/6179#pullrequestreview-5170018581"
+          "path": "https://github.com/meta/astryx/pull/6179#pullrequestreview-5170018581"
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/34504746718",
+          "path": "https://github.com/meta/astryx/actions/runs/34504746718",
           "note": "All required source checks passed; auto-merge was not used."
         },
         {
           "label": "Complete accessibility report",
-          "path": "https://github.com/facebook/astryx/blob/d39ed3262601f1292890841cf7158e25bc89133c/pr-6179/BaseTypeahead/after/a11y-report.json"
+          "path": "https://github.com/meta/astryx/blob/d39ed3262601f1292890841cf7158e25bc89133c/pr-6179/BaseTypeahead/after/a11y-report.json"
         },
         {
           "label": "Complete RTL report",
-          "path": "https://github.com/facebook/astryx/blob/d39ed3262601f1292890841cf7158e25bc89133c/pr-6179/BaseTypeahead/after/rtl-audit-report.json"
+          "path": "https://github.com/meta/astryx/blob/d39ed3262601f1292890841cf7158e25bc89133c/pr-6179/BaseTypeahead/after/rtl-audit-report.json"
         }
       ],
       "notes": "Final post-land Night Watch row for PR #6179. Original baseline was 63.4/D; final landed state is 77.8/C under rubric 1.16.2. Four inherited BLOCKs remain and cap the grade; two non-breaking FIXes remain for theming reachability and state-machine boundaries. The audit introduced no breaking change and neither introduced nor worsened a BLOCK. Exact-head CI and independent review passed; all 12 PR-owned landed files match the reviewed head. Sensitivity: closing all four BLOCKs without changing section scores leaves 77.8/C."
@@ -1256,7 +1256,7 @@
       "evidence": [
         {
           "label": "contentinfo landmark removed, verified in the accessibility tree",
-          "path": "https://github.com/facebook/astryx/tree/assets/pr-5144",
+          "path": "https://github.com/meta/astryx/tree/assets/pr-5144",
           "note": "CDP Accessibility.getFullAXTree reports 0 non-ignored contentinfo nodes after the fix, against 1 per quote before (3 for three quotes). The blockquote subtree is now role=blockquote, StaticText quotation, StaticText attribution, with no landmark between them."
         },
         {
@@ -1265,7 +1265,7 @@
         },
         {
           "label": "The landmark fix is visually a no-op",
-          "path": "https://github.com/facebook/astryx/tree/assets/pr-5144",
+          "path": "https://github.com/meta/astryx/tree/assets/pr-5144",
           "note": "Root rect x40 y40 w820 h52 and cite rect x58 y72 w802 h20, identical before and after, with margin-block-start 8px on the cite unchanged. The <footer> carried no border or padding, so the cite's margin was collapsing through it."
         },
         {
@@ -1274,7 +1274,7 @@
         },
         {
           "label": "Overflow at 320px fixed",
-          "path": "https://github.com/facebook/astryx/tree/assets/pr-5144",
+          "path": "https://github.com/meta/astryx/tree/assets/pr-5144",
           "note": "overflow-wrap: break-word on the root. A 107-character word goes from scrollWidth 813 against clientWidth 238 to 238 against 238; a long URL from 373 against 238 to 238 against 238."
         },
         {
@@ -1291,7 +1291,7 @@
         },
         {
           "label": "Visual captures",
-          "path": "https://github.com/facebook/astryx/tree/assets/pr-5144",
+          "path": "https://github.com/meta/astryx/tree/assets/pr-5144",
           "note": "22 before and 26 after captures on the orphan assets branch, with the raw measurements.json for each pass."
         }
       ],
@@ -1504,20 +1504,20 @@
       "evidence": [
         {
           "label": "Closed public-surface inventory, scorecard, remediation proof, and validation",
-          "path": "https://github.com/facebook/astryx/blob/c29c48f3ef437ebcdeeda43d420796db9e318171/pr-6184/BottomSheetSwitcher/README.md"
+          "path": "https://github.com/meta/astryx/blob/c29c48f3ef437ebcdeeda43d420796db9e318171/pr-6184/BottomSheetSwitcher/README.md"
         },
         {
           "label": "16 exact-head Chromium frames with sibling sensor receipts",
-          "path": "https://github.com/facebook/astryx/tree/c29c48f3ef437ebcdeeda43d420796db9e318171/pr-6184/BottomSheetSwitcher/after/frames",
+          "path": "https://github.com/meta/astryx/tree/c29c48f3ef437ebcdeeda43d420796db9e318171/pr-6184/BottomSheetSwitcher/after/frames",
           "note": "Three steps, handoff, modal/no-scrim, hug/capped, Neutral light/dark, Matcha, RTL, 320px, and reduced motion"
         },
         {
           "label": "Exact-head Chromium contact sheet",
-          "path": "https://github.com/facebook/astryx/blob/c29c48f3ef437ebcdeeda43d420796db9e318171/pr-6184/BottomSheetSwitcher/after/contact-sheet.png"
+          "path": "https://github.com/meta/astryx/blob/c29c48f3ef437ebcdeeda43d420796db9e318171/pr-6184/BottomSheetSwitcher/after/contact-sheet.png"
         },
         {
           "label": "Versioned exact-head eligibility report",
-          "path": "https://github.com/facebook/astryx/pull/6184",
+          "path": "https://github.com/meta/astryx/pull/6184",
           "note": "Report version 1 binds source head 745876d581fec65828e959dd79d42ec16ed1d2e4; all 17 PR-owned files match landed commit 65dedfe9d1dde9c396b9d3d99989ffc933f2efcf"
         }
       ],
@@ -1617,7 +1617,7 @@
       "evidence": [
         {
           "label": "Audit PR with closed 18-row inventory, before/after evidence, and fail-closed eligibility report",
-          "path": "https://github.com/facebook/astryx/pull/6206"
+          "path": "https://github.com/meta/astryx/pull/6206"
         },
         {
           "label": "Baseline light/dark/forced-colors contact sheets (42 receipted Chromium frames)",
@@ -1629,11 +1629,11 @@
         },
         {
           "label": "Exact-head CI green",
-          "path": "https://github.com/facebook/astryx/actions/runs/34470950642"
+          "path": "https://github.com/meta/astryx/actions/runs/34470950642"
         },
         {
           "label": "Landed-byte verification: all 9 owned paths and the stable patch ID match reviewed head e5b33bbbbcdb",
-          "path": "https://github.com/facebook/astryx/commit/585c4125303a441f7b2f8c7c490635f32bfac211"
+          "path": "https://github.com/meta/astryx/commit/585c4125303a441f7b2f8c7c490635f32bfac211"
         }
       ],
       "notes": "Night Watch mode N, graded under rubric 1.16.1; rubric 1.16.2 changed only the recording lifecycle and explicitly keeps these scores comparable. Baseline 71.3/C with five BLOCKs; final 84.7/C with one inherited P8 BLOCK. Sensitivity: resolving the remaining BLOCK and changing nothing else projects 89.3/B. PR #6206 squash-merged as 585c4125303a441f7b2f8c7c490635f32bfac211 after exact-head review and green CI. All 9 owned paths are byte-identical to reviewed head e5b33bbbbcdbe632aff7640f4636909aa9a6fca7; changed-path sets and stable patch IDs match. The observational contract remains draft."
@@ -1649,7 +1649,7 @@
           "score": 4,
           "weight": 16,
           "state": "scored",
-          "note": "A10 and A15 close, both measured in Chromium after a rebuild: the menu-trigger and onClick-only crumbs render at 28px against their sibling links' 28px with the vertical offset gone (button top 16 against link top 16, was 20 against 16), because buttonReset applies paddingInline only and link's paddingBlock survives the merge; and the link, the onClick button and the menu trigger route through focusOutlineProps.focusVisible, so the ring measures 2px solid rgb(0, 100, 224) at offset 3px instead of the Chromium default 1px auto rgb(0, 95, 204) at offset 1px. A2 closes in the docs. Down from the 4.5 first recorded, on review: A20 and A21 are N/A for this component, not passing coverage. The audit added a story rendering a disabled DropdownMenuItem and recorded the resulting sweep as Breadcrumbs coverage, but it measures DropdownMenuItem, whose passing behaviour landed in #5323 (https://github.com/facebook/astryx/pull/5323); BreadcrumbItem has no disabled state of its own. The story is kept because a disabled menu item is a real documented state, and the coverage is not counted here. Still open: no screen-reader pass, aria-current unverified over this CDP build, and the aria-disabled-through-rest nit."
+          "note": "A10 and A15 close, both measured in Chromium after a rebuild: the menu-trigger and onClick-only crumbs render at 28px against their sibling links' 28px with the vertical offset gone (button top 16 against link top 16, was 20 against 16), because buttonReset applies paddingInline only and link's paddingBlock survives the merge; and the link, the onClick button and the menu trigger route through focusOutlineProps.focusVisible, so the ring measures 2px solid rgb(0, 100, 224) at offset 3px instead of the Chromium default 1px auto rgb(0, 95, 204) at offset 1px. A2 closes in the docs. Down from the 4.5 first recorded, on review: A20 and A21 are N/A for this component, not passing coverage. The audit added a story rendering a disabled DropdownMenuItem and recorded the resulting sweep as Breadcrumbs coverage, but it measures DropdownMenuItem, whose passing behaviour landed in #5323 (https://github.com/meta/astryx/pull/5323); BreadcrumbItem has no disabled state of its own. The story is kept because a disabled menu item is a real documented state, and the coverage is not counted here. Still open: no screen-reader pass, aria-current unverified over this CDP build, and the aria-disabled-through-rest nit."
         },
         "theming": {
           "score": 4,
@@ -1667,7 +1667,7 @@
           "score": 4,
           "weight": 12,
           "state": "scored",
-          "note": "Down from the 4.5 first recorded. B8 is real and is NOT closed here: with variant=\"supporting\" the current crumb is pixel-identical to a link, measured again after the revert at rgb(82, 82, 82) 12px weight 400 on both. The audit's fix gave the current crumb --color-text-primary, which distinguishes it by colour alone, and that is exactly the defect in issue #4421 (https://github.com/facebook/astryx/issues/4421), a WCAG 1.4.1 use-of-colour failure that is still open. #4605 (https://github.com/facebook/astryx/pull/4605) has been open since 31 July and fixes it properly with a non-colour indicator, semibold weight on the shared current style, which covers both variants. The change is backed out and the finding is left to that PR. What this section does keep: the edge cases are demonstrated rather than argued, with a long label in a 320px container, a single-item trail and a disabled menu item now rendered by stories, and the adversarial pass found nothing further. Held off higher by B8 staying open and by no story composing the trail inside a Dialog, Table or Card."
+          "note": "Down from the 4.5 first recorded. B8 is real and is NOT closed here: with variant=\"supporting\" the current crumb is pixel-identical to a link, measured again after the revert at rgb(82, 82, 82) 12px weight 400 on both. The audit's fix gave the current crumb --color-text-primary, which distinguishes it by colour alone, and that is exactly the defect in issue #4421 (https://github.com/meta/astryx/issues/4421), a WCAG 1.4.1 use-of-colour failure that is still open. #4605 (https://github.com/meta/astryx/pull/4605) has been open since 31 July and fixes it properly with a non-colour indicator, semibold weight on the shared current style, which covers both variants. The change is backed out and the finding is left to that PR. What this section does keep: the edge cases are demonstrated rather than argued, with a long label in a 320px container, a single-item trail and a disabled menu item now rendered by stories, and the adversarial pass found nothing further. Held off higher by B8 staying open and by no story composing the trail inside a Dialog, Table or Card."
         },
         "design_objective": {
           "score": 4.5,
@@ -1732,7 +1732,7 @@
       "evidence": [
         {
           "label": "30 before and 40 after screenshots, real Chromium via Playwright against a locally built Storybook, with the baseline built from origin/main and the after set from the branch: 8 stories at rest plus hover, focus-visible, pressed, menu open, RTL and 320px, in light and dark, plus the four new stories",
-          "note": "https://github.com/facebook/astryx/tree/assets/pr-5332/pr-assets/after (before pass: .../pr-assets/before). Every capture asserts on the rendered DOM that the theme and direction applied; the per-capture state is published alongside the images as RENDER-STATE.json."
+          "note": "https://github.com/meta/astryx/tree/assets/pr-5332/pr-assets/after (before pass: .../pr-assets/before). Every capture asserts on the rendered DOM that the theme and direction applied; the per-capture state is published alongside the images as RENDER-STATE.json."
         },
         {
           "label": "Corrected visual comparison: of the 30 before/after pairs, 6 changed and 24 are identical at 0.00%. Default focus ring 1.55% light and 1.94% dark, menu-trigger focus ring 1.84% and 2.27%, menu open under the padded trigger 5.80% and 5.71%",
@@ -1746,17 +1746,17 @@
           "note": "Unicode confirms the mechanism: Bidi_Mirrored is Yes for U+203A, U+2039, U+00BB and U+00AB, and No for U+2192, U+00B7 and U+002F."
         },
         {
-          "label": "A20 and A21 are N/A for this component and are recorded as such, not as coverage. The story that renders a disabled DropdownMenuItem is kept because the state is real and documented, but the sweep it feeds measures DropdownMenuItem, fixed in #5323 (https://github.com/facebook/astryx/pull/5323), and BreadcrumbItem has no disabled state of its own"
+          "label": "A20 and A21 are N/A for this component and are recorded as such, not as coverage. The story that renders a disabled DropdownMenuItem is kept because the state is real and documented, but the sweep it feeds measures DropdownMenuItem, fixed in #5323 (https://github.com/meta/astryx/pull/5323), and BreadcrumbItem has no disabled state of its own"
         },
         {
           "label": "Tooling run after the corrections: vitest over Breadcrumbs (39 passed), pnpm test, pnpm build, pnpm lint:strict, plus check:sync, check:changesets, check-use-client and the rest of check:repo through the commit hook"
         },
         {
-          "label": "Not scored against this component: a theme rule cannot reach font-size on .astryx-breadcrumb-item or border-radius and padding on .astryx-breadcrumb-menu, reproduced identically on DropdownMenu as a control, so it is #5095 (https://github.com/facebook/astryx/issues/5095) rather than a Breadcrumbs defect",
+          "label": "Not scored against this component: a theme rule cannot reach font-size on .astryx-breadcrumb-item or border-radius and padding on .astryx-breadcrumb-menu, reproduced identically on DropdownMenu as a control, so it is #5095 (https://github.com/meta/astryx/issues/5095) rather than a Breadcrumbs defect",
           "note": "Whether aria-current=\"page\" reaches the accessibility tree is likewise unverified rather than a finding: a control page with <a href aria-current=\"page\"> also reported no current property over this CDP build, so the method is blind to the attribute."
         }
       ],
-      "notes": "Post-fix score, RE-DERIVED after review found four defects in the audit's own work, and lower than the 83.5 first held: 78.2 against the pre-fix 68.6, delta +9.6. Arithmetic: (4.0x16 + 4.0x14 + 3.0x14 + 4.0x12 + 4.5x6 + 3.5x4 + 4.0x8 + 4.5x8 + 4.0x8 + 3.5x5 + 4.5x5) / 5 = 391 / 5 = 78.2. The audit's own evidence was corrected in two sections. Section 9: the I10 fix was half regression, because U+203A is Bidi_Mirrored and Chromium already flips it, so rtlStyles.mirror double-flipped the separator the block template and the story recommend; the mirror now applies only to U+2192 and to Icon separators, which the bidi algorithm does not touch. Section 5b: the screenshot harness never switched theme, so all twenty dark captures were light renders and the pixel-diff summary was wrong; the harness now asserts the rendered DOM and the whole set was recaptured, giving 6 of 30 pairs changed rather than 5 of 30. Section 1 loses the A20/A21 attribution, which measured DropdownMenuItem rather than Breadcrumbs, and section 4 loses the B8 credit, because distinguishing the current crumb by colour alone is issue #4421 (https://github.com/facebook/astryx/issues/4421) itself and #4605 (https://github.com/facebook/astryx/pull/4605), open since 31 July, fixes it with a non-colour indicator. Sensitivity: the open BLOCK still caps the grade at C, but the cap is no longer what holds it there. The arithmetic is C on its own, where the first pass would have been a B without the cap. Closed with Chromium measurement on both sides: a 20px interactive target under the WCAG floor and 8px out of line with its neighbours (A10), a documented theme target that rendered on no element (T12), a variant that never reached the item theme targets (T6), the browser's focus ring where the system's belonged (A15). Still open and each wanting a decision rather than a patch: P8 (menu suppresses href and onClick), T7 (paint split between the targeted li and the untargeted child), T26 (the current state absent from the item target), I17 (the RTL harness has no dimension that fits a breadcrumb trail), and B8, which is not this pass's to close. Held until PR #5332 is on main, per the standing amendment; the pre-fix row 68.6 (D) stays as recorded, since it was honest when measured."
+      "notes": "Post-fix score, RE-DERIVED after review found four defects in the audit's own work, and lower than the 83.5 first held: 78.2 against the pre-fix 68.6, delta +9.6. Arithmetic: (4.0x16 + 4.0x14 + 3.0x14 + 4.0x12 + 4.5x6 + 3.5x4 + 4.0x8 + 4.5x8 + 4.0x8 + 3.5x5 + 4.5x5) / 5 = 391 / 5 = 78.2. The audit's own evidence was corrected in two sections. Section 9: the I10 fix was half regression, because U+203A is Bidi_Mirrored and Chromium already flips it, so rtlStyles.mirror double-flipped the separator the block template and the story recommend; the mirror now applies only to U+2192 and to Icon separators, which the bidi algorithm does not touch. Section 5b: the screenshot harness never switched theme, so all twenty dark captures were light renders and the pixel-diff summary was wrong; the harness now asserts the rendered DOM and the whole set was recaptured, giving 6 of 30 pairs changed rather than 5 of 30. Section 1 loses the A20/A21 attribution, which measured DropdownMenuItem rather than Breadcrumbs, and section 4 loses the B8 credit, because distinguishing the current crumb by colour alone is issue #4421 (https://github.com/meta/astryx/issues/4421) itself and #4605 (https://github.com/meta/astryx/pull/4605), open since 31 July, fixes it with a non-colour indicator. Sensitivity: the open BLOCK still caps the grade at C, but the cap is no longer what holds it there. The arithmetic is C on its own, where the first pass would have been a B without the cap. Closed with Chromium measurement on both sides: a 20px interactive target under the WCAG floor and 8px out of line with its neighbours (A10), a documented theme target that rendered on no element (T12), a variant that never reached the item theme targets (T6), the browser's focus ring where the system's belonged (A15). Still open and each wanting a decision rather than a patch: P8 (menu suppresses href and onClick), T7 (paint split between the targeted li and the untargeted child), T26 (the current state absent from the item target), I17 (the RTL harness has no dimension that fits a breadcrumb trail), and B8, which is not this pass's to close. Held until PR #5332 is on main, per the standing amendment; the pre-fix row 68.6 (D) stays as recorded, since it was honest when measured."
     },
     {
       "component": "Button",
@@ -1973,7 +1973,7 @@
       "evidence": [
         {
           "label": "Audit PR",
-          "note": "https://github.com/facebook/astryx/pull/5355, before 72.0 C with 4 BLOCKs, after 82.8 B with none."
+          "note": "https://github.com/meta/astryx/pull/5355, before 72.0 C with 4 BLOCKs, after 82.8 B with none."
         },
         {
           "label": "Chromium three-variant keyboard matrix",
@@ -1981,7 +1981,7 @@
         },
         {
           "label": "Before and after: arrow keys in an open menu",
-          "note": "https://github.com/facebook/astryx/tree/assets/pr-5355 — same story and same keys; before, focus lands on 'Allow once' behind the open menu; after, it stays on the menu item."
+          "note": "https://github.com/meta/astryx/tree/assets/pr-5355 — same story and same keys; before, focus lands on 'Allow once' behind the open menu; after, it stays on the menu item."
         },
         {
           "label": "Contact sheet",
@@ -2091,7 +2091,7 @@
       "evidence": [
         {
           "label": "Audit PR",
-          "note": "https://github.com/facebook/astryx/pull/5453 — before 78.6 C with 2 BLOCKs, after 87.3 B with none. Merged as 8d45788605c."
+          "note": "https://github.com/meta/astryx/pull/5453 — before 78.6 C with 2 BLOCKs, after 87.3 B with none. Merged as 8d45788605c."
         },
         {
           "label": "Review loop — two full passes, six drafts, five gates",
@@ -2099,7 +2099,7 @@
         },
         {
           "label": "Before and after: the popover clip",
-          "note": "https://github.com/facebook/astryx/tree/assets/pr-5453 — DateInput's popover at 320x568. Before, September is cut off at the popover's edge and unreachable; after, both months stack complete."
+          "note": "https://github.com/meta/astryx/tree/assets/pr-5453 — DateInput's popover at 320x568. Before, September is cut off at the popover's edge and unreachable; after, both months stack complete."
         },
         {
           "label": "Before and after: y2k radius",
@@ -2348,7 +2348,7 @@
         },
         {
           "label": "PR #5601",
-          "path": "https://github.com/facebook/astryx/pull/5601",
+          "path": "https://github.com/meta/astryx/pull/5601",
           "note": "merged 73b00a51ded; five review rounds, four request-changes then approve"
         },
         {
@@ -2358,7 +2358,7 @@
         },
         {
           "label": "System-level issue #5602",
-          "path": "https://github.com/facebook/astryx/issues/5602",
+          "path": "https://github.com/meta/astryx/issues/5602",
           "note": "the same disable-under-focus shape drops focus in Calendar, Lightbox and Pagination, all driven"
         }
       ],
@@ -2458,7 +2458,7 @@
       "evidence": [
         {
           "label": "Merged audit PR with closed 26-row inventory and fail-closed eligibility report",
-          "path": "https://github.com/facebook/astryx/pull/6207"
+          "path": "https://github.com/meta/astryx/pull/6207"
         },
         {
           "label": "Pinned final evidence bundle with 20 matched receipt pairs, regenerated manifest, and landed-byte verification",
@@ -2466,18 +2466,18 @@
         },
         {
           "label": "Controlling exact-head review and spec approval",
-          "path": "https://github.com/facebook/astryx/pull/6207#issuecomment-5621768713"
+          "path": "https://github.com/meta/astryx/pull/6207#issuecomment-5621768713"
         },
         {
           "label": "Exact-head CI green",
-          "path": "https://github.com/facebook/astryx/actions/runs/34497134946"
+          "path": "https://github.com/meta/astryx/actions/runs/34497134946"
         },
         {
           "label": "Landed squash commit",
-          "path": "https://github.com/facebook/astryx/commit/f069c04f454e52a4944b32d22dee91fb6fc6214c"
+          "path": "https://github.com/meta/astryx/commit/f069c04f454e52a4944b32d22dee91fb6fc6214c"
         }
       ],
-      "notes": "Final post-merge Night Watch row. Baseline 73.3/C with three BLOCKs (P3, V3, and B15); final 87.0/C with one inherited B15 BLOCK. Sensitivity: resolving B15 without changing any other section projects 95.0/A. P3, V3, I17, and the misattributed CenterHorizontal example were repaired; one V4 FIX remains. Exact-head CI passed. The controlling independent exact-head review and spec approval were posted at https://github.com/facebook/astryx/pull/6207#issuecomment-5621768713 before the normal squash merge; a separate later verification completed post-merge and was not the approval relied on. Landed-byte verification matched all 13 PR-owned paths from reviewed head 55f51a06c6e1 to squash commit f069c04f454e. Eligibility remained false because AST-029 is phase accepted, the trusted audit-eligibility status is absent, the inherited B15 BLOCK remains, and unattended auto-merge was not enabled."
+      "notes": "Final post-merge Night Watch row. Baseline 73.3/C with three BLOCKs (P3, V3, and B15); final 87.0/C with one inherited B15 BLOCK. Sensitivity: resolving B15 without changing any other section projects 95.0/A. P3, V3, I17, and the misattributed CenterHorizontal example were repaired; one V4 FIX remains. Exact-head CI passed. The controlling independent exact-head review and spec approval were posted at https://github.com/meta/astryx/pull/6207#issuecomment-5621768713 before the normal squash merge; a separate later verification completed post-merge and was not the approval relied on. Landed-byte verification matched all 13 PR-owned paths from reviewed head 55f51a06c6e1 to squash commit f069c04f454e. Eligibility remained false because AST-029 is phase accepted, the trusted audit-eligibility status is absent, the inherited B15 BLOCK remains, and unattended auto-merge was not enabled."
     },
     {
       "component": "Chart",
@@ -2588,7 +2588,7 @@
       "evidence": [
         {
           "label": "Merged Night Watch audit PR with before/after score, retained findings, closed 25-row inventory, and fail-closed eligibility report",
-          "path": "https://github.com/facebook/astryx/pull/6247"
+          "path": "https://github.com/meta/astryx/pull/6247"
         },
         {
           "label": "Pinned exact-head evidence bundle: 24 matched visual pairs, canonical receipts, scorecard, axe/RTL reports, contrast/state matrices, and FR10 report",
@@ -2596,31 +2596,31 @@
         },
         {
           "label": "Exact-head CI: all six required checks green; non-required pr-rtl reproduced retained shared routing gap",
-          "path": "https://github.com/facebook/astryx/actions/runs/34591651955"
+          "path": "https://github.com/meta/astryx/actions/runs/34591651955"
         },
         {
           "label": "Trusted Review Loop clearance projected by review-required on the reviewed exact head",
-          "path": "https://github.com/facebook/astryx/pull/6247#issuecomment-5633412630"
+          "path": "https://github.com/meta/astryx/pull/6247#issuecomment-5633412630"
         },
         {
           "label": "Landed-byte verification: all 13 PR-owned blobs and the full tree match reviewed head 29efe4a12e97",
-          "path": "https://github.com/facebook/astryx/commit/2247368d3a63dfb5e7a73cc9d32821f6d65d5186"
+          "path": "https://github.com/meta/astryx/commit/2247368d3a63dfb5e7a73cc9d32821f6d65d5186"
         },
         {
           "label": "Merged shared audit-routing fix: canonical five-package owner/story routing resolves the Chart coverage gap",
-          "path": "https://github.com/facebook/astryx/pull/6252"
+          "path": "https://github.com/meta/astryx/pull/6252"
         },
         {
           "label": "Landed tooling commit: all 32 PR-owned blobs match reviewed head 110b15d84142",
-          "path": "https://github.com/facebook/astryx/commit/47ba5526fa93f2bbcb7c0c26ab0a49d86cf37825"
+          "path": "https://github.com/meta/astryx/commit/47ba5526fa93f2bbcb7c0c26ab0a49d86cf37825"
         },
         {
           "label": "Exact-head CI: full pr-a11y green with six legacy aliases migrated and no baseline additions; all five RTL shards and stable pr-rtl green",
-          "path": "https://github.com/facebook/astryx/actions/runs/34677883345"
+          "path": "https://github.com/meta/astryx/actions/runs/34677883345"
         },
         {
           "label": "CodeBunny exact-head approval on 110b15d84142; requested Actions-owned review-required projection did not complete before external merge",
-          "path": "https://github.com/facebook/astryx/pull/6252#pullrequestreview-5185752996"
+          "path": "https://github.com/meta/astryx/pull/6252#pullrequestreview-5185752996"
         }
       ],
       "notes": "Final post-merge Night Watch row. Baseline 58.1/F with eleven BLOCKs; final 78.0/C with four inherited BLOCKs (A1, A8, P7, AST-002/FR18). Sensitivity: resolving the four BLOCKs without changing any other section projects 90.0/A. Seven FIXes remain (C7, I17/V11, A14 advisory, D11/B14 advisory, V3, D13 hover/tooltip, D13 empty) and one X19 NIT. Audited under rubric 1.16.2; later rubric patches change only compatible procedure, so the score remains comparable and the row records 1.16.4. Audit PR #6247 landed at reviewed head 29efe4a12e97; all 13 PR-owned blobs match landed commit 2247368d3a63. Shared routing forward-fix PR #6252 landed at reviewed head 110b15d84142; all 32 PR-owned blobs match landed commit 47ba5526fa93. #6252 had a guarded public CodeBunny APPROVED review and green CI/spec/visual contexts, but its review-required success lacked trusted GitHub Actions App identity; it therefore merged with an acknowledged sequencing violation rather than proven active Review Loop clearance. Rubric 1.16.6 now requires readback of Actions App 15368 before future merges. Unattended audit auto-merge remains disabled."
@@ -2724,15 +2724,15 @@
       "evidence": [
         {
           "label": "Closed 29-row exact-head FR5 inventory and before/after audit receipt",
-          "note": "https://github.com/facebook/astryx/pull/6346"
+          "note": "https://github.com/meta/astryx/pull/6346"
         },
         {
           "label": "Exact-head CI, including accessibility and charts RTL audits",
-          "note": "https://github.com/facebook/astryx/actions/runs/35089089678"
+          "note": "https://github.com/meta/astryx/actions/runs/35089089678"
         },
         {
           "label": "Owner-exempt Review signal workflow dispatch",
-          "note": "https://github.com/facebook/astryx/actions/runs/35089834452"
+          "note": "https://github.com/meta/astryx/actions/runs/35089834452"
         }
       ],
       "notes": "Landed post-fix score for PR #6346 at merge commit 2b2113d7f95a066a2e21a4b0a27acb819d103601. Baseline: 74.3/C with 2 BLOCKs; after: 83.6/B with 0 BLOCKs. Clearing only the baseline BLOCKs projected 77.1/C. The full rendered-design matrix remains not measured; a later §5b score of 1–5 would yield 79.3/C–84.7/B. Exact-head CI passed, the repository visual gate reported no stable visual scope, and the owner-exempt review-required status was emitted by GitHub Actions."
@@ -2825,15 +2825,15 @@
       "evidence": [
         {
           "label": "Closed 24-row exact-head FR5 inventory and before/after audit receipt",
-          "note": "https://github.com/facebook/astryx/pull/6347"
+          "note": "https://github.com/meta/astryx/pull/6347"
         },
         {
           "label": "Exact-head CI, including accessibility and charts RTL audits",
-          "note": "https://github.com/facebook/astryx/actions/runs/35105510568"
+          "note": "https://github.com/meta/astryx/actions/runs/35105510568"
         },
         {
           "label": "Owner-exempt Review signal workflow dispatch",
-          "note": "https://github.com/facebook/astryx/actions/runs/35105959276"
+          "note": "https://github.com/meta/astryx/actions/runs/35105959276"
         }
       ],
       "notes": "Landed post-fix score for PR #6347 at merge commit a4b265566e16e16962c1e1d21d485c95e6c639ac. Baseline: 74.3/C with 1 BLOCK; after: 81.4/B with 0 BLOCKs. Clearing only the baseline BLOCK projected 77.1/C. The full rendered-design matrix remains not measured; a later §5b score of 1–5 would yield 77.3/C–82.7/B. Exact-head CI passed, the repository visual gate reported no stable visual scope, and the owner-exempt review-required status was emitted by GitHub Actions."
@@ -2926,15 +2926,15 @@
       "evidence": [
         {
           "label": "Closed 22-row exact-head FR5 inventory and before/after audit receipt",
-          "note": "https://github.com/facebook/astryx/pull/6379"
+          "note": "https://github.com/meta/astryx/pull/6379"
         },
         {
           "label": "Exact-head CI, including accessibility and charts RTL audits",
-          "note": "https://github.com/facebook/astryx/actions/runs/35472878136"
+          "note": "https://github.com/meta/astryx/actions/runs/35472878136"
         },
         {
           "label": "Owner-exempt Review signal workflow dispatch",
-          "note": "https://github.com/facebook/astryx/actions/runs/35472884074"
+          "note": "https://github.com/meta/astryx/actions/runs/35472884074"
         }
       ],
       "notes": "Landed post-fix score for PR #6379 at merge commit a907275695d10bda1c70cec0230a9855dfa31edd. Baseline: 73.3/C with 1 BLOCK; after: 82.7/B with 0 BLOCKs. Independent private exact-head review removed a false ChartLegend-owned D7 finding before upload and verified the corrected score. Visual acceptance was verified N/A for the documentation-only diff; the full 20-state audit matrix remains valid supporting evidence. Standalone legend evidence cannot decide composed series association, so that remains an unscored evidence/ownership gap pending a composed Chart or product-callsite evaluation."
@@ -3033,15 +3033,15 @@
       "evidence": [
         {
           "label": "Closed 19-row exact-head FR5 inventory and before/after audit receipt",
-          "note": "https://github.com/facebook/astryx/pull/6388"
+          "note": "https://github.com/meta/astryx/pull/6388"
         },
         {
           "label": "Exact-head CI, including accessibility and charts RTL audits",
-          "note": "https://github.com/facebook/astryx/actions/runs/35479737644"
+          "note": "https://github.com/meta/astryx/actions/runs/35479737644"
         },
         {
           "label": "Owner-exempt Review signal workflow dispatch",
-          "note": "https://github.com/facebook/astryx/actions/runs/35479748093"
+          "note": "https://github.com/meta/astryx/actions/runs/35479748093"
         }
       ],
       "notes": "Landed post-fix score for PR #6388 at merge commit b09d120ab04530dc0f03b5e0a594751ad8595369. Baseline: 65.8/D with 1 BLOCK; after: 77.5/C with 1 retained BLOCK. Complete consumer documentation raised section 8 as remediation but was not scored as a defect after independent private review. Visual acceptance was verified N/A for the non-rendering diff; ten exact-head browser frames remain valid full-audit evidence. Owner question: Should swatchVariantForType remain public, and if retained, what verb-led name and compatibility path should replace it under spec:AST-002/FR17? Resolving the API BLOCK with section 3 at 5.0 and no other movement projects 89.2/B."
@@ -3145,12 +3145,12 @@
       "evidence": [
         {
           "label": "Merged Night Watch audit PR with corrected 28-row FR5 receipt and fail-closed FR10 report",
-          "path": "https://github.com/facebook/astryx/pull/6394",
+          "path": "https://github.com/meta/astryx/pull/6394",
           "note": "Baseline 59.5/F with 2 BLOCKs; post-fix 81.9/B with 0 open BLOCKs. The inventory accounts for 28/28 rows but remains open because required evidence is unavailable."
         },
         {
           "label": "Exact-head GitHub Actions, including Linux accessibility Storybook interaction and Charts RTL",
-          "path": "https://github.com/facebook/astryx/actions/runs/35517358846",
+          "path": "https://github.com/meta/astryx/actions/runs/35517358846",
           "note": "At source head 46bcece5683081ad15bffdde0ad4a17778b1ba99, 33 checks reached a terminal non-failing state: 31 passed and 2 expected skips. The Chromium play observed one open transition across Jan-to-Feb while modal, popover, nested-theme, and nonzero-geometry guards passed."
         },
         {
@@ -3282,17 +3282,17 @@
       "evidence": [
         {
           "label": "Merged Night Watch audit PR with closed 17-row inventory",
-          "path": "https://github.com/facebook/astryx/pull/6398",
+          "path": "https://github.com/meta/astryx/pull/6398",
           "note": "Baseline 62.9/D with 6 BLOCKs; landed 79.0/C with 2 retained owner-decision BLOCKs."
         },
         {
           "label": "Exact-head CI and browser gates",
-          "path": "https://github.com/facebook/astryx/actions/runs/35537520326",
+          "path": "https://github.com/meta/astryx/actions/runs/35537520326",
           "note": "All CI, accessibility, RTL, visual acceptance, CLA, and mergeability signals passed at df65bfffca6be5cec77f7971af51efc2cc38e730."
         },
         {
           "label": "Owner-exempt Review signal dispatch",
-          "path": "https://github.com/facebook/astryx/actions/runs/35587143719",
+          "path": "https://github.com/meta/astryx/actions/runs/35587143719",
           "note": "review-required succeeded at the exact head from GitHub Actions App 15368 after an independent private self-review returned clean."
         }
       ],
@@ -3629,15 +3629,15 @@
       "evidence": [
         {
           "label": "Audit PR and closed 8-row inventory",
-          "note": "https://github.com/facebook/astryx/pull/6443"
+          "note": "https://github.com/meta/astryx/pull/6443"
         },
         {
           "label": "Exact-head CI and browser evidence",
-          "note": "https://github.com/facebook/astryx/actions/runs/35716653460"
+          "note": "https://github.com/meta/astryx/actions/runs/35716653460"
         },
         {
           "label": "Owner-exempt Review signal",
-          "note": "https://github.com/facebook/astryx/actions/runs/35716682492 — review-required=success on exact head, emitted by GitHub Actions App 15368."
+          "note": "https://github.com/meta/astryx/actions/runs/35716682492 — review-required=success on exact head, emitted by GitHub Actions App 15368."
         }
       ],
       "notes": "Post-fix Night Watch result at the verified landed commit. Baseline: 76.5/C with no open BLOCKs; post-fix: 88.3/B with no open BLOCKs. The public props contract, direct evidence, and observational specification are now complete."
@@ -3741,15 +3741,15 @@
       "evidence": [
         {
           "label": "Audit PR and closed inventory",
-          "note": "https://github.com/facebook/astryx/pull/6444"
+          "note": "https://github.com/meta/astryx/pull/6444"
         },
         {
           "label": "Exact-head CI and browser evidence",
-          "note": "https://github.com/facebook/astryx/actions/runs/35726677814"
+          "note": "https://github.com/meta/astryx/actions/runs/35726677814"
         },
         {
           "label": "Owner-exempt Review signal",
-          "note": "https://github.com/facebook/astryx/actions/runs/35726688555 — review-required=success on exact head, emitted by GitHub Actions App 15368."
+          "note": "https://github.com/meta/astryx/actions/runs/35726688555 — review-required=success on exact head, emitted by GitHub Actions App 15368."
         }
       ],
       "notes": "Post-fix Night Watch result at the verified landed commit. Baseline: 74.6/C with no open BLOCKs; post-fix: 91.3/A with no open BLOCKs. Unsupported-visible behavior, theme-owned clipping color, routed stable stories, and mutation-sensitive evidence are complete."
@@ -3839,12 +3839,12 @@
       "evidence": [
         {
           "label": "Audit PR #6466",
-          "path": "https://github.com/facebook/astryx/pull/6466",
+          "path": "https://github.com/meta/astryx/pull/6466",
           "note": "Scorecard, before/after evidence, and Needs Review items."
         },
         {
           "label": "Exact-head browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/35901028994",
+          "path": "https://github.com/meta/astryx/actions/runs/35901028994",
           "note": "component-audit-evidence-4bf2909 (artifact 10771644047): 6 receipted frames from ChatLayoutScrollButton.a11y.chromium.spec.ts."
         },
         {
@@ -3962,22 +3962,22 @@
       "evidence": [
         {
           "label": "Audit PR #6482",
-          "path": "https://github.com/facebook/astryx/pull/6482",
+          "path": "https://github.com/meta/astryx/pull/6482",
           "note": "Scorecard, before/after evidence, closed evidence inventory, Needs Review, and the AST-029 FR10 eligibility report. Durable; the narrative record of what was concluded."
         },
         {
           "label": "Exact-head browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/35957777084",
+          "path": "https://github.com/meta/astryx/actions/runs/35957777084",
           "note": "component-audit-evidence-ef8eb66 (artifact 10793351352): 24 receipted frames from the reviewed head ef8eb66, including 12 engagement-checked interaction frames. EXPIRES 2026-10-24T06:09:22Z — after that date the raw frames and full receipts are gone and only the PR body's summarized measurements survive."
         },
         {
           "label": "Pre-fix browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/35912976388",
+          "path": "https://github.com/meta/astryx/actions/runs/35912976388",
           "note": "component-audit-evidence-035054b: the before half, captured on an evidence-only commit with no production change. pr-a11y was red at the two placement/probe-reach assertions. EXPIRES 2026-10-23 — the before/after pair is not durably re-openable."
         },
         {
           "label": "Exact-head visual regression",
-          "path": "https://github.com/facebook/astryx/actions/runs/35957777084",
+          "path": "https://github.com/meta/astryx/actions/runs/35957777084",
           "note": "visual-pr-report (artifact 10791718080), canonical release plan under the consolidated pr-visual owner: 420 shots, status changed, 347 unchanged / 23 changed / 50 added / 20 removed / 0 failed. Four of the changed frames are ChatLayout, probe theme only; the plan contains no neutral-theme ChatLayout and no ScrollButtonStates frames, so it is not a neutrality proof. EXPIRES 2026-10-01 (7-day retention)."
         },
         {
@@ -4080,17 +4080,17 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/6597",
+          "path": "https://github.com/meta/astryx/pull/6597",
           "note": "Pre-fix 84.2/C with three BLOCK roots to post-fix 98.0/A with zero open BLOCKs. Guarded squash-merged as 550b88e3d39595ea4a5182909f93fc1b240b4e4d; landed component, tests, docs, contract, story, and RTL bytes match exact reviewed head 94566b16eefc264353c4dfc00f10687601c2a736."
         },
         {
           "label": "Exact-head CI and browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/38539451157",
+          "path": "https://github.com/meta/astryx/actions/runs/38539451157",
           "note": "Every repository check passed on exact head 94566b16eefc264353c4dfc00f10687601c2a736, including scoped axe, every RTL shard, Stable visual regression, UI and Node tests, builds, Storybook, docsite, lint, CLA, and preview deployment."
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/38703933157",
+          "path": "https://github.com/meta/astryx/actions/runs/38703933157",
           "note": "The official Review signal workflow completed successfully on the exact head and projected review-required success through GitHub Actions."
         }
       ],
@@ -4195,17 +4195,17 @@
       "evidence": [
         {
           "label": "Merged Night Watch audit PR #6600",
-          "path": "https://github.com/facebook/astryx/pull/6600",
+          "path": "https://github.com/meta/astryx/pull/6600",
           "note": "Durable before/after scorecard, closed FR5 inventory, scalar-slot receipts, D9 grouped-corner results, and exact-head FR10 report. Records 84.2/C -> 97.0/A with zero open BLOCKs."
         },
         {
           "label": "Landed audit commit",
-          "path": "https://github.com/facebook/astryx/commit/c8f136a23f68b7d9df303e438cf7951af78be8cc",
+          "path": "https://github.com/meta/astryx/commit/c8f136a23f68b7d9df303e438cf7951af78be8cc",
           "note": "Merge commit for PR #6600; this is the landed revision recorded by the ledger."
         },
         {
           "label": "Final exact-head CI and browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/36029874159",
+          "path": "https://github.com/meta/astryx/actions/runs/36029874159",
           "note": "At final PR head 2e3a3e50ee4de7639add9e67c6d907d0cfbd424f all checks passed. Storybook 10821415716, a11y 10821351619, Chromium 10821805921, and Core RTL 10823881717; manifest v2 records exact-head and matching head, checkout, Storybook, and frame SHAs. Raw artifacts expire 2026-09-25 or 2026-10-24; the PR preserves their summarized measurements."
         },
         {
@@ -4293,17 +4293,17 @@
       "evidence": [
         {
           "label": "Audit PR and closed inventory",
-          "path": "https://github.com/facebook/astryx/pull/6636",
+          "path": "https://github.com/meta/astryx/pull/6636",
           "note": "Before 82.66/C with one testing BLOCK; after 87.77/B with no BLOCKs. Objective numeric ReactNode and missing async test remediations are recorded separately."
         },
         {
           "label": "Numeric empty-state before frames",
-          "path": "https://github.com/facebook/astryx/actions/runs/36131239997",
+          "path": "https://github.com/meta/astryx/actions/runs/36131239997",
           "note": "Exact-head neutral light/dark Chromium receipt and image for accepted emptyState=0, blank before the implementation correction."
         },
         {
           "label": "Exact-head browser and CI evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/36135624277",
+          "path": "https://github.com/meta/astryx/actions/runs/36135624277",
           "note": "24 passing sensor-backed light/dark Chromium frames; numeric 0 visibly restored, pending spinner and overflow present, 320px touch passes, five owned axe stories have zero violations, RTL verified N/A, and all CI jobs succeed."
         }
       ],
@@ -4386,27 +4386,27 @@
       "evidence": [
         {
           "label": "Audit PR and closed evidence inventory",
-          "path": "https://github.com/facebook/astryx/pull/6637",
+          "path": "https://github.com/meta/astryx/pull/6637",
           "note": "Before 76.20/C with zero BLOCKs; after 84.78/B with zero BLOCKs. One established scalar-slot defect fixed with red-before-green evidence. One unresolved motion-token FIX remains."
         },
         {
           "label": "Exact-head pre-fix Chromium receipts",
-          "path": "https://github.com/facebook/astryx/actions/runs/36143512488/artifacts/10868163196",
+          "path": "https://github.com/meta/astryx/actions/runs/36143512488/artifacts/10868163196",
           "note": "28 light/dark/RTL PNGs and sensors at pre-fix 6e80e985dbe78fb91d223b5a8f37ce6a7d3eb15b; 22 pass and six isolated non-rendering scalar-slot cases fail."
         },
         {
           "label": "Exact-head corrected Chromium and CI evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/36147920248/artifacts/10870058966",
+          "path": "https://github.com/meta/astryx/actions/runs/36147920248/artifacts/10870058966",
           "note": "30/30 passing sensor-backed PNGs at reviewed 944c09111e7d596d4b3919174726f291a2dbbe46. Six corrected pairs change, 22 representative pairs are byte-identical, and two 320px coarse-pointer frames pass. Computed supporting/error text against PNG-sampled backdrops passes all 48 WCAG AA text pairs; two owned axe stories have zero new violations."
         },
         {
           "label": "Exact-head RTL applicability",
-          "path": "https://github.com/facebook/astryx/actions/runs/36147920248/artifacts/10870768984",
+          "path": "https://github.com/meta/astryx/actions/runs/36147920248/artifacts/10870768984",
           "note": "Full Core RTL shard completes 154/154 component scans; ChatMessageMetadata is verified N/A for the generic directional detectors. Separate RTL Chromium receipts verify sender-relative order."
         },
         {
           "label": "Visual gate and accepted component frames",
-          "path": "https://github.com/facebook/astryx/actions/runs/36147920248/artifacts/10871521488",
+          "path": "https://github.com/meta/astryx/actions/runs/36147920248/artifacts/10871521488",
           "note": "Stable visual CI succeeds with zero capture failures; it has no canonical ChatMessageMetadata key. Component-specific visual acceptance uses the matched light/dark PNGs above, not an unrelated visual-key pass."
         }
       ],
@@ -4500,17 +4500,17 @@
       "evidence": [
         {
           "label": "PR #6653",
-          "path": "https://github.com/facebook/astryx/pull/6653",
+          "path": "https://github.com/meta/astryx/pull/6653",
           "note": "Final scorecard, FR10 report, review history, and landed change."
         },
         {
           "label": "Exact-head CI run 36246976559",
-          "path": "https://github.com/facebook/astryx/actions/runs/36246976559",
+          "path": "https://github.com/meta/astryx/actions/runs/36246976559",
           "note": "All required checks passed at source head 601cc95dc411542b2c74ed54757cf7d6bc896e3f."
         },
         {
           "label": "Exact-head Chromium evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/36246976559/artifacts/10907946776",
+          "path": "https://github.com/meta/astryx/actions/runs/36246976559/artifacts/10907946776",
           "note": "26 frames, 260 sensor passes, 56 D7 pairs, 8 coarse-hit pairs, and six owner-routed stories with zero scoped violations."
         }
       ],
@@ -4586,7 +4586,7 @@
             "id": "P8",
             "section": "api",
             "summary": "The released icon input is accepted for both variants but is not rendered by the divider branch. The owner must choose whether to render the icon with the divider label, introduce a breaking type restriction with INV9 migration, or retain the current no-op with documentation and a development warning.",
-            "evidence": "https://github.com/facebook/astryx/pull/6655",
+            "evidence": "https://github.com/meta/astryx/pull/6655",
             "issue": null
           }
         ]
@@ -4601,17 +4601,17 @@
       "evidence": [
         {
           "label": "Final audit and landed fix PR #6655",
-          "path": "https://github.com/facebook/astryx/pull/6655",
+          "path": "https://github.com/meta/astryx/pull/6655",
           "note": "Merged as f04b50199e4b94023f24de323bf9f0ec620ad67e; exact audited head 4b639c74facb4f620e91c69fb26246343d4ed882."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/36262600719",
+          "path": "https://github.com/meta/astryx/actions/runs/36262600719",
           "note": "Completed successfully at 4b639c74facb4f620e91c69fb26246343d4ed882; pr-a11y 108462010049, Core RTL 108462010149, stable visual 108462010072."
         },
         {
           "label": "Exact-head Chromium evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/36262600719/artifacts/10912118940",
+          "path": "https://github.com/meta/astryx/actions/runs/36262600719/artifacts/10912118940",
           "note": "16/16 frames, 160/160 canonical sensor rows, and 28/28 D7 contrast pairs; failClosed and matrixComplete are true."
         }
       ],
@@ -4705,7 +4705,7 @@
       "evidence": [
         {
           "label": "Pull request with bounded failing-before evidence and fixed exact-head checks",
-          "path": "https://github.com/facebook/astryx/pull/6679"
+          "path": "https://github.com/meta/astryx/pull/6679"
         },
         {
           "label": "Fourteen exact-head light/dark browser frames, a contact sheet, and ten-sensor receipts across seven states",
@@ -4819,7 +4819,7 @@
       "evidence": [
         {
           "label": "Merged pull request with failing-before evidence, exact-head private review, and guarded squash merge",
-          "path": "https://github.com/facebook/astryx/pull/6680"
+          "path": "https://github.com/meta/astryx/pull/6680"
         },
         {
           "label": "Exact-head trusted Chromium accessibility, grouped-focus play, 320px overflow, stable visual, and core RTL gates",
@@ -4920,17 +4920,17 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/6745",
+          "path": "https://github.com/meta/astryx/pull/6745",
           "note": "Rubric 1.16.6: before 94.0 A with zero BLOCKs; after 97.2 A with zero BLOCKs. Docs moved 3 to 5; API remains 4 while the observational contract is draft."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/36554943798",
+          "path": "https://github.com/meta/astryx/actions/runs/36554943798",
           "note": "Exact head e58492b23ea9ba3df6b1ba13f7086133173bf52e passed full build, UI and Node tests, accessibility, stable visual regression, RTL, Storybook, docsite, registry, and scope checks."
         },
         {
           "label": "Trusted Review signal",
-          "path": "https://github.com/facebook/astryx/actions/runs/36555043493",
+          "path": "https://github.com/meta/astryx/actions/runs/36555043493",
           "note": "Workflow dispatch on main emitted review-required=success for the exact PR head through GitHub Actions App 15368."
         },
         {
@@ -5038,7 +5038,7 @@
       "evidence": [
         {
           "label": "Audit PR",
-          "note": "https://github.com/facebook/astryx/pull/6747 — before 86.8 C with 1 BLOCK, after 90.8 arithmetic / C with the same owner-held BLOCK. Merged as e86aa19ecb7e8204c8b5b430bb61a971b813d137."
+          "note": "https://github.com/meta/astryx/pull/6747 — before 86.8 C with 1 BLOCK, after 90.8 arithmetic / C with the same owner-held BLOCK. Merged as e86aa19ecb7e8204c8b5b430bb61a971b813d137."
         },
         {
           "label": "Independent exact-head review",
@@ -5046,7 +5046,7 @@
         },
         {
           "label": "Actions-owned review status",
-          "note": "https://github.com/facebook/astryx/actions/runs/36559791293 — review-required=success on exact PR head 665387f75a0c1e7e28272288076116981d315caf, emitted by github-actions[bot]; the matching Review signal job is GitHub Actions App 15368."
+          "note": "https://github.com/meta/astryx/actions/runs/36559791293 — review-required=success on exact PR head 665387f75a0c1e7e28272288076116981d315caf, emitted by github-actions[bot]; the matching Review signal job is GitHub Actions App 15368."
         },
         {
           "label": "Automated evidence",
@@ -5054,7 +5054,7 @@
         },
         {
           "label": "Owner hold",
-          "note": "https://github.com/facebook/astryx/issues/6165 — closed pending accepted authority that chooses read-only, unavailable, or invalid usage for a controlled checkbox with neither change path. The checked-in exact known failure remains active."
+          "note": "https://github.com/meta/astryx/issues/6165 — closed pending accepted authority that chooses read-only, unavailable, or invalid usage for a controlled checkbox with neither change path. The checked-in exact known failure remains active."
         }
       ],
       "notes": "Post-fix score for the 2026-09-29 Night Watch audit under rubric 1.16.6, recorded only after guarded squash merge, landed-byte verification and current-main verification. 90.8 = (3x16 + 5x14 + 4x14 + 5x12 + 5x6 + 5x4 + 5x8 + 5x8 + 5x8 + 5x5 + 5x5) / 5. The letter remains C because any open BLOCK caps the grade. Before was 86.8 C: docs 3 and testing 4.5 improved to 5 through corrected labelIcon/target guidance, a draft observational contract and focused regression tests. One proposed runtime remediation was withdrawn before publication after issue #6165 confirmed that handlerless semantics are an owner decision, not an objective correction. Sensitivity: settle and fix the one open BLOCK with no other score change -> 97.2 A."
@@ -5158,27 +5158,27 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/6777",
+          "path": "https://github.com/meta/astryx/pull/6777",
           "note": "Rubric 1.16.6: before 72.2 C with 3 BLOCKs, 10 FIXes, and 1 NIT; after 82.0 (arithmetic B), capped to C by 2 retained owner-held BLOCKs. Merged as 85bdae5352558063f961d6c7ad58bf0246d682f4; exact reviewed head 76a603a003ebcb68290a3c0cdd75b9d1e12142e2; landed bytes match."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/36714165505",
+          "path": "https://github.com/meta/astryx/actions/runs/36714165505",
           "note": "Exact head 76a603a003ebcb68290a3c0cdd75b9d1e12142e2 passed build, lint, UI, Node, and build tests, docsite, registry, smoke, fixture contrast, pr-a11y (scoped axe, receipt matrix, shared checkbox contract), all five pr-rtl shards, and stable visual regression; its 11 changed shots match unrelated PR #6774 drift."
         },
         {
           "label": "Exact-head Chromium receipts",
-          "path": "https://github.com/facebook/astryx/actions/runs/36714165505/artifacts/11096280363",
+          "path": "https://github.com/meta/astryx/actions/runs/36714165505/artifacts/11096280363",
           "note": "64/64 frames and 640/640 canonical sensor rows; failClosed and matrixComplete are true; the concurrent-changeAction remediation frames pass in light and dark."
         },
         {
           "label": "Failing-before receipts",
-          "path": "https://github.com/facebook/astryx/actions/runs/36703285055/artifacts/11090524474",
+          "path": "https://github.com/meta/astryx/actions/runs/36703285055/artifacts/11090524474",
           "note": "Harness-only head 57e198b9a8e82499af2aaa00856b0d8bda4e54c7: 60/62 frames; pending-concurrent failed in both modes because the first pending option was not busy."
         },
         {
           "label": "Select-all block before receipts",
-          "path": "https://github.com/facebook/astryx/actions/runs/36713060356/artifacts/11095577531",
+          "path": "https://github.com/meta/astryx/actions/runs/36713060356/artifacts/11095577531",
           "note": "Head 41c890d85439c94877d821015469a0dd393e7b56 carried the exact base block bytes: a div[role=separator] inside the options list and a critical aria-required-children axe violation, both resolved at the final head."
         },
         {
@@ -5287,27 +5287,27 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/6778",
+          "path": "https://github.com/meta/astryx/pull/6778",
           "note": "Rubric 1.16.6: before 81.4 C with 2 BLOCKs, 5 FIXes, and 2 NITs; after 84.0 (arithmetic B), capped to C by 2 retained owner-held BLOCKs. Merged as 0550afdf4b18fd6864ebd0f2f56e14adf56fe7d2; exact reviewed head d27cb26fc17c1bbbb169a41b3ed90736708c4002; landed bytes of the PR's files match."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/36730101837",
+          "path": "https://github.com/meta/astryx/actions/runs/36730101837",
           "note": "Exact head d27cb26fc17c1bbbb169a41b3ed90736708c4002 passed build, lint, UI, Node, and build tests, docsite, registry, smoke, fixture contrast, pr-a11y (scoped axe, receipt matrix, shared checkbox contract), all five pr-rtl shards, and stable visual regression; its 11 changed shots match unrelated PR #6774 drift."
         },
         {
           "label": "Exact-head Chromium receipts",
-          "path": "https://github.com/facebook/astryx/actions/runs/36730101837/artifacts/11104513086",
+          "path": "https://github.com/meta/astryx/actions/runs/36730101837/artifacts/11104513086",
           "note": "64/64 frames and 640/640 canonical sensor rows; failClosed and matrixComplete are true; every frame is byte-identical to the before head."
         },
         {
           "label": "Before receipts",
-          "path": "https://github.com/facebook/astryx/actions/runs/36721401304/artifacts/11101145752",
+          "path": "https://github.com/meta/astryx/actions/runs/36721401304/artifacts/11101145752",
           "note": "Evidence-gate-only head 9c7617a787ce3ba4eb9cc0bb705ba6f2eec88e85 (product bytes identical to the base): 64/64 frames; its Core RTL report listed core/CheckboxListItem as a coverage gap."
         },
         {
           "label": "Exact-head Core RTL",
-          "path": "https://github.com/facebook/astryx/actions/runs/36730101837/job/109939535344",
+          "path": "https://github.com/meta/astryx/actions/runs/36730101837/job/109939535344",
           "note": "core/CheckboxListItem is measured: curated D2 passes and rolls up RTL-ready."
         },
         {
@@ -5411,12 +5411,12 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/6847",
+          "path": "https://github.com/meta/astryx/pull/6847",
           "note": "Before 92.8 C; after 94.4 C; one pre-existing ref BLOCK retained and one objective docs defect fixed."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/36848373240",
+          "path": "https://github.com/meta/astryx/actions/runs/36848373240",
           "note": "Tests, builds, lint, docsite browser, accessibility, RTL, and Stable visual regression passed on head 56a5642b304e308811e4dc29abf707928247cf49."
         },
         {
@@ -5425,7 +5425,7 @@
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/36848381993",
+          "path": "https://github.com/meta/astryx/actions/runs/36848381993",
           "note": "review-required succeeded on the exact head from GitHub Actions App 15368; spec-owner-approval and CLA also succeeded."
         }
       ],
@@ -5519,12 +5519,12 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/6849",
+          "path": "https://github.com/meta/astryx/pull/6849",
           "note": "Before 93.0 A; after 100 A. Restored inert citation naming and closed objective documentation, public-contract evidence, and RTL evidence gaps."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/36853094777",
+          "path": "https://github.com/meta/astryx/actions/runs/36853094777",
           "note": "Tests, builds, lint, docsite browser, accessibility, every RTL shard and aggregate, and Stable visual regression passed on head e941aa4fc4902b4a445bfd2c7cee646dedaf2911."
         },
         {
@@ -5533,7 +5533,7 @@
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/36853242471",
+          "path": "https://github.com/meta/astryx/actions/runs/36853242471",
           "note": "The official workflow_dispatch completed successfully and review-required succeeded on the exact head from GitHub Actions App 15368; spec-owner-approval and CLA also succeeded."
         }
       ],
@@ -5627,12 +5627,12 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/6913",
+          "path": "https://github.com/meta/astryx/pull/6913",
           "note": "Before 88.4 C with two BLOCKs; after 100 A with zero. Guarded squash-merged as 5cdaa53cdfb544f2444055a1fda2bd48f0cffa3f and landed bytes match exact reviewed head 2624127f221c34c0c2bb0af2d62ba0f3719a36f2."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/37116577577",
+          "path": "https://github.com/meta/astryx/actions/runs/37116577577",
           "note": "Build, lint, UI, Node, build tests, docsite, registry, smoke, fixture contrast, pr-a11y, every pr-rtl shard, aggregate RTL, and Stable visual regression passed on 2624127f221c34c0c2bb0af2d62ba0f3719a36f2."
         },
         {
@@ -5641,7 +5641,7 @@
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/37116668323",
+          "path": "https://github.com/meta/astryx/actions/runs/37116668323",
           "note": "The official workflow_dispatch completed successfully and review-required succeeded on the exact PR head from GitHub Actions App 15368; spec-owner-approval and CLA also succeeded."
         }
       ],
@@ -5735,12 +5735,12 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/6914",
+          "path": "https://github.com/meta/astryx/pull/6914",
           "note": "Before 89.0 C with two BLOCKs; after 100 A with zero. Guarded squash-merged as d2daa25689f6e7552df17b10194eec4ad34f7575 and landed bytes match exact reviewed head 590ffbe4950fcbf107d0fe6c6a181c5a6c6572b8."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/37120596320",
+          "path": "https://github.com/meta/astryx/actions/runs/37120596320",
           "note": "Build, lint, UI, Node, Storybook, docsite, registry, smoke, fixture contrast, pr-a11y including all three Code story-play guards, every pr-rtl shard, aggregate RTL, and Stable visual regression passed on 590ffbe4950fcbf107d0fe6c6a181c5a6c6572b8."
         },
         {
@@ -5749,7 +5749,7 @@
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/37121644592",
+          "path": "https://github.com/meta/astryx/actions/runs/37121644592",
           "note": "The official workflow_dispatch completed successfully and review-required succeeded on the exact PR head from GitHub Actions App 15368."
         }
       ],
@@ -5849,12 +5849,12 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/6930",
+          "path": "https://github.com/meta/astryx/pull/6930",
           "note": "Before 83.2 C with three BLOCKs; after 93.2 C with one retained BLOCK. Guarded squash-merged as cc640c96fbca7ff9e46d26493e8c9a77454537ea, and all landed audit-owned bytes match exact reviewed head 6e82842f75df339a778427eda5efa75e555a5d69."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/37195484967",
+          "path": "https://github.com/meta/astryx/actions/runs/37195484967",
           "note": "Build, lint, UI, Node, Storybook, docsite, registry, smoke, fixture contrast, pr-a11y, every pr-rtl shard, aggregate RTL, Stable visual regression, CLA, and spec-owner approval passed on 6e82842f75df339a778427eda5efa75e555a5d69."
         },
         {
@@ -5863,7 +5863,7 @@
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/37195498797",
+          "path": "https://github.com/meta/astryx/actions/runs/37195498797",
           "note": "The official workflow_dispatch completed successfully; review-required succeeded on the exact PR head, and the workflow check was created by GitHub Actions App 15368."
         }
       ],
@@ -5957,12 +5957,12 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/6933",
+          "path": "https://github.com/meta/astryx/pull/6933",
           "note": "Before 91.6 C with one BLOCK; after 99.6 A with no open findings. Guarded squash-merged as 6802a9fde0a734dbb58cdd5ef98e32f2e510b181, and all landed audit-owned bytes match exact reviewed head e5ce96ae451e29334d7fb0ac7e0e71c1a6f30f18."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/37198581233",
+          "path": "https://github.com/meta/astryx/actions/runs/37198581233",
           "note": "Build, lint, UI, Node, Storybook, docsite, registry, smoke, fixture contrast, pr-a11y, every pr-rtl shard, aggregate RTL, Stable visual regression, CLA, Vercel, and spec-owner approval passed on e5ce96ae451e29334d7fb0ac7e0e71c1a6f30f18."
         },
         {
@@ -5971,7 +5971,7 @@
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/37198607212",
+          "path": "https://github.com/meta/astryx/actions/runs/37198607212",
           "note": "The official workflow_dispatch completed successfully; review-required succeeded on the exact PR head, and the workflow check was created by GitHub Actions App 15368."
         }
       ],
@@ -6065,12 +6065,12 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/6944",
+          "path": "https://github.com/meta/astryx/pull/6944",
           "note": "Before 92.0 C with one BLOCK and one FIX; after 99.6 A with no open findings. Guarded squash-merged as b9f454beff8f28ebf391298d2164e4fb34d542be, and all seven landed audit-owned blobs match exact reviewed head d7c7827e91694d6e99a412772fc82c7486eec20b."
         },
         {
           "label": "Exact-head CI and browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/37341908119",
+          "path": "https://github.com/meta/astryx/actions/runs/37341908119",
           "note": "Every repository check passed on d7c7827e91694d6e99a412772fc82c7486eec20b. The retained artifact has six frames, six full-variant state rows, and 162 passing text and chevron contrast pairs, with exact checkout and Storybook source stamps."
         },
         {
@@ -6079,7 +6079,7 @@
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/37346258010",
+          "path": "https://github.com/meta/astryx/actions/runs/37346258010",
           "note": "The official workflow_dispatch completed successfully; review-required status 55624358406 succeeded on the exact PR head, and the workflow check suite was created by GitHub Actions App 15368."
         }
       ],
@@ -6173,22 +6173,22 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/6950",
+          "path": "https://github.com/meta/astryx/pull/6950",
           "note": "Pre-fix 83.3/C with eight BLOCK roots to post-fix 99.6/A with zero open BLOCKs. Guarded squash-merged as 2710a135aacce913bb335ae1352ef83bf28a2ff4 after exact-head CI and owner gates passed."
         },
         {
           "label": "Exact-head CI and browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/38685141505",
+          "path": "https://github.com/meta/astryx/actions/runs/38685141505",
           "note": "Every repository check passed on exact head 4462334636ce1004f0d5ad4b96dec3bbb899b6d2, including scoped axe, all RTL shards, Stable visual regression, UI and Node tests, builds, Storybook, docsite, fixture contrast, lint, CLA, and preview deployment."
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/38688453486",
+          "path": "https://github.com/meta/astryx/actions/runs/38688453486",
           "note": "The official Review signal workflow completed successfully on exact head 4462334636ce1004f0d5ad4b96dec3bbb899b6d2 and projected review-required success through GitHub Actions."
         },
         {
           "label": "Spec owner approval",
-          "path": "https://github.com/facebook/astryx/actions/runs/38685249879/attempts/1",
+          "path": "https://github.com/meta/astryx/actions/runs/38685249879/attempts/1",
           "note": "The exact component and shared-authority head was approved by cixzhang before merge."
         }
       ],
@@ -6271,19 +6271,19 @@
       "evidence": [
         {
           "label": "Audit scores, limited-section adjudication, authority, findings and FR5 inventory",
-          "note": "https://github.com/facebook/astryx/pull/8516"
+          "note": "https://github.com/meta/astryx/pull/8516"
         },
         {
           "label": "Before (pre-fix arm 25907ed, source == base): 34/46 receipts, exactly 12 content frames fail reflow; scoped axe zero",
-          "note": "https://github.com/facebook/astryx/actions/runs/40332477213"
+          "note": "https://github.com/meta/astryx/actions/runs/40332477213"
         },
         {
           "label": "Exact-head CI 816bed2: 46/46 Chromium sensor receipts (DPR, color-scheme, settle, stable geometry, non-blank), 33 identical frames, 12 intended reflow fixes; scoped axe zero",
-          "note": "https://github.com/facebook/astryx/actions/runs/40338379407"
+          "note": "https://github.com/meta/astryx/actions/runs/40338379407"
         },
         {
           "label": "Review signal workflow_dispatch on main; review-required success by Actions App 15368 on the exact head; independent private review CLEAN",
-          "note": "https://github.com/facebook/astryx/actions/runs/40346769038"
+          "note": "https://github.com/meta/astryx/actions/runs/40346769038"
         },
         {
           "label": "Exact-head artifact digest",
@@ -6303,7 +6303,7 @@
           "score": 5,
           "state": "scored",
           "weight": 16,
-          "note": "The default footer exposes four delegated Kbd shortcuts with spoken names, custom content replaces them cleanly, and exact-head scoped axe reports zero violations. The shared Kbd glyph contrast advisory is tracked separately in facebook/astryx#7097 and is not scored against this consumer."
+          "note": "The default footer exposes four delegated Kbd shortcuts with spoken names, custom content replaces them cleanly, and exact-head scoped axe reports zero violations. The shared Kbd glyph contrast advisory is tracked separately in meta/astryx#7097 and is not scored against this consumer."
         },
         "theming": {
           "score": 5,
@@ -6380,12 +6380,12 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7096",
+          "path": "https://github.com/meta/astryx/pull/7096",
           "note": "Before 89.2 C with two BLOCKs and three FIXes; after 100 A with zero open component findings. Guarded squash-merged as a4683c36d991cdc6f90522ca7e1132737c4d97e5, and all nine landed audit-owned blobs match exact reviewed head 7bd14f54a7acd20608b4fb2a30734a7fdfdf2f09."
         },
         {
           "label": "Exact-head CI and browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/37619658128",
+          "path": "https://github.com/meta/astryx/actions/runs/37619658128",
           "note": "Every repository check passed on 7bd14f54a7acd20608b4fb2a30734a7fdfdf2f09. Scoped axe reported zero violations; browser receipts cover light, dark, Probe, RTL, narrow coarse-pointer expanded text, default, and custom branches."
         },
         {
@@ -6394,12 +6394,12 @@
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/37623532576",
+          "path": "https://github.com/meta/astryx/actions/runs/37623532576",
           "note": "The official workflow_dispatch completed successfully; review-required succeeded on the exact PR head and the status creator maps to GitHub Actions App 15368."
         },
         {
           "label": "Shared Kbd contrast advisory",
-          "path": "https://github.com/facebook/astryx/issues/7097",
+          "path": "https://github.com/meta/astryx/issues/7097",
           "note": "Delegated Kbd glyphs measure 4.14:1 in Neutral light. The shared primitive owns that token pair, so the finding is tracked once and is not scored against CommandPaletteFooter."
         }
       ],
@@ -6493,17 +6493,17 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7166",
+          "path": "https://github.com/meta/astryx/pull/7166",
           "note": "Before 85.6/C with one owned-browser-route BLOCK and rendered design unmeasured; after 100/A with zero open BLOCKs."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/37762066888",
+          "path": "https://github.com/meta/astryx/actions/runs/37762066888",
           "note": "A11y, RTL, stable visual regression, builds, tests, lint, and all other checks passed on dcb1292ddf759b7e15880d115b6d2a817681b6a3."
         },
         {
           "label": "Owner-exempt Review signal",
-          "path": "https://github.com/facebook/astryx/actions/runs/37762421665",
+          "path": "https://github.com/meta/astryx/actions/runs/37762421665",
           "note": "Official workflow_dispatch emitted review-required success from GitHub Actions App 15368 for the exact PR head."
         }
       ],
@@ -6603,22 +6603,22 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7682",
+          "path": "https://github.com/meta/astryx/pull/7682",
           "note": "Pre-fix 87.5/C with two open BLOCKs to post-fix 94.4/C with the focus BLOCK closed and the released callback BLOCK retained. Guarded squash-merged as f986eb6f08822d4fa7de89101143feb8a25f9a50."
         },
         {
           "label": "Exact-head CI and 20-frame browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/39124976112",
+          "path": "https://github.com/meta/astryx/actions/runs/39124976112",
           "note": "All checks passed on 197c166b7385153e86c2e1b8290f3cbfebc7517b. Keyboard frames show the shared 2px ring at 3px offset, pointer frames stay unringed, narrow frames do not overflow, and scoped axe reports zero violations."
         },
         {
           "label": "Complete before evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/39122878087",
+          "path": "https://github.com/meta/astryx/actions/runs/39122878087",
           "note": "All 20 pre-fix frames were retained on 8ac20b576ee95424d571a851549fc4c31e625380: exactly the 10 keyboard-focus frames failed with outline-style none, while the 10 rest, pointer, and aggregate controls passed."
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/39126263412",
+          "path": "https://github.com/meta/astryx/actions/runs/39126263412",
           "note": "The official Review signal workflow completed successfully and emitted review-required success on exact head 197c166b7385153e86c2e1b8290f3cbfebc7517b from GitHub Actions App 15368."
         },
         {
@@ -6716,18 +6716,18 @@
       "evidence": [
         {
           "label": "Audit scores, current-authority findings, full section notes, and closed evidence inventory",
-          "note": "https://github.com/facebook/astryx/pull/7967"
+          "note": "https://github.com/meta/astryx/pull/7967"
         },
         {
           "label": "38/38 identical before/after Chromium frames; all exact-head checks green",
-          "note": "https://github.com/facebook/astryx/actions/runs/39942181279"
+          "note": "https://github.com/meta/astryx/actions/runs/39942181279"
         },
         {
           "label": "Independent private exact-head self-review CLEAN; Actions App 15368 owner-exempt review-required success",
-          "note": "https://github.com/facebook/astryx/actions/runs/39944040959"
+          "note": "https://github.com/meta/astryx/actions/runs/39944040959"
         }
       ],
-      "notes": "Pre-fix 73.8/C (3 BLOCKs, 10 distinct) -> landed 81.8/C (2 BLOCKs, 3 distinct). Objective 46/50 -> 50/50. Normalized over 90 weight; i18n/RTL and responsive limited. Sensitivity: resolve 2 retained BLOCKs only -> 90.7/A. A14 forced-colors visibility remains FIX; token-layer contrast known systemic https://github.com/facebook/astryx/issues/4652 and not scored. MediaTheme uncaptured keeps theming 4/5. Independent parent run 479 tests pass; all 38 frames inspected, passing sensors at before and after heads; 12 landed changed paths byte-identical to reviewed 2df5f92fdc6723212b950a3b0b6a7ecb909ed9d2. State reflection restores current INV6 on existing target; no prop/default/interaction/paint change. Normal guarded squash, no auto/admin; no public human review."
+      "notes": "Pre-fix 73.8/C (3 BLOCKs, 10 distinct) -> landed 81.8/C (2 BLOCKs, 3 distinct). Objective 46/50 -> 50/50. Normalized over 90 weight; i18n/RTL and responsive limited. Sensitivity: resolve 2 retained BLOCKs only -> 90.7/A. A14 forced-colors visibility remains FIX; token-layer contrast known systemic https://github.com/meta/astryx/issues/4652 and not scored. MediaTheme uncaptured keeps theming 4/5. Independent parent run 479 tests pass; all 38 frames inspected, passing sensors at before and after heads; 12 landed changed paths byte-identical to reviewed 2df5f92fdc6723212b950a3b0b6a7ecb909ed9d2. State reflection restores current INV6 on existing target; no prop/default/interaction/paint change. Normal guarded squash, no auto/admin; no public human review."
     },
     {
       "component": "CommandPaletteList",
@@ -6833,17 +6833,17 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7370",
+          "path": "https://github.com/meta/astryx/pull/7370",
           "note": "Before 69.6/D with 4 BLOCKs; after 79.2/C with 3 BLOCKs outside audit scope; sensitivity 100/A."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/38237833607",
+          "path": "https://github.com/meta/astryx/actions/runs/38237833607",
           "note": "All checks green on 159e7bdaf30c66954e2b0d808ebfd5d44ee6b4f6; pr-a11y 0 violations on both owned stories; pr-rtl verified-na."
         },
         {
           "label": "Owner-exempt Review signal",
-          "path": "https://github.com/facebook/astryx/actions/runs/38241346244",
+          "path": "https://github.com/meta/astryx/actions/runs/38241346244",
           "note": "workflow_dispatch emitted review-required=success from github-actions[bot] (GitHub Actions app 15368) on the exact head."
         }
       ],
@@ -6943,17 +6943,17 @@
       "evidence": [
         {
           "label": "Merged ContextMenu Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7691",
+          "path": "https://github.com/meta/astryx/pull/7691",
           "note": "Before 80.0/C with one BLOCK and rendered design not measured; landed 82.5/C with the same retained BLOCK."
         },
         {
           "label": "Exact-head CI and 18-frame Chromium evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/39242500398",
+          "path": "https://github.com/meta/astryx/actions/runs/39242500398",
           "note": "All repository CI, axe, RTL, visual, CLA, docs, and integration checks passed at bcb6130def046671741c9216258018ba5cb2144c."
         },
         {
           "label": "Owner-exempt Review signal dispatch",
-          "path": "https://github.com/facebook/astryx/actions/runs/39242509674",
+          "path": "https://github.com/meta/astryx/actions/runs/39242509674",
           "note": "review-required succeeded on the exact PR head from GitHub Actions App 15368 after an independent private self-review returned clean."
         }
       ],
@@ -7047,12 +7047,12 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7237",
+          "path": "https://github.com/meta/astryx/pull/7237",
           "note": "Before 85.6 C with one browser-evidence BLOCK; after 97.6 A with zero open BLOCKs and one responsive-evidence FIX. Guarded squash-merged as 7c8ddf211857860971bf3c57d755742bc52bcad1, and all five landed audit-owned blobs match exact reviewed head 5aa4ecdb105603133d9294cd56c2c10a8df576aa."
         },
         {
           "label": "Exact-head CI and browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/37921254553",
+          "path": "https://github.com/meta/astryx/actions/runs/37921254553",
           "note": "Every repository check passed on 5aa4ecdb105603133d9294cd56c2c10a8df576aa. Focused axe waited for the open menu and reported zero violations; D2 RTL passed with measured coverage; four Neutral/Probe light/dark frames were retained and reviewed by eye."
         },
         {
@@ -7061,7 +7061,7 @@
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/37924718070",
+          "path": "https://github.com/meta/astryx/actions/runs/37924718070",
           "note": "The official workflow_dispatch completed successfully; review-required succeeded on exact PR head 5aa4ecdb105603133d9294cd56c2c10a8df576aa, and the workflow check suite was created by GitHub Actions App 15368."
         }
       ],
@@ -7150,22 +7150,22 @@
       "evidence": [
         {
           "label": "Audit scores, authority, complete section notes and FR5 inventory",
-          "note": "https://github.com/facebook/astryx/pull/7968"
+          "note": "https://github.com/meta/astryx/pull/7968"
         },
         {
           "label": "Exact-head CI; 72/72 passing Chromium sensor receipts, 60 identical before/after frames, 12 busy fixes; scoped axe zero",
-          "note": "https://github.com/facebook/astryx/actions/runs/39954244520"
+          "note": "https://github.com/meta/astryx/actions/runs/39954244520"
         },
         {
           "label": "Review signal workflow_dispatch on main; review-required success owned by Actions App15368; independent private review CLEAN",
-          "note": "https://github.com/facebook/astryx/actions/runs/39956555580"
+          "note": "https://github.com/meta/astryx/actions/runs/39956555580"
         },
         {
           "label": "Exact-head artifact digest matches independent download",
           "note": "Artifact12501929246 sha256:ce4f46fcdb03b6b28328362a3ce2e3e90db6cdedd33e1eccc30049dbe94f67bc; observed build a6faf583af87ded4fcb5dbd73ca545ef7062202d"
         }
       ],
-      "notes": "Pre80.4/C (2 BLOCKs,9 distinct)->landed86.6/C (1 BLOCK,4 distinct). Objective96/102->100/102; sensitivity resolving A5 only->93.4/A. Busy paint restored on popover/native/sheet under current AST-085 FR6 without API/default/semantics/announcement change. All11 changed paths byte-identical to reviewed a6faf583af87ded4fcb5dbd73ca545ef7062202d. Retained FIXes: color-only invalid cue,320px coarse sheet clips Saturday column,render-time previous-value refs; token-layer contrast not scored while https://github.com/facebook/astryx/issues/4652 open. MediaTheme not captured keeps theming4. Process exception: pre-fix numeric scorecard was written after first uncommitted edits began; baseline runtime source and raw before evidence are frozen and genuine. No public human review,outreach,auto-merge,or admin bypass."
+      "notes": "Pre80.4/C (2 BLOCKs,9 distinct)->landed86.6/C (1 BLOCK,4 distinct). Objective96/102->100/102; sensitivity resolving A5 only->93.4/A. Busy paint restored on popover/native/sheet under current AST-085 FR6 without API/default/semantics/announcement change. All11 changed paths byte-identical to reviewed a6faf583af87ded4fcb5dbd73ca545ef7062202d. Retained FIXes: color-only invalid cue,320px coarse sheet clips Saturday column,render-time previous-value refs; token-layer contrast not scored while https://github.com/meta/astryx/issues/4652 open. MediaTheme not captured keeps theming4. Process exception: pre-fix numeric scorecard was written after first uncommitted edits began; baseline runtime source and raw before evidence are frozen and genuine. No public human review,outreach,auto-merge,or admin bypass."
     },
     {
       "component": "DateRangeInput",
@@ -7255,12 +7255,12 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7297",
+          "path": "https://github.com/meta/astryx/pull/7297",
           "note": "Pre-fix 80.3/C with three BLOCKs to post-fix 93.1/A with zero open BLOCKs. Guarded squash-merged as 0d8dadb0d815cbd3091a5e93a8e98095651b840b; all seven landed blobs match exact reviewed head 94f81034f22306ca4329c111c6c2df0224ef1cfe."
         },
         {
           "label": "Exact-head CI and browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/38049482134",
+          "path": "https://github.com/meta/astryx/actions/runs/38049482134",
           "note": "Every repository check passed on 94f81034f22306ca4329c111c6c2df0224ef1cfe, including scoped axe, all RTL shards, Stable visual regression, UI and Node tests, builds, Storybook, docsite, lint, CLA, and Vercel."
         },
         {
@@ -7269,7 +7269,7 @@
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/38049490005",
+          "path": "https://github.com/meta/astryx/actions/runs/38049490005",
           "note": "The official workflow_dispatch completed successfully. review-required succeeded on the exact PR head, and the workflow check suite was created by GitHub Actions App 15368."
         }
       ],
@@ -7363,12 +7363,12 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7298",
+          "path": "https://github.com/meta/astryx/pull/7298",
           "note": "Pre-fix 88.6/C with one BLOCK to post-fix 95.0/A with zero open BLOCKs. Guarded squash-merged as d49061c83ae3b76a8255c09dc7dc4067a1a8e0ae; all six landed blobs match exact reviewed head 5e000a582a7b33e0643c974df8ec3147015b41cc."
         },
         {
           "label": "Exact-head CI and browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/38053959946",
+          "path": "https://github.com/meta/astryx/actions/runs/38053959946",
           "note": "Every repository check passed on 5e000a582a7b33e0643c974df8ec3147015b41cc, including scoped axe, all RTL shards, Stable visual regression, UI and Node tests, builds, Storybook, docsite, lint, CLA, and Vercel."
         },
         {
@@ -7377,7 +7377,7 @@
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/38053978444",
+          "path": "https://github.com/meta/astryx/actions/runs/38053978444",
           "note": "The official workflow_dispatch completed successfully. review-required succeeded on the exact PR head, and the workflow check suite was created by GitHub Actions App 15368."
         }
       ],
@@ -7479,12 +7479,12 @@
       "evidence": [
         {
           "label": "Component audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7452",
+          "path": "https://github.com/meta/astryx/pull/7452",
           "note": "Pre-fix 80.4/C with two BLOCK roots to post-fix 87.6/C with one retained BLOCK root. Guarded squash-merged as 0675971ec1db8b53241bf7de4dcf7491ef463ea6; all three landed blobs match exact reviewed head eacd264a0055037c9e8d9141d91025b3c7be4e70."
         },
         {
           "label": "Exact-head CI and browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/38383087547",
+          "path": "https://github.com/meta/astryx/actions/runs/38383087547",
           "note": "Every repository check passed on eacd264a0055037c9e8d9141d91025b3c7be4e70, including scoped axe, every RTL shard, Stable visual regression, UI and Node tests, typecheck, builds, Storybook, docsite, fixture contrast, lint, CLA, and preview deployment."
         },
         {
@@ -7493,7 +7493,7 @@
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/38383223899",
+          "path": "https://github.com/meta/astryx/actions/runs/38383223899",
           "note": "The official workflow_dispatch completed successfully. review-required succeeded on the exact PR head, and the workflow check suite was created by GitHub Actions App 15368."
         }
       ],
@@ -7595,12 +7595,12 @@
       "evidence": [
         {
           "label": "Component audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7454",
+          "path": "https://github.com/meta/astryx/pull/7454",
           "note": "Pre-fix 80.4/C with two BLOCK roots to post-fix 88.4/C with one retained BLOCK root. Guarded squash-merged as 675b29d76ce4ecb2b832e849f11124d9cd00115e; all three landed blobs match exact reviewed head aa5bba123ac739c694cfbfe7c3f6b1e5dd3624ed."
         },
         {
           "label": "Exact-head CI and browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/38386742385",
+          "path": "https://github.com/meta/astryx/actions/runs/38386742385",
           "note": "Every repository check passed on aa5bba123ac739c694cfbfe7c3f6b1e5dd3624ed, including scoped axe, every RTL shard, Stable visual regression, UI and Node tests, typecheck, builds, Storybook, docsite, fixture contrast, lint, CLA, and preview deployment."
         },
         {
@@ -7609,7 +7609,7 @@
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/38386855592",
+          "path": "https://github.com/meta/astryx/actions/runs/38386855592",
           "note": "The official workflow_dispatch completed successfully. review-required succeeded on the exact PR head, and the workflow check suite was created by GitHub Actions App 15368."
         }
       ],
@@ -7712,17 +7712,17 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7572",
+          "path": "https://github.com/meta/astryx/pull/7572",
           "note": "Pre-fix 79.2/C with two BLOCK roots to post-fix 91.6/C with one retained theming BLOCK. Guarded squash-merged as c9dfc7a816191c3553398b2b04c000277049c063 after every exact-head gate passed; all eight landed files match reviewed head eac8e2516cd4747a08405a368fc66affb8908a46."
         },
         {
           "label": "Exact-head CI and browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/38723338015/attempts/2",
+          "path": "https://github.com/meta/astryx/actions/runs/38723338015/attempts/2",
           "note": "Exact-head CI passed after an owned rerun of one unrelated flaky node watch-mode test, including scoped axe, every RTL shard, Stable visual regression, UI and Node suites, builds, Storybook, docsite, fixture contrast, lint, CLA, and preview deployment."
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/38723445170",
+          "path": "https://github.com/meta/astryx/actions/runs/38723445170",
           "note": "The official Review signal workflow completed successfully for exact head eac8e2516cd4747a08405a368fc66affb8908a46 and emitted review-required success through GitHub Actions App 15368."
         }
       ],
@@ -7827,15 +7827,15 @@
       "evidence": [
         {
           "label": "Exact-head private review and repository checks",
-          "note": "Independent private review was clean at 344930285549563614a5cdb7be50e88bf231947c after all findings were resolved; 79 focused tests, Core typecheck/build, strict lint, knowledge and changeset checks passed. PR: https://github.com/facebook/astryx/pull/7634"
+          "note": "Independent private review was clean at 344930285549563614a5cdb7be50e88bf231947c after all findings were resolved; 79 focused tests, Core typecheck/build, strict lint, knowledge and changeset checks passed. PR: https://github.com/meta/astryx/pull/7634"
         },
         {
           "label": "Exact-head GitHub Actions browser evidence",
-          "note": "CI run https://github.com/facebook/astryx/actions/runs/38888327384 passed pr-a11y with zero Drawer violations, all 28 sensor-bound frames, core and aggregate RTL, Stable visual regression, and every build/test/status gate on the exact head."
+          "note": "CI run https://github.com/meta/astryx/actions/runs/38888327384 passed pr-a11y with zero Drawer violations, all 28 sensor-bound frames, core and aggregate RTL, Stable visual regression, and every build/test/status gate on the exact head."
         },
         {
           "label": "Owner-exempt review signal",
-          "note": "Workflow-dispatch run https://github.com/facebook/astryx/actions/runs/38890299238 completed successfully; review-required=success was written to the exact PR head by GitHub Actions App 15368."
+          "note": "Workflow-dispatch run https://github.com/meta/astryx/actions/runs/38890299238 completed successfully; review-required=success was written to the exact PR head by GitHub Actions App 15368."
         }
       ],
       "notes": "Post-fix Night Watch result at verified landed commit 738e671cab61de96811ca52366682c678d3b1b8f. The objective pre-fix I15 direction finding is closed; score moved from 95.0/A to 96.8/A with 0 BLOCKs and 0 open FIXes."
@@ -7939,15 +7939,15 @@
       "evidence": [
         {
           "label": "Exact-head private review and local validation",
-          "note": "Independent private review was clean at 1509f918d082064737a76b1905c359939fc95483 after all reporting and evidence findings were resolved; focused tests, Core typecheck/build, strict lint, sync, knowledge, changeset, docs typecheck, and Storybook build passed. PR: https://github.com/facebook/astryx/pull/7635"
+          "note": "Independent private review was clean at 1509f918d082064737a76b1905c359939fc95483 after all reporting and evidence findings were resolved; focused tests, Core typecheck/build, strict lint, sync, knowledge, changeset, docs typecheck, and Storybook build passed. PR: https://github.com/meta/astryx/pull/7635"
         },
         {
           "label": "Exact-head GitHub Actions browser evidence",
-          "note": "CI run https://github.com/facebook/astryx/actions/runs/38892876869 passed every check, zero axe violations across two DrawerHeader stories, 12 of 12 SHA-bound sensor frames with visual acceptance, Core and aggregate RTL, Stable visual regression, builds, tests, lint, Vercel, and CLA."
+          "note": "CI run https://github.com/meta/astryx/actions/runs/38892876869 passed every check, zero axe violations across two DrawerHeader stories, 12 of 12 SHA-bound sensor frames with visual acceptance, Core and aggregate RTL, Stable visual regression, builds, tests, lint, Vercel, and CLA."
         },
         {
           "label": "Owner-exempt review signal",
-          "note": "Workflow-dispatch run https://github.com/facebook/astryx/actions/runs/38895169218 completed successfully; review-required=success was written to exact head 1509f918d082064737a76b1905c359939fc95483 by GitHub Actions App 15368."
+          "note": "Workflow-dispatch run https://github.com/meta/astryx/actions/runs/38895169218 completed successfully; review-required=success was written to exact head 1509f918d082064737a76b1905c359939fc95483 by GitHub Actions App 15368."
         }
       ],
       "notes": "Post-fix Night Watch result at verified landed commit b790a9e316ebdde52907864668a3f0c51c57afe5. The objective pre-fix B15 blocker is closed; score moved from 93.2/C-capped to 98.0/A with zero open BLOCKs."
@@ -8046,17 +8046,17 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7573",
+          "path": "https://github.com/meta/astryx/pull/7573",
           "note": "Before 72.0 C with two BLOCKs; after 88.8 arithmetic B, capped to C by one retained accessibility BLOCK. Guarded squash-merged as 21fa6032b5d4a7307e2b04e65a65cce69fef76dc; all seven landed blobs match exact reviewed head f9cc818e1eb0f4a3dcf60aea8a985a8a41ef53eb."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/38731260866",
+          "path": "https://github.com/meta/astryx/actions/runs/38731260866",
           "note": "Exact head passed build, lint, UI, Node, Storybook, docsite, pr-a11y, all RTL shards, stable visual scouts and regression, CLA, preview, and repository checks."
         },
         {
           "label": "Trusted Review signal",
-          "path": "https://github.com/facebook/astryx/actions/runs/38731303524",
+          "path": "https://github.com/meta/astryx/actions/runs/38731303524",
           "note": "Official workflow dispatch emitted review-required=success on the exact PR head through GitHub Actions App 15368."
         },
         {
@@ -8154,17 +8154,17 @@
       "evidence": [
         {
           "label": "Merged DropdownMenuDivider Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7693",
+          "path": "https://github.com/meta/astryx/pull/7693",
           "note": "Before 85.6/C with one owned-browser-route BLOCK and rendered design unmeasured; landed 100/A with zero open BLOCKs."
         },
         {
           "label": "Exact-head CI and eight-frame Chromium evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/39248255313",
+          "path": "https://github.com/meta/astryx/actions/runs/39248255313",
           "note": "All required repository CI, scoped axe, RTL, stable visual, CLA, docs, and integration checks passed at 6da539818cd807f84ce65bdb094fe0bab7c55382."
         },
         {
           "label": "Owner-exempt Review signal dispatch",
-          "path": "https://github.com/facebook/astryx/actions/runs/39248285446",
+          "path": "https://github.com/meta/astryx/actions/runs/39248285446",
           "note": "The official workflow_dispatch completed successfully through GitHub Actions App 15368 and emitted exact-head review-required success after the independent private self-review returned clean."
         }
       ],
@@ -8264,15 +8264,15 @@
       "evidence": [
         {
           "label": "Merged DropdownMenuGroup Night Watch audit PR #7729",
-          "note": "https://github.com/facebook/astryx/pull/7729"
+          "note": "https://github.com/meta/astryx/pull/7729"
         },
         {
           "label": "Exact-head CI passed eight-frame Chromium evidence, scoped accessibility, stable visual, RTL, typecheck, CLA, spec-owner, node/UI, and aggregate gates",
-          "note": "https://github.com/facebook/astryx/actions/runs/39428157772"
+          "note": "https://github.com/meta/astryx/actions/runs/39428157772"
         },
         {
           "label": "Independent private exact-head self-review was CLEAN; review-required succeeded from GitHub Actions App 15368",
-          "note": "https://github.com/facebook/astryx/actions/runs/39428307610"
+          "note": "https://github.com/meta/astryx/actions/runs/39428307610"
         }
       ],
       "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 78.8 / C with 2 BLOCKs. The +8.8 delta closes the missing component-owned browser route, completes the consumer docs, and removes three resolved docs-type baseline entries; one pre-existing BLOCK remains, so the overall grade stays C. Sensitivity: resolving the retained BLOCK with no other score movement projects 99.6 / A. DropdownMenuGroup title?: ReactNode permits focusable descendants inside role=menu, but the menu arrow-key and typeahead model excludes the heading. The owner decision is to constrain title to non-interactive content or choose a composition model that places rich interactive heading controls outside role=menu and inside the keyboard path. This audit changes neither runtime nor public API. Landed commit 22c592a7a5a911945c0c53204e4daa09a349843d."
@@ -8376,11 +8376,11 @@
       "evidence": [
         {
           "label": "Merged DropdownMenuItem Night Watch audit PR #7907",
-          "note": "https://github.com/facebook/astryx/pull/7907"
+          "note": "https://github.com/meta/astryx/pull/7907"
         },
         {
           "label": "Exact-head CI passed twelve-frame Chromium evidence, scoped axe with zero violations, stable visual, RTL, typecheck, CLA, spec-owner, node/UI, CLI smoke, and aggregate gates",
-          "note": "https://github.com/facebook/astryx/actions/runs/39766364585"
+          "note": "https://github.com/meta/astryx/actions/runs/39766364585"
         },
         {
           "label": "Retained dropdown-menu-item-audit-evidence-f744293 artifact: 12/12 sensor receipts passed and each expected/observed build is f7442939d926d3b405b8f9952df1430e84998fb9",
@@ -8388,7 +8388,7 @@
         },
         {
           "label": "Independent private exact-head self-review was CLEAN; dispatched review-required succeeded from GitHub Actions App 15368",
-          "note": "https://github.com/facebook/astryx/actions/runs/39766446906"
+          "note": "https://github.com/meta/astryx/actions/runs/39766446906"
         }
       ],
       "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 82.9 / C with 3 observations rooted in 2 distinct BLOCK defects. The +8.3 delta closes the missing component-owned browser route, completes consumer guidance, adds exact-head visual/RTL/responsive evidence, and removes resolved CLI drift entries. Two pre-existing accessibility BLOCKs remain, so the grade stays C. Sensitivity: resolving both retained BLOCKs with no other score movement projects 99.2 / A. The audit deliberately makes no runtime or public API change: disabled-item keyboard discoverability requires a shared owner decision, and forced-colors focus requires confirmation of the shared visual boundary. Exact audit head f7442939d926d3b405b8f9952df1430e84998fb9; landed bytes verified at squash commit 948e75d3626b80b69deb0188a94bbe81f70d2398."
@@ -8481,11 +8481,11 @@
       "evidence": [
         {
           "label": "Merged DropdownMenuRadioGroup Night Watch audit PR #7911",
-          "note": "https://github.com/facebook/astryx/pull/7911"
+          "note": "https://github.com/meta/astryx/pull/7911"
         },
         {
           "label": "Exact-head CI passed 61 checks, eight-frame Chromium evidence, scoped axe with zero violations, stable visual, RTL, typecheck, CLA, spec-owner, node/UI, CLI smoke, and aggregate gates",
-          "note": "https://github.com/facebook/astryx/actions/runs/39787023129"
+          "note": "https://github.com/meta/astryx/actions/runs/39787023129"
         },
         {
           "label": "Retained dropdown-menu-radio-group-audit-evidence-f09ddd0 artifact: 8/8 receipts passed with exact expected/observed head, zero close requests, exact menu gap, and no page errors",
@@ -8493,7 +8493,7 @@
         },
         {
           "label": "Independent private exact-head self-review was CLEAN; dispatched review-required succeeded from GitHub Actions App 15368",
-          "note": "https://github.com/facebook/astryx/actions/runs/39787365703"
+          "note": "https://github.com/meta/astryx/actions/runs/39787365703"
         },
         {
           "label": "All 11 changed paths were byte-identical between reviewed head and squash merge",
@@ -8596,7 +8596,7 @@
       "evidence": [
         {
           "label": "Component audit and full before/after evidence",
-          "path": "https://github.com/facebook/astryx/pull/8191"
+          "path": "https://github.com/meta/astryx/pull/8191"
         },
         {
           "label": "Private exact-head independent self-review",
@@ -8604,7 +8604,7 @@
         },
         {
           "label": "Official Review signal",
-          "path": "https://github.com/facebook/astryx/actions/runs/40092050613",
+          "path": "https://github.com/meta/astryx/actions/runs/40092050613",
           "note": "workflow_dispatch on main for this PR; exact-head review-required success from GitHub Actions App 15368 verified."
         },
         {
@@ -8711,11 +8711,11 @@
       "evidence": [
         {
           "label": "Exact-head CI run",
-          "note": "https://github.com/facebook/astryx/actions/runs/40097116707"
+          "note": "https://github.com/meta/astryx/actions/runs/40097116707"
         },
         {
           "label": "Component audit and full before/after evidence",
-          "path": "https://github.com/facebook/astryx/pull/8227"
+          "path": "https://github.com/meta/astryx/pull/8227"
         },
         {
           "label": "Private exact-head independent self-review",
@@ -8723,7 +8723,7 @@
         },
         {
           "label": "Official Review signal",
-          "path": "https://github.com/facebook/astryx/actions/runs/40098788691",
+          "path": "https://github.com/meta/astryx/actions/runs/40098788691",
           "note": "workflow_dispatch on main for this PR; exact-head review-required success from GitHub Actions App 15368 verified."
         }
       ],
@@ -8828,17 +8828,17 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7654",
+          "path": "https://github.com/meta/astryx/pull/7654",
           "note": "Pre-fix 86.8/B over 96 measured weight to post-fix 96.9/A with zero open BLOCKs. Guarded squash-merged as e2909cf48e4b0e221dabbca4805451eec9611122; every landed audit file matches reviewed head 1aa8ee33ed3ff67c6cd6728f1b88c4ceef643eb5."
         },
         {
           "label": "Exact-head CI and browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/39024710590",
+          "path": "https://github.com/meta/astryx/actions/runs/39024710590",
           "note": "Exact-head CI passed scoped axe, every RTL shard, Stable visual regression, UI and Node suites, builds, Storybook, docsite, fixture contrast, lint, Vercel, and CLA."
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/39024723488",
+          "path": "https://github.com/meta/astryx/actions/runs/39024723488",
           "note": "The official Review signal workflow completed successfully for exact head 1aa8ee33ed3ff67c6cd6728f1b88c4ceef643eb5 and emitted review-required success through GitHub Actions App 15368."
         }
       ],
@@ -8954,17 +8954,17 @@
       "evidence": [
         {
           "label": "Night Watch audit PR",
-          "path": "https://github.com/facebook/astryx/pull/7655",
+          "path": "https://github.com/meta/astryx/pull/7655",
           "note": "Pre-fix 83.3/C over 96 measured weight to post-fix 91.2/C with one retained BLOCK. Guarded squash-merged as 1c8993588180768c75d93e46386a9c40f467ac5f; every landed audit file matches privately reviewed head dc3d749b0569b78d55a2c9f3b4d54fb756538b67."
         },
         {
           "label": "Exact-head CI and browser evidence",
-          "path": "https://github.com/facebook/astryx/actions/runs/39027356147",
+          "path": "https://github.com/meta/astryx/actions/runs/39027356147",
           "note": "Exact-head CI passed scoped axe, every RTL shard, Stable visual regression, UI and Node suites, builds, Storybook, docsite, fixture contrast, lint, Vercel, and CLA."
         },
         {
           "label": "Actions-owned owner exemption",
-          "path": "https://github.com/facebook/astryx/actions/runs/39027361485",
+          "path": "https://github.com/meta/astryx/actions/runs/39027361485",
           "note": "The official Review signal workflow completed successfully for exact head dc3d749b0569b78d55a2c9f3b4d54fb756538b67 and emitted review-required success through GitHub Actions App 15368."
         }
       ],
@@ -9069,11 +9069,11 @@
       "evidence": [
         {
           "label": "Audit PR #7727 merged at exact reviewed head 725ed9d6edcbd19418ae91b2a45876621b1ae4fc",
-          "note": "https://github.com/facebook/astryx/pull/7727"
+          "note": "https://github.com/meta/astryx/pull/7727"
         },
         {
           "label": "Exact-head Linux CI passed FieldLabel browser evidence, scoped accessibility, stable visual, RTL, typecheck, CLA, spec-owner, and aggregate test gates",
-          "note": "https://github.com/facebook/astryx/actions/runs/39416502816"
+          "note": "https://github.com/meta/astryx/actions/runs/39416502816"
         },
         {
           "label": "Independent private exact-head self-review was CLEAN; review-required succeeded from GitHub Actions App 15368"
@@ -9180,22 +9180,22 @@
       "evidence": [
         {
           "label": "Night Watch audit PR #7784",
-          "path": "https://github.com/facebook/astryx/pull/7784",
+          "path": "https://github.com/meta/astryx/pull/7784",
           "note": "Before 88.0/C with one P3 BLOCK and §5b not measured; after 100.0/A with zero BLOCKs and §5b still honestly not measured."
         },
         {
           "label": "Atomic direction-precedence restoration PR #7785",
-          "path": "https://github.com/facebook/astryx/pull/7785",
+          "path": "https://github.com/meta/astryx/pull/7785",
           "note": "Landed red-before-green restoration at 081cceaf60c13310cc22491125ef2a3515b50c67 before the audit PR rebased."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/39589600893",
+          "path": "https://github.com/meta/astryx/actions/runs/39589600893",
           "note": "All CI, accessibility, RTL, stable visual, CLA, preview, and mergeability checks passed on 31a34c830f79b97f674c7699d2a3ed8d6fe0688f."
         },
         {
           "label": "Owner-exempt Review signal",
-          "path": "https://github.com/facebook/astryx/actions/runs/39590019544",
+          "path": "https://github.com/meta/astryx/actions/runs/39590019544",
           "note": "Official workflow_dispatch emitted review-required=success on the exact head from GitHub Actions App 15368 after independent private review returned clean."
         },
         {
@@ -9305,22 +9305,22 @@
       "evidence": [
         {
           "label": "Night Watch audit PR #7789",
-          "path": "https://github.com/facebook/astryx/pull/7789",
+          "path": "https://github.com/meta/astryx/pull/7789",
           "note": "Before 89.8/C with one P3 BLOCK and §5b not measured; after 100.0/A with zero BLOCKs and §5b still honestly not measured."
         },
         {
           "label": "Atomic metadata-precedence restoration PR #7788",
-          "path": "https://github.com/facebook/astryx/pull/7788",
+          "path": "https://github.com/meta/astryx/pull/7788",
           "note": "Landed the red-before-green owned-metadata restoration at 72db6f9220cf7c24010ff4a6f47a8935ef274ba7 before the audit branch rebased."
         },
         {
           "label": "Exact-head CI",
-          "path": "https://github.com/facebook/astryx/actions/runs/39612973376",
+          "path": "https://github.com/meta/astryx/actions/runs/39612973376",
           "note": "All CI, accessibility, RTL, stable visual, CLA, preview, and mergeability checks passed on 303aeecd7f2f384b55edddf1f1ab2e62ba4fcc98."
         },
         {
           "label": "Owner-exempt Review signal",
-          "path": "https://github.com/facebook/astryx/actions/runs/39613647741",
+          "path": "https://github.com/meta/astryx/actions/runs/39613647741",
           "note": "Official workflow_dispatch emitted review-required=success on the exact head from GitHub Actions App 15368 after independent private review returned clean."
         },
         {
@@ -9713,7 +9713,7 @@
         },
         {
           "label": "Audit issue",
-          "path": "https://github.com/facebook/astryx/issues/5160"
+          "path": "https://github.com/meta/astryx/issues/5160"
         }
       ],
       "notes": "First ledger entry for richtext/RichTextEditor. Full grading pass (mode O) under rubric v1.4, every section measured including §5b from rendered pixels (28 shots: neutral light/dark, y2k, RTL, 320px). Score 62.3 = D; 8 open BLOCKs also cap the overall at C. SENSITIVITY: fix the 8 open BLOCKs and change nothing else → §1 ~4, §2 ~4, §3 ~4, §9 ~4 → projected ~78 (C). ROOT CAUSE worth acting on before any of the individual fixes: eslint.config.js scopes the entire astryxConfig (i18n, hardcoded styles, require-base-props, no-classname-clobber, boolean-prop-naming, physical properties) to packages/core/src/** only, and both theming guards are core-only — so lint:strict is green on a package carrying hardcoded strings, inline SVG glyphs, a props type that skips BaseProps and a className clobber. Extending the config to packages/{lab,richtext}/src/** auto-detects 6 of the 8 BLOCKs (same root cause recorded against lab/TransferList). The engineering underneath is good: the WCAG 2.1.2 Tab-escape plugin, Lexical-only Effects with clean teardown, 86 contract tests, clean 320px reflow. X6/X7 N/A (docsite skips private packages). Full findings, evidence and screenshots in issue #5160."
@@ -9952,7 +9952,7 @@
       "commit": "f4868b2466",
       "evidence": [
         {
-          "label": "Fix PR https://github.com/facebook/astryx/pull/4880, merged as f4868b2466 — 52.6 (F) → 79.1 (C) over three rounds",
+          "label": "Fix PR https://github.com/meta/astryx/pull/4880, merged as f4868b2466 — 52.6 (F) → 79.1 (C) over three rounds",
           "note": "Round one the audit fixes, round two the useMenuHover adoption (C12), round three the shared focus ring (A15) once #4654 landed the one definition to adopt. 17 findings verified against the source before anything was touched; four did not hold as reported and are stated in the PR rather than papered over (X5a a false positive, A17 in the wrong file, T2 mis-framed as theming, C12's severity FIX not BLOCK)."
         },
         {
@@ -10062,7 +10062,7 @@
       "evidence": [
         {
           "label": "lab->core promotion (PR #5201). Real move (git renames lab->core), relative imports, index.ts + package.json ./Stepper export, story Lab/->Core/, 7 showcase blocks repointed to @astryxdesign/core/Stepper (docsite previews now render). Promotion-time fixes cleared the core bar: localized default aria-label (i18n BLOCK), two lineHeight tokenizations + one import-type (lint:strict BLOCKs), five isRenderable render-guard fixes, and Step.doc.mjs -> subComponentOf (docsite completeness BLOCK).",
-          "note": "PR: https://github.com/facebook/astryx/pull/5201"
+          "note": "PR: https://github.com/meta/astryx/pull/5201"
         },
         {
           "label": "Gates green: 38 core tests, CI-tier eslint 0/0 on Stepper, core+lab build, core typecheck + typecheck:docs, docsite generate + 377 data-extraction tests (Stepper showcase + 6 examples now render), check:i18n-catalog, sync-exports --check, check:sync, check:changesets, repo-wide ASTRYX_STRICT_LINT eslint 0 errors."

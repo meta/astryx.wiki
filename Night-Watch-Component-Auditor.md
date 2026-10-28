@@ -109,7 +109,7 @@ A broad search result is a lead to narrow, not context to ingest wholesale.
 
 For Night Watch, always backfill a missing canonical component contract as a draft
 observational record in the audit PR, using the repository's
-[component-specification template](https://github.com/facebook/astryx/blob/main/docs/templates/knowledge/component-spec.md)
+[component-specification template](https://github.com/meta/astryx/blob/main/docs/templates/knowledge/component-spec.md)
 and current schema. When an existing contract is incomplete enough that the closed
 public-surface inventory cannot map to it, complete that observational draft in the
 same PR. Other audit modes may continue from applicable current authority and
@@ -136,7 +136,7 @@ not require another human after trusted Review Loop clears a non-breaking audit 
 
 ### 3. Audit it—the full rubric
 
-Work [[Component Audit Rubric]] end to end, as a [full component grading](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#grading-a-whole-component) rather than a mechanical sweep. That means the automated checks **and** the judgement ones, **and the screenshots**: build Storybook, drive real Chromium, and capture every state the component has in light and dark. The rendered-design half is graded from pixels or it is reported `not measured` — never guessed, never scored zero.
+Work [[Component Audit Rubric]] end to end, as a [full component grading](https://github.com/meta/astryx/wiki/Component-Audit-Rubric#grading-a-whole-component) rather than a mechanical sweep. That means the automated checks **and** the judgement ones, **and the screenshots**: build Storybook, drive real Chromium, and capture every state the component has in light and dark. The rendered-design half is graded from pixels or it is reported `not measured` — never guessed, never scored zero.
 
 Write the scorecard before changing a single line. Preserve the raw baseline test,
 a11y, RTL, browser, and sensor reports immediately; they are the before half of the
@@ -166,7 +166,7 @@ Run `pnpm rtl:audit -- --filter <Name>` for every component, new or existing. Do
 - **verified N-A**: add a specific `core/Name` or `lab/Name` reason to `apps/storybook/rtl-audit/verified-not-applicable.json`;
 - **coverage gap**: the harness has no dimension for behavior you found.
 
-A coverage gap is a system-level finding. Link [#5364](https://github.com/facebook/astryx/issues/5364) rather than filing one issue per component, add or extend the reusable detector/target, and re-run the component. Never invent a target that measures unrelated behavior just to turn N-A into pass. A verified-N/A entry is not an allowlist: remove it if later behavior makes an RTL dimension applicable.
+A coverage gap is a system-level finding. Link [#5364](https://github.com/meta/astryx/issues/5364) rather than filing one issue per component, add or extend the reusable detector/target, and re-run the component. Never invent a target that measures unrelated behavior just to turn N-A into pass. A verified-N/A entry is not an allowlist: remove it if later behavior makes an RTL dimension applicable.
 
 For text decorations, context decides applicability. A slash in prose is neutral; an `aria-hidden` slash between repeated breadcrumb items communicates progression and D6 measures it. Unicode-mirrored angle quotes must not also receive a CSS flip; arrows and contextual slashes require one mirror or a glyph swap.
 
@@ -312,7 +312,7 @@ Only after merge and landed-byte verification, record the post-fix result in
 not the pre-merge pull-request head:
 
 ```bash
-git clone https://github.com/facebook/astryx.wiki.git /tmp/astryx-wiki
+git clone https://github.com/meta/astryx.wiki.git /tmp/astryx-wiki
 
 <landed scorecard JSON> | node scripts/score-ledger.mjs --record <Component> \
   --from - --ledger /tmp/astryx-wiki/component-scores.json --push

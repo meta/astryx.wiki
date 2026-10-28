@@ -30,7 +30,7 @@ This checklist is *how we review*. Current in-repo authority records govern poli
 | [[Theming Infrastructure]] | Tokens, theme targets, the cascade, custom variants, on-media theming |
 | [[Design Conventions]] | Spacing, radius, size, type, colour, elevation, motion, and the approved state visuals |
 | [[Accessibility Checklist]] | Practical consumer/contributor worksheet for applying current accessibility requirements |
-| [AST-009 assistive-technology verification](https://github.com/facebook/astryx/blob/main/docs/specs/AST-009/spec.md) | When real AT/browser evidence is required, what it proves, and when pending receipts block stable release |
+| [AST-009 assistive-technology verification](https://github.com/meta/astryx/blob/main/docs/specs/AST-009/spec.md) | When real AT/browser evidence is required, what it proves, and when pending receipts block stable release |
 | [[Component Lifecycle]] | Specify → build → harden, and the gates between them |
 | [[Component Specification Protocol]] · [[API Arbitration]] | How a new component and its API get decided |
 | [[Component Hardening Protocol]] | The Layer 3 human design review, and its form |
@@ -61,11 +61,11 @@ standards. Apply this rubric's procedure last. If a contract is missing or incom
 continue from the other applicable current authority and checkable evidence. You may
 optionally prepare verified shipped behavior as a **draft observational worksheet**
 for owner review using the repository's
-[component-specification template](https://github.com/facebook/astryx/blob/main/docs/templates/knowledge/component-spec.md).
+[component-specification template](https://github.com/meta/astryx/blob/main/docs/templates/knowledge/component-spec.md).
 The closed evidence inventory makes every public concept, reachable state, and
 evidence gap visible for review; it is audit evidence, not component-contract policy.
 The current, accepted
-[AST-029](https://github.com/facebook/astryx/blob/main/docs/specs/AST-029/spec.md)
+[AST-029](https://github.com/meta/astryx/blob/main/docs/specs/AST-029/spec.md)
 owns this flow. FR11 keeps auto-merge inactive until its separate atomic shipped
 activation lands.
 
@@ -370,7 +370,7 @@ This replaces the earlier N/A-count trigger, which fired on *inapplicable* items
 
 ## §1 — Accessibility & operable paths — weight 16
 
-Current in-repo accessibility records govern policy. This rubric turns those requirements into gradeable checks and uses the wiki [[Accessibility Checklist]] as a practical review worksheet. `pr-a11y` (axe) catches the static DOM subset only. Keyboard, focus, and announcement behavior still need the ordinary reviewer/test evidence below. When the claimed outcome depends on AT-specific focus exposure or order, spoken/braille output, virtual-cursor entry, mode change, or a known AT/browser divergence, [AST-009 assistive-technology verification](https://github.com/facebook/astryx/blob/main/docs/specs/AST-009/spec.md) adds the required real-AT evidence and stable-release handling.
+Current in-repo accessibility records govern policy. This rubric turns those requirements into gradeable checks and uses the wiki [[Accessibility Checklist]] as a practical review worksheet. `pr-a11y` (axe) catches the static DOM subset only. Keyboard, focus, and announcement behavior still need the ordinary reviewer/test evidence below. When the claimed outcome depends on AT-specific focus exposure or order, spoken/braille output, virtual-cursor entry, mode change, or a known AT/browser divergence, [AST-009 assistive-technology verification](https://github.com/meta/astryx/blob/main/docs/specs/AST-009/spec.md) adds the required real-AT evidence and stable-release handling.
 
 | # | Check | How | Sev | Mode | Source |
 |---|---|---|---|---|---|
@@ -548,7 +548,7 @@ Hardening Layer 2: issues with a clear right answer. Plus the adversarial pass �
 | B8 | **Selected/current** is distinct from rest and matches the family's selection style (filled / surface / edge / border / depressed). | manual | FIX | | [[Design Conventions]] §Consistent State Representations |
 | B9 | **Empty** renders gracefully — no blank hole, no layout collapse. | manual | FIX | | — |
 | B10 | **Overflow** — long text truncates or wraps with no layout breakage; verify with a ~1.4× text-expansion pseudo-locale or a long-string story. | manual | FIX | | i18n text expansion |
-| B11 | Family consistency — padding, sizes, and token usage match sibling components in the same family (a `md` Button and a default-density input land on the same height). | manual | FIX | NPO | [Component Lifecycle](https://github.com/facebook/astryx/wiki/Component-Lifecycle#when-findings-route-back) |
+| B11 | Family consistency — padding, sizes, and token usage match sibling components in the same family (a `md` Button and a default-density input land on the same height). | manual | FIX | NPO | [Component Lifecycle](https://github.com/meta/astryx/wiki/Component-Lifecycle#when-findings-route-back) |
 | B13 | Composition contexts behave: inside Dialog, Table, Card, AppShell, and within narrow/wide/constrained parents. | manual — stories | FIX | PO | — |
 | B14 | Popovers, menus, and tooltips use the top layer or the current layer-runtime escape path so clipping ancestors cannot make content unreachable. Z-index remains local; there is no global numeric or semantic rank to grade. | semi — inspect clipping/top-layer behavior and rendered reachability | BLOCK when content is unreachable | | `spec:AST-027/FR4, FR7–FR10`; `architecture:layer-runtime/INV1–INV3` |
 | B15 | No latent regression: a passthrough silently dropped, a feature that breaks when composed with another, or a behavior change in an existing path. | manual | BLOCK | | copilot-instructions |
@@ -695,7 +695,7 @@ From [[Design Conventions]]. That page marks each convention 🟢 objective (aud
 >
 > The real fix is the **View Transitions API**, which snapshots the before and after states and animates the snapshots on their own layer — so the reveal is composited and the document does not re-lay-out per frame. That is a different animation model, which is why no CSS property was ever going to solve this.
 >
-> **Blocked on React, and being worked out in [#4882](https://github.com/facebook/astryx/issues/4882).** Browser support is no longer the issue — Chrome 111, Safari 18, Firefox 144 — but `<ViewTransition>` is canary-only and Astryx ships against stable React. Whether to drive `document.startViewTransition()` directly, when to adopt, and whether a component library should start a document-scoped transition at all are open questions on that issue. **When it resolves, this exception closes and view transitions become the expected pattern.** One caveat recorded there: view transitions scale the old and new snapshots to fit, which distorts content whose aspect ratio changes — precisely the axis a disclosure changes — so the migration wants a look, not a find-and-replace.
+> **Blocked on React, and being worked out in [#4882](https://github.com/meta/astryx/issues/4882).** Browser support is no longer the issue — Chrome 111, Safari 18, Firefox 144 — but `<ViewTransition>` is canary-only and Astryx ships against stable React. Whether to drive `document.startViewTransition()` directly, when to adopt, and whether a component library should start a document-scoped transition at all are open questions on that issue. **When it resolves, this exception closes and view transitions become the expected pattern.** One caveat recorded there: view transitions scale the old and new snapshots to fit, which distorts content whose aspect ratio changes — precisely the axis a disclosure changes — so the migration wants a look, not a find-and-replace.
 >
 > Precedent for the exception today: `SideNavItem`'s collapsible group.
 >
@@ -1049,7 +1049,7 @@ npx playwright install chromium
 
 Where the data lives, and how to write to it.
 
-**Storage.** `component-scores.json` in the **wiki repo** (`github.com/facebook/astryx.wiki.git`). It holds *audited components only* — there is no row for an unaudited one, and no placeholder list to maintain.
+**Storage.** `component-scores.json` in the **wiki repo** (`github.com/meta/astryx.wiki.git`). It holds *audited components only* — there is no row for an unaudited one, and no placeholder list to maintain.
 
 **Viewing.** The **[Component Scores page in the sandbox](https://facebook.github.io/astryx/sandbox/pages/component-scores/)** joins the ledger against the live roster generated from every component-bearing package in `scripts/component-packages.cjs`, so an unaudited or newly added public component shows as **TBD** without a hand-maintained list. It fetches the ledger at runtime, so a score recorded minutes ago shows without a rebuild. There is deliberately **no generated wiki table**: a second stored copy is a second thing to drift.
 
@@ -1066,7 +1066,7 @@ observed current-main result immediately.
 
 ```bash
 # Get the ledger once; reuse the clone afterwards
-git clone https://github.com/facebook/astryx.wiki.git /tmp/astryx-wiki
+git clone https://github.com/meta/astryx.wiki.git /tmp/astryx-wiki
 
 # After any required PR lands, record the landed scorecard and push it
 <landed scorecard JSON> | node scripts/score-ledger.mjs --record <Component> \

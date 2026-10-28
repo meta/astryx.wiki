@@ -4,7 +4,7 @@
 
 **Goal:** Keep the codebase free of dead code by detecting unused files, exports, types, and devDependencies and removing the high-confidence ones via PR.
 
-**Tooling:** [knip](https://knip.dev), run from **outside the repo**. knip only reads a checkout to resolve the module graph, so the binary, its config (`knip.jsonc`), and the runner live in the Night Watch operator's workspace, not in `facebook/astryx`. Nothing is added to the public repo's `package.json` or lockfile. knip reads each package's `exports`/`bin` as entry points, so published API surfaces are never reported as unused.
+**Tooling:** [knip](https://knip.dev), run from **outside the repo**. knip only reads a checkout to resolve the module graph, so the binary, its config (`knip.jsonc`), and the runner live in the Night Watch operator's workspace, not in `meta/astryx`. Nothing is added to the public repo's `package.json` or lockfile. knip reads each package's `exports`/`bin` as entry points, so published API surfaces are never reported as unused.
 
 The tooling ships **in this wiki repo** under `tools/deadcode/`, so it travels with the instructions the Night Watch already clones each run (no cross-node file transfer, version-controlled alongside the checklist):
 
@@ -13,7 +13,7 @@ The tooling ships **in this wiki repo** under `tools/deadcode/`, so it travels w
 - `package.json`: pins `knip` (`node_modules` is gitignored, installed on first use)
 - `bootstrap.sh`: installs knip into `tools/deadcode/` on the node
 
-Each run clones the wiki, bootstraps knip, then runs the detector against a checkout that has `node_modules` installed. Nothing is written to the `facebook/astryx` repo toolchain.
+Each run clones the wiki, bootstraps knip, then runs the detector against a checkout that has `node_modules` installed. Nothing is written to the `meta/astryx` repo toolchain.
 
 ## Schedule
 

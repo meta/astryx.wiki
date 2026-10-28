@@ -6,7 +6,7 @@
 
 **Frequency:** Polls daily. Requires the assignee's machine with Figma open and a Figma MCP client connected. If the machine is off, the run skips and catches up on the next available day — drift accumulates harmlessly.
 
-**GitHub repo:** https://github.com/facebook/astryx
+**GitHub repo:** https://github.com/meta/astryx
 
 > Operational specifics — Figma file key, MCP node, API endpoints, state-file paths, notification channel, and the exact command sequence — live in the assignee's private automation, not in this page. This page documents the **approach** only.
 

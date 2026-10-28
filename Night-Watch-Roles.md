@@ -128,7 +128,7 @@ Roles are assigned to specific Navis. Each role is non-overlapping — one Navi 
 
 **Goal:** Ensure all components follow theming, API, accessibility, and export conventions.
 
-**Scope:** each night, take **one** public component from the registry-backed [scores ledger](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#recording-an-audit) queue, optionally prepare a missing contract as draft observational review material, run a **full** audit with screenshots, fix objective gaps, and **re-audit to prove the fixes worked**. A missing draft worksheet does not block grading from current authority and checkable evidence. Record only the post-fix score. Until `spec:AST-029` becomes current with its schema migration, every audit PR remains manual-review-only; the proposed fail-closed auto-merge gate activates only after that. Unfixed component findings stay in the ledger and only system-level gaps get one shared issue.
+**Scope:** each night, take **one** public component from the registry-backed [scores ledger](https://github.com/meta/astryx/wiki/Component-Audit-Rubric#recording-an-audit) queue, optionally prepare a missing contract as draft observational review material, run a **full** audit with screenshots, fix objective gaps, and **re-audit to prove the fixes worked**. A missing draft worksheet does not block grading from current authority and checkable evidence. Record only the post-fix score. Until `spec:AST-029` becomes current with its schema migration, every audit PR remains manual-review-only; the proposed fail-closed auto-merge gate activates only after that. Unfixed component findings stay in the ledger and only system-level gaps get one shared issue.
 
 **Does NOT do:**
 - Subjective design decisions

@@ -12,7 +12,7 @@ This page owns the **designer's workflow and the issue format**. It does not own
 
 Before you start your audit, paste this to your Navi:
 
-> Read the hardening audit guide and follow it when I ask you to file issues: https://github.com/facebook/astryx/wiki/Hardening-Audit-Guide
+> Read the hardening audit guide and follow it when I ask you to file issues: https://github.com/meta/astryx/wiki/Hardening-Audit-Guide
 
 ---
 
@@ -50,13 +50,13 @@ If you describe a bug without explicitly saying "file" or "issue," Navi will con
 
 ### Filing Manually
 
-Go to [Issues](https://github.com/facebook/astryx/issues/new) and describe what's wrong. Add the `hardening` label.
+Go to [Issues](https://github.com/meta/astryx/issues/new) and describe what's wrong. Add the `hardening` label.
 
 ---
 
 ## Issue Format for Navi
 
-One issue per designer. All findings for your assigned components go in a single issue, grouped by component with checkboxes. This matches how engineering tracks their hardening work (see [#719](https://github.com/facebook/astryx/issues/719) for reference).
+One issue per designer. All findings for your assigned components go in a single issue, grouped by component with checkboxes. This matches how engineering tracks their hardening work (see [#719](https://github.com/meta/astryx/issues/719) for reference).
 
 ### Title
 

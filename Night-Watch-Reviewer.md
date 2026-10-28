@@ -13,7 +13,7 @@ Review PRs for objective, easy-to-evaluate criteria only. Stick to things that c
 
 ### How much to check — set the bar by what the change is
 
-Depth comes from the **kind of change**, per [the rubric's guidance on reviewing a change](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#reviewing-a-change). **Never run the full rubric on a PR** — a checklist that costs an hour on a two-line fix gets skipped, and a review listing thirty findings the author didn't cause buries the one that matters.
+Depth comes from the **kind of change**, per [the rubric's guidance on reviewing a change](https://github.com/meta/astryx/wiki/Component-Audit-Rubric#reviewing-a-change). **Never run the full rubric on a PR** — a checklist that costs an hour on a two-line fix gets skipped, and a review listing thirty findings the author didn't cause buries the one that matters.
 
 | Change | The bar |
 |---|---|
@@ -33,7 +33,7 @@ Scores are context, not a gate: the component's entry in the score ledger (`comp
 ### 1. Find PRs Ready for Review
 
 ```bash
-gh pr list --repo facebook/astryx --state open \
+gh pr list --repo meta/astryx --state open \
   --json number,title,author,isDraft,reviewDecision,statusCheckRollup,files \
   --jq '[.[] | select(.isDraft == false)] | .[] | {number, title, author: .author.login, review: .reviewDecision, allGreen: ([.statusCheckRollup[]? | select(.conclusion == "FAILURE")] | length == 0)}'
 ```
@@ -45,7 +45,7 @@ Focus on PRs that:
 
 ### 2. Review Checklist
 
-**The checks are the rubric's, not this page's.** Work [Reviewing a change](https://github.com/facebook/astryx/wiki/Component-Audit-Rubric#reviewing-a-change): its trigger table turns what the diff touches into the specific check ids to run, and each check names its verification, its severity, and the rule page behind it. Cite the id (`T1`, `A8`, `P2`) in every comment you leave, so the author can look up exactly what you applied.
+**The checks are the rubric's, not this page's.** Work [Reviewing a change](https://github.com/meta/astryx/wiki/Component-Audit-Rubric#reviewing-a-change): its trigger table turns what the diff touches into the specific check ids to run, and each check names its verification, its severity, and the rule page behind it. Cite the id (`T1`, `A8`, `P2`) in every comment you leave, so the author can look up exactly what you applied.
 
 The things that come up most often in a lightweight pass, with the rubric row that owns each:
 
@@ -67,7 +67,7 @@ Two things override depth on any path: a **bright-line failure blocks even on a 
 For each finding, leave a specific, actionable comment on the relevant line:
 
 ```bash
-gh api repos/facebook/astryx/pulls/{number}/reviews \
+gh api repos/meta/astryx/pulls/{number}/reviews \
   --method POST \
   --field event=COMMENT \
   --field body="Lightweight review — found a few guidelines items to address." \

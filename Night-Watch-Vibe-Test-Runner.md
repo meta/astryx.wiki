@@ -8,7 +8,7 @@
 > test, push the results branch, file the per-night run issue, hand off. It does **NOT** touch
 > the wiki ledger and does **NOT** post to the API Concerns tracker (#3164). All of the stateful,
 > tricky work — consuming the results, opening fix PRs, commenting #3164, **appending the wiki
-> ledger**, and **closing the per-night issue** — belongs to the **[Vibe Test Debugger](https://github.com/facebook/astryx/wiki/Night-Watch-Vibe-Test-Debugger)**,
+> ledger**, and **closing the per-night issue** — belongs to the **[Vibe Test Debugger](https://github.com/meta/astryx/wiki/Night-Watch-Vibe-Test-Debugger)**,
 > which the Runner triggers as its final step. This split exists because the old "Runner appends
 > the wiki itself" flow kept corrupting the ledger (blank-line-in-table bugs) and scattered
 > insight-handling. Keep the Runner mechanical.
@@ -124,7 +124,7 @@ git push origin HEAD
 **File ONE per-night run issue** (this is the breadcrumb the Debugger consumes and then closes — NOT a permanent record). Use `--body-file`, label `vibe-test-nightly`, and a dated title:
 
 ```bash
-gh issue create --repo facebook/astryx \
+gh issue create --repo meta/astryx \
   --title "Vibe Test — nightly $(date +%Y-%m-%d)" \
   --label "vibe-test-nightly" \
   --body-file /tmp/vibe-issue-body.md
@@ -141,7 +141,7 @@ The issue body MUST contain:
 
 ### Phase 5: Verify
 
-Read the issue back (`gh issue view <n> --repo facebook/astryx`) and confirm the body posted correctly (not a `@/tmp/...` path). Record the issue number in `memory/xds-night-watch-state.json` under `vibeTestRunner.lastIssue` along with `lastIterations`, `results`, `correctnessDetails`, and a `note`.
+Read the issue back (`gh issue view <n> --repo meta/astryx`) and confirm the body posted correctly (not a `@/tmp/...` path). Record the issue number in `memory/xds-night-watch-state.json` under `vibeTestRunner.lastIssue` along with `lastIterations`, `results`, `correctnessDetails`, and a `note`.
 
 ### Phase 6: Hand off to the Debugger
 
@@ -150,7 +150,7 @@ The Debugger does all downstream work (PRs, #3164, wiki ledger, closing this iss
 1. **Preferred (tight trigger):** create a one-shot schedule that fires the Debugger ~immediately. Point it at the Debugger protocol (do not inline the protocol):
    - name: `Vibe Test Debugger — triggered run`
    - schedule: one-shot `at` ≈ now + 5 min, `deleteAfterRun: true`, `silent: false`
-   - message: *"Run the Night Watch Vibe Test Debugger for tonight's nightly. Read https://github.com/facebook/astryx/wiki/Night-Watch-Vibe-Test-Debugger and execute it against the per-night run issue #&lt;N&gt; (the one just filed) and branch `vibe-test/nightly-&lt;date&gt;`."*
+   - message: *"Run the Night Watch Vibe Test Debugger for tonight's nightly. Read https://github.com/meta/astryx/wiki/Night-Watch-Vibe-Test-Debugger and execute it against the per-night run issue #&lt;N&gt; (the one just filed) and branch `vibe-test/nightly-&lt;date&gt;`."*
 2. **Safety net (always present):** the standing **Vibe Test Debugger — Nightly Fix** cron runs later the same morning and is idempotent — if tonight's per-night issue is already closed, it does nothing. So even if the tight trigger fails, the Debugger still runs.
 
 If the trigger step itself errors, that is non-fatal — log it and rely on the safety-net cron.

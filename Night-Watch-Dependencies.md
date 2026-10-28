@@ -10,7 +10,7 @@
 
 ## Scope
 
-- Check open Dependabot alerts on `facebook/astryx`
+- Check open Dependabot alerts on `meta/astryx`
 - Classify alerts into three tiers based on risk
 - Auto-fix Tier 1 and Tier 2 alerts via pnpm overrides or version bumps
 - File GitHub issues for Tier 3 alerts (major version bumps requiring human review)

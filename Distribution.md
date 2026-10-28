@@ -229,7 +229,7 @@ The `sync-exports.js` script auto-generates `package.json` exports from the sour
 
 Astryx originally shipped source-only — consumers had to run StyleX's Babel + PostCSS plugins to compile component styles. This meant every consuming app needed StyleX build configuration, which was a significant adoption barrier.
 
-The shift to pre-compiled CSS (issue [#506](https://github.com/facebook/astryx/issues/506)) decoupled the internal authoring tool from the consumer experience. Astryx still uses StyleX internally for all the reasons documented in [[Why StyleX]] — but consumers never need to know or care. They get a CSS file and typed React components.
+The shift to pre-compiled CSS (issue [#506](https://github.com/meta/astryx/issues/506)) decoupled the internal authoring tool from the consumer experience. Astryx still uses StyleX internally for all the reasons documented in [[Why StyleX]] — but consumers never need to know or care. They get a CSS file and typed React components.
 
 ---
 

@@ -5,7 +5,7 @@
  *
  * knip only READS a checkout: it resolves the module graph from the repo's
  * node_modules, tsconfig, and each package's `exports`/`bin`. So knip, its
- * config (knip.jsonc), and this runner all live outside facebook/astryx and
+ * config (knip.jsonc), and this runner all live outside meta/astryx and
  * point at a repo directory via --directory. Nothing is added to the public
  * repo's toolchain or lockfile.
  *

@@ -1,10 +1,10 @@
 # Template Assets
 
 Prefer reusing existing media from
-[`apps/docsite/public/template-assets/`](https://github.com/facebook/astryx/tree/main/apps/docsite/public/template-assets).
+[`apps/docsite/public/template-assets/`](https://github.com/meta/astryx/tree/main/apps/docsite/public/template-assets).
 
 This folder contains reusable demo content for templates and blocks.
-[`apps/docsite/public/images/`](https://github.com/facebook/astryx/tree/main/apps/docsite/public/images)
+[`apps/docsite/public/images/`](https://github.com/meta/astryx/tree/main/apps/docsite/public/images)
 is for imagery owned by the Astryx docsite, such as branding, landing-page
 visuals, and theme UI.
 
