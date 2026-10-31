@@ -9180,6 +9180,104 @@
       "notes": "Pre 85.9/B (70.4 of 82 scored weight; 0 BLOCK, 3 distinct FIX + 1 NIT) -> landed 96.6/A (0 BLOCK, 1 distinct). Limited (information only, weight excluded): code_health 5/22, i18n_rtl 4/21, responsive 2/11 non-vacuous. Objective 56/60 -> 60/60. Fixed: B10 long unbroken token overflowed the message box, escaped a flex-row container, and scrolled the page at 320px (overflowWrap anywhere; WCAG 2.2 SC 1.4.10 via spec:AST-020 FR1); V10/X12 status matrix fixture makes every tone x presentation, long, empty and narrow content reachable; P34 ref JSDoc. Open FIX (compatibility decision, component:FieldStatus FR7/DEC-2): FieldStatusVariantMap still accepts tooltip. Landed patch-id identical to reviewed 206d58f8981b673551f44a368facdc4e588899ad. Local Chromium unavailable on the audit machine; every frame from exact-head Actions. No public human review, outreach, auto-merge, or admin bypass."
     },
     {
+      "component": "FileInput",
+      "package": "core",
+      "status": "audited",
+      "score": 97.2,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored"
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored"
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored"
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored"
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored"
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored"
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored"
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored"
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 1,
+      "lastAudited": "2026-10-31",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "ccb1a52b165253216cd18e757fc4889243bd7603",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and FR5 inventory",
+          "note": "https://github.com/meta/astryx/pull/9134"
+        },
+        {
+          "label": "Before (fixture and harness only, source == base 941ad96): 0/12 receipts; every frame fails only the two tooltip-status cases (missing describedby target, no status button); scoped axe flagged only matrix disabled cases, moved out",
+          "note": "https://github.com/meta/astryx/actions/runs/41209079013"
+        },
+        {
+          "label": "Exact-head CI 2695f40: 12/12 Chromium sensor receipts (15 cases; status reachability, describedby targets, FR2 overlap, Tab to status button with tooltip open, picker isolation with positive control, composited contrast); Audit Matrix axe zero",
+          "note": "https://github.com/meta/astryx/actions/runs/41210767182"
+        },
+        {
+          "label": "Review signal workflow_dispatch on main; review-required success by Actions App 15368 on the exact head; independent private review CLEAN",
+          "note": "https://github.com/meta/astryx/actions/runs/41212292211"
+        },
+        {
+          "label": "Exact-head artifact digest",
+          "note": "Artifact 13045889108 sha256:68eababf8d6f4024f78df0b982fffbf2980f23edebde1e2e060ea33d62b716dd; observed build 2695f40987ad8005aa844d269d21d2ff9cf88e39"
+        }
+      ],
+      "notes": "Pre 83.4 capped C (1 BLOCK, 4 distinct: 1 BLOCK + 3 FIX, 2 NIT) -> landed 97.2/A (0 BLOCK, 1 distinct FIX, 1 NIT). All sections scored. Objective 89/96 -> 95/96; sensitivity fixing the BLOCK only -> 89.8/B. Fixed: A3 statusVariant tooltip status button (and its tooltip) dropped in dropzone mode and while busy, leaving status as color only and aria-describedby dangling (family:input-fields FR8; WCAG 1.4.1, 1.3.1); V10/X12/R11 state-matrix fixture; P34 ref JSDoc. Open FIX (compatibility decision, family:input-fields FR8/AV6): statusVariant defaults to attached on the tall dropzone. Open NIT: clicking open tooltip text bubbles to the surface and opens the picker. Advisory (shared input-family styling, not scored): focus cue is border color + inset shadow with no forced-colors fallback. Landed patch-id identical to reviewed 2695f40987ad8005aa844d269d21d2ff9cf88e39. Local Chromium unavailable; every frame from Actions. No public human review, outreach, auto-merge, or admin bypass."
+    },
+    {
       "component": "FormLayout",
       "package": "core",
       "status": "audited",
