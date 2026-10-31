@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-26",
+  "updated": "2026-10-31",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -9080,6 +9080,104 @@
         }
       ],
       "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 78.8 / C with 3 BLOCKs. The +8.8 delta closes the missing component-owned browser route and completes the public prop documentation; two pre-existing BLOCKs remain, so the overall grade stays C. Sensitivity: resolving both retained BLOCKs with no other score movement projects 99.6 / A. The tooltip gap is tracked by issue #6413 and existing PR #6414; this audit does not duplicate that runtime fix. The group-label span versus HTMLLabelElement BaseProps/ref mismatch remains one owner decision: use a discriminated span-element contract or one stable runtime label element. Landed commit 0da784d3cc59322a34c73af7b41e0aa0a64d4dfe."
+    },
+    {
+      "component": "FieldStatus",
+      "package": "core",
+      "status": "audited",
+      "score": 96.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored"
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored"
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored"
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored"
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored"
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored"
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited"
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited"
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited"
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-10-31",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "941ad964888295741739ee34c4d0efb151b6193c",
+      "evidence": [
+        {
+          "label": "Audit scores, limited-section adjudication, authority, findings and FR5 inventory",
+          "note": "https://github.com/meta/astryx/pull/9126"
+        },
+        {
+          "label": "Before (fixture and harness only, source == base 18b5260): 0/10 receipts; every frame fails only the three long-token cases; scoped axe zero",
+          "note": "https://github.com/meta/astryx/actions/runs/41198836549"
+        },
+        {
+          "label": "Exact-head CI 206d58f: 10/10 Chromium sensor receipts (reflow, glyph order and first-line alignment, role-free box, forced-colors boundary, composited contrast >= 4.5); scoped axe zero",
+          "note": "https://github.com/meta/astryx/actions/runs/41206563652"
+        },
+        {
+          "label": "Review signal workflow_dispatch on main; review-required success by Actions App 15368 on the exact head; independent private review CLEAN",
+          "note": "https://github.com/meta/astryx/actions/runs/41208011310"
+        },
+        {
+          "label": "Exact-head artifact digest",
+          "note": "Artifact 13045060818 sha256:9548d1211a7eec681405b274c6c2be514cf1766b20803d0158680fe2ef0a135d; observed build 206d58f8981b673551f44a368facdc4e588899ad"
+        }
+      ],
+      "notes": "Pre 85.9/B (70.4 of 82 scored weight; 0 BLOCK, 3 distinct FIX + 1 NIT) -> landed 96.6/A (0 BLOCK, 1 distinct). Limited (information only, weight excluded): code_health 5/22, i18n_rtl 4/21, responsive 2/11 non-vacuous. Objective 56/60 -> 60/60. Fixed: B10 long unbroken token overflowed the message box, escaped a flex-row container, and scrolled the page at 320px (overflowWrap anywhere; WCAG 2.2 SC 1.4.10 via spec:AST-020 FR1); V10/X12 status matrix fixture makes every tone x presentation, long, empty and narrow content reachable; P34 ref JSDoc. Open FIX (compatibility decision, component:FieldStatus FR7/DEC-2): FieldStatusVariantMap still accepts tooltip. Landed patch-id identical to reviewed 206d58f8981b673551f44a368facdc4e588899ad. Local Chromium unavailable on the audit machine; every frame from exact-head Actions. No public human review, outreach, auto-merge, or admin bypass."
     },
     {
       "component": "FormLayout",
