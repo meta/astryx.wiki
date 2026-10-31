@@ -6850,6 +6850,104 @@
       "notes": "Night Watch mode N first audit under rubric 1.16.6, recorded after merge and landed-byte verification at 1e883f86e7aa5c2be376671f746d79e5cfae769b. Pre-fix 69.6/D with 4 BLOCKs: no owned Storybook route, so component-scoped axe, RTL, and rendered evidence could not run, plus the three BLOCKs still open. Fixed: owned stories and a verified-N/A RTL record, focused relationship, ref, and styling tests, the composition-hint doc drift, and a draft observational contract. Open BLOCKs are outside audit scope: the standalone keyboard model (owner decision OQ1), empty-palette listbox semantics (PR #6950), and the standalone id passthrough (PR #6988). 79.2 = (2.5x16 + 5x14 + 3x14 + 4x12 + 5x8 + 5x8 + 5x5) / 385 with design_objective, code_health, and responsive limited and design_rendered not measured; scoring the limited sections as ordinary gives 83.3. Sensitivity: resolve the 3 open BLOCKs and change nothing else -> 100/A."
     },
     {
+      "component": "ComplexSelector",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored"
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored"
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored"
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored"
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored"
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored"
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored"
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored"
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored"
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-10-31",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "4cdc3abf2907e1bc4687c051d227dce30c70a5ed",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and FR5 inventory",
+          "note": "https://github.com/meta/astryx/pull/8551"
+        },
+        {
+          "label": "Before (harness only, source == base): 52 receipts; only the 16 rest frames fail, solely on the chevron reduced-motion transform transition; tall-open-inset records a 248px layer over 328px content; axe 0",
+          "note": "https://github.com/meta/astryx/actions/runs/40408816522"
+        },
+        {
+          "label": "Exact-head CI 2781d2f: 52/52 Chromium receipts (painted bottom 264 = inset floor 264; caller trigger ring and anchoring; no reduced-motion transitions); axe 0",
+          "note": "https://github.com/meta/astryx/actions/runs/41216494111"
+        },
+        {
+          "label": "Review signal workflow_dispatch on main; review-required success by Actions App 15368 on the exact head; independent private review CLEAN",
+          "note": "https://github.com/meta/astryx/actions/runs/41218084129"
+        },
+        {
+          "label": "Exact-head artifact digest",
+          "note": "Artifact 13047938733 sha256:de17e403a7715ab794f2201111d0b0090fe7eef00cf46b8b8ef0db19b7016b91; observed build 2781d2fc29d22f53a32d6210605397b5cc439f04"
+        }
+      ],
+      "notes": "Pre 85.2 capped C (2 BLOCK: B14, D12; 3 distinct: 2 BLOCK + 1 FIX) -> landed 100/A (0 open). All sections scored. Objective 86/90 -> 90/90; sensitivity fixing both BLOCKs -> 98.4/A. Fixed: B14 popup content kept its own 100vh cap under a LayerProvider inset so the last rows scrolled under an app bar (spec:AST-059 FR2/FR6) -> content cap now uses the layer runtime maxBlockSize; D12 chevron rotation animated under reduced motion (design:reduced-motion DR1-DR3) -> 0s under reduced motion; evidence FIX: painted-bottom gate, public inset story, caller ring/anchoring (AST-055 FR4/AR2). Observations, not scored: Probe theme label contrast 3.26 (theme/Field-owned); Selector, TabMenu, Collapsible chevrons share the unguarded rotation. Landed files byte-identical to reviewed 2781d2fc29d22f53a32d6210605397b5cc439f04. Non-required Vercel preview failed intermittently. Local Chromium unavailable; every frame from Actions. No public human review, outreach, auto-merge, or admin bypass."
+    },
+    {
       "component": "ContextMenu",
       "package": "core",
       "status": "audited",
