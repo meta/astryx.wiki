@@ -9832,6 +9832,128 @@
       "notes": "Pre 88.9 capped C (1 BLOCK, 3 distinct: V10 BLOCK + V3 and X5b FIX; 2 NIT) -> landed 100/A (0 BLOCK, 0 distinct). Scored weight 72; limited (information only): design_objective, design_rendered, code_health, i18n_rtl, responsive. Sensitivity pre: resolving V10 only -> 95.6/A. Fixed: V10 owner route (component-owned span matrix; GridSpan-scoped axe and RTL now run), V3 contract tests (target, exact ref, span-after-style precedence, className/xstyle merge, no role/tab stop), X5b prop docs, docs-type drift, P36 SYNC header. Open owner decision (not scored): Grid align vs GridSpan full height (Grid FR5 vs GridSpan FR1) - spanned content fills the row under align=center while plain items centre. Record drift: GridSpan spec verification-map gaps now covered. Inherited: core/Grid RTL coverage gap. Landed squash 8c15f99; all 8 paths byte-identical to reviewed c485ef7 (targets.json hunk identical over newer main)."
     },
     {
+      "component": "Heading",
+      "package": "core",
+      "status": "audited",
+      "score": 89.5,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "Native h1-h6 with aria-level only for a differing accessibilityLevel; Chromium's accessibility tree exposes all 13 audited levels including the aria-level 4 override; scoped axe adds nothing new. One BLOCK root remains: the truncation tooltip cannot be opened from the keyboard.",
+          "blocks": [
+            {
+              "id": "A4",
+              "summary": "FR4 keyboard path: a truncated Heading is not focusable, so its full-text tooltip opens on hover and touch only (WCAG 2.2 SC 2.1.1). Mechanism pending #9014 (Text and Heading contracts) and #9097 (Text tab stop); no PR covers Heading yet.",
+              "issue": null
+            }
+          ]
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Single heading target reflecting level, color, type, and weight; theme-extensible type map with a level baseline."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps, ref, caller aria-level winning, className and xstyle merging after Heading styles, and the line clamp after style match FR5 and are now tested."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "Levels, display types, weight, color, logical alignment, one-line ellipsis, two-line clamp, and hover tooltip verified in exact-head Chromium. Held at 4 by the keyboard path cross-referenced from the open A4 BLOCK."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "limited",
+          "note": "Information only: role-token typography (D6) is the only non-vacuous row."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Eight exact-head frames (Neutral/Butter, light/dark, RTL, 320px); display scale order holds and every heading passes its WCAG 2.2 contrast threshold (lowest 5.65:1)."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Five contract unit tests proven by six mutants, an AuditMatrix fixture, and fail-closed sensor receipts including accessibility-tree levels."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Truncation measured only when needed through the shared hook and pooled observers; Tooltip lazily composed; no effects of its own."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "English, Chinese, and dense docs now list xstyle, className, style (with line-clamp precedence), and ref; the story fixture reaches every documented visual treatment."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: no strings of its own; logical alignment verified in RTL frames; RTL verified N/A on main."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: truncation and narrow frames pass. Advisory, shared with Text: a long unbroken word overflows its heading and scrolls the 320px page."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A4",
+            "summary": "FR4 keyboard path: a truncated Heading is not focusable, so its full-text tooltip opens on hover and touch only (WCAG 2.2 SC 2.1.1). Mechanism pending #9014 (Text and Heading contracts) and #9097 (Text tab stop); no PR covers Heading yet.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 1,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-11-01",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "d1e5cc4bbd9a11a946d3d111cbb64cf9caabd032",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and FR5 inventory",
+          "note": "https://github.com/meta/astryx/pull/9328"
+        },
+        {
+          "label": "Before (base 8c15f99): no story reached display types, weight, alignment, tooltip placement, or a long token; six Heading mutants passed the pre-existing tests",
+          "note": "https://github.com/meta/astryx/pull/9328"
+        },
+        {
+          "label": "Exact-head CI 239cedb: 8/8 Chromium sensor receipts (accessibility-tree levels, display scale, truncation, hover tooltip, contrast); scoped axe no new violation",
+          "note": "https://github.com/meta/astryx/actions/runs/41318288940"
+        },
+        {
+          "label": "Review signal workflow_dispatch on main; review-required success by Actions App 15368 on the exact head; CodeBunny APPROVED at the exact head; independent private review CLEAN",
+          "note": "https://github.com/meta/astryx/actions/runs/41321011239"
+        },
+        {
+          "label": "Exact-head artifact digest",
+          "note": "Artifact 13088658037 sha256:2b098f38067e4a1a863a2d917f028e5bd5139170084e8ad792300df2faf1cf19; observed build 239cedb8a5b711aceb18b2743bd88e3790694ff2"
+        }
+      ],
+      "notes": "Pre 85.0 capped C (1 BLOCK, 5 distinct: A4 BLOCK + V3, V5, X5b, X10 FIX; 1 NIT) -> landed 89.5 capped C (1 BLOCK, 1 distinct). Scored weight 84; limited (information only): design_objective, i18n_rtl, responsive. Sensitivity: resolving the A4 BLOCK only -> 100/A. Fixed: V3 contract tests (equal accessibilityLevel, caller aria-level wins, className/xstyle merge order, clamp after style, no native title), V5 accessibility-tree evidence (CDP), X5b prop docs, X10 AuditMatrix fixture, P36 SYNC header. Open BLOCK A4: truncation tooltip not keyboard reachable (FR4 gap) - adopt the Text tab-stop mechanism once #9014/#9097 settle. Advisory shared with Text: long unbroken word overflows (no overflow-wrap outside truncation). Record drift: Heading spec verification-map gaps now covered. Landed squash d1e5cc4; all 6 paths byte-identical to reviewed 239cedb."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
