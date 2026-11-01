@@ -9723,6 +9723,115 @@
       "notes": "Night Watch mode N second audit under rubric 1.16.6, recorded after guarded squash merge and landed-byte verification at 577a62e5901911a24b5a485ac4c0bdf5fca4ef1f. Pre-fix 89.8/C with one P3 BLOCK and design_rendered not measured; landed 100.0/A with zero BLOCKs and design_rendered still not measured. Objective repairs: authoritative reflected metadata (#7788), exact 1fr and explicit-column documentation, rowHeight coverage, a corrected auto-fit story, template-v7 observational contract, bounded responsive/RTL browser evidence, and removal of the resolved rowHeight known-drift exception. No unresolved owner decision remains."
     },
     {
+      "component": "GridSpan",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Nonsemantic wrapper with no role, name, or tab stop (AR1), asserted in unit tests and every exact-head frame. The new component-owned route lets the scoped axe pass run: 0 violations, no baseline entry."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "The grid-span target sits on the rendered wrapper and is now pinned by a unit test; no tokens or style-driving props of its own."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps, exact-element ref, DOM/ARIA/data passthrough, className and xstyle merging after component styles, and spans applied after caller style match FR2/FR3 and are now tested."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Numeric, full (explicit columns only), row, and long shrinkable-content spans measured in exact-head Chromium across Neutral/Butter, light/dark, RTL, and 320px."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "limited",
+          "note": "Information only: the wrapper owns no spacing, radius, height, type, colour, elevation, or motion."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "limited",
+          "note": "Information only: geometry-only wrapper with no foreground, state, or surface; eight exact-head frames reviewed for composition."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Component-owned span-matrix story, eight fail-closed sensor receipts, a curated RTL D2 target, and six contract unit tests proven by seven mutants."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "Information only: stateless, effect-free, hook-free wrapper."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "English, Chinese, and dense docs now cover columns, rows, children, xstyle, className, style (including span precedence), and ref; one docs-type drift entry removed."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: no text; logical grid placement; RTL measured by a curated D2 order target on the row span (pass in LTR and RTL)."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: 320px frames reflow without document overflow; long shrinkable content stays in its track."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-11-01",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "8c15f9975adca550db26f4ec3bc42b4e054ef626",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and FR5 inventory",
+          "note": "https://github.com/meta/astryx/pull/9312"
+        },
+        {
+          "label": "Before (base 1408785): GridSpan-scoped a11y:audit and rtl:audit resolved no stories; seven GridSpan mutants passed the pre-existing tests",
+          "note": "https://github.com/meta/astryx/pull/9312"
+        },
+        {
+          "label": "Exact-head CI c485ef7: 8/8 Chromium sensor receipts, scoped axe 0 violations, RTL D2 pass (RTL-ready)",
+          "note": "https://github.com/meta/astryx/actions/runs/41309074865"
+        },
+        {
+          "label": "Review signal workflow_dispatch on main; review-required success by Actions App 15368 on the exact head; CodeBunny APPROVED at the exact head; independent private review CLEAN",
+          "note": "https://github.com/meta/astryx/actions/runs/41311474068"
+        },
+        {
+          "label": "Exact-head artifact digest",
+          "note": "Artifact 13085013331 sha256:d96d1ba4cb24300e28c5dd17a90d38a46d446e6c2bcd246d127c71e5510de363; observed build c485ef701bb98e8718eb76883ca5337d19bfffa5"
+        }
+      ],
+      "notes": "Pre 88.9 capped C (1 BLOCK, 3 distinct: V10 BLOCK + V3 and X5b FIX; 2 NIT) -> landed 100/A (0 BLOCK, 0 distinct). Scored weight 72; limited (information only): design_objective, design_rendered, code_health, i18n_rtl, responsive. Sensitivity pre: resolving V10 only -> 95.6/A. Fixed: V10 owner route (component-owned span matrix; GridSpan-scoped axe and RTL now run), V3 contract tests (target, exact ref, span-after-style precedence, className/xstyle merge, no role/tab stop), X5b prop docs, docs-type drift, P36 SYNC header. Open owner decision (not scored): Grid align vs GridSpan full height (Grid FR5 vs GridSpan FR1) - spanned content fills the row under align=center while plain items centre. Record drift: GridSpan spec verification-map gaps now covered. Inherited: core/Grid RTL coverage gap. Landed squash 8c15f99; all 8 paths byte-identical to reviewed c485ef7 (targets.json hunk identical over newer main)."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
