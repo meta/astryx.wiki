@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-10-31",
+  "updated": "2026-11-01",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -8049,6 +8049,103 @@
         }
       ],
       "notes": "Post-fix Night Watch result at verified landed commit b790a9e316ebdde52907864668a3f0c51c57afe5. The objective pre-fix B15 blocker is closed; score moved from 93.2/C-capped to 98.0/A with zero open BLOCKs."
+    },
+    {
+      "component": "DropdownMenu",
+      "package": "core",
+      "status": "audited",
+      "score": 87.5,
+      "grade": "B",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "A14 fixed: a keyboard-focused row draws the shared focus ring inside its edge in every color mode, forced colors included, and only the overlay after pointer input (architecture:interaction-modality INV1, INV3); a pointer-opened ContextMenu focuses its first row without the ring. Authority gap, not scored: no current owner names the APG Menu Button pattern for this component."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "The anchored menu and sub-menu flyouts reflect data-presentation=popover on the dropdown-menu target, as the bottom sheet reflects bottom-sheet. Needs Review: target ownership between the root and flyout surfaces."
+        },
+        "api": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Conventions hold; the new useListFocus focusFollowsLastInput option is internal (InternalListFocusOptions), not public API."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "Rich jsdom and Chromium coverage; ring follows the last input on hover and open."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Role tokens, concentric inner radius, alpha overlays, opacity-only motion; the ring inset comes from the focus-outline-width token."
+        },
+        "design_rendered": {
+          "score": null,
+          "weight": 4,
+          "state": "not_measured",
+          "note": "Not measured: the audit host cannot launch a browser; exact-head Chromium frames (DropdownMenuAudit.a11y.chromium.spec.ts, 31 receipted states incl. forced colors) ran in CI but were not read for a rendered score. Weight redistributed."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Forced-colors ring and token-inset unit tests, theme-reflection tests, a pointer-opened ContextMenu case, and the receipted Chromium evidence spec routed by @pr-a11y audit DropdownMenu."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "NITs only: an unscheduled-frame no-op in the focus-on-open Effect; one overflow observer per open menu (INV7 holds)."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "X5a fixed (the dev warning and docs name renderTrigger, not a nonexistent trigger prop); radius default and disabled-row docs match the code; the four row records state the ring."
+        },
+        "i18n_rtl": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "Curated RTL target exists; pr-rtl supplied the run."
+        },
+        "responsive": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "Narrow and coarse-pointer frames in the exact-head Chromium evidence."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 4,
+      "fixes": 3,
+      "nits": 3,
+      "lastAudited": "2026-11-01",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "48f6a067fc99c32b5fee4f5f3f97f408f2af15e7",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and FR5 inventory",
+          "note": "https://github.com/meta/astryx/pull/7517"
+        },
+        {
+          "label": "Exact-head CI 5e52c29f: required checks green after one whole-workflow re-run; pr-a11y browser specs (DropdownMenuAudit), visual and pr-rtl green; CodeBunny APPROVED and /approve-spec at the head",
+          "note": "https://github.com/meta/astryx/actions/runs/41290017915"
+        }
+      ],
+      "notes": "Pre 81.9/C (capped by one BLOCK: X5a phantom trigger prop) -> landed 87.5/B (0 BLOCK). Fixed: X5a; A14 focused row invisible under forced colors (every-mode inset ring, ruled under architecture:interaction-modality INV1/INV3); presentation=popover reflection; doc drift (radius default, disabled rows). Records: DropdownMenuItem/CheckboxItem/RadioItem/SubMenu state the ring; DropdownMenuItem OQ2 settled. 5b not measured (no local browser). Merged by the Shipper through merge-guard at 48f6a067."
     },
     {
       "component": "DropdownMenuCheckboxItem",
