@@ -10094,6 +10094,115 @@
       "notes": "Pre 69.5/D (7 BLOCK: 4 a11y, 2 behavior, V10; FIXes V3, X5b/P21 docs, C12) -> landed 78.1/C (6 pre-existing BLOCKs, all recorded by the current HoverCard contract; C12 FIX; 1 NIT). Scored weight 91 before (5b not measured, i18n_rtl limited), 95 after. Sensitivity: fix the 6 BLOCKs -> 96.2/A. Fixed: V10 open-states story plus audit axe entry and browser receipts; V3 nine contract tests (delay, hideDelay, trigger-to-card hold, isOpen true/false, controlled-close focus return, xstyle/className/style, own attribute restore); X5b/P21 docs and JSDoc; P36 SYNC header. Owned elsewhere (not scored): press toggle FR9/FR10/AR3 (#9291); text trigger focus ring (#8876). Record drift: HoverCard verification map still lists the newly tested claims as read from source. Landed squash f89fa3a; all 8 paths byte-identical to reviewed b7b0808."
     },
     {
+      "component": "HStack",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Adds no role, name, or tab stop of its own (AR1), now unit-tested and checked in every exact-head frame; scoped axe on both owner stories 0 violations, no baseline entry."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Renders the stack target with direction, gap, and wrap reflection (FR1), now unit-tested; no styles or targets of its own."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Stack props minus direction, narrowed hAlign/vAlign, justify/align aliases with explicit alignment winning (FR2, ORD1), ref on the exact element, displayName."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Horizontal flow, main/cross axis mapping, both alias precedences, gap, and wrap measured in Chromium across themes, modes, RTL, and 320px."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "limited",
+          "note": "Information only: no spacing, radius, colour, or motion of its own beyond Stack shared styles."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "limited",
+          "note": "Information only: layout-only wrapper with no paint; frames reviewed for geometry."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Render-only tests replaced with contract tests; seven HStack mutants each killed by a new test and survived by the old suite; component-owned Alignment Matrix story with fail-closed sensor receipts."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "Information only: stateless, effect-free, hook-free wrapper (PR1)."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "English, Chinese, and dense docs say items follow the inline axis (right to left in RTL) and that an explicit hAlign/vAlign wins over its alias; className, style, and ref documented."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Logical flex flow; RTL measured by curated D2 targets on the new HStack story and on AspectRatio, and by the RTL frames."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: reflow through wrap, checked at 320px with no document overflow."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-11-02",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "f20625c02f2fabcf332bcaece94e81ad0fbbf601",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and FR5 inventory",
+          "note": "https://github.com/meta/astryx/pull/9540"
+        },
+        {
+          "label": "Before (base f89fa3a): HStack owner route resolved only core-aspectratio--height-driven; seven HStack mutants passed all 12 pre-existing tests",
+          "note": "https://github.com/meta/astryx/pull/9540"
+        },
+        {
+          "label": "Exact-head CI 6b005a5: scoped axe 0 violations on both owner stories; 8/8 Chromium sensor receipts",
+          "note": "https://github.com/meta/astryx/actions/runs/41447778089"
+        },
+        {
+          "label": "Review signal workflow_dispatch on main; review-required success by Actions App 15368 on the exact head; CodeBunny APPROVED at the exact head; independent private review CLEAN",
+          "note": "https://github.com/meta/astryx/actions/runs/41447846885"
+        },
+        {
+          "label": "Exact-head artifact digest",
+          "note": "Artifact 13144395442 sha256:37a3675e3d73131ee1e7691911099ae3126cb6863ea7dbaa5ad0f9a949d1a83e; observed build 6b005a5e8e27c839146e00b54c73b36538ac198a"
+        }
+      ],
+      "notes": "Pre 91.7/A (0 BLOCK, 5 FIX: V3/V4 render-only tests, V10 borrowed owner route, docs left-to-right in RTL, alias precedence undocumented, X5b className/style/ref) -> landed 100/A (0 BLOCK, 0 distinct). Scored weight 77; limited (information only): design_objective, design_rendered, code_health, responsive. Fixed: contract tests (target and reflection, axis mapping, aliases, precedence, exact ref, ARIA passthrough, className/style merge with sizing after style, no role), component-owned Alignment Matrix story plus curated RTL D2 target and browser receipts, docs in all three languages and JSDoc. Sibling drift: Stack and VStack/StackItem entries also say left-to-right or omit className/style/ref. Record drift: Stack verification map still lists HStack gaps. Landed squash f20625c; all changed paths byte-identical to reviewed 6b005a5."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
