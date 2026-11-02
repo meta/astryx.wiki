@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-01",
+  "updated": "2026-11-02",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -9952,6 +9952,146 @@
         }
       ],
       "notes": "Pre 85.0 capped C (1 BLOCK, 5 distinct: A4 BLOCK + V3, V5, X5b, X10 FIX; 1 NIT) -> landed 89.5 capped C (1 BLOCK, 1 distinct). Scored weight 84; limited (information only): design_objective, i18n_rtl, responsive. Sensitivity: resolving the A4 BLOCK only -> 100/A. Fixed: V3 contract tests (equal accessibilityLevel, caller aria-level wins, className/xstyle merge order, clamp after style, no native title), V5 accessibility-tree evidence (CDP), X5b prop docs, X10 AuditMatrix fixture, P36 SYNC header. Open BLOCK A4: truncation tooltip not keyboard reachable (FR4 gap) - adopt the Text tab-stop mechanism once #9014/#9097 settle. Advisory shared with Text: long unbroken word overflows (no overflow-wrap outside truncation). Record drift: Heading spec verification-map gaps now covered. Landed squash d1e5cc4; all 6 paths byte-identical to reviewed 239cedb."
+    },
+    {
+      "component": "HoverCard",
+      "package": "core",
+      "status": "audited",
+      "score": 78.1,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 1,
+          "weight": 16,
+          "state": "scored",
+          "note": "Four pre-existing BLOCKs recorded by the current contract (ceiling 1): the hold follows only the pointer, so a focus-opened or tabbed-into card closes when the pointer leaves and can drop focus (AR2, WCAG 1.4.13); mixed text children such as `Edited {when}` get no trigger (FR2, INV4); a roving tabindex=-1 trigger or summary/SVG link does not open on focus (FR4, INV4); Escape cannot close a card in another document (FR6). Open-state axe now 0 violations; named dialog and group semantics proven in every frame."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One hover-card target on the painting surface; xstyle/className/style land on it (now tested); tokens for surface, radius, shadow, spacing. Padding sits on the inner body and is best effort under component-theming-surface (authority gap, not scored)."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Layer onOpenChange, is/has booleans, controlled isOpen plus isDefaultOpen, Pick<BaseProps> styling props; defaults agree across source, JSDoc and docs."
+        },
+        "behavior": {
+          "score": 2.5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Two pre-existing BLOCKs (ceiling 2.5): isOpen={false} does not hold the card closed against focus, and Escape then only reports (FR7, ORD1); a replaced trigger element loses its wiring (FR2, FR3, react-component-runtime INV6). Hover delay, hide delay, trigger-to-card hold, and isOpen forcing now tested."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "spacing-3 padding, radius-container via a private var, whole shadow-med token, spacing-1 offset, shared layer motion."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Nine exact-head frames (Neutral and Butter, light and dark, RTL, 320px, hover-and-keyboard): tokenized surface and elevation, RTL mirrors content and action order. NIT: the dashed text-trigger cue is faint on light surfaces (emphasized border token, supplemental cue)."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Open States story gives the audit axe pass both popup roles; fail-closed browser receipts; nine contract tests each kill a named mutant that every pre-existing test survives."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX (C12, interaction-modality INV11): hover timing uses its own show and hide timers instead of the shared hover recognizer."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "English, Chinese, and dense docs now cover xstyle, className, style, and isOpen; children and hasHoverIndication match shipped behavior, including the recorded focus and mixed-text gaps."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: no strings of its own; RTL is a recorded verified N/A (placement belongs to Layer); RTL frames confirm start alignment mirrors."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Touch tap path unit-tested; 320px frames keep both cards inside the viewport with no document overflow."
+        }
+      },
+      "blocks": {
+        "count": 6,
+        "open": [
+          {
+            "id": "A5",
+            "summary": "AR2 / WCAG 1.4.13: the hold follows only the pointer; a focus-opened card closes once the pointer crosses the trigger and leaves, and a hover-opened card the user tabbed into closes when the pointer leaves the trigger, dropping focus to the page. Needs a rule for which opening input the hold follows.",
+            "issue": null
+          },
+          {
+            "id": "A4",
+            "summary": "FR2 / interaction-modality INV4: text children that reach React as several strings (`Edited {when}`) get no focusable span or popup attributes; hover and focus never open the card.",
+            "issue": null
+          },
+          {
+            "id": "A4",
+            "summary": "FR4 / INV4: under focusTrigger=auto the tab order is read only when listeners attach, so a roving trigger rendered with tabindex=-1 does not open on focus after joining the tab order until a re-render; summary and SVG links never open on focus.",
+            "issue": null
+          },
+          {
+            "id": "A5",
+            "summary": "FR6 / WCAG 1.4.13: Escape cannot close a card rendered into another document (iframe, Picture-in-Picture) with no layer beneath it.",
+            "issue": null
+          },
+          {
+            "id": "B15",
+            "summary": "FR7 / ORD1: isOpen={false} does not hold the card closed against trigger focus; Escape then only reports onOpenChange(false). One guard in the focus path, but the current record text must change with it (owner).",
+            "issue": null
+          },
+          {
+            "id": "B15",
+            "summary": "FR2, FR3 / react-component-runtime INV6: a trigger element replaced after mount gets no popup attributes, description, or hover and focus opening until the card opens or closes, label changes, or listeners re-attach.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 7,
+      "fixes": 1,
+      "nits": 1,
+      "lastAudited": "2026-11-02",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "f89fa3aa58ad095c8d447f0fcebbbf3ebf1e2763",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and FR5 inventory",
+          "note": "https://github.com/meta/astryx/pull/9536"
+        },
+        {
+          "label": "Before (base 9728cd7): owner route resolved 12 HoverCard stories, all closed and unlabelled; twelve HoverCard mutants passed all 56 pre-existing tests",
+          "note": "https://github.com/meta/astryx/pull/9536"
+        },
+        {
+          "label": "Exact-head CI b7b0808: audit axe on open-states 0 violations; 9/9 Chromium sensor receipts",
+          "note": "https://github.com/meta/astryx/actions/runs/41441603959"
+        },
+        {
+          "label": "Review signal workflow_dispatch on main; review-required success by Actions App 15368 on the exact head; CodeBunny APPROVED at the exact head; independent private review CLEAN",
+          "note": "https://github.com/meta/astryx/actions/runs/41439400600"
+        },
+        {
+          "label": "Exact-head artifact digest",
+          "note": "Artifact 13140677893 sha256:24acb25abc5325fff9cd6fd0e824a0e7b3bb7aa9060791dd28541fda4cdb1830; observed build b7b0808565482e8a24b0411c168d2e27b33cd916"
+        }
+      ],
+      "notes": "Pre 69.5/D (7 BLOCK: 4 a11y, 2 behavior, V10; FIXes V3, X5b/P21 docs, C12) -> landed 78.1/C (6 pre-existing BLOCKs, all recorded by the current HoverCard contract; C12 FIX; 1 NIT). Scored weight 91 before (5b not measured, i18n_rtl limited), 95 after. Sensitivity: fix the 6 BLOCKs -> 96.2/A. Fixed: V10 open-states story plus audit axe entry and browser receipts; V3 nine contract tests (delay, hideDelay, trigger-to-card hold, isOpen true/false, controlled-close focus return, xstyle/className/style, own attribute restore); X5b/P21 docs and JSDoc; P36 SYNC header. Owned elsewhere (not scored): press toggle FR9/FR10/AR3 (#9291); text trigger focus ring (#8876). Record drift: HoverCard verification map still lists the newly tested claims as read from source. Landed squash f89fa3a; all 8 paths byte-identical to reviewed b7b0808."
     },
     {
       "component": "Indicator",
