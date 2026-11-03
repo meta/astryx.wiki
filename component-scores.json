@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-02",
+  "updated": "2026-11-03",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -10201,6 +10201,111 @@
         }
       ],
       "notes": "Pre 91.7/A (0 BLOCK, 5 FIX: V3/V4 render-only tests, V10 borrowed owner route, docs left-to-right in RTL, alias precedence undocumented, X5b className/style/ref) -> landed 100/A (0 BLOCK, 0 distinct). Scored weight 77; limited (information only): design_objective, design_rendered, code_health, responsive. Fixed: contract tests (target and reflection, axis mapping, aliases, precedence, exact ref, ARIA passthrough, className/style merge with sizing after style, no role), component-owned Alignment Matrix story plus curated RTL D2 target and browser receipts, docs in all three languages and JSDoc. Sibling drift: Stack and VStack/StackItem entries also say left-to-right or omit className/style/ref. Record drift: Stack verification map still lists HStack gaps. Landed squash f20625c; all changed paths byte-identical to reviewed 6b005a5."
+    },
+    {
+      "component": "Icon",
+      "package": "core",
+      "status": "audited",
+      "score": 95.3,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "AR2 fixed: a labelled icon component that writes its own aria-hidden (Heroicons) is now a named img; decorative default and explicit aria overrides unchanged. Axe 0 violations over 19 Core/Icon stories; the Inherit Color baseline entry is removed."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One icon target on the painting element in both modes with data-size and data-color; every color paints its token's computed value in Neutral and Butter, light and dark; private --_icon-width/height size vars. T19 is an authority gap (INV14 does not open Icon.color)."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "FIX (P15, public-component-api INV8): ref is typed Ref<SVGSVGElement> and reaches nothing for a semantic or namespaced name (internal span wrapper); fixing it needs a ref target/type decision. Docs now state the limit."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "FR1-FR7 hold: one glyph per source, owner-default then md size, variant request never reaches a supplied component, the DOM, or the target; unresolved namespaced key renders nothing."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "limited",
+          "note": "Information only: Icon owns no spacing, radius, type, overlay, or motion; only the FR7 size box gives a verdict, and it passes."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "19 exact-head frames (Neutral and Butter, light and dark, RTL, 320px): square token-colored glyphs; 12/16/20/24px at Neutral; registry artwork fills its box; no mirroring; palette wraps at 320px. Disabled icon color 1.9-2.4:1 on dark/Butter is the inactive exception and token-owned (#4652)."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "data-color/data-size reflection in both modes replaces three presence-only tests (two mutants killed only by them); a real Heroicons label test was red before the fix; Semantic Names story puts the registry path in front of axe and the receipts."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "Information only: no Effects, state, refs read in render, observers, or listeners."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "English, Chinese and dense docs now cover namespaced keys, className, style and ref (with its registry-mode limit) and name the ten web palette values in prose. FIX: the color doc type still lists only the semantic values, because the native package derives its Swift IconColor enum from it (known drift Icon.color type_mismatch); widening it or adding a native projection is an owner decision."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: no strings of its own (label is caller text); RTL is a recorded verified N/A; the RTL frame shows no transform."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: a fixed-size, non-interactive glyph; 320px frames show no horizontal scroll."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-11-03",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "9ee4282db4ee11a3965e80b79c86d3182d6d55aa",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and FR5 inventory",
+          "note": "https://github.com/meta/astryx/pull/9738"
+        },
+        {
+          "label": "Before (base 1790062): the labelled Heroicons icon in the Accessible Name story kept aria-hidden=true; no Core/Icon story rendered a semantic name; reflection mutants survived all 58 base tests",
+          "note": "https://github.com/meta/astryx/pull/9738"
+        },
+        {
+          "label": "Exact-head CI 740ff47 (attempt 2, every suite): axe 0 violations over 19 Core/Icon stories; 19/19 Chromium sensor receipts",
+          "note": "https://github.com/meta/astryx/actions/runs/41650968933"
+        },
+        {
+          "label": "CodeBunny APPROVED at 740ff47; Review signal workflow_dispatch on main gave review-required success by github-actions[bot] at the head; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/9738"
+        }
+      ],
+      "notes": "Pre 82.8/C (1 BLOCK AR2; FIXes V3/V4 reflection, V10 registry fixture, X5b docs, A18/T1 story literals; NIT X10) -> landed 95.3/A (0 BLOCK; 2 FIX: P15 registry-mode ref, color doc type vs native contract). Measured weight 72 before (5b not measured; 5a, 7, 9, 10 limited), 76 after. Sensitivity before: fix the BLOCK -> 91.7/A."
     },
     {
       "component": "Indicator",
