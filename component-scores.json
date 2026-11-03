@@ -10308,6 +10308,111 @@
       "notes": "Pre 82.8/C (1 BLOCK AR2; FIXes V3/V4 reflection, V10 registry fixture, X5b docs, A18/T1 story literals; NIT X10) -> landed 95.3/A (0 BLOCK; 2 FIX: P15 registry-mode ref, color doc type vs native contract). Measured weight 72 before (5b not measured; 5a, 7, 9, 10 limited), 76 after. Sensitivity before: fix the BLOCK -> 91.7/A."
     },
     {
+      "component": "IconButton",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Native button named only by label (aria-label), never shown; 28x28 sm target at Neutral (24 minimum); keyboard focus outline; tooltip shows on focus and describes the button; loading stays focusable with aria-busy. Axe 0 violations. Button's inherited gaps (FR10 native disabled; FR8/FR15 reduced motion: press scales 0.98 with reduced motion on) are shared-owner, owned by open PRs 7906 and draft 8326, not scored."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Renders Button's button target with data-variant, data-size, data-elevation; no target of its own. Butter pads the target, but the box stays square at the theme's element size with the icon centered."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Omits isIconOnly, children, endContent; requires icon; ref and every other prop pass to Button; icon-only cannot be switched off at runtime (ORD1, now tested)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Variant, size, elevation, hover and press feedback, click/clickAction, loading, disabled follow Button; square with zero padding at Neutral and a 16/20px Icon from the button size, proven in Chromium."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "limited",
+          "note": "Information only: IconButton has no styles of its own; Button owns them."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "32 exact-head frames: sm/md/lg in Neutral and Butter light/dark; ghost, primary, destructive; rest, alpha hover overlay, pressed, focus outline, tooltip on focus, elevation med, loading Spinner, disabled, emoji icon centered."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Variant/size reflection replaces presence-only tests; ORD1 and AR2 tests added (three mutants killed only by them); fail-closed browser receipts for FR3/AR3 square target and states."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "Information only: a 3-line wrapper with no state, Effects, refs, or listeners."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "English and dense docs now cover isInterruptible (not for fire-once actions), width, type/name/value/form, href/as/target/rel; isDisabled states the tooltip aria-disabled path; tooltip shows on hover and focus and describes the button. Ten known-drift entries removed."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: no strings of its own (label and tooltip are caller text); RTL is a recorded verified N/A inherited from Button."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: fixed-size control; target size graded in a11y."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-11-03",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "89255718a0a2ebae6cdf7dde5992f6ab92a01f91",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and FR5 inventory",
+          "note": "https://github.com/meta/astryx/pull/9757"
+        },
+        {
+          "label": "Before (base ba5866a): presence-only variant/size tests; three mutants survived all base IconButton tests; ten props undocumented (CLI known drift); no browser geometry evidence",
+          "note": "https://github.com/meta/astryx/pull/9757"
+        },
+        {
+          "label": "Exact-head CI 35d245b: axe 0 violations over 10 IconButton + 3 button-pattern stories; 32/32 Chromium sensor receipts",
+          "note": "https://github.com/meta/astryx/actions/runs/41661039050"
+        },
+        {
+          "label": "CodeBunny APPROVED at 35d245b; Review signal workflow_dispatch on main gave review-required success by github-actions[bot] at the head; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/9757"
+        }
+      ],
+      "notes": "Pre 95.6/A (0 BLOCK; FIXes V3/V4 tests, V15 browser evidence, X5b docs) -> landed 100/A (0 open). Measured weight 72 before (5b not measured; 5a, 7, 9, 10 limited), 76 after. Button-owned gaps (FR10 native disabled, FR8/FR15 reduced motion) are advisory here and owned by open PRs 7906 and 8326; when 7906 lands, the isDisabled doc line must change with it."
+    },
+    {
       "component": "Indicator",
       "package": "core",
       "status": "audited",
