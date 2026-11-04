@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-03",
+  "updated": "2026-11-04",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -10528,6 +10528,111 @@
         },
         "recordedAt": "2026-08-11"
       }
+    },
+    {
+      "component": "InfoTip",
+      "package": "core",
+      "status": "audited",
+      "score": 97.1,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "One named native type=button per InfoTip in the tab order; toggletip: aria-expanded true only while pinned, aria-controls names the help only while shown, help describes the button; hover/focus preview, click/Enter pin, Escape close keeps the focus outline (17.22:1 light, 13.4:1 dark). Icon contrast 5.41/5.65 (Neutral), 6.45/6.81 (Butter). Axe 0 violations over 4 stories. Default sm box is 20x20 under a fine pointer and passes WCAG 2.5.8 by the spacing exception in every frame (Needs Review); coarse-pointer hit area toward 44 px per AR1."
+        },
+        "theming": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "Every value is a token (spacing-0-5, radius-full, icon-secondary/primary, duration-fast, ease-standard). Open FIX: no theming target and no theming-anatomy disposition (component-theming-surface INV1, INV3); a target or a recorded none is an owner decision."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Props closed to FR3 (content, label, size, ref, xstyle/className/style via Pick<BaseProps>); mergeProps; ref to the button; displayName set; no open-state props."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Preview, pin, close paths, press stopping inside rows/cards/labels, cross-document dismissal and announcement covered by jsdom tests; rest, hover, focus, click pin, Enter pin and Escape proven in Chromium."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Role tokens for spacing, radius, color, duration and easing; only color transitions; no layout animation."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "16 exact-head frames: xsm/sm/md/lg in Neutral and Butter, light and dark; rest, hover (icon raised to primary emphasis), focus outline, click and Enter pin, Escape; round boxes 16/20/24/28 px with centered 12/16/20/24 px icons at Neutral."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New FR1 size test (data-size and registry artwork per size, sm default) kills two mutants no other test kills; fail-closed browser receipts for the fine-pointer states."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effects; the shared hit-area watch lives in a callback ref; pin state set in the click handler; useTooltip owns layer, timers and dismissal."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Showcase plus two example blocks (metric definitions, permission notes) now exist; usage.anatomy lists trigger button, info icon, help surface; usage text names the toggletip pattern and aria-expanded=true while pinned."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Default name is the @astryx.infoTip.label catalog key; RTL is a recorded verified N/A (pr-rtl core reports verified-na with no applicable dimension)."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: an inline icon control; touch reach is graded in a11y."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 1,
+      "lastAudited": "2026-11-04",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "d9a3da5fe635863870cfada29d06b953d709756a",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and FR5 inventory",
+          "note": "https://github.com/meta/astryx/pull/9940"
+        },
+        {
+          "label": "Before (base 2951a3a): no InfoTip block templates (component_without_example); no usage.anatomy; pattern unnamed; two FR1 mutants survived all base InfoTip tests; RTL all N/A with no verified reason",
+          "note": "https://github.com/meta/astryx/pull/9940"
+        },
+        {
+          "label": "Exact-head CI 572d85d (attempt 2): axe 0 violations over 4 InfoTip stories; 16/16 Chromium sensor receipts in pr-a11y-evidence-572d85d; pr-rtl core verified-na",
+          "note": "https://github.com/meta/astryx/actions/runs/41847196147"
+        },
+        {
+          "label": "CodeBunny APPROVED at 572d85d; Review signal workflow_dispatch on main gave review-required success by github-actions[bot] (GitHub Actions app 15368) at the head; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/9940"
+        }
+      ],
+      "notes": "Pre 88.8 capped at C (1 BLOCK X6/X7 no block templates; FIXes X4 anatomy, X16 pattern, V3 size test, I17 RTL coverage, theming participation) -> landed 97.1/A (0 BLOCK; 1 open FIX). Measured weight 91 before (5b not measured; 10 limited), 95 after. Open: theming target or recorded none (component-theming-surface INV1/INV3, owner decision); fine-pointer 24 px guarantee (owner decision); record drift in component:InfoTip (says not yet released in Core; verification map lacks the new size test and browser spec); NIT InfoTip.tsx file header is 13 lines after the new SYNC line."
     },
     {
       "component": "ListInput",
