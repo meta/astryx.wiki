@@ -10635,6 +10635,115 @@
       "notes": "Pre 88.8 capped at C (1 BLOCK X6/X7 no block templates; FIXes X4 anatomy, X16 pattern, V3 size test, I17 RTL coverage, theming participation) -> landed 97.1/A (0 BLOCK; 1 open FIX). Measured weight 91 before (5b not measured; 10 limited), 95 after. Open: theming target or recorded none (component-theming-surface INV1/INV3, owner decision); fine-pointer 24 px guarantee (owner decision); record drift in component:InfoTip (says not yet released in Core; verification map lacks the new size test and browser spec); NIT InfoTip.tsx file header is 13 lines after the new SYNC line."
     },
     {
+      "component": "InputGroup",
+      "package": "core",
+      "status": "audited",
+      "score": 93.7,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "role=group row named by its label (visible or clipped hidden), grouped inputs named by group plus own label and described by group description then status; disabled group sets aria-disabled and disables members; AR3 fixed: a focused member is at z-index 2 above unfocused inputs (1) and Buttons (auto), proven red-then-green on AdjacentInputs. Axe 0 violations over 20 stories. Advisory: grouped aria-invalid proposed by open PR 9030; Button reduced-motion press owned by draft 8326."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "input-group target on the row with data-size and data-status; core paints no status border (AV2); row height from element-size tokens."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "Open FIX: root xstyle/className/style reach the row against family:input-fields FR10 (recorded in the contract; may close by clarifying FR10; owner decision). ref and DOM props reach the row."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "Open FIX: the row height is fixed instead of growing with a set text size (spec:AST-102 FR4; recorded in the contract and family; owner decision). Size cascade prop > provider > md, joined geometry, disabled propagation and status placement proven."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Element-size tokens for row height; logical corner radii; members overlap by the border width."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "18 exact-head frames: sm/md/lg rows with Button addons (Neutral light/dark, Butter); prefix/suffix text addons (Neutral, Butter, RTL); keyboard focus on an addon, an input and a Selector beside a TextInput; error status with icon below the row; disabled at half opacity; hidden label; description."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New contract tests for FR1 markers and tooltip, hidden-label name, ORD2 order, FR5 target/data-size/data-status/ref, FR3/ORD1 size precedence (five mutants killed only by them); presence-only tests replaced; fail-closed browser receipts."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effects, observers or listeners (PR1); memoized context values; geometry from CSS selectors."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "status no longer claims to paint the group border; the description no longer claims one shared focus ring; isOptional names the Optional indicator. One non-showcase example (a second one displaced an unrelated CLI build-picker result and was left out)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No strings of its own; RTL measured (prefix/suffix order; outer corners mirror in the RTL frame)."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: a single row; touch reach belongs to each member."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 1,
+      "lastAudited": "2026-11-04",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "cfd25ced91b88e2a4f09654426b9394630ea7780",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and FR5 inventory",
+          "note": "https://github.com/meta/astryx/pull/9979"
+        },
+        {
+          "label": "Before (base 6c3507a): focused input z-index 1 equal to unfocused inputs; five FR1/FR3/FR5/ORD2 mutants survived all base tests; docs claimed a status border and one shared focus ring; no browser geometry evidence",
+          "note": "https://github.com/meta/astryx/pull/9979"
+        },
+        {
+          "label": "Focus fix red at 8b9b2fd (fix held back): AdjacentInputs focus frames fail 1 vs 1",
+          "note": "https://github.com/meta/astryx/actions/runs/41895421413"
+        },
+        {
+          "label": "Exact-head CI 07a7071 (attempt 2): axe 0 violations over 20 InputGroup stories; 18/18 Chromium sensor receipts in pr-a11y-evidence-07a7071; pr-rtl core measured; Stable visual regression green",
+          "note": "https://github.com/meta/astryx/actions/runs/41905176164"
+        },
+        {
+          "label": "CodeBunny APPROVED at 07a7071; Review signal workflow_dispatch on main gave review-required success by github-actions[bot] (GitHub Actions app 15368) at the head; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/9979"
+        }
+      ],
+      "notes": "Pre 85.5/B (0 BLOCK; FIXes A15/AR3 focus raise, V3 contract tests, V4 presence-only tests, V15 browser evidence, X5 doc drift, FR10 root styling, FR3 fixed height) -> landed 93.7/A (0 BLOCK; 2 open FIX: FR10 root styling and FR3 fixed height, both owner decisions recorded in the contract). Measured weight 91 before (5b not measured; 10 limited), 95 after. Follow-ups: 9 InputGroup color-contrast entries in .github/a11y-baseline.json look resolved (0 violations over 20 stories); contract verification map and status-paint entry are stale; TwoInputs story vs docs don't-guidance (NIT)."
+    },
+    {
       "component": "ListInput",
       "package": "lab",
       "status": "audited",
