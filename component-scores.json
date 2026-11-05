@@ -10849,6 +10849,111 @@
       "notes": "Pre 91.1/A (0 BLOCK; FIXes V3 contract tests, V4 presence-only tests, V15 browser evidence, X5 doc example name, X3/X4 usage and anatomy, X5b ref, X18 xstyle wording, DR2 RTL punctuation) -> landed 97.9/A (0 BLOCK; 1 open FIX: DR2 RTL punctuation of caller text, owner decision on who isolates). Measured weight 83 before (5b not measured; 7 and 10 limited), 87 after. Follow-ups: contract verification map still lists the closed evidence gaps (record change); theme target listed on the parent doc page (NIT)."
     },
     {
+      "component": "Item",
+      "package": "core",
+      "status": "audited",
+      "score": 99.2,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Native button or link action with one tab stop; focus ring on the row through :has(:focus-visible); native disabled plus aria-disabled; selection as aria-current on a role-less row. Axe 0 violations over 14 Item stories."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BLOCK fixed: highlighted, selected and disabled now ride the item target as data-highlighted, data-selected, data-disabled (architecture:component-theming-surface INV6); docs list the states."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; ref follows as; composing rows forward align (FR8)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Alignment, press, swipe, link, delegation and parent-role paths covered by existing suites. Advisory, owned by open PRs: portal and role-based clicks (9393), swipe settle curve (spec:AST-057 FR7 gap, 8344)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing, radius, type and motion tokens; density padding 4/8/12 px proven in frames."
+        },
+        "design_rendered": {
+          "score": 4,
+          "weight": 4,
+          "state": "scored",
+          "note": "13 exact-head frames: states (Neutral light and dark, Butter, RTL), keyboard focus, hover on enabled and disabled rows, compact and spacious density, first-line alignment, 320px. A disabled row's start icon keeps full strength beside its dimmed text (owner decision)."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New tests: reflected states (red at base) and labelLines/descriptionLines truncation with resolved clamp counts (kills four mutants); fail-closed browser receipts."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect; swipe gesture loads only for rows with swipe actions."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "ref typed React.Ref<HTMLElement>; className and style listed; standard xstyle description; theming states listed."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No strings of its own; RTL measured (States RTL frame; first-line RTL case)."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "320px ContactList: rows inside the viewport, no sideways scroll."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-11-05",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "3d018fb9d5c914bc80e9e345bb4d3c9dde01d1ca",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/10073"
+        },
+        {
+          "label": "Before (base f384e62): item target reflected only density and align; state test red; ref typed HTMLDivElement; className and style undocumented; no truncation test; no browser receipts for states, focus, hover, density or 320px",
+          "note": "https://github.com/meta/astryx/pull/10073"
+        },
+        {
+          "label": "Exact-head CI a5ea981 (attempt 2): axe 0 violations over 14 Item stories; 13/13 Chromium sensor receipts in pr-a11y-evidence-a5ea981; pr-rtl core measured; Stable visual regression green",
+          "note": "https://github.com/meta/astryx/actions/runs/42043189540"
+        },
+        {
+          "label": "CodeBunny APPROVED at a5ea981; Review signal workflow_dispatch on main gave review-required success by github-actions[bot] (GitHub Actions app 15368) at the head; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/10073"
+        }
+      ],
+      "notes": "Pre 89.8/C (1 BLOCK T6/INV6 state not on the item target, capping the grade at C; FIXes V3 truncation untested, V15 browser evidence, R11 narrow evidence, X5 ref type, X5b className/style, X18 xstyle) -> landed 99.2/A (0 BLOCK). Measured weight 96 before (5b not measured), 100 after. Not scored, recorded: disabled start content not dimmed (owner decision); selected/highlighted rows lose hover and press overlay (no current record); forced-colors selection paint (authority gap); Neutral theme accent-muted equals the dark surface and nearly matches overlay-hover in light (token layer, known systemic); swipe settle curve (spec:AST-057 FR7 gap, PR 8344); portal and role-based clicks (PR 9393); record follow-up to name the reflected states in component:Item."
+    },
+    {
       "component": "ListInput",
       "package": "lab",
       "status": "audited",
