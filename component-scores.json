@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-04",
+  "updated": "2026-11-05",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -10742,6 +10742,111 @@
         }
       ],
       "notes": "Pre 85.5/B (0 BLOCK; FIXes A15/AR3 focus raise, V3 contract tests, V4 presence-only tests, V15 browser evidence, X5 doc drift, FR10 root styling, FR3 fixed height) -> landed 93.7/A (0 BLOCK; 2 open FIX: FR10 root styling and FR3 fixed height, both owner decisions recorded in the contract). Measured weight 91 before (5b not measured; 10 limited), 95 after. Follow-ups: 9 InputGroup color-contrast entries in .github/a11y-baseline.json look resolved (0 violations over 20 stories); contract verification map and status-paint entry are stale; TwoInputs story vs docs don't-guidance (NIT)."
+    },
+    {
+      "component": "InputGroupText",
+      "package": "core",
+      "status": "audited",
+      "score": 97.9,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "One element with no role and no tab stop (AR1), read as plain text; the first Tab stop is the grouped input. Axe 0 violations over the 20 InputGroup stories. Text contrast 8.2:1 Neutral light, 6.4:1 dark, 5.7:1 Butter."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "input-group-text target on the painting cell; background, text, border, radius, padding and type equal the resolved tokens in every frame."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; ref, DOM props, className, style and xstyle reach the cell (FR1, ORD1)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Prefix, suffix, middle and icon cells join the row: one line, no shrink, full row height, one-border-width overlap, outer corners only (FR2, FR3)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing, radius, border and type tokens; logical corners and margins."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "16 exact-head frames: prefix, suffix, prefix and suffix, icon, all variations (Neutral light and dark), Butter, RTL, sm and lg rows, 320px, keyboard focus."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New contract tests for FR1/AR1, FR1/FR4, FR2 and ORD1 kill nine mutants that survived every base test; fail-closed browser receipts for FR2 and FR3."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "Information only: no state, Effect or listener (PR1)."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Usage, anatomy, ref and the standard xstyle description added; the JSDoc example no longer names the input 'URL URL'. NIT: the theme target is listed on InputGroup's doc page."
+        },
+        "i18n_rtl": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "RTL measured (prefix at inline start, mirrored corners). Open FIX: in RTL the https:// and .com cells render as //:https and com. (design:bidirectionality DR2); who isolates caller text is an owner decision."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: a non-interactive cell; no sideways scroll at 320px."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 1,
+      "lastAudited": "2026-11-05",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "35739da7e7cbc86582b00c70bfd39c0c66777415",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/10071"
+        },
+        {
+          "label": "Before (base 2e0953c): FR1 to FR4 evidence gaps in the contract; nine mutants survived all base tests; JSDoc example named the input 'URL URL'; no usage, ref or standard xstyle description",
+          "note": "https://github.com/meta/astryx/pull/10071"
+        },
+        {
+          "label": "Exact-head CI 1893673: axe 0 violations over 20 InputGroup stories; 16/16 Chromium sensor receipts in pr-a11y-evidence-1893673; pr-rtl core measured; Stable visual regression green",
+          "note": "https://github.com/meta/astryx/actions/runs/42022741321"
+        },
+        {
+          "label": "CodeBunny APPROVED at 1893673; review-required success by github-actions[bot] (GitHub Actions app 15368) at the head after a Review signal workflow_dispatch; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/10071"
+        }
+      ],
+      "notes": "Pre 91.1/A (0 BLOCK; FIXes V3 contract tests, V4 presence-only tests, V15 browser evidence, X5 doc example name, X3/X4 usage and anatomy, X5b ref, X18 xstyle wording, DR2 RTL punctuation) -> landed 97.9/A (0 BLOCK; 1 open FIX: DR2 RTL punctuation of caller text, owner decision on who isolates). Measured weight 83 before (5b not measured; 7 and 10 limited), 87 after. Follow-ups: contract verification map still lists the closed evidence gaps (record change); theme target listed on the parent doc page (NIT)."
     },
     {
       "component": "ListInput",
