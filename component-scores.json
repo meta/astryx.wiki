@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-05",
+  "updated": "2026-11-06",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -10952,6 +10952,111 @@
         }
       ],
       "notes": "Pre 89.8/C (1 BLOCK T6/INV6 state not on the item target, capping the grade at C; FIXes V3 truncation untested, V15 browser evidence, R11 narrow evidence, X5 ref type, X5b className/style, X18 xstyle) -> landed 99.2/A (0 BLOCK). Measured weight 96 before (5b not measured), 100 after. Not scored, recorded: disabled start content not dimmed (owner decision); selected/highlighted rows lose hover and press overlay (no current record); forced-colors selection paint (authority gap); Neutral theme accent-muted equals the dark surface and nearly matches overlay-hover in light (token layer, known systemic); swipe settle curve (spec:AST-057 FR7 gap, PR 8344); portal and role-based clicks (PR 9393); record follow-up to name the reflected states in component:Item."
+    },
+    {
+      "component": "Kbd",
+      "package": "core",
+      "status": "audited",
+      "score": 96.2,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "One role=img group named by the spoken keys (FR4, AR1); every badge aria-hidden; no tab stop. Glyph text 18.4:1 Neutral light, 11.1:1 dark, 15.2:1 Butter on the composited badge surface."
+        },
+        "theming": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "Open FIX: the kbd target sits on the shortcut group, which paints nothing; badge background, text, border and radius have no target (architecture:component-theming-surface INV4; component:Kbd OQ1, owner decision). Paint resolves from tokens in every frame."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; rest, ref, className, style and xstyle reach the group; the computed role and aria-label win over caller values (FR4)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Badges grow with larger text (FR1, spec:AST-102 FR4), proven red at base and green at the landed fix; default-size frames byte-identical."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing, radius, colour and type tokens. NIT: the 2px bottom border is a literal; no record decides whether it follows --border-width."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "13 exact-head frames: modifier combinations (Neutral light and dark, Butter, RTL), special keys (light and dark), larger text (Neutral light and dark, Butter, RTL), inline text, 320px, menu."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New cases for the backspace, tab and arrow glyphs, badges with no target, and the server render kill mutants that passed every base test; fail-closed browser receipts for growth, paint and order."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect or listener (PR1); platform read through useSyncExternalStore with a server snapshot."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "ref, a second don't, accessibility guidance and the standard xstyle wording added (procedure, not scored). NIT: the MenuShortcuts story frame uses a literal border colour."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Catalog keys and the ICU shortcut message; verified-N/A RTL reason checked in (architecture:rtl-audit-evidence INV4; design:bidirectionality DR3, DR5); RTL frames measured."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: a non-interactive inline group; no sideways scroll at 320px."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 2,
+      "lastAudited": "2026-11-06",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "6d0940f22596a44930718d86ae7695d41b370467",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/10267"
+        },
+        {
+          "label": "Before (base af701d2): fixed badge height, glyph leaves the badge at larger text; glyph, target and server-render evidence gaps; no RTL verified-N/A reason",
+          "note": "https://github.com/meta/astryx/pull/10267"
+        },
+        {
+          "label": "Exact-head CI 698a198 (attempt 2): axe 0 violations over 9 Kbd stories; 13/13 Chromium sensor receipts in pr-a11y-evidence-698a198; larger-text badges 33.3 and 66.7 px with the glyph inside; Stable visual regression green",
+          "note": "https://github.com/meta/astryx/actions/runs/42219577123"
+        },
+        {
+          "label": "CodeBunny APPROVED at 698a198; review-required success by github-actions[bot] (GitHub Actions app 15368) at the head after a Review signal workflow_dispatch; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/10267"
+        }
+      ],
+      "notes": "Pre 90.5/A (0 BLOCK; FIXes T7 badge target, B10/FR1 growth, V3 glyph and target tests, V12 server render, I17 RTL reason) -> landed 96.2/A (0 BLOCK; 1 open FIX: T7 badge target, owner decision OQ1). Measured weight 91 before (5b not measured; 10 limited), 95 after. Follow-ups: Kbd.spec.md FR1 and Current-state impact still name the fixed height, and its verification map lists closed gaps (record change)."
     },
     {
       "component": "ListInput",
