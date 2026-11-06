@@ -11059,6 +11059,111 @@
       "notes": "Pre 90.5/A (0 BLOCK; FIXes T7 badge target, B10/FR1 growth, V3 glyph and target tests, V12 server render, I17 RTL reason) -> landed 96.2/A (0 BLOCK; 1 open FIX: T7 badge target, owner decision OQ1). Measured weight 91 before (5b not measured; 10 limited), 95 after. Follow-ups: Kbd.spec.md FR1 and Current-state impact still name the fixed height, and its verification map lists closed gaps (record change)."
     },
     {
+      "component": "LayerProvider",
+      "package": "core",
+      "status": "audited",
+      "score": 95.3,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "limited",
+          "note": "Information only: no accessibility behavior of its own; the toast viewport's belongs to component:Toast."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "limited",
+          "note": "Information only: no rendered surface and no theme target."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "children required; optional toast and inset with stated defaults; a stable default object; displayName."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "FR1 to FR3 hold: one toast viewport from the root provider; a nested provider keeps the outer toast configuration and applies only a declared inset; no declaration changes no geometry."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "na",
+          "note": "No styles."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "na",
+          "note": "The provider renders no surface (component:LayerProvider Design relationships)."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New FR1 maxVisible and FR2 nested-provider cases kill a dropped-maxVisible mutant that passed every base test. Open FIX: no test shows toast.position reaching the viewport (style class only; Storybook mounts the root provider)."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect; memoized context values. NIT: an inline comment cites spec:AST-059 FR6 (INV29); removing it first needs a claim-scoped record reference."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "JSDoc now attaches to LayerProvider (it sat above an internal constant) and says what the provider configures; nested-provider docs match FR2. NIT: the Provider story's toast settings are inert under Storybook's root provider."
+        },
+        "i18n_rtl": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "No strings; inset uses logical edges. Open FIX owned by an open pull request: the all-N/A RTL result has no checked-in verified-N/A reason (architecture:rtl-audit-evidence INV4)."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Information only: no layout of its own."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 2,
+      "lastAudited": "2026-11-06",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "445b2b7a86bbd40ae1554b8edc84fe75ff072e43",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/10283"
+        },
+        {
+          "label": "Before (base 6d0940f): TypeScript reports no documentation for LayerProvider; docs say nested providers are ignored; FR1 maxVisible and FR2 nested-provider cases missing",
+          "note": "https://github.com/meta/astryx/pull/10283"
+        },
+        {
+          "label": "Exact-head CI 72a9edd: axe 0 violations over 26 Layer stories; Stable visual regression unchanged; provider tests 8/8",
+          "note": "https://github.com/meta/astryx/actions/runs/42232132384"
+        },
+        {
+          "label": "CodeBunny APPROVED at 72a9edd; review-required success by github-actions[bot] (GitHub Actions app 15368) at the head after a Review signal workflow_dispatch; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/10283"
+        }
+      ],
+      "notes": "Pre 89.5/B (0 BLOCK; FIXes X14/P34 JSDoc attachment, X5 nested-provider docs vs FR2, V3 FR1/FR2 tests, I17 RTL reason owned by an open pull request) -> landed 95.3/A (0 BLOCK; open FIXes: toast.position evidence, I17 owned elsewhere). Measured weight 55 (1, 2, 10 limited; 5a and 5b N/A). Follow-ups: LayerProvider.spec.md verification map lists closed gaps (record change); inline spec citation needs a claim-scoped record reference first."
+    },
+    {
       "component": "ListInput",
       "package": "lab",
       "status": "audited",
