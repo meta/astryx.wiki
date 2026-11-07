@@ -11269,6 +11269,111 @@
       "notes": "Pre 94.2/A (0 BLOCK; 7 FIX: B15/FR1 false slot, V3 nested divider default, V3 layer boundary, V3 root events, V3 FR2 geometry check, V3 xstyle order, X5b children/ref; 1 NIT) -> landed 98.4/A (0 BLOCK; 2 open FIX: FR2 ongoing check, xstyle order; 1 NIT story helper). Measured weight 96 before (5b not measured), 100 after. Follow-ups: Layout.spec.md FR1 and Current-state impact still name the false-slot gap and its verification map lists closed gaps (record change); the slot-presence comment in Layout.tsx says 'renders nothing' where the check is shallow."
     },
     {
+      "component": "LayoutContent",
+      "package": "core",
+      "status": "audited",
+      "score": 98.4,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Caller role and label only (AR1); a scrolling region is a named group and a fitting one exposes nothing (AR3), asserted in 13 exact-head frames; axe over 23 Layout stories adds no violation."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One layout-content target; spacing tokens and logical properties only."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; rest after the component's own attributes; ref, className, style and xstyle on the root (FR5)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Three FR2 gaps closed and proven red at base, green at the landed fix: the open end edge beside a single start panel takes the Layout-edge inset (also with padding=0 and with contentWidth); every edge publishes the padding it applies; a nested Layout no longer takes an outer header or footer collapse (family:layout-regions FR6, spec:AST-038 FR7)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Insets from the spacing scale; no colour, radius, elevation or motion of its own."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "13 exact-head frames: Content Insets (Neutral light and dark, Butter, RTL), Content Only, With Sidebar (light, dark, RTL), Dual Panels, Without Dividers, Full Bleed, Scrollbar Placement, Nested in AppShell 320px; existing-story frames byte-identical to base."
+        },
+        "testing": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "New cases: no role or name when not scrolling; DOM, data and event props on the root. Open FIXes: per-edge insets and publication have audit browser receipts but no ongoing check; isScrollable={false} and fill sizing have no ongoing check; no test pins the xstyle merge order."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Only the overflow observation of AR3 (PR1); no Effect of its own."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "ref documented in English, Chinese and dense; the JSDoc example uses Card instead of the nonexistent LayoutContainer."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Logical properties; rtl:audit measured (D8 pass); the RTL Content Insets frame mirrors every edge."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Regions fill their area in a 320px container; content-width alignment through a container query."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 3,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-11-07",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "8591d75ed7bc69b2597473e32391f546bb7f47ff",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/10516"
+        },
+        {
+          "label": "Before (base 2278557): open end edge beside a start panel kept the 16px inner inset (24px and 0 expected); end-panel edge published 24px for an applied 16px; dividerless header edge published 16px for an applied 0; a nested Layout took the outer collapse (0 where 16px is expected)",
+          "note": "https://github.com/meta/astryx/pull/10516"
+        },
+        {
+          "label": "Exact-head CI d8fde13: 13/13 Chromium sensor receipts in pr-a11y-evidence-d8fde13-1; axe no new violations over 23 Layout stories; rtl:audit measured; Stable visual regression green",
+          "note": "https://github.com/meta/astryx/actions/runs/42395052066"
+        },
+        {
+          "label": "CodeBunny APPROVED at d8fde13; review-required success by github-actions[bot] (GitHub Actions app 15368) at the head after a Review signal workflow_dispatch; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/10516"
+        }
+      ],
+      "notes": "Pre 92.1/A (0 BLOCK; 10 FIX: 3 FR2 behavior gaps, 5 test gaps, X5b ref, X14 phantom LayoutContainer example) -> landed 98.4/A (0 BLOCK; 3 open FIX: ongoing per-edge inset check, isScrollable={false}/fill check, xstyle order). Measured weight 96 before (5b not measured), 100 after. Follow-ups: LayoutContent.spec.md FR2, Current-state impact and verification-map gaps, and the architecture:container-padding known-conformance-gap bullet for LayoutContent, need a record change; LayoutHeader, LayoutFooter and LayoutPanel JSDoc examples still name the nonexistent LayoutContainer."
+    },
+    {
       "component": "ListInput",
       "package": "lab",
       "status": "audited",
