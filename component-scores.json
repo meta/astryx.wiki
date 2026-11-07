@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-06",
+  "updated": "2026-11-07",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -11162,6 +11162,111 @@
         }
       ],
       "notes": "Pre 89.5/B (0 BLOCK; FIXes X14/P34 JSDoc attachment, X5 nested-provider docs vs FR2, V3 FR1/FR2 tests, I17 RTL reason owned by an open pull request) -> landed 95.3/A (0 BLOCK; open FIXes: toast.position evidence, I17 owned elsewhere). Measured weight 55 (1, 2, 10 limited; 5a and 5b N/A). Follow-ups: LayerProvider.spec.md verification map lists closed gaps (record change); inline spec citation needs a claim-scoped record reference first."
+    },
+    {
+      "component": "Layout",
+      "package": "core",
+      "status": "audited",
+      "score": 98.4,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Layout adds no role or name (AR1); regions keep DOM order header, start, content, end, footer (AR2), asserted in 18 exact-head frames; the landmark binding spec covers caller-supplied region roles; axe over 22 Layout stories adds no violation."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One layout target on the container reflecting height (FR1); region targets belong to the region components (FR4); logical properties and spacing tokens only; the root paints nothing in every frame."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps without content; rest, ref, className, style and xstyle on the root; the owned data-height wins (FR7)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "A false, true or empty-string slot now counts as absent (FR1; family:layout-regions FR3, FR12): proven red at base and green at the landed fix in the Closed Regions frames; the 14 other frames are byte-identical."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Insets come from the spacing scale; no colour, radius, elevation or motion of its own."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "18 exact-head frames: Basic Card (Neutral light and dark, Butter), With Sidebar (light, dark, RTL), Dual Panels (light, RTL), No Dividers, Full Bleed, Content Only, Closed Regions (light, dark, Butter, RTL), Scrollbar Placement, Nested in AppShell (wide and 320px)."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New cases: false/true/empty slot, nested divider default, the default stopping at a layer boundary, root onClick. Open FIX: the FR2 escape and zero publication have audit browser receipts but no ongoing check; open FIX: no test pins the xstyle merge order."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect, listener, observer or measurement (PR1); memoized context values; slot presence uses the shared isRenderable utility."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "children and ref now documented; hide-a-region and landmark guidance added. NIT: the story NavItem helper is a styled div with a literal radius and font size, a pointer cursor and an unguarded :hover."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No strings; logical properties; rtl:audit measured (D2 pass on Dual Panels); start and end mirror in the RTL frames."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Regions stay inside a 320px container; container query for content width; no touch interaction."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 1,
+      "lastAudited": "2026-11-07",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "227855776a98df6131d2692cc5f727f205e48e4d",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/10500"
+        },
+        {
+          "label": "Before (base 885f8fe): a false slot counted as a region; content kept a 12px inset beside closed regions where omitted slots give 24px; with contentWidth a closed end panel stopped the content 118px short",
+          "note": "https://github.com/meta/astryx/pull/10500"
+        },
+        {
+          "label": "Exact-head CI 1a54456 (attempt 2): 18/18 Chromium sensor receipts in pr-a11y-evidence-1a54456-1; axe no new violations over 22 Layout stories; rtl:audit measured; Stable visual regression green",
+          "note": "https://github.com/meta/astryx/actions/runs/42378808327"
+        },
+        {
+          "label": "CodeBunny APPROVED at 1a54456; review-required success by github-actions[bot] (GitHub Actions app 15368) at the head after a Review signal workflow_dispatch; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/10500"
+        }
+      ],
+      "notes": "Pre 94.2/A (0 BLOCK; 7 FIX: B15/FR1 false slot, V3 nested divider default, V3 layer boundary, V3 root events, V3 FR2 geometry check, V3 xstyle order, X5b children/ref; 1 NIT) -> landed 98.4/A (0 BLOCK; 2 open FIX: FR2 ongoing check, xstyle order; 1 NIT story helper). Measured weight 96 before (5b not measured), 100 after. Follow-ups: Layout.spec.md FR1 and Current-state impact still name the false-slot gap and its verification map lists closed gaps (record change); the slot-presence comment in Layout.tsx says 'renders nothing' where the check is shallow."
     },
     {
       "component": "ListInput",
