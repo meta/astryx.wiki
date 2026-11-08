@@ -11479,6 +11479,111 @@
       "notes": "Pre 92.7/A (0 BLOCK; 13 FIX: P3/FR5 caller data-divider, six missing tests, two ongoing-check gaps, four doc drifts) -> landed 99.2/A (0 BLOCK; 2 open FIX: ongoing inset/paint/collapse check, xstyle order). Measured weight 96 before (5b not measured), 100 after. Follow-ups: LayoutFooter.spec.md FR5 and Current-state impact still name the caller data-divider gap (record change); LayoutContent scrolling regions without a focusable child are not keyboard-scrollable (owned by LayoutContent); Layout's default 100cqi content width caps inner wrappers in frames wider than the viewport (owned by Layout)."
     },
     {
+      "component": "LayoutHeader",
+      "package": "core",
+      "status": "audited",
+      "score": 99.2,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "No role or name without a caller role (AR1); a caller role and label reach the root (FR4); the audit's axe pass over five Layout stories reports no violation."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One layout-header target on the painting root, where the divider paints; --color-border, spacing tokens and logical properties only."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "A caller data-divider no longer replaces the reflected divider state (FR5; architecture:public-component-api INV5); ref, DOM, data, ARIA, event props, className and style reach the root."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Every Header States configuration renders as FR1 to FR3 describe, including padding replacement, full bleed, paddingBlockEnd={0}, height above overflowing content, content width, the Layout default and the collapse stopping at a nested Layout."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Insets from the spacing scale; a 1px --color-border line on the block-end edge; no radius, elevation or motion."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "10 frames bound to the head: Header States (Neutral light and dark, Butter, RTL, 320px), Basic Card (light, dark), With Sidebar RTL, Without Dividers, Full Bleed Content."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New cases: no role without a caller role, style/DOM/data/event props, caller data-divider (height, explicit false and layer boundary were already covered). Open FIX: inset, publication, line paint and collapse have audit receipts but no ongoing check; open FIX: no test pins the xstyle merge order."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect, listener, observer, timer or measurement (PR1)."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "padding and ref now documented in English, Chinese and dense docs; hasDivider names the Layout default; the JSDoc example uses Card."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No strings; logical properties; rtl:audit verified not applicable (symmetric inline padding, centered, block-axis override and block-end line only); RTL frames mirror."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Headers stay inside their Layout at 320px (fixture frames are fixed at 360px, so page reflow is not asserted); no touch interaction."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-11-08",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "44862e54e05d6712d322aaf8b98d21ae84031ff5",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/10686"
+        },
+        {
+          "label": "Before (fixture commit 4171d0e): a caller data-divider=\"false\" stayed reflected and the content below started 16px lower than under a plain header without a divider",
+          "note": "https://github.com/meta/astryx/pull/10686"
+        },
+        {
+          "label": "Exact-head CI 7c8ed6e: 11/11 audit tests in pr-a11y-evidence-7c8ed6e-1; axe no violations over five Layout stories; Stable visual regression green",
+          "note": "https://github.com/meta/astryx/actions/runs/42524323777"
+        },
+        {
+          "label": "CodeBunny APPROVED at 7c8ed6e; review-required success by github-actions[bot] (GitHub Actions app 15368) at the head after a Review signal workflow_dispatch; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/10686"
+        }
+      ],
+      "notes": "Pre 93.5/A (0 BLOCK; 10 FIX: P3/FR5 caller data-divider, three missing tests, two ongoing-check gaps, four doc drifts) -> landed 99.2/A (0 BLOCK; 2 open FIX: ongoing inset/paint/collapse check, xstyle order). Measured weight 96 before (5b not measured), 100 after. Follow-ups: LayoutHeader.spec.md FR5 and Current-state impact still name the caller data-divider gap (record change); LayoutContent scrolling regions without a focusable child are not keyboard-scrollable (owned by LayoutContent); Layout's default 100cqi content width caps inner wrappers in frames wider than the viewport (owned by Layout)."
+    },
+    {
       "component": "ListInput",
       "package": "lab",
       "status": "audited",
