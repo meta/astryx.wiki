@@ -11689,6 +11689,117 @@
       "notes": "Pre 93.3/A (0 BLOCK; 10 FIX: FR3 automatic-edge publication, FR4 double divider, five test gaps, three doc drifts) -> landed 98.0/A (0 BLOCK; 3 open FIX: FR4 double divider owner, ongoing root/scroll/paint check, xstyle order). Measured weight 96 before (5b not measured), 100 after. Follow-ups: LayoutPanel.spec.md FR3 and Current-state impact, and architecture:container-padding's known conformance gap, still describe the publication gap (record change); List edge eligibility of an automatic LayoutPanel host is component:List's decision; a width-0 panel still publishes its inset (invisible, unchanged)."
     },
     {
+      "component": "Lightbox",
+      "package": "core",
+      "status": "audited",
+      "score": 90.4,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Position and zoom messages now reach the open modal viewer (AR4; spec:AST-086 FR14); 0 returns a zoomed photo to its fitted size, Ctrl/Cmd+0 left to the browser (AR3). Modal dialog named by the active item, focus inside, Tab contained (FR4), Escape closes and focus returns; controls 32px. Open FIX: the zoom message does not name the zoom level (AR4)."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One lightbox target on the dialog; controls delegate to Button's button target; tokens throughout; zoomable controls on Lightbox's own on-light backing with on-dark icons (AR9); Media, Caption and Counter have no target, as the record states."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "isOpen/onOpenChange, index/defaultIndex/onIndexChange, hasZoom, hasAutoPlay; rest and ref reach the dialog."
+        },
+        "behavior": {
+          "score": 3,
+          "weight": 12,
+          "state": "scored",
+          "note": "Six open FIXes the record lists as implementation gaps: pinch to close (FR9), tap to hide the controls (FR10), the experimental thumbnail transition (FR12), the touch exit (FR16), the drag-to-close report timing (FR8), the page settle's motion roles (FR5)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Tokens throughout; local stacking only; springs run through the motion modules (roles gap scored in behavior)."
+        },
+        "design_rendered": {
+          "score": 3,
+          "weight": 4,
+          "state": "scored",
+          "note": "18 frames before and 18 bound to the head (Gallery with Zoom in Neutral light and dark, Butter, RTL, 320px; Default light and dark; Video). Open BLOCK D7: caption text (--color-on-dark, 17px) on the light-mode --color-overlay backdrop over a white page measures 4.00:1 Neutral, 3.33:1 Butter (core default computes 2.63:1), under 4.5:1; dark 20.5:1."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Extensive unit and browser coverage; new unit cases for in-viewer position and zoom routing, 0 and Ctrl/Cmd+0; the keyboard browser spec now checks +, the in-viewer zoom message and 0."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "Two open FIXes the record lists (FR14): the stage's own dblclick listener and the viewer's pointerdown press tracker sit outside the shared touch modules. The position Effect fires once per index the viewer shows, which a controlled index decides."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Guidance names images and videos instead of 'specialized for images'; hasZoom lists 0 (English, Chinese, dense, JSDoc)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Strings through the translator with ICU positions; arrow keys follow the page direction; RTL frames mirror the buttons; pr-rtl green."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The viewer fills a 320px viewport with every control reachable; touch-presentation gaps scored in behavior."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "D7",
+            "summary": "Caption text on the light-mode backdrop is under 4.5:1 (4.00:1 Neutral, 3.33:1 Butter over a white page); remedy is an owner visual decision",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 10,
+      "fixes": 9,
+      "nits": 0,
+      "lastAudited": "2026-11-09",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "117bc6eadd1e3da20bf4c706bc1aa474a66406f4",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/10775"
+        },
+        {
+          "label": "Before (fixture commit 5d39f03): in real Chromium the position and zoom messages reached the page's region and not the viewer's, and 0 left the photo zoomed",
+          "note": "https://github.com/meta/astryx/pull/10775"
+        },
+        {
+          "label": "Exact-head CI ec3f47f (attempt 2): 8/8 audit cases in pr-a11y-evidence-ec3f47f-1; axe no violations on the open viewer; pr-rtl and Stable visual regression green",
+          "note": "https://github.com/meta/astryx/actions/runs/42631047655"
+        },
+        {
+          "label": "CodeBunny APPROVED at the head; review-required success by github-actions[bot] (GitHub Actions app 15368) after a Review signal workflow_dispatch; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/10775"
+        }
+      ],
+      "notes": "Pre 83.2 capped C (3 BLOCK: AR4 messages outside the open viewer, AR3 0 key, D7 caption contrast; 10 FIX) -> landed 90.4 capped C (1 BLOCK: D7; 9 FIX: zoom level in AR4, six touch-presentation gaps FR5/FR8/FR9/FR10/FR12/FR16, two FR14 listeners). Sensitivity: fix D7 -> 92.0/A. 5b scored before from fixture-commit frames. Follow-ups: Lightbox.spec.md Current-state impact still lists the 0 key, in-viewer delivery and Tab containment as gaps (record change); Ctrl/Cmd with +/- zoom the photo instead of the page while a zoomable photo is open (no record decides it); - or 0 during an active drag pan can be undone by the drag."
+    },
+    {
       "component": "ListInput",
       "package": "lab",
       "status": "audited",
