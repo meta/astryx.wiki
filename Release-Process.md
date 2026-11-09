@@ -387,6 +387,22 @@ gh pr create --base release/vX.X.X --title "chore: version packages for vX.X.X" 
 
 Merge the PR into `release/vX.X.X` with an exact-head guard. Merging consolidates the frozen release outputs on the active branch but does **not** change the declared version, publish, or deploy. Record the merged branch head as `BUMP_SHA`; it is the only commit allowed to own the release tag and release checks. Movement on `main` is irrelevant. If the release branch itself moves, the old receipt is stale: verify the authorized cherry-pick, update the recorded head, and rerun the branch gates before continuing.
 
+### Post-bump test repair
+
+After the generated Version Packages PR merges, an exact release-branch gate can expose a defect in its own test or harness. The branch admits one repair commit only when all of these hold:
+
+- every changed path is under `__tests__/`, is a `*.spec.*` or `*.test.*` file, or belongs to `internal/interaction-harness/`; snapshots are excluded;
+- the repair's stable patch id and exact changed-line digest equal one non-merge commit whose patch is still present in current `main`;
+- no package, product, Changeset, assertion, test control, timeout, retry, or snapshot changes;
+- the validator rule first lands on `main` through a normal PR with CodeBunny approval at the exact head and green CI; and
+- the repair PR rebases onto the trusted release base, receives exact-head CodeBunny approval, and passes every normal product and test lane plus the required release validator.
+
+If the active release branch predates the validator rule, the validator PR includes a branch-specific policy bundle built from that exact release head. The release owner may append one normal fast-forward policy-sync commit only after `validate-policy-carry` proves the recorded base, patch digest, exact target file set and content digests, and resulting full tree. The bundle carries no later `main` workflow or product work. The sync is not a pull request, uses no force or admin operation, marks no required check, grants no release state, and changes no package, product, Changeset, or release output. The repair branch then rebases onto that trusted base and runs all required checks.
+
+After the repair merges, rerun the full exact-head release gate at the new branch head. Tagging and publication remain blocked until it passes. Another unchanged retry, a skipped check, a named-flake waiver, an admin merge, or a manual required-check override never substitutes for this proof.
+
+**Decision:** Chief + release owner, 2026-11-09.
+
 ---
 
 ## Step 4: Publish (manual dispatch of the Release workflow)
