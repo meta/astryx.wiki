@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-08",
+  "updated": "2026-11-09",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -11582,6 +11582,111 @@
         }
       ],
       "notes": "Pre 93.5/A (0 BLOCK; 10 FIX: P3/FR5 caller data-divider, three missing tests, two ongoing-check gaps, four doc drifts) -> landed 99.2/A (0 BLOCK; 2 open FIX: ongoing inset/paint/collapse check, xstyle order). Measured weight 96 before (5b not measured), 100 after. Follow-ups: LayoutHeader.spec.md FR5 and Current-state impact still name the caller data-divider gap (record change); LayoutContent scrolling regions without a focusable child are not keyboard-scrollable (owned by LayoutContent); Layout's default 100cqi content width caps inner wrappers in frames wider than the viewport (owned by Layout)."
+    },
+    {
+      "component": "LayoutPanel",
+      "package": "core",
+      "status": "audited",
+      "score": 98,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "No role or name without a caller role while the panel does not overflow (AR1); caller role and label reach the root (FR5); a scrolling panel carries role=group and aria-label=Content (AR3); the audit's axe pass over four Layout stories reports no violation."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One layout-panel target on the painting root, where padding and the divider paint; --color-border, spacing tokens and logical properties only."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "ref, className, style, DOM, data, ARIA and event props reach the root after the component's own attributes (FR6)."
+        },
+        "behavior": {
+          "score": 4.5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Automatic edges now publish the inset they apply (FR3; architecture:container-padding); every Panel States case renders as FR1-FR4 describe. Open FIX: nothing prevents a panel divider and an adjacent ResizeHandle line from both painting (FR4; family:layout-regions FR5)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Insets from the spacing scale; a 1px --color-border line on the content-facing edge; no radius or elevation; the slide motion is the resize controller's (FR7)."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "11 frames bound to the head: Panel States (Neutral light and dark, Butter, RTL, 320px), With Sidebar (light, dark, RTL), Dual Panels, Content Width with Start Panel (LTR, RTL)."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New cases: no role without a caller role; style/DOM/data/ARIA/event props; published inset on automatic, header-and-footer, Layout padding={0} and explicit edges. Open FIX: root, scrolling, clipping, divider edge, shared gap and full-bleed reach have audit receipts but no ongoing check; open FIX: no test pins the xstyle merge order."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Each layout Effect names the system it syncs (the resize controller's element, the browser's focus) and is idempotent; no listener, observer or timer of its own beyond AR3 (PR1)."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "hasDivider names its edge, the shared gap's padding condition, that Layout defaultHasDividers does not apply, and the ResizeHandle line; padding says it replaces the shared gap and 0 is full bleed; ref documented (English, Chinese, dense)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Only string is the translated scroll-region name; logical properties; curated RTL D2 target; RTL frames mirror; pr-rtl green."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Panels stay inside their Layout at 320px (fixture frames are fixed at 360px, so page reflow is not asserted); no touch interaction of its own."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 3,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-11-09",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "fe174dd12131518dd1d9a7afe663e84aaca94d9a",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/10774"
+        },
+        {
+          "label": "Before (fixture commit 76f4997): automatic outer edges applied 24px but published 16px, and a full-bleed Divider stopped 8px short of the panel's outer edge",
+          "note": "https://github.com/meta/astryx/pull/10774"
+        },
+        {
+          "label": "Exact-head CI dacd2c1: 11/11 audit tests in pr-a11y-evidence-dacd2c1-1; axe no violations over four Layout stories; pr-rtl and Stable visual regression green",
+          "note": "https://github.com/meta/astryx/actions/runs/42615976084"
+        },
+        {
+          "label": "CodeBunny APPROVED at dacd2c1; review-required success by github-actions[bot] (GitHub Actions app 15368) at the head after a Review signal workflow_dispatch; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/10774"
+        }
+      ],
+      "notes": "Pre 93.3/A (0 BLOCK; 10 FIX: FR3 automatic-edge publication, FR4 double divider, five test gaps, three doc drifts) -> landed 98.0/A (0 BLOCK; 3 open FIX: FR4 double divider owner, ongoing root/scroll/paint check, xstyle order). Measured weight 96 before (5b not measured), 100 after. Follow-ups: LayoutPanel.spec.md FR3 and Current-state impact, and architecture:container-padding's known conformance gap, still describe the publication gap (record change); List edge eligibility of an automatic LayoutPanel host is component:List's decision; a width-0 panel still publishes its inset (invisible, unchanged)."
     },
     {
       "component": "ListInput",
