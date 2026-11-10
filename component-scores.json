@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-09",
+  "updated": "2026-11-10",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -11798,6 +11798,117 @@
         }
       ],
       "notes": "Pre 83.2 capped C (3 BLOCK: AR4 messages outside the open viewer, AR3 0 key, D7 caption contrast; 10 FIX) -> landed 90.4 capped C (1 BLOCK: D7; 9 FIX: zoom level in AR4, six touch-presentation gaps FR5/FR8/FR9/FR10/FR12/FR16, two FR14 listeners). Sensitivity: fix D7 -> 92.0/A. 5b scored before from fixture-commit frames. Follow-ups: Lightbox.spec.md Current-state impact still lists the 0 key, in-viewer delivery and Tab containment as gaps (record change); Ctrl/Cmd with +/- zoom the photo instead of the page while a zoomable photo is open (no record decides it); - or 0 during an active drag pan can be undone by the drag."
+    },
+    {
+      "component": "Link",
+      "package": "core",
+      "status": "audited",
+      "score": 86,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "Link, disabled anchor and button forms with the right roles (AR1); a disabled Link keeps its Tab stop and aria-disabled (AR2); new-tab text hidden and the icon unnamed (AR3); focus outline on the Link in light and dark (AR5). Open BLOCK: a focused link that becomes disabled is replaced and focus falls to the page (FR5 gap; spec:AST-085 FR4, FR5; A5). Open FIX (system-level): in the Neutral theme an inline Link in running text measures 1.22:1 (light) and 1.13:1 (dark) against its sentence with no underline at rest (WCAG 2.2 1.4.1); Butter measures 3.27:1."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One link target on the painting root reflecting color; color, spacing, type, motion and focus tokens only; label, underline and icon take the root color (FR7). Open FIX: disabled state is not reflected through themeProps (architecture:component-theming-surface INV6); a theme can select on aria-disabled."
+        },
+        "api": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "A caller aria-disabled or role no longer replaces the disabled exposure on either disabled form (FR5; INV5). A caller tabIndex still applies, matching spec:AST-085 FR1; Link FR5/AR2 name tabIndex too, a record conflict for the owner. NIT: unreachable disabled props on the enabled link-component branch."
+        },
+        "behavior": {
+          "score": 4.5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Every element form, external link, color, underline, standalone, truncation, clamp and pressed state renders as FR1-FR8 describe. The focus transition is scored once, in a11y."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Tokens for color, gap, type, duration and easing; hover guarded by (hover: hover) and mixed with --color-tint-hover; disabled paint at half opacity with no pointer events."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "27 frames bound to the head (rest, hover, keyboard focus, press; light, dark, Butter, RTL, 320px); byte-identical to the base build. The inline-link distinguishability case is scored once, in a11y."
+        },
+        "testing": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "New cases: inherited interactive role (FR1 c), caller aria-disabled and role on both disabled forms, other keys reaching onKeyDown, external link with label, label with aria-label, referrerPolicy and download, className and style, tooltip description. Open FIX: no test for size, weight or display reaching Text, the isStandalone size, or the xstyle merge order; the paint checks run only for a Link audit pull request."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect, listener, observer or measurement of its own (PR1); press feedback through the shared controller. NIT: unreachable disabled props on the enabled branch (scored in api)."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Anatomy lists Label and External icon; type and ref documented; isDisabled says a disabled Link with onClick renders as a button; text-link stories no longer set label. NIT: the Chinese prop list omits several props."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The new-tab default is translated; logical properties; in RTL frames the external icon stays at the inline end; pr-rtl green."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "A truncating Link stays inside its line at 320px with no sideways scroll; hover paint guarded for touch; press paint on press."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A5",
+            "summary": "A focused Link with href that becomes disabled is replaced by another element, so keyboard focus falls to the page (component:Link FR5 gap; spec:AST-085 FR4, FR5). The fix shape needs an owner decision (ORD2).",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 6,
+      "fixes": 3,
+      "nits": 2,
+      "lastAudited": "2026-11-10",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "841b486fff437063164e26eeff115b45a9fad30c",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/11030"
+        },
+        {
+          "label": "Before (base cc5ff49) and after: 27 receipted frames, byte-identical; caller-prop unit cases red against the base Link.tsx and green at the head",
+          "note": "https://github.com/meta/astryx/pull/11030"
+        },
+        {
+          "label": "Exact-head CI 0901ce4: 27/27 audit receipts in pr-a11y-evidence-0901ce4-1; pr-rtl and Stable visual regression green",
+          "note": "https://github.com/meta/astryx/actions/runs/42843420204"
+        },
+        {
+          "label": "CodeBunny APPROVED at 0901ce4; review-required success by github-actions[bot] (GitHub Actions app 15368) at the head after a Review signal workflow_dispatch; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/11030"
+        }
+      ],
+      "notes": "Pre 78.6/C (2 BLOCK: A5 focus transition, P3 caller aria-disabled/role/tabIndex override; 12 FIX; 2 NIT) -> landed 86.0/C (1 open BLOCK A5, caps at C; 3 FIX: WCAG 1.4.1 inline link in the Neutral theme, INV6 disabled reflection, remaining test gaps; 2 NIT). Fix the open BLOCK -> about 90.8/A. Owner questions: which of component:Link FR5/AR2 and spec:AST-085 FR1 governs a caller tabIndex on a disabled Link; whether an inline Link underlines at rest or the Neutral accent differs from body text. Record follow-up: Link.spec.md FR5 and FR11 gap text, Current-state impact and verification-map gaps are stale."
     },
     {
       "component": "ListInput",
