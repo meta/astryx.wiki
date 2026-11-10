@@ -11911,6 +11911,111 @@
       "notes": "Pre 78.6/C (2 BLOCK: A5 focus transition, P3 caller aria-disabled/role/tabIndex override; 12 FIX; 2 NIT) -> landed 86.0/C (1 open BLOCK A5, caps at C; 3 FIX: WCAG 1.4.1 inline link in the Neutral theme, INV6 disabled reflection, remaining test gaps; 2 NIT). Fix the open BLOCK -> about 90.8/A. Owner questions: which of component:Link FR5/AR2 and spec:AST-085 FR1 governs a caller tabIndex on a disabled Link; whether an inline Link underlines at rest or the Neutral accent differs from body text. Record follow-up: Link.spec.md FR5 and FR11 gap text, Current-state impact and verification-map gaps are stale."
     },
     {
+      "component": "LinkProvider",
+      "package": "core",
+      "status": "audited",
+      "score": 98.4,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "limited",
+          "note": "No role, name, or focus behavior of its own (AR1); in the browser the router link it supplies keeps the link role and name, takes the Tab stop, and navigates once on Enter; the audit's axe pass over the router story reports no violation."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "limited",
+          "note": "No element, target, or style."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Required component and children; displayName set; one memoized context value (PR1); children JSDoc added."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "as, then the nearest provider, then a native anchor (FR2, ORD1); to defaults to href for a custom component and is absent for a native anchor (FR3, ORD2); a rejected destination never reaches component (FR4); a disabled Link skips it (FR5)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "na",
+          "note": "No visual output (LinkProvider.spec.md Design relationships)."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "na",
+          "note": "No visual output; the router link frames are Link's paint, byte-identical before and after."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New cases: renders only its children (FR1); a memoized consumer keeps a stable value and re-renders only when component changes (PR1), which fails with an unmemoized value."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "One memoized context value; no Effect, listener, or state."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "component JSDoc names to (none for a native a), ref, event handlers, and the rejected-destination rule; children says as or a nearer provider wins and a disabled Link skips it. Open NIT: the LinkProviderCustomLink example spreads to onto its anchor and cancels modifier clicks."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "No strings; the router link in the right-to-left frame takes the page direction; pr-rtl green."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "No layout or input of its own."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 0,
+      "nits": 1,
+      "lastAudited": "2026-11-10",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "f810d1ad67495505eed7ed37ff1a65322c885dc2",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/11065"
+        },
+        {
+          "label": "Before (base d130dff) and after: 3 receipted router-story frames, byte-identical; stable-value case fails with an unmemoized value",
+          "note": "https://github.com/meta/astryx/pull/11065"
+        },
+        {
+          "label": "Exact-head CI 8610793: 3/3 audit receipts in pr-a11y-evidence-8610793-1; axe 0 violations on the router story; pr-rtl and Stable visual regression green",
+          "note": "https://github.com/meta/astryx/actions/runs/42897157551"
+        },
+        {
+          "label": "CodeBunny APPROVED at 8610793; review-required success by github-actions[bot] (GitHub Actions app 15368) at the head after a Review signal workflow_dispatch; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/11065"
+        }
+      ],
+      "notes": "Pre 90.8/A (0 BLOCK; 3 FIX: FR1 and PR1 untested, component JSDoc omitted to/ref/rejection; 2 NIT: children JSDoc, example block) -> landed 98.4/A (0 BLOCK; 1 NIT: example block spreads to onto its anchor and cancels modifier clicks). Measured weight 50 (1, 2, 9, 10 limited; 5a and 5b N/A). The story-owner table now names core/LinkProvider owner of a11y-link-pattern--provider-router. Follow-ups: Link's as JSDoc and LinkComponentType JSDoc repeat the narrow sentence (component:Link); LinkProvider.spec.md verification map still lists FR1 and PR1 gaps (record change)."
+    },
+    {
       "component": "ListInput",
       "package": "lab",
       "status": "audited",
