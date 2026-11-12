@@ -12244,6 +12244,111 @@
       "notes": "First audit of ListInput (lab, RFC #4531, landed #4740). Mode O (on-demand grading of a shipped component), rubric v1.3. §11 lifecycle rider NOT run (existing/shipped component, not a promotion) — only L4/L14/L15 apply and are clean (CI-mergeable, no changeset needed for private lab, no public-repo leak). §5b MEASURED (not the nightly not_measured default). Total 77.2 (C); the C is the arithmetic band AND the BLOCK cap. Three distinct open BLOCKs, each with an issue: A3 aria-required on role=group (#4958), T4 undocumented astryx-list-input target (#4959), I1 no i18n on any string (#4960). SENSITIVITY: fix the 3 open BLOCKs and change nothing else -> §1 3.0->4.5, §2 3.0->4.5, §9 2.5->5.0 -> projected 88.7 (B). The component is otherwise strong: generic controlled API, effect-discipline, full keyboard+pointer reorder with focus restoration, tokenized composited motion with reduced-motion + view-transition handling, pristine RTL, container-query responsive, 19 contract tests. Two of the three BLOCKs (T4 undocumented target, I1 no i18n) are invisible in CI purely because the core-scoped guards (themingTargets.test.ts, @astryx/no-hardcoded-i18n-string) do not scan packages/lab."
     },
     {
+      "component": "ListItem",
+      "package": "core",
+      "status": "audited",
+      "score": 97.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Each row is an li (AR1); the selected row carries aria-current=true; a disabled row keeps its focusable control with aria-disabled and stays in the tab order; links keep href, target and rel with noopener noreferrer for _blank; axe 0 violations over the List stories that render ListItem."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Row carries list-item beside Item's item target (FR5). Open FIX: bullet markers are two decorative spans and a number is a span with a counter pseudo-element (component-style-authoring INV7; ListItem.spec.md Current-state impact)."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; ref to the li; row props forwarded to Item (FR1). startContent/endContent JSDoc now say the content sits inside the row. Needs review, not scored: ListItemProps.target is string while Item takes '_blank' | '_self' through a cast."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Inside a List the row takes density, dividers, edge and marker (FR2); outside it keeps Item's defaults and no marker (FR3); disc, circle and number markers center on the label's first line of two-line rows (FR4)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Color and spacing tokens; marker sizes are named constants."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "24 receipted frames, every captured state in light and dark: rest, hover, pressed, focus-visible, selected, disabled, three markers, links; interactive states also in RTL. Selection fill is Item's (owned elsewhere)."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New cases: ref reaches the li in and outside a List; className/style merge beside the list-item and item targets; xstyle applies after the row's own styles. Ref and order cases fail under their mutations."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Memoized marker and handle; no Effect."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Every prop documented with defaults."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No strings of its own; start and end content follow the direction in RTL frames. The List Interactive story's chevrons now mirror (fixture fix, not scored)."
+        },
+        "responsive": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "Full-width row with no fixed widths; the touch target is List's (component:List FR10); no 320 px frame was captured."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-11-12",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "8677612c5d1f79f26cbcca22b3739f02c9d86bda",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/11336"
+        },
+        {
+          "label": "Before (base 5587256) and after: right-to-left chevron check red before, green after; 14 left-to-right frames byte-identical; 3 new unit cases",
+          "note": "https://github.com/meta/astryx/pull/11336"
+        },
+        {
+          "label": "Exact-head CI f4917f5: 13/13 audit receipts (24 frames) in pr-a11y-evidence-f4917f5-1; axe 0 violations; pr-rtl and Stable visual regression green; one unrelated CLI test failed once and passed on rerun",
+          "note": "https://github.com/meta/astryx/actions/runs/43173641678"
+        },
+        {
+          "label": "CodeBunny APPROVED at f4917f5; review-required success by github-actions[bot] (GitHub Actions app 15368) after a Review signal workflow_dispatch; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/11336"
+        }
+      ],
+      "notes": "Pre 94.6/A (0 BLOCK; 2 FIX: marker elements, ref/style/xstyle order untested; 1 NIT: slot JSDoc said before/after the item) -> landed 97.6/A (0 BLOCK; 1 FIX open: markers are extra elements, INV7). Owned elsewhere: swipe pass-through not built (AST-057 FR1, DEP-0017); selection fill is Item's. Needs review: ListItemProps.target type; whether the send icon in the List Interactive story mirrors."
+    },
+    {
       "component": "RichTextEditor",
       "package": "richtext",
       "status": "audited",
