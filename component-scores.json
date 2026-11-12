@@ -12019,7 +12019,7 @@
       "component": "List",
       "package": "core",
       "status": "audited",
-      "score": 96.2,
+      "score": 95,
       "grade": "A",
       "sections": {
         "a11y": {
@@ -12053,10 +12053,10 @@
           "note": "Spacing tokens only; no radius, color or motion of its own."
         },
         "design_rendered": {
-          "score": 4.5,
+          "score": 3,
           "weight": 4,
           "state": "scored",
-          "note": "21 receipted frames: rest, dividers, header, hover overlay, focus-visible, selected, compact, spacious, ordered, four edge treatments in light/dark/RTL, reorder mode LTR/RTL, bleed corners under a header. The focused ring's cut sides are cross-referenced from behavior."
+          "note": "21 receipted frames, but the ordered, density, reorder and corner states were captured in light only, so partial light/dark coverage caps this section at 3 (rubric §5b). The focused ring's cut sides are cross-referenced from behavior."
         },
         "testing": {
           "score": 5,
@@ -12118,7 +12118,15 @@
           "note": "https://github.com/meta/astryx/pull/11277"
         }
       ],
-      "notes": "Pre 91.1/A (0 BLOCK; 6 FIX: anatomy listed a required title and a missing description part, ref/style passthrough untested, corner reader untested, stale RTL N/A reason, reorderable bleed corner, focused ring clipped by the inline clip; 1 NIT: ref JSDoc named the root) -> landed 96.2/A (0 BLOCK; 2 FIX open: reorderable bleed List without a header loses its last-row corner because its reorder host renders after the ul; inline clip cuts a focused row's ring sides, open PR #8866). Follow-ups: theme reflection of hasDividers/edge (authority gap); List.spec.md public concepts omit density, hasDividers, header, listStyle, start; reorder handle names (open draft PR #10815)."
+      "notes": "Pre 91.1/A (0 BLOCK; 6 FIX: anatomy listed a required title and a missing description part, ref/style passthrough untested, corner reader untested, stale RTL N/A reason, reorderable bleed corner, focused ring clipped by the inline clip; 1 NIT: ref JSDoc named the root) -> landed 95.0/A (recorded first as 96.2; corrected the same night: §5b capped at 3 for light-only frames of several states, which the PR scored 4.5) (0 BLOCK; 2 FIX open: reorderable bleed List without a header loses its last-row corner because its reorder host renders after the ul; inline clip cuts a focused row's ring sides, open PR #8866). Follow-ups: theme reflection of hasDividers/edge (authority gap); List.spec.md public concepts omit density, hasDividers, header, listStyle, start; reorder handle names (open draft PR #10815).",
+      "regression": {
+        "reason": "Correction: §5b capped at 3 because several states were captured in light only (rubric partial-coverage cap); the first record scored it 4.5",
+        "from": {
+          "score": 96.2,
+          "blocks": 0
+        },
+        "recordedAt": "2026-11-12"
+      }
     },
     {
       "component": "ListInput",
