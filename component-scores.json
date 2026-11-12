@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-10",
+  "updated": "2026-11-12",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -12014,6 +12014,111 @@
         }
       ],
       "notes": "Pre 90.8/A (0 BLOCK; 3 FIX: FR1 and PR1 untested, component JSDoc omitted to/ref/rejection; 2 NIT: children JSDoc, example block) -> landed 98.4/A (0 BLOCK; 1 NIT: example block spreads to onto its anchor and cancels modifier clicks). Measured weight 50 (1, 2, 9, 10 limited; 5a and 5b N/A). The story-owner table now names core/LinkProvider owner of a11y-link-pattern--provider-router. Follow-ups: Link's as JSDoc and LinkComponentType JSDoc repeat the narrow sentence (component:Link); LinkProvider.spec.md verification map still lists FR1 and PR1 gaps (record change)."
+    },
+    {
+      "component": "List",
+      "package": "core",
+      "status": "audited",
+      "score": 96.2,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Explicit role=list for every marker style; the header names the list through aria-labelledby and a consumer label survives without one; reorder handles toggle reorder mode with aria-pressed, keep focus, move by Up/Down, end on Escape (AST-103); axe 0 violations over the List stories."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One list target carrying density and listStyle; spacing tokens; logical properties. Authority gap, not scored: hasDividers and edge choose styles but are not reflected through themeProps, and no current record says whether they should be (component-theming-surface INV6, INV14)."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; rest on the list element with List's role and header association winning; className/style/xstyle merged; ref and displayName; defaults agree in source, JSDoc and docs. ref JSDoc now says the ref reaches the list element."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "Header, dividers, densities, markers and start, the four edge treatments in light, dark and RTL (FR2-FR5), reorder mode in both directions. Open FIX: a reorderable edge=bleed List with no header renders its reorder instructions, a template and its hint after the ul, so a rounded container gives its last row no corner (container-padding corner geometry). Open FIX: the inline clip (FR9) cuts the sides of a focused row's ring (open PR #8866)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing tokens only; no radius, color or motion of its own."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "21 receipted frames: rest, dividers, header, hover overlay, focus-visible, selected, compact, spacious, ordered, four edge treatments in light/dark/RTL, reorder mode LTR/RTL, bleed corners under a header. The focused ring's cut sides are cross-referenced from behavior."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New cases: ref reaches the ul/ol with or without a header; className and style merge onto the list element; a consumer style keeps the counter start; the corner reader marker sits on the list or its root under a header; each fails under its mutation. Browser corner case under a header."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "One memoized context value; no Effect in List; the reorder host's Effects sync systems outside React and name them."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Anatomy now names the optional header and drops a description part List never rendered; two hero/example blocks plus three examples; do's and don'ts; a11y guidance."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No strings of its own; reorder strings are catalog keys; edge treatments and reorder mode mirror in RTL frames. RTL verified-N/A reason rewritten to name the reorder, its block-axis motion and the shared anchored hint."
+        },
+        "responsive": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "Full-width column with no fixed widths; no 320 px frame was captured."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-11-11",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "558725695bb264985dd23e496eef3b3b6f1ee125",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/11277"
+        },
+        {
+          "label": "Before (ce2d642) and after: 18 shared receipted frames byte-identical; 4 new unit cases each fail under a mutation",
+          "note": "https://github.com/meta/astryx/pull/11277"
+        },
+        {
+          "label": "Exact-head CI b7a31e6: 13/13 audit receipts (21 frames) in pr-a11y-evidence-b7a31e6-1; axe 0 violations; pr-rtl and Stable visual regression green",
+          "note": "https://github.com/meta/astryx/actions/runs/43121577806"
+        },
+        {
+          "label": "CodeBunny APPROVED at b7a31e6; review-required success by github-actions[bot] (GitHub Actions app 15368) after a Review signal workflow_dispatch; guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/11277"
+        }
+      ],
+      "notes": "Pre 91.1/A (0 BLOCK; 6 FIX: anatomy listed a required title and a missing description part, ref/style passthrough untested, corner reader untested, stale RTL N/A reason, reorderable bleed corner, focused ring clipped by the inline clip; 1 NIT: ref JSDoc named the root) -> landed 96.2/A (0 BLOCK; 2 FIX open: reorderable bleed List without a header loses its last-row corner because its reorder host renders after the ul; inline clip cuts a focused row's ring sides, open PR #8866). Follow-ups: theme reflection of hasDividers/edge (authority gap); List.spec.md public concepts omit density, hasDividers, header, listStyle, start; reorder handle names (open draft PR #10815)."
     },
     {
       "component": "ListInput",
