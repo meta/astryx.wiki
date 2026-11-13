@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-12",
+  "updated": "2026-11-13",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -12347,6 +12347,107 @@
         }
       ],
       "notes": "Pre 94.6/A (0 BLOCK; 2 FIX: marker elements, ref/style/xstyle order untested; 1 NIT: slot JSDoc said before/after the item) -> landed 97.6/A (0 BLOCK; 1 FIX open: markers are extra elements, INV7). Owned elsewhere: swipe pass-through not built (AST-057 FR1, DEP-0017); selection fill is Item's. Needs review: ListItemProps.target type; whether the send icon in the List Interactive story mirrors."
+    },
+    {
+      "component": "MetadataList",
+      "package": "core",
+      "status": "audited",
+      "score": 94.9,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Entries are dt and dd pairs in one dl (AR1); the show more toggle is a native button with aria-expanded and aria-controls, keeps focus as it expands and collapses by click, Enter and Space, and is larger than 24 by 24 px (AR2, FR4); its labels come from the catalog (AR3); axe 0 violations over 10 stories."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "metadata-list reflects columns and orientation; color, type and spacing from tokens; the 280 px column minimum is a layout constraint. Open FIX: the toggle is a private text button with no shared hover or focus-ring look, so a theme cannot restyle it through tokens (design decision)."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps without title, rest on the root with reflected data-columns and data-orientation winning (FR5), ref and displayName. FIX closed: the label JSDoc placed start labels to the left (P34)."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "One column, custom label width, stacked labels, N columns, multi, horizontal, title, icons and the toggle in light and dark. Open FIX: side labels on columns=multi with no width can split a label and its value across rows (FR2 records the template; contract decision)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing tokens for every gap."
+        },
+        "design_rendered": {
+          "score": 4,
+          "weight": 4,
+          "state": "scored",
+          "note": "32 receipted frames in light and dark; every pair in the contrast matrix passes (lowest 5.65, labels in dark); split pairs and the toggle look are cross-referenced from behavior and theming."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New cases: toggle state, controlled list and kept focus; root ref, className and style; the multi and below-1 label defaults; a start-label width on multi. Each fails under its mutation."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect, listener, observer or timer (PR1); one expanded flag and one generated id."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIXes closed: accessibility guidance added (X16); className and style added to the prop docs (X5b)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Toggle labels are catalog keys; the curated D2 target and the right-to-left frames put each label at its value's inline start."
+        },
+        "responsive": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "multi falls to one column at 320 px with no sideways scroll. Open FIX: no long-label story (R11)."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 3,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-11-13",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "251f9fa51fa442479cf25ec79c27ad324ffee2fc",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/11391"
+        },
+        {
+          "label": "Exact-head CI daac9c0 with ci:run-a11y: audit spec receipts, axe 0 violations, Touched components RTL D2 pass for MetadataList and MetadataListItem",
+          "note": "https://github.com/meta/astryx/actions/runs/43422781666"
+        },
+        {
+          "label": "CodeBunny APPROVED at daac9c0; review-required success by github-actions[bot] (GitHub Actions app 15368) after a Review signal workflow_dispatch; guarded squash merge 251f9fa",
+          "note": "https://github.com/meta/astryx/pull/11391"
+        }
+      ],
+      "notes": "Pre 90.3/A (0 BLOCK; 7 FIX) -> landed 94.9/A (0 BLOCK; 3 FIX open: toggle look and focus ring, split pairs on multi side labels, no long-label story). Record follow-up (not scored): the verification map still lists gaps these tests close. MetadataListItem is audited on its own."
     },
     {
       "component": "RichTextEditor",
