@@ -12450,6 +12450,111 @@
       "notes": "Pre 90.3/A (0 BLOCK; 7 FIX) -> landed 94.9/A (0 BLOCK; 3 FIX open: toggle look and focus ring, split pairs on multi side labels, no long-label story). Record follow-up (not scored): the verification map still lists gaps these tests close. MetadataListItem is audited on its own."
     },
     {
+      "component": "MetadataListItem",
+      "package": "core",
+      "status": "audited",
+      "score": 97.9,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Each item is a dt and its dd (AR1); Chromium's accessibility tree exposes term, definition pairs side by side and stacked; label and value text meet WCAG AA (lowest 5.65, labels in dark); the audit axe pass covers every MetadataList story."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "metadata-list-item sits on the dt side by side and on the wrapper when stacked (FR1, FR2); color, type and spacing from tokens; the 24 px cell minimum is a layout constraint."
+        },
+        "api": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps, rest and styling inputs after the component's own attributes on the element that carries the ref (FR4), displayName. Open FIX: MetadataListItemProps extends BaseProps<HTMLDivElement> and types ref as Ref<HTMLDivElement>, but side by side the ref lands on a dt (compatibility decision)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Side by side, stacked by top labels and by a horizontal list, with icons, without a MetadataList, in light and dark (ORD1)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "--spacing-0-5 stacked gap and --spacing-2 icon gap measured at 2 px and 8 px (icon gap on the stacked label; the side-by-side label declares the same token)."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "14 receipted frames in light and dark, both directions, 320 px: medium-weight secondary label over a regular primary value at one size (FR3)."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New cases: ref on the dt and the stacked wrapper, target on the dt not the dd, className and style on both, icon before the label, side-by-side without a list (each fails under its mutation); browser spec checks AX pairing, 24 px cells, stacked gap, type and icon gap."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "limited: no state, Effect, listener, observer or timer (PR1), so most checks pass by absence; weight redistributed."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "xstyle, className, style, ref and data-testid now documented in all three variants with the element each reaches (X5b closed); description wording fixed."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No strings of its own; the curated D2 target and the right-to-left frames put each label at its value's inline start and the icon at the label's inline start."
+        },
+        "responsive": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Side by side keeps each label and value on one row at 320 px with no sideways scroll. Open FIX: the stacked label does not break long words (FR2 is silent) and no story has a long label; read from source, not measured."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-11-13",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "65ed0c0171c93e13eb3028743a4e04138d3c8146",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/11538"
+        },
+        {
+          "label": "Before (base 6bf031a) and after (88bf59b): 14/14 audit receipts pass, all 14 frames byte-identical; 7 new unit cases with mutation checks",
+          "note": "https://github.com/meta/astryx/pull/11538"
+        },
+        {
+          "label": "Exact-head CI 88bf59b with ci:run-a11y: pr-a11y browser specs and audit axe green; Touched components (RTL D2) green",
+          "note": "https://github.com/meta/astryx/actions/runs/43445126928"
+        },
+        {
+          "label": "CodeBunny APPROVED at 88bf59b; review-required success by github-actions[bot] (GitHub Actions app 15368) after a Review signal workflow_dispatch; guarded squash merge 65ed0c0",
+          "note": "https://github.com/meta/astryx/pull/11538"
+        }
+      ],
+      "notes": "Pre 94.5/A (0 BLOCK; 5 FIX: ref type, unit gaps, browser gaps, missing prop docs, long-label; 1 NIT) -> landed 97.9/A (0 BLOCK; 2 FIX open: ref and props typed for a div while side by side they land on a dt; stacked label does not break long words). Record follow-up (not scored): verification map and verified_by still list the gaps these tests close."
+    },
+    {
       "component": "RichTextEditor",
       "package": "richtext",
       "status": "audited",
