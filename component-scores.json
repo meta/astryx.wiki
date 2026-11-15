@@ -12656,6 +12656,111 @@
       "notes": "Pre 94.5/A (0 BLOCK; 5 FIX: ref type, unit gaps, browser gaps, missing prop docs, long-label; 1 NIT) -> landed 97.9/A (0 BLOCK; 2 FIX open: ref and props typed for a div while side by side they land on a dt; stacked label does not break long words). Record follow-up (not scored): verification map and verified_by still list the gaps these tests close."
     },
     {
+      "component": "MobileNavToggle",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "One button named by @astryx.mobileNav.toggle.open (FR11), aria-expanded false then true, aria-controls naming the drawer dialog (AR3); the accessibility tree has one button with that name and state; axe clean; 32x32 px target; 2 px focus outline after Tab; focus returns to the toggle after Escape (FR6)."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "No styles of its own: the surface is Button's button target with data-variant=ghost (theming anatomy delegates the Toggle button to component:Button); light and dark checked."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps without the owned aria-expanded and aria-controls, rest forwarded to the button, owned props after rest, caller onClick composed after the toggle (public-component-api INV5, INV7), ref, displayName, one default label in source, docs and JSDoc."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Rest, hover, keyboard focus, open and closed at phone width; absent above the breakpoint (AV4); a page-placed toggle with its own label and icon."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "limited",
+          "note": "limited: the toggle writes no style of its own, so the spacing, radius, height, type and motion rows pass by absence; weight redistributed."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "65 receipted frames: ghost hover tint over the bar, the focus outline, icon contrast 15.13 to 21."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Ten new cases for FR11 presence (breakpoint, no context, mobileNav false, mobileNav node, no nav, page-placed), the ghost icon-only Button, label, the menu icon and children, each failing under its mutation; browser audit spec with axe and accessibility-tree checks."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "limited: no state, Effect, listener, observer or timer; weight redistributed."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Docs and JSDoc now name every case where the toggle renders nothing, including without an AppShell mobile context; a MobileNav story places the toggle with its own label and icon."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Default name is a catalog key; a route-only RTL target on the new story plus a verified-N/A reason (symmetric menu glyph, nothing positioned along the inline axis) replace the coverage gap; right-to-left frames checked."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 320 px the toggle stays inside the viewport with no sideways scroll; it renders only when AppShell has mobile navigation, so it never opens an empty drawer (R10)."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-11-15",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "ae150719599985091d363d658eb51e27b914f86f",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/11737"
+        },
+        {
+          "label": "Before (spec-only commit df1db50) and after (d9c6d92): 12 shared receipts pass, all 44 shared frames byte-identical; the page-placed group did not exist before; 10 new unit cases with mutation checks",
+          "note": "https://github.com/meta/astryx/pull/11737"
+        },
+        {
+          "label": "Exact-head CI f82b849 attempt 2 green; audits-at-head ran every selected contract spec, the MobileNavToggle audit spec included",
+          "note": "https://github.com/meta/astryx/actions/runs/43712469360"
+        },
+        {
+          "label": "CodeBunny APPROVED at f82b849; review-required success by github-actions[bot] (GitHub Actions app 15368) after a Review signal workflow_dispatch; guarded squash merge ae15071",
+          "note": "https://github.com/meta/astryx/pull/11737"
+        }
+      ],
+      "notes": "Pre 95.1/A (0 BLOCK; 4 FIX: FR11 unit gaps, docs named only the breakpoint, no story placing the toggle with label/children, RTL coverage gap) -> landed 100/A (0 BLOCK, 0 FIX). Not scored: the rubric's A2 APG-name check has no current authority; the hand-built-context Basic block omits mobileNavId (the context type allows it); the MobileNav record's verification map still lists the newly tested FR11 clauses as untested."
+    },
+    {
       "component": "MoreMenu",
       "package": "core",
       "status": "audited",
