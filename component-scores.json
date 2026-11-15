@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-13",
+  "updated": "2026-11-15",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -12553,6 +12553,111 @@
         }
       ],
       "notes": "Pre 94.5/A (0 BLOCK; 5 FIX: ref type, unit gaps, browser gaps, missing prop docs, long-label; 1 NIT) -> landed 97.9/A (0 BLOCK; 2 FIX open: ref and props typed for a div while side by side they land on a dt; stacked label does not break long words). Record follow-up (not scored): verification map and verified_by still list the gaps these tests close."
+    },
+    {
+      "component": "MoreMenu",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "The anchored trigger is a menu button (AR1): named by its label, aria-haspopup=menu, aria-expanded, aria-controls naming the menu; Enter and Space open it with focus on the first item; Escape closes it and returns focus; hover shows the label tooltip (FR5); axe clean; targets 28 px (sm) and 32 px (md); a disabled trigger keeps its tab stop with aria-disabled, paints no hover, and does not open (Button FR10)."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "more-menu on the menu panel, not the trigger, before a caller className (FR2); the trigger is Button's button target with the passed data-variant and data-size; light and dark checked."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Pick<BaseProps> styling props on the panel, host data-* on the trigger (FR4), ref, displayName, one default label in source, docs and JSDoc."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Rest, hover, focus, open, closed, disabled, start and end alignment in both directions, three variants, two sizes, custom icons, and the bottom-sheet presentation."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "limited",
+          "note": "limited: MoreMenu writes no style of its own, so the spacing, radius, height, type and motion rows pass by absence; weight redistributed."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "36 receipted frames: ghost hover tint, focus outline, the open menu below the trigger, icon contrast 11.01 to 21."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The ghost-default test now asserts data-variant (it passed with any variant before); new cases for passed variant and size, the surrounding size (ORD2), controlled isMenuOpen and onOpenChange, and the panel class order and style, each failing under its mutation; browser audit spec."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "limited: no state, Effect, listener, observer or timer of its own; weight redistributed."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "isMenuOpen documented in every doc variant and onOpenChange in the Chinese docs (X5b closed; the CLI drift-list entry removed); size docs name the surrounding size."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Default label is a catalog key; the curated D4 target and right-to-left frames put the menu's start edge at the trigger's start edge and the end-aligned menu's end edge at the trigger's end edge."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 390 px the bottom-sheet trigger says aria-haspopup=dialog, opens a sheet with every action, closes on Escape, and returns focus."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-11-15",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "9ad5a1d2fa7b81c3748069f2bf512024563b9f5e",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/11742"
+        },
+        {
+          "label": "Before (spec-only commit efb83f2) and after (e7ec6b1): 16/16 audit receipts pass, all 36 frames byte-identical; 6 new and 1 corrected unit cases with mutation checks",
+          "note": "https://github.com/meta/astryx/pull/11742"
+        },
+        {
+          "label": "Exact-head CI e7ec6b1 with ci:run-a11y: pr-a11y browser specs green",
+          "note": "https://github.com/meta/astryx/actions/runs/43679582529"
+        },
+        {
+          "label": "CodeBunny APPROVED at e7ec6b1; review-required success by github-actions[bot] (GitHub Actions app 15368) after a Review signal workflow_dispatch; guarded squash merge 9ad5a1d",
+          "note": "https://github.com/meta/astryx/pull/11742"
+        }
+      ],
+      "notes": "Pre 96.3/A (0 BLOCK; 4 FIX: tautological ghost-default test, unit gaps for variant/size/controlled open/panel class, isMenuOpen missing from docs, size docs omit the surrounding size) -> landed 100/A (0 BLOCK, 0 FIX). Record follow-ups (not scored): the Current-state entry for the bottom-sheet ref looks stale (an existing test passes); the default trigger icon's Icon target is an open owner decision."
     },
     {
       "component": "RichTextEditor",
