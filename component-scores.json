@@ -12349,6 +12349,107 @@
       "notes": "Pre 94.6/A (0 BLOCK; 2 FIX: marker elements, ref/style/xstyle order untested; 1 NIT: slot JSDoc said before/after the item) -> landed 97.6/A (0 BLOCK; 1 FIX open: markers are extra elements, INV7). Owned elsewhere: swipe pass-through not built (AST-057 FR1, DEP-0017); selection fill is Item's. Needs review: ListItemProps.target type; whether the send icon in the List Interactive story mirrors."
     },
     {
+      "component": "Markdown",
+      "package": "core",
+      "status": "audited",
+      "score": 97.7,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Block root role=document that a consumer cannot replace; headings follow headingLevelStart; task lists are a named read-only checkbox list; each table's own scroll region is the only named group and the only conditional tab stop (FR28); links keyboard reachable with a visible focus indicator; axe 0 violations over 35 stories."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Nine documented targets carrying density (and level on headings); tokens for color, type, spacing, radius and motion; logical properties. Open FIX: the default link draws the browser's own focus outline and has no hover treatment, so a theme cannot restyle either through the focus tokens (design decision)."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps, rest on the root with Markdown's own role winning, className/style/xstyle merged, ref and displayName. FIX closed: props without JSDoc, a missing @default, 'left-aligned' for a logical value, a misplaced inlinePlugins block (P31, P34)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Default and compact densities, inline display, tables, images, content alignment, per-block direction, and 320 px reflow in light and dark."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing, type and radius tokens; the streaming fade animates opacity only and drops to 0 s under reduced motion."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "26 receipted frames in light and dark; every pair in the contrast matrix passes (lowest 5.65 in dark); link focus look cross-referenced from theming."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: block and inline root passthrough and the empty-URL image fallback now tested (V3), each failing under its mutation; the browser audit spec reads each block's text edge from the block's own box."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "One layout Effect keeps the latest link handler in a ref and says why; render-time ref writes follow DEC-7."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIXes closed: the Image anatomy described the wrong fallback (X4); one don't instead of two (X3)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Task list label is a catalog key; per-block direction measured in both document directions. FIX closed: the RTL not-applicable reason now names per-block dir (I17)."
+        },
+        "responsive": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No sideways page scroll at 320 px; a wide table scrolls only inside its own named region. Open FIX: no empty-document story (R11)."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-11-15",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "8d68f1b8a2a2e1e0a2b608825b192a6f7aee8927",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/11383"
+        },
+        {
+          "label": "Before (ca91bd3) and after: 22 audit receipts, 26 frames byte-identical; 3 new unit cases with mutation checks; head 413568d corrected the audit spec's text-edge measurement (block box, not document box)",
+          "note": "https://github.com/meta/astryx/pull/11383"
+        },
+        {
+          "label": "CodeBunny APPROVED at the exact head and review-required from github-actions[bot] (app 15368); guarded squash merge 8d68f1b",
+          "note": "https://github.com/meta/astryx/pull/11383"
+        }
+      ],
+      "notes": "Pre 92.6/A (0 BLOCK; 7 FIX) -> landed 97.7/A (0 BLOCK; 2 FIX open: default link focus and hover look; no empty-document story). Record follow-up (not scored): FR19 names onPluginDiagnostic, which does not ship. Owned elsewhere: heading-link copy failure, discarded streamed render, table alignment."
+    },
+    {
       "component": "MetadataList",
       "package": "core",
       "status": "audited",
