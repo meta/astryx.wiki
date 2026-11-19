@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-15",
+  "updated": "2026-11-19",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -12864,6 +12864,121 @@
         }
       ],
       "notes": "Pre 96.3/A (0 BLOCK; 4 FIX: tautological ghost-default test, unit gaps for variant/size/controlled open/panel class, isMenuOpen missing from docs, size docs omit the surrounding size) -> landed 100/A (0 BLOCK, 0 FIX). Record follow-ups (not scored): the Current-state entry for the bottom-sheet ref looks stale (an existing test passes); the default trigger icon's Icon target is an open owner decision."
+    },
+    {
+      "component": "NavHeadingMenu",
+      "package": "core",
+      "status": "audited",
+      "score": 89,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 2.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "One menu of menuitem rows, each focusable with tabindex=-1; ArrowDown/ArrowUp move and wrap, Home/End jump, typeahead reaches a disabled row; a disabled row carries aria-disabled, drops its href, keeps a default cursor and no hover paint, and does nothing; inside a TopNavHeading, Enter opens the menu, Escape closes it and returns focus, choosing a row closes it; axe clean in every case that runs it. Open BLOCK A15: a focused row shows only the hover fill (1.12:1 light, 1.16:1 dark) and no outline. Open BLOCK A2: inside a heading the menu sits in the heading's own role=menu and has no name of its own. Both are in the record's current-state impact."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "nav-heading-menu and nav-heading-menu-item on the painting elements, each reflecting size; token values only; light and dark checked. Open FIX: a disabled row's dimming is not reflected on its target (component-theming-surface INV6)."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps, ref on the menu and the row, displayName on both; owned role and disabled state win over caller props (FR1, FR2)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Rest, hover, keyboard focus, link and action rows, three sizes, descriptions, icons, disabled link and action rows, and the menu inside a TopNavHeading, in light and dark."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing, radius, type and color from tokens; the size minimum widths are layout constraints."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames in light and dark; row text at least 4.5:1 in every rest read; the focus fill is scored once, in a11y."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Size test now asserts data-size; six new cases cover the forwarded ref and owned role, item target and size, the Icon and Text owners, tab stops, a disabled row leaving the menu open, and a cancelling caller onKeyDown, each failing under its mutation; browser audit spec. Open FIX: no ongoing check inside a SideNavHeading."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect, listener, observer or timer of its own; keys, typeahead and presses come from shared hooks."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "NavHeadingMenuItem and its eight props documented for the first time, the menu ref added, minWidth precedence stated; best practices give the APG menu keyboard model, a name for a standalone menu, and disabled rows. Open FIX: no example block besides the showcase."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No strings of its own; the curated D2 target and right-to-left frames put each icon at the inline start of its label."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No sideways scroll at 320 px; a finger or mouse press that slides across rows acts on the row it lifts on (FR8)."
+        }
+      },
+      "blocks": {
+        "count": 2,
+        "open": [
+          {
+            "id": "A15",
+            "summary": "A focused row is shown only by the hover fill (1.12:1 light, 1.16:1 dark) with no outline, under WCAG 2.2 SC 1.4.11. Maintainers decided the repair: the shared focus ring (component:Selector AR5); it changes rendering and lands separately.",
+            "issue": null
+          },
+          {
+            "id": "A2",
+            "summary": "Inside a SideNavHeading or TopNavHeading the menu sits within the heading's own role=menu and has no name of its own. Maintainers decided the repair: the rows render into the heading's named menu with no second role=menu; it lands separately.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 5,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-11-19",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "4388ac4d4f6a8233a4441c9a1f86d17046c2b962",
+      "evidence": [
+        {
+          "label": "Audit scores, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/11879"
+        },
+        {
+          "label": "Before 86.6 C to after 89.0 C; 6 new and 1 corrected unit cases, 8 mutation checks",
+          "note": "https://github.com/meta/astryx/pull/11879"
+        },
+        {
+          "label": "Exact-head audit receipts: 15 receipts, 27 frames pass at a156232",
+          "note": "https://github.com/meta/astryx/actions/runs/43895889852"
+        },
+        {
+          "label": "CodeBunny APPROVED at a156232; review-required success by github-actions (App 15368); merged with merge-guard",
+          "note": "https://github.com/meta/astryx/pull/11879"
+        }
+      ]
     },
     {
       "component": "RichTextEditor",
