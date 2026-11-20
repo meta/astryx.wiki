@@ -13288,6 +13288,103 @@
       "notes": "Pre 96.8/A (0 BLOCK; 2 FIX: no test stepped an emptied draft over a value; hasClear and formatValue docs drifted from FR8 and FR6) -> landed 100/A (0 BLOCK, 0 FIX). Not scored: the shared input clear button is 20 by 20 px, below the 24 px target minimum, a known defect tracked for the whole input family; the field shows String(value) at rest without formatValue (an owner product choice under FR6); recorded gaps AR5 (read-only not exposed in Chromium), FR8 (clear press under reduced motion, owned by Button), FR12 (TextInput's status gaps); the component record's verification map still lists the emptied-draft gap; the FormattedDisplay story still says raw numeric value."
     },
     {
+      "component": "Outline",
+      "package": "core",
+      "status": "audited",
+      "score": 95,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "A nav named by label, a caller aria-label or the localized default; list semantics; aria-current=\"location\" on the current link; every link a tab stop (FR1-FR3, AR1-AR3); axe clean; following a link moves focus to the chosen heading (FR4)."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "outline (density), outline-item (level, active) and outline-indicator targets on the painting elements; tokens only; neutral light and dark and matcha checked. The track target is the record open question OQ2, not scored."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "A caller aria-label now names the nav (FR1, architecture:public-component-api INV5)."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "Rest, hover, keyboard focus, current, navigation, indent levels, controlled and uncontrolled. Open FIX: the empty and long-label states were verified from source and computed style only (no rendered fixture) at audit time."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Under reduced motion the indicator no longer slides, the navigation scroll no longer travels, and hover and current colors no longer fade (D12, design:reduced-motion DR1-DR3, DEC-4)."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames: hover is a color change plus the alpha overlay; current is primary color, semibold and the edge bar; lowest link text contrast 5.65 (neutral dark)."
+        },
+        "testing": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "New unit cases and a browser spec cover the caller aria-label, reduced motion, passthrough, the hash push and indent levels. Open FIX at audit time: no test for Space on a missing target, a second navigation ending the first, or onNavigateEnd after an unmount mid-scroll."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Scroll listeners are the sanctioned external system; navigation listeners live in the click path; refs are written at commit."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Accessibility guidance in bestPractices (X16); onNavigateEnd docs match reduced-motion behavior."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Default label from the catalog; the RTL target measures the track and list order; RTL frames checked."
+        },
+        "responsive": {
+          "score": 4,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 320 px the outline does not scroll the page sideways. Open FIX (R11) at audit time: no long-text or empty story."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 3,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-11-17",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "842e95d8256fa7f79272b51726b97de80a473d95",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and evidence",
+          "note": "https://github.com/meta/astryx/pull/12334"
+        },
+        {
+          "label": "Landed bytes verified: every file the squash commit 842e95d changes equals the reviewed head a9b183e",
+          "note": "https://github.com/meta/astryx/pull/12334"
+        }
+      ],
+      "notes": "Pre 87.6 capped at C (2 BLOCK: reduced-motion indicator slide and navigation scroll; 7 FIX) -> landed 95.0/A (0 BLOCK, 3 FIX: empty/long-label rendered fixture, three record-listed untested cases, no long-text or empty story). The PR added tests and fixtures for some of these after scoring; the next audit re-scores them. Recorded, not scored: the indicator animates top and height under CSS anchor positioning (FR6); coarse-pointer reduced-motion cross-fade is the record named gap. Ledger row written after landing by a later Night Watch run; the audit run had ended before recording it."
+    },
+    {
       "component": "OverflowList",
       "package": "core",
       "status": "audited",
