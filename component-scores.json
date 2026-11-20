@@ -12656,6 +12656,103 @@
       "notes": "Pre 94.5/A (0 BLOCK; 5 FIX: ref type, unit gaps, browser gaps, missing prop docs, long-label; 1 NIT) -> landed 97.9/A (0 BLOCK; 2 FIX open: ref and props typed for a div while side by side they land on a dt; stacked label does not break long words). Record follow-up (not scored): verification map and verified_by still list the gaps these tests close."
     },
     {
+      "component": "MobileNav",
+      "package": "core",
+      "status": "audited",
+      "score": 92.8,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Modal native dialog named like its navigation landmark (AR1, AR5); focus inside while open and back on the opener after Escape (AR2); 32 px Close button with a visible focus ring; pinch zoom (AR4). Cross-reference, scored in §3: a defined caller id inside AppShell leaves the Toggle aria-controls naming nothing (AR3)."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "mobile-nav with its side state on the dialog; backdrop is --color-overlay with no blur (FR13). Open FIX: the painted drawer, header and content had no theme target at audit time (record OQ1)."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "A caller id of undefined no longer replaces the drawer id (architecture:public-component-api INV5). Open FIXes: a defined caller id disconnects the Toggle; a caller aria-label is dropped; a caller onCancel never runs (INV5, INV7)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Open, Escape, backdrop and Close requests, close within the slide-out, focus return, scroll lock, width cap, and the end side in both directions."
+        },
+        "design_objective": {
+          "score": 4.5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Tokens for color, spacing and motion. Open FIX: the slide and backdrop fade still run for 0.01 s under reduced motion (design:reduced-motion DR2, DR3)."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "18 receipted frames in light and dark; heading and item text meet WCAG AA (lowest 11.08, items in dark)."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The record's untested rows have tests (V3, V5), each failing under its mutation, except xstyle on the dialog and a defined caller id inside AppShell; browser spec adds accessibility-tree, focus and close evidence."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Effects clean up their timer and scroll lock (PR1). Open FIX: its own top layer, close hold and backdrop (architecture:layer-runtime INV14)."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "label and the styling, ref and test-id props are documented (X5b); the Chinese and dense prop text reaches readers."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Close and default names are catalog keys; side=\"end\" opens at the left in RTL and the right in LTR; side=\"auto\" follows the opener inline side (FR8)."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The drawer caps at 85% of a 320 px or 390 px viewport with no sideways scroll; touch slide-in has its own browser spec."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 6,
+      "fixes": 6,
+      "nits": 0,
+      "lastAudited": "2026-11-13",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "9c2767b317c985bbc83e44d9c297306678b88ae8",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and evidence",
+          "note": "https://github.com/meta/astryx/pull/11621"
+        },
+        {
+          "label": "Landed bytes verified: every file the squash commit 9c2767b changes equals the reviewed head 30e5bb2",
+          "note": "https://github.com/meta/astryx/pull/11621"
+        }
+      ],
+      "notes": "Pre 89.6/B (0 BLOCK, 9 FIX) -> landed 92.8/A (0 BLOCK, 6 FIX). Open FIXes: a defined caller id disconnects the Toggle inside AppShell; a caller aria-label is dropped; a caller onCancel never runs; no theme target for the painted panel at audit time (since added by a later change); motion still runs for 0.01 s under reduced motion; its own top layer, close hold and backdrop instead of the layer runtime. Ledger row written after landing by a later Night Watch run; the audit run had ended before recording it."
+    },
+    {
       "component": "MobileNavToggle",
       "package": "core",
       "status": "audited",
