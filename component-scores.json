@@ -13482,6 +13482,103 @@
       "notes": "Pre 92.0 capped at C (1 BLOCK: C15 hand-written spacing table; 2 FIX) -> landed 98.4/A (0 BLOCK, 0 FIX). Not scored: a gap set through xstyle, className or style reaches only the visible list, not the measurement copy (gap is the documented spacing input). Ledger row written after landing by a later Night Watch run; the audit run had ended before recording it."
     },
     {
+      "component": "Pagination",
+      "package": "core",
+      "status": "audited",
+      "score": 95.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "note": "Named nav landmark; aria-current=page on the current page; the dots are a radio group with one Tab stop whose arrows follow reading direction; disabled controls stay focusable with aria-disabled; the page change is announced politely; axe clean. Closed: the dots had no coarse-pointer hit area (component:Pagination FR9; spec:AST-094 FR42); each enabled dot now uses Core's shared hit area, clamped to half the gap, and a disabled dot grows none.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 4,
+          "state": "scored",
+          "note": "Four local targets on painting elements; delegated controls keep their owners; tokens only. Open FIX (pre-existing): the variant map is open to module augmentation, against architecture:component-theming-surface INV14; closing it changes a public type.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "note": "onChange and changeAction follow the async pair; ref, styling inputs and host attributes reach the landmark; a caller aria-label never replaces the computed name, and aria-labelledby still names it.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "First, middle and last pages, ellipses, cursor paging, count, compact, dots, input, page size, disabled, page links and narrow widths all verified.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "Closed: under reduced motion a dot's colour faded over --duration-fast (design:reduced-motion DR2/DEC-4, DR3); it now changes at once.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "note": "Receipted frames in neutral light and dark, both directions, and matcha; device-farm stills accepted by PR Review. Inactive dot contrast comes from the --color-neutral token pair and is not scored here.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 4,
+          "state": "scored",
+          "note": "New unit cases close four record-listed gaps: totalPages over totalItems (ORD1), the page-size field's presence (FR11), the hidden ellipsis (FR4), and ref/className/style/aria-label/aria-labelledby on the landmark (FR14); the audit browser spec covers RTL dots, reduced motion and the coarse hit area. Open FIX: no test yet for target placement (OQ1), PR1, a real-browser modified click, or a page-size choice's callbacks.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "note": "One Effect clears a timer on unmount; the dots share one roving-focus handler and one hit-area ref.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "Closed: the totalItems docs said it wins over totalPages (now correct in JSDoc and the English, Chinese and dense docs); closed: no accessibility guidance (a distinct-label best practice).",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "Strings come from the catalog; chevrons mirror; dot arrows follow direction (checked both ways). Closed: no curated RTL target, so Previous/Next order was unmeasured; a D2 target on core-pagination--many-pages now measures it.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "No sideways scroll at 320 px in either direction; the text-size spec covers wrapping; the dot hit area is scored once, in a11y.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-11-18",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "5f530a7aa09e8b1a20e7c3ed22a5b59416ab3430",
+      "evidence": [
+        {
+          "label": "Audit PR: scores, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/12632"
+        },
+        {
+          "label": "Audit browser spec",
+          "path": "packages/core/src/Pagination/__tests__/PaginationAudit.a11y.chromium.spec.ts"
+        }
+      ],
+      "notes": "Pre-fix score 87.3 (B, 0 BLOCK, 7 FIX), recorded in the PR. Owner follow-up: component:Pagination still lists the dot hit area and the page-count docs as gaps (FR9 gap sentence, at-a-glance row, Current-state impact, verification map); removing them is a record edit needing spec approval. Noted, not scored: axe target-size on the dots under a fine pointer (WCAG 2.5.8 equivalent exception via Previous/Next); inactive dot token contrast; fixed-size icon-only nav Buttons (Button owner, AST-102 FR4)."
+    },
+    {
       "component": "RichTextEditor",
       "package": "richtext",
       "status": "audited",
