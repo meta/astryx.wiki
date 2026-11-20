@@ -13288,6 +13288,103 @@
       "notes": "Pre 96.8/A (0 BLOCK; 2 FIX: no test stepped an emptied draft over a value; hasClear and formatValue docs drifted from FR8 and FR6) -> landed 100/A (0 BLOCK, 0 FIX). Not scored: the shared input clear button is 20 by 20 px, below the 24 px target minimum, a known defect tracked for the whole input family; the field shows String(value) at rest without formatValue (an owner product choice under FR6); recorded gaps AR5 (read-only not exposed in Chromium), FR8 (clear press under reduced motion, owned by Button), FR12 (TextInput's status gaps); the component record's verification map still lists the emptied-draft gap; the FormattedDisplay story still says raw numeric value."
     },
     {
+      "component": "OverflowList",
+      "package": "core",
+      "status": "audited",
+      "score": 98.4,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "The measurement copy is aria-hidden, inert, invisible, zero-height and takes no pointer input (FR1, AR1); the caller indicator reaches the collapsed items (AR2); axe clean on every story root."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One overflow-list target on the visible container; gap from spacing tokens; neutral light and dark and matcha checked."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "gap, count limits, maxRows, collapseFrom, behavior, overflowRenderer, onOverflowChange, ref and passthrough on the visible container (FR6); child introspection is the allowlisted exception."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "All fit, collapse from end and start, capped, multi-row, capped multi-row, resize and the dropdown indicator render correctly, including the matcha multi-row list."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing tokens only; no motion."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames in light, dark and matcha; no clipped second row."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Fit, collapse, limits, rows, measurement-copy, callback and resize suites; new cases for the rendered gap and a changed gap step."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "BLOCK closed: a hand-written step-to-pixel table shadowed the spacing tokens (C15); the list now reads its rendered gap. Scored 4 at 40353b8; the remaining FIX (a render-time ref write) closed in the landed head."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Two do and two do not entries (X3) and guidance on reaching collapsed items (X16)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No strings; RTL frames checked including the resize sweep; the RTL target measures the indicator edge."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The resize sweep from 520 to 120 px never clips; at 320 px the page does not scroll sideways."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-11-17",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "9cd6c448294b53be3c6fe34ea6f8822a43f7c757",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and evidence",
+          "note": "https://github.com/meta/astryx/pull/12401"
+        },
+        {
+          "label": "Landed bytes verified: the squash commit 9cd6c44 has the same patch id as the reviewed head 20cfc04",
+          "note": "https://github.com/meta/astryx/pull/12401"
+        }
+      ],
+      "notes": "Pre 92.0 capped at C (1 BLOCK: C15 hand-written spacing table; 2 FIX) -> landed 98.4/A (0 BLOCK, 0 FIX). Not scored: a gap set through xstyle, className or style reaches only the visible list, not the measurement copy (gap is the documented spacing input). Ledger row written after landing by a later Night Watch run; the audit run had ended before recording it."
+    },
+    {
       "component": "RichTextEditor",
       "package": "richtext",
       "status": "audited",
