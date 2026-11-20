@@ -13086,6 +13086,111 @@
       "notes": "Pre 96.0/A (0 BLOCK; 3 FIX: FR1/FR3 unit gaps, docs named a non-existent PageNavHeader/PageNav, no accessibility note; 1 NIT: icon-button keywords) -> landed 100/A (0 BLOCK, 0 FIX). Not scored: rubric X3's do/don't count has no current authority; docsZh usage text is English; the component record's verification map still lists FR1/FR3 details as untested."
     },
     {
+      "component": "NumberInput",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Text input with role spinbutton, its label as name, aria-valuenow/min/max (FR1, AR1); a rejected entry is not marked while typing and at Enter sets aria-invalid, keeps the text, and is described by its message (FR15, AR2); a disabled field keeps its tab stop, sets aria-disabled, does not step, and opens its reason tooltip on keyboard focus (FR9, AR3); steppers are outside the tab order and named (FR5); axe clean on every story root. The steppers (about 15 by 15 px) pass target size only under the WCAG 2.5.8 Equivalent exception (direct entry and keyboard; DEC-1)."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One number-input target on the control box with data-size, data-status, data-disabled, data-readonly (FR13); each stepper carries number-input-stepper with data-direction (FR17); sizes 28, 32, 36 px from the size tokens; neutral light and dark and matcha checked."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Field props, controlled value, onChange widening with hasClear, part props, ref (FR12)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Rest, hover, keyboard focus, ArrowUp, stepping to max with the increment then aria-disabled, rejection at Enter, clear, read-only at full opacity, disabled with reason."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Heights from --size-element-{sm,md,lg}; tokens only."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "102 receipted frames: hover and focus each paint differently from rest; lowest text contrast 5.65 (placeholder and units, neutral dark); value text 9.77 to 21 (disabled fields excluded)."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "New unit case steps an emptied draft to min, max, or 0 instead of from the committed value (FR4, ORD2), failing under its mutation; browser audit spec with 72 receipts covering rest, steppers, rejection, clear, disabled, and 320 px."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "One Effect syncs the held stepper's repeat timer with editability (external timer, one way, no focus); the wheel listener is a callback ref with cleanup (PR1)."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Docs and JSDoc now say the clear button shows only while the field is editable (FR8) and a focused field shows the plain number with the locale's decimal separator (FR6)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The RTL target on with-number-steppers measures it; right-to-left frames checked."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 320 px the field with steppers does not scroll the page sideways; coarse-pointer stepper hiding has its own spec (FR5, AR4)."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-11-16",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "9e40cf11fc33fac5da12ccc3df3b9060965dc2d1",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/12074"
+        },
+        {
+          "label": "Before (spec-only commit d820255) and after (a3e6201): 72 receipts pass, all 102 frames byte-identical; 1 new unit case with a mutation check",
+          "note": "https://github.com/meta/astryx/pull/12074"
+        },
+        {
+          "label": "Exact-head CI and audits-at-head at 40ce69f (main merged into a3e6201, same patch) green; the NumberInput audit spec passed in CI",
+          "note": "https://github.com/meta/astryx/actions/runs/44712675384"
+        },
+        {
+          "label": "CodeBunny APPROVED at 40ce69f; review-required success by github-actions[bot] (GitHub Actions app 15368) after a Review signal workflow_dispatch; guarded squash merge 9e40cf1",
+          "note": "https://github.com/meta/astryx/pull/12074"
+        }
+      ],
+      "notes": "Pre 96.8/A (0 BLOCK; 2 FIX: no test stepped an emptied draft over a value; hasClear and formatValue docs drifted from FR8 and FR6) -> landed 100/A (0 BLOCK, 0 FIX). Not scored: the shared input clear button is 20 by 20 px, below the 24 px target minimum, a known defect tracked for the whole input family; the field shows String(value) at rest without formatValue (an owner product choice under FR6); recorded gaps AR5 (read-only not exposed in Chromium), FR8 (clear press under reduced motion, owned by Button), FR12 (TextInput's status gaps); the component record's verification map still lists the emptied-draft gap; the FormattedDisplay story still says raw numeric value."
+    },
+    {
       "component": "RichTextEditor",
       "package": "richtext",
       "status": "audited",
