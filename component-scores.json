@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-19",
+  "updated": "2026-11-20",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -12979,6 +12979,111 @@
           "note": "https://github.com/meta/astryx/pull/11879"
         }
       ]
+    },
+    {
+      "component": "NavIcon",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "No role, name, or tabindex on the container; Chromium's accessibility tree ignores it, so the caller's icon decides what is perceived (AR1); axe clean on every story root; no Tab stop lands on a NavIcon."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One nav-icon target on the painting span (FR2); background and foreground resolve to --color-accent and --color-on-accent and the size to --size-element-md in neutral light and dark and in matcha. The 50% radius is an intentional circle in every theme (owner ruling, noted in source)."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps, rest forwarded to the container, className/style/xstyle merged after component styles (FR3), ref, displayName."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Rest standalone and inside TopNavHeading and SideNavHeading; a centered icon inside the circle in every frame; the circle keeps its size at 320 px."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "limited",
+          "note": "limited: no spacing, type, motion, or overlay rows apply; the size comes from --size-element-md; weight redistributed."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "32 receipted frames: a round accent disc with a centered on-accent icon; icon contrast 17.22 (neutral light), 16.72 (neutral dark), 9.77 (matcha light), 5.75 (matcha dark)."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Four unit cases for DOM props, className/style keeping the target, xstyle order, and no role, name, or Tab stop, each failing under its mutation; browser audit spec with axe, accessibility-tree, token, and Tab-walk checks."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "limited: no state, Effect, listener, observer, or timer; weight redistributed."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Docs, JSDoc, file header, and the search entry now name TopNavHeading and SideNavHeading instead of a component that does not exist; a best practice says NavIcon adds no role or name and an Icon is hidden unless given a label; icon-button keywords removed."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "limited: no strings; the verified-N/A reason holds (symmetric circle, no inline-axis behavior); right-to-left frames checked; weight redistributed."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 320 px the TopNav heading keeps the 32 px circle and the page does not scroll sideways."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-11-16",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "f58e64459aa0aa534e8e5913eea8e9c277f3118b",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/12067"
+        },
+        {
+          "label": "Before (spec-only commit b12da48) and after (bfdbc97): 16 receipts pass, all 32 frames byte-identical; 4 new unit cases with mutation checks",
+          "note": "https://github.com/meta/astryx/pull/12067"
+        },
+        {
+          "label": "Exact-head CI and audits-at-head bfdbc97 green; the NavIcon audit spec passed all 16 receipts in CI",
+          "note": "https://github.com/meta/astryx/actions/runs/44712423542"
+        },
+        {
+          "label": "CodeBunny APPROVED at bfdbc97; review-required success by github-actions[bot] (GitHub Actions app 15368) after a Review signal workflow_dispatch; guarded squash merge f58e644",
+          "note": "https://github.com/meta/astryx/pull/12067"
+        }
+      ],
+      "notes": "Pre 96.0/A (0 BLOCK; 3 FIX: FR1/FR3 unit gaps, docs named a non-existent PageNavHeader/PageNav, no accessibility note; 1 NIT: icon-button keywords) -> landed 100/A (0 BLOCK, 0 FIX). Not scored: rubric X3's do/don't count has no current authority; docsZh usage text is English; the component record's verification map still lists FR1/FR3 details as untested."
     },
     {
       "component": "RichTextEditor",
