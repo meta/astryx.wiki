@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-20",
+  "updated": "2026-11-21",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -13480,6 +13480,118 @@
         }
       ],
       "notes": "Pre 92.0 capped at C (1 BLOCK: C15 hand-written spacing table; 2 FIX) -> landed 98.4/A (0 BLOCK, 0 FIX). Not scored: a gap set through xstyle, className or style reaches only the visible list, not the measurement copy (gap is the documented spacing input). Ledger row written after landing by a later Night Watch run; the audit run had ended before recording it."
+    },
+    {
+      "component": "Overlay",
+      "package": "core",
+      "status": "audited",
+      "score": 83.6,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Closed BLOCK: with showOn hover, hover-or-focus or focus, the hidden scrim used visibility: hidden, so over media with no focusable element Tab never reached the action and focus-within never fired (architecture:interaction-modality INV4; WCAG 2.2 2.1.1). Hover and focus reveals now hide with opacity, pointer-events: none and a rest clip-path, so on a mouse or trackpad device Tab reaches the action and focus reveals it. A hidden overlay takes no click or tap, including content that sets its own pointer-events; on hover the first paint and first click match main's frame at any fade length (device-farm frames at 125 and 175 ms). Axe clean. Open FIX (pre-existing): a showOn=focus overlay has no touch path, because the tap toggle serves hover mode only.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 2.5,
+          "state": "scored",
+          "note": "Two open BLOCKs, both needing an owner decision. T1: the light scrim paints color-mix(in srgb, white 60%, transparent), a literal a theme cannot reach (architecture:theme-tokens INV3); no light-overlay token exists. T6: scrim selects the scrim's paint but is not reflected on the overlay-scrim target (architecture:component-theming-surface INV6); reflecting it adds a public data-scrim attribute that a current record must name first (architecture:public-component-api DEC-2).",
+          "weight": 14
+        },
+        "api": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "ref, host attributes and handlers forward to the root; consumer handlers compose. NIT: showOn, scrim, position and align carry only @default in their JSDoc.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 4,
+          "state": "scored",
+          "note": "Rest, hover, keyboard focus, controlled open and closed, strips, light, dark and no scrim, and the touch toggle all verified. Open FIX: no long-content fixture, so overflow inside a strip is verified from source only.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Only opacity, visibility, transform and a discrete clip-path transition; reduced motion collapses every step to 0s; spacing and radius are tokens. The white literal is scored once, in theming.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4,
+          "state": "scored",
+          "note": "Receipted frames in neutral light and dark, both directions, and matcha; device-farm stills accepted by PR Review (rest and settled hover pixel-identical to main). Text over the dark scrim depends on the caller's media and the --color-overlay token value, so it is not scored here.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 4,
+          "state": "scored",
+          "note": "A durable keyboard browser spec (red on the base, green at head) checks Tab reaches every reveal mode and that hidden hover and focus overlays take no click, including a Link with no href; the audit spec adds per-frame hover timing. Open FIX: no test for a hybrid pointer (fine primary pointer with touch).",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "note": "The one Effect reads the first child's radius after mount and says why; touch detection is an external store; the toggle composes useClickableContainer.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "Closed: one don't only (X3), no accessibility guidance (X16), and drift (dense showOn said focus-visible; the hook JSDoc said a touch strip stays visible; the hook docs said hidden content is not focusable). The keyboard claim is scoped to devices with a mouse or trackpad, and the docs say a focus overlay does not show on touch.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "No strings; logical insets only; the curated RTL target on Overlay / Bottom strip measures start alignment, and right-to-left frames confirm it.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 4,
+          "state": "scored",
+          "note": "No sideways scroll at 320 px in either direction; a tap toggles a hover overlay on a touch device. Open FIX (R11): no long-text story.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 2,
+        "open": [
+          {
+            "id": "T1",
+            "summary": "The light scrim paints a literal white at 60% that a theme cannot reach; needs a light-overlay token decision.",
+            "issue": null
+          },
+          {
+            "id": "T6",
+            "summary": "scrim is not reflected on the overlay-scrim target; reflecting it adds a public data-scrim attribute that needs a record.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 6,
+      "fixes": 3,
+      "nits": 1,
+      "lastAudited": "2026-11-18",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "084319f8da6f7f7076ef32530a1f143186932b27",
+      "evidence": [
+        {
+          "label": "Audit PR: scores, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/12628"
+        },
+        {
+          "label": "Audit browser spec",
+          "path": "packages/core/src/Overlay/__tests__/OverlayAudit.a11y.chromium.spec.ts"
+        },
+        {
+          "label": "Durable keyboard spec",
+          "path": "packages/core/src/Overlay/__tests__/OverlayKeyboardReveal.a11y.chromium.spec.ts"
+        }
+      ],
+      "notes": "Pre-fix score 75.6 (C, 3 BLOCK), recorded in the PR. Fix the two open BLOCKs and change nothing else: projected 90.6 (A). Compatibility note: on mouse and trackpad devices hidden hover and focus content is now in the tab order and the accessibility tree, as with useContainerReveal. Owner decisions open: T1 light-overlay token; T6 data-scrim record. Noted, not changed: Overlay keeps its own marker-based reveal rather than useContainerReveal; align=end in a fill scrim sits top inline-end; on a touch-primary device a hover overlay stays inert until a tap."
     },
     {
       "component": "Pagination",
