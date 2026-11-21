@@ -13794,6 +13794,103 @@
       "notes": "Pre-fix score 89.0 (capped at C, 1 BLOCK, 6 FIX), recorded in the PR. Sensitivity: fix the open BLOCK and change nothing else, projected 95.4 / A. Noted, not scored: Escape from a token editor leaves focus on the search input (no record decides); the add path's value editor has role none while a token's editor is a named dialog (FR24 names no role for the add path); the sheet trigger's height follows size with no theme target (DEC-3)."
     },
     {
+      "component": "ProgressBar",
+      "package": "core",
+      "status": "audited",
+      "score": 96,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "weight": 16,
+          "note": "A progressbar named by its label; value attributes only while determinate; aria-valuetext from the formatter; marks are images named by their labels, outside the progressbar, focusable, with a tooltip on focus; the reduced-motion pulse keeps 3:1 at its floor; forced-colors outline; axe clean except the disabled bar's muted text, which WCAG 1.4.3 exempts for an inactive component."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "Four targets on painting elements; tokens only. Closed: a theme-added variant painted no fill and no on-fill mark color (component:ProgressBar FR4; architecture:component-theming-surface INV14); it now takes the default accent fill and on-accent mark color while data-variant still reflects the added name."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "Closed: a caller data-variant replaced the reflected root variant (component:ProgressBar FR8, FR9; architecture:public-component-api INV5); caller props now spread first. Open NIT: the docs show the variant type as a closed union though themes can extend it."
+        },
+        "behavior": {
+          "score": 4,
+          "state": "scored",
+          "weight": 12,
+          "note": "Clamping, NaN and zero max, value text, indeterminate, marks, disabled and reduced motion verified. Open FIX (record-named): under a coarse primary pointer the determinate fill still moves linearly for progress.fillTrackMs times the share moved, where spec:AST-094 FR45/DEC-26 ask for --duration-medium and the theme's easing under every pointer."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "8px rounded track, motion tokens, reduced motion honored; the touch timing is scored once, in behavior."
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "weight": 4,
+          "note": "Receipted frames in neutral light and dark, both directions, and matcha; device-farm stills requested from PR Review."
+        },
+        "testing": {
+          "score": 4,
+          "state": "scored",
+          "weight": 8,
+          "note": "New unit cases close record-listed gaps: caller data-variant, theme-added variant, the 8px track height, ref on the root, and caller className/style/DOM props; the audit browser spec adds both directions, an LTR region inside an RTL page and the reduced-motion pulse in both directions. Open FIX: no direct check of the muted label and value text colors, or of PR1."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "One Effect syncs the shared resize observer only under a finger with marks; the fill moves on the compositor."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Closed: the dense docs showed label? on a mark though label is required; the Chinese isIndeterminate text lacked the reduced-motion note; no accessibility guidance named the progressbar role."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "Locale-formatted value text; the fill edge measured in both directions. Closed: the indeterminate slide and mark centering followed any RTL ancestor instead of the bar's own direction (component:ProgressBar FR6; architecture:internationalization INV11); both now use :dir(rtl)."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "No sideways scroll at 320px in either direction; a coarse-pointer fill above zero draws at least 16px."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 1,
+      "lastAudited": "2026-11-21",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "229af21f89d1411ace64f4fcfb107d8a2e368810",
+      "evidence": [
+        {
+          "label": "Audit PR: scores, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/13307"
+        },
+        {
+          "label": "Audit browser spec",
+          "path": "packages/core/src/ProgressBar/__tests__/ProgressBarAudit.a11y.chromium.spec.ts"
+        }
+      ],
+      "notes": "Pre-fix score 87.0 (B, 0 BLOCK, 8 FIX, 1 NIT), recorded in the PR. Owner follow-up: component:ProgressBar still lists the theme-added variant, the RTL-ancestor slide and the caller data-variant as gaps (spec lines 66, 99-116, 147, the FR4/FR6/FR8 gap sentences and verification-map lines 268, 270, 275); removing them is a record edit needing spec approval. The accent baseline for an unknown variant follows FR4 and INV14 (default variant, as Icon.variant); a different baseline would be an owner decision."
+    },
+    {
       "component": "RichTextEditor",
       "package": "richtext",
       "status": "audited",
