@@ -13691,6 +13691,109 @@
       "notes": "Pre-fix score 87.3 (B, 0 BLOCK, 7 FIX), recorded in the PR. Owner follow-up: component:Pagination still lists the dot hit area and the page-count docs as gaps (FR9 gap sentence, at-a-glance row, Current-state impact, verification map); removing them is a record edit needing spec approval. Noted, not scored: axe target-size on the dots under a fine pointer (WCAG 2.5.8 equivalent exception via Previous/Next); inactive dot token contrast; fixed-size icon-only nav Buttons (Button owner, AST-102 FR4)."
     },
     {
+      "component": "PowerSearch",
+      "package": "core",
+      "status": "audited",
+      "score": 92.2,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "weight": 16,
+          "note": "Named combobox; each built-in token is a button named by its text with aria-haspopup=dialog and aria-expanded, and its editor is a dialog with the same name (FR24); Escape closes it and focus stays in the field; read-only shows no remove control; disabled keeps its tab stop with aria-disabled and opens its reason tooltip on keyboard focus; the sheet trigger opens a Filters dialog and takes focus back on Escape; axe clean on every story root, open editor and open sheet (disabled text exempt under WCAG 1.4.3)."
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14,
+          "note": "One power-search target on the root in both presentations; tokens only; neutral light/dark and matcha checked. Open FIX: the sheet's Add filter and trigger glyph is an inline svg (no plus icon in the registry); it shadows no registry name (T17) but a theme cannot replace it; adding a registry icon is a public icon-name decision."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "Field props, onChange(filters, changeType, index), presentation, components, handleRef, ref."
+        },
+        "behavior": {
+          "score": 4,
+          "state": "scored",
+          "weight": 12,
+          "note": "Rest, hover, keyboard focus, editing a token, adding a filter from a typed field name, read-only, disabled, error and warning status, sizes, result count, sheet trigger and Filters sheet. Open FIX: the editor's 720px cap and nearer-edge alignment (FR1, FR4-FR6) are not implemented; they need component:Tokenizer FR4-FR7's opening-control descriptor, also pending."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "Spacing, radius, size and type tokens; motion through the layer runtime."
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "weight": 4,
+          "note": "Receipted frames: hover and keyboard focus each paint the field differently from rest; lowest text contrast 5.25 (error message, neutral dark); token text and values 7+."
+        },
+        "testing": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 8,
+          "note": "The audit spec adds real-Chromium checks of the popover presentation's editor semantics, focus and dismissal (FR8, AR1-AR3, FR24). Open FIX: no evidence at the 399/400 and 720/721px width boundaries."
+        },
+        "code_health": {
+          "score": 3,
+          "state": "scored",
+          "weight": 8,
+          "note": "Open BLOCK (C3): PowerSearchBottomSheet focuses the step's control and speaks queued announcements from Effects keyed on step and filters, against architecture:react-component-runtime INV3; guarded to run once per step and no defect observed, but moving focus into the step handlers is a sheet-flow refactor, not an audit fix."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Closed: the doubled and wrong menuWidth and maxOperatorMenuItems entries and the menuWidth JSDoc (X5); components missing from both tables and three props missing from the Chinese table (X5b); no anatomy (X4)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "Strings from the catalog; the RTL target on with-date-filters measures it; right-to-left frames checked."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "At 320px the field does not scroll the page sideways and the token editor stays inside the viewport (AR3); the sheet presentation serves compact touch screens (DEC-3)."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "C3",
+            "summary": "The sheet flow moves focus and announces from Effects keyed on step and filters (react-component-runtime INV3); needs the focus logic moved into the step handlers.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 4,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-11-20",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "67b821f39b7d30b703570f350c258232e80095e6",
+      "evidence": [
+        {
+          "label": "Audit PR: scores, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/13094"
+        },
+        {
+          "label": "Audit browser spec",
+          "path": "packages/core/src/PowerSearch/__tests__/PowerSearchAudit.a11y.chromium.spec.ts"
+        }
+      ],
+      "notes": "Pre-fix score 89.0 (capped at C, 1 BLOCK, 6 FIX), recorded in the PR. Sensitivity: fix the open BLOCK and change nothing else, projected 95.4 / A. Noted, not scored: Escape from a token editor leaves focus on the search input (no record decides); the add path's value editor has role none while a token's editor is a named dialog (FR24 names no role for the add path); the sheet trigger's height follows size with no theme target (DEC-3)."
+    },
+    {
       "component": "RichTextEditor",
       "package": "richtext",
       "status": "audited",
