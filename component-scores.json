@@ -14088,6 +14088,108 @@
       "notes": "Pre-fix score 96.8 (A, 0 BLOCK, 2 FIX: record-listed evidence gaps; no story of its own), recorded in the PR. Owner follow-up: component:Indicator verification-map rows 173-174 still list the RadioIndicator gaps this audit closes (the hover tint keeps only the audit browser spec, and CheckboxIndicator's 0 child stays open). Noted, not scored: a RadioIndicator source comment cites the internal review rubric (removing it needs a changeset); component:Indicator FR2 and Current-state impact say the Tokenizer bottom sheet renders RadioIndicator directly, but it renders only CheckboxIndicator; the record sentence needs the owner's correction."
     },
     {
+      "component": "RadioList",
+      "package": "core",
+      "status": "audited",
+      "score": 93.6,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "state": "scored",
+          "note": "Field-labelled radiogroup named and described; native radios sharing one name; Tab entry and exit; aria-invalid and aria-required; a group disabled with a reason keeps radios focusable and aria-disabled, opens and describes the reason; axe clean. Open BLOCK A5: a group disabled without a reason uses native disabled (spec:AST-085 FR1, FR4, FR7).",
+          "weight": 16
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "note": "radio-list on the radiogroup with data-orientation and data-size (FR9); spacing from tokens.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "note": "family:input-fields FR10 props; onChange(value); controlled; ref on the radiogroup; displayName.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "Vertical and horizontal, both sizes, error and required, disabled with and without a reason, light and dark, both directions; the no-reason disabled gap is scored once, in a11y.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "Column with an 8 px gap or a row with a 20 px gap, both from tokens.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "note": "Receipted frames in neutral light and dark, both directions, matcha and 320 px; the unchecked circle's light edge is token-layer contrast tracked system-wide.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "note": "Nine new cases close the record's FR1, FR3, FR4, FR5, FR6, FR7, FR8 and FR9 evidence gaps (seven proven by mutation); audit browser spec with 19 receipts. Open NIT: no test observes PR1's absence of a global listener; disabling the group while a radio is focused is untested because it fails today (A5).",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "note": "Focus entry and the one-Tab-stop rule run in event handlers; no Effect.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "Anatomy now names its real parts; ref entry added; control* entries name the radiogroup element; data-testid JSDoc corrected.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "No strings of its own; a horizontal group runs right to left in RTL; curated RTL targets.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "No sideways scroll at 320 px vertical or horizontal; rows 24 px or taller, and 20 px sm rows 28 px apart (WCAG 2.5.8 spacing).",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A5",
+            "summary": "A group disabled without a disabledMessage gives each radio native disabled, so keyboard users cannot reach it and a radio focused when the group becomes disabled loses focus (component:RadioList FR5 gap; spec:AST-085 FR1, FR4, FR7). Fix in flight in #8823 and #10955.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 2,
+      "fixes": 0,
+      "nits": 1,
+      "lastAudited": "2026-11-22",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "dd1db77d841d080c5c113a8ab2c3b2ec9eb7d1b9",
+      "evidence": [
+        {
+          "label": "Audit scores, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/13564"
+        },
+        {
+          "label": "Before 90.4 C to after 93.6 C (1 open BLOCK); docs drift fixed, nine unit cases (seven mutation-proven), 19-receipt audit spec",
+          "note": "https://github.com/meta/astryx/pull/13564"
+        }
+      ]
+    },
+    {
       "component": "RichTextEditor",
       "package": "richtext",
       "status": "audited",
