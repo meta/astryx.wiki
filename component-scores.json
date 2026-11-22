@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-21",
+  "updated": "2026-11-22",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -13889,6 +13889,107 @@
         }
       ],
       "notes": "Pre-fix score 87.0 (B, 0 BLOCK, 8 FIX, 1 NIT), recorded in the PR. Owner follow-up: component:ProgressBar still lists the theme-added variant, the RTL-ancestor slide and the caller data-variant as gaps (spec lines 66, 99-116, 147, the FR4/FR6/FR8 gap sentences and verification-map lines 268, 270, 275); removing them is a record edit needing spec approval. The accent baseline for an unknown variant follows FR4 and INV14 (default variant, as Icon.variant); a different baseline would be an owner decision."
+    },
+    {
+      "component": "RadioIndicator",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "weight": 16,
+          "note": "Decorative and aria-hidden, which a caller cannot undo; the host keeps role, name and focus; the dot stays visible in forced colors (component:Indicator AR2); instant under reduced motion; axe clean in both modes and directions. The unchecked edge's low contrast comes from the token pair (system-wide item), not scored here."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "radio-indicator on the painting circle with data-size, data-checked and data-disabled; radio-indicator-dot with data-size; tokens only, mixed through color-mix(); no alias target."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "Closed singleSelection states and sm/md sizes; caller props first and the owned aria-hidden after; ref, className, style and xstyle on the circle."
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "weight": 12,
+          "note": "Unchecked, checked, disabled in both states, both sizes, real children replacing the dot, falsy children keeping it, 0 as content, hover tint through the host and none on a disabled host (whose row takes no pointer events)."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "20 and 24px circles with 8 and 10px dots, a 50% radius that ignores the pill token, transitions on duration and ease tokens."
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "weight": 4,
+          "note": "Receipted frames in neutral light and dark, both directions, and matcha."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Closed (V3): nine unit cases cover the record-listed RadioIndicator gaps except the hover tint (sizes, state colors, reduced motion, disabled opacity/border/fill, forced-colors dot, data-size, a 0 child, ref/className/style/xstyle), proven by five mutations; the audit browser spec measures the hover tint through the host, the sizes and forced colors in Chromium."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "A pure render with no state, Effect, observer or timer."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "The Indicator docs describe the radio, its props, its targets and replacing it by name. Closed (X10): no story belonged to RadioIndicator, so story checks that select by component could not reach it; Core/RadioIndicator now holds one States story."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "No text; the core/Indicator verified-N/A reason covers the centered radio; audit frames in both directions match."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "A fixed decorative mark that owns no layout or touch target; the host owns the hit area."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-11-21",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "fff84c9deb19092865b3f4f71738370ae8c92883",
+      "evidence": [
+        {
+          "label": "Audit PR: scores, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/13338"
+        },
+        {
+          "label": "Audit browser spec",
+          "path": "packages/core/src/Indicator/__tests__/RadioIndicatorAudit.a11y.chromium.spec.ts"
+        },
+        {
+          "label": "RadioIndicator story",
+          "path": "apps/storybook/stories/RadioIndicator.stories.tsx"
+        }
+      ],
+      "notes": "Pre-fix score 96.8 (A, 0 BLOCK, 2 FIX: record-listed evidence gaps; no story of its own), recorded in the PR. Owner follow-up: component:Indicator verification-map rows 173-174 still list the RadioIndicator gaps this audit closes (the hover tint keeps only the audit browser spec, and CheckboxIndicator's 0 child stays open). Noted, not scored: a RadioIndicator source comment cites the internal review rubric (removing it needs a changeset); component:Indicator FR2 and Current-state impact say the Tokenizer bottom sheet renders RadioIndicator directly, but it renders only CheckboxIndicator; the record sentence needs the owner's correction."
     },
     {
       "component": "RichTextEditor",
