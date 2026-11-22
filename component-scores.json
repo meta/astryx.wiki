@@ -13078,6 +13078,102 @@
       ]
     },
     {
+      "component": "NavHeadingMenuItem",
+      "package": "core",
+      "status": "audited",
+      "score": 98.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "note": "menuitem rows that take focus but are not Tab stops; after keyboard input the focused row draws the shared ring inside its edge (17.2:1 light, 13.4:1 dark, 9.8:1 matcha against the menu); after pointer input it keeps the translucent fill alone (AR4); the ring stays in forced colors; a disabled row is aria-disabled, reached by the arrow keys, drops its href, paints no hover, default cursor (FR6, AR3); rows 28, 36 and 64 px; axe clean.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "nav-heading-menu-item on the painting row with data-size; token values only; the hover and focus fill is the alpha overlay token. Open FIX: a disabled row's dimming is not reflected on its target (component-theming-surface INV6); DropdownMenuItem shares it; owner decision.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "note": "BaseProps, ref on the row, displayName; caller props first, then the owned role, tab index and disabled state (FR2); className, style and xstyle merged and now tested.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "Link and action rows, icon and description, three sizes, disabled link and action rows, light and dark, both directions; a long label and description cut to one line and keep the row's size (FR3).",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "Padding, radius, type and color from tokens; padding grows sm < md < lg in the block axis and md < lg inline.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "note": "Receipted frames in neutral light and dark, both directions, matcha, forced colors and 320 px.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "note": "New case proves ref, className, style and xstyle reach the row (four mutations); audit browser spec with 15 receipts.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "note": "No Effect, observer or timer of its own; focus across the disabled swap comes from useFocusAcrossSwap.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "Documented in NavMenu.doc.mjs with its eight props; now has its own Core/NavHeadingMenuItem story, so the shared accessibility audit selects it; a long-text fixture shows the one-line cut.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "No strings of its own; icon at the inline start of its label in both directions; curated D2 RTL target on its own story.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "No sideways scroll at 320 px, long text included.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-11-22",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "2cb5eb78599b55d8c1d6ca574fe9758d2b150571",
+      "evidence": [
+        {
+          "label": "Audit scores, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/13549"
+        },
+        {
+          "label": "Before 95.0 A to after 98.6 A; new story, RTL target, unit case proven by four mutations, 15-receipt audit spec",
+          "note": "https://github.com/meta/astryx/pull/13549"
+        }
+      ]
+    },
+    {
       "component": "NavIcon",
       "package": "core",
       "status": "audited",
