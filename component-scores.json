@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-22",
+  "updated": "2026-11-23",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -14186,6 +14186,108 @@
         {
           "label": "Before 90.4 C to after 93.6 C (1 open BLOCK); docs drift fixed, nine unit cases (seven mutation-proven), 19-receipt audit spec",
           "note": "https://github.com/meta/astryx/pull/13564"
+        }
+      ]
+    },
+    {
+      "component": "RadioListItem",
+      "package": "core",
+      "status": "audited",
+      "score": 93.2,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "state": "scored",
+          "weight": 16,
+          "note": "Native radio named by its visible label or aria-label, described by its description; the radio is the row's only tab stop; row-surface clicks select, links in the label or description keep their action; 24 px radio at md, 20 px at sm; dot visible under forced colors; axe clean. Open BLOCK A5: an item-disabled option gets native disabled (spec:AST-085 FR1). Open FIXes (FR7): keyboard focus paints both the row outline and the indicator ring (OQ1), and a focused disabled option shows no indicator ring (spec:AST-085 FR6)."
+        },
+        "theming": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "radio-list-item on the painted Item row with data-size, data-selected and data-disabled; bare default row; scoped indicatorScope hover marker; indicator from the registry."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "BaseProps; rest, ref, className, style and xstyle on the row; aria-label routed to the radio; label and value required; displayName. onClick owner is the record's OQ2, not scored."
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "weight": 12,
+          "note": "Rest, hover, keyboard focus, selected, item disabled, rich label and description, start and end content, both sizes, light and dark, both directions, 320 px."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "No padding or radius on the bare row; press overlay is a circle at the indicator radius; motion through the shared press controller."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 4,
+          "note": "Receipted frames in neutral light and dark, both directions, forced colors, matcha and 320 px; hover tints only the indicator; the two focus indicators show in the focus frames."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Four new unit cases close the record's FR1, FR4 and FR12 gaps (each mutation-proven); audit spec checks FR7 ring placement, FR8 hover tint, FR9 RTL placement and FR10 dot (16 receipts). Open NIT: no test observes PR1's absence of a global listener."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "No Effect; the touch hit area uses a callback ref; selection runs in the change handler."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "startContent docs now say after the radio, before the label; ref entry added in docs and docsZh; With End Content story uses Text color tokens instead of raw hex (dark contrast 1.78-3.21 to 5.65). Open NIT: Rich Content story's aria-label drops visible words."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "No strings of its own; indicator leads the label at the inline start and start content sits between, in both directions; curated RTL D2 target."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "No sideways scroll at 320 px; coarse-pointer hit band covered by the touch-target unit and browser specs (FR13)."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A5",
+            "summary": "An item-disabled option, and one in a group disabled without a reason, gets native disabled, so keyboard users cannot reach it (component:RadioListItem FR6 gap; spec:AST-085 FR1). Fix in flight in #8823 and #10955.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 5,
+      "fixes": 2,
+      "nits": 2,
+      "lastAudited": "2026-11-23",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "04f0e4b7b571b855edb6940c4ae99cc71286cea9",
+      "evidence": [
+        {
+          "label": "Audit scores, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/13661"
+        },
+        {
+          "label": "Before 89.2 C to after 93.2 C (1 open BLOCK); startContent and ref docs fixed, end-content story contrast fixed, four mutation-proven unit cases, 16-receipt audit spec",
+          "note": "https://github.com/meta/astryx/pull/13661"
         }
       ]
     },
