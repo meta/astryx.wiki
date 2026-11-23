@@ -14292,6 +14292,102 @@
       ]
     },
     {
+      "component": "ResizeHandle",
+      "package": "core",
+      "status": "audited",
+      "score": 92.8,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4,
+          "state": "scored",
+          "weight": 16,
+          "note": "Focusable separator named by label, with the divider's aria-orientation, aria-valuenow/min/max in pixels and Collapsed value text; arrows, Shift, Home, End and Enter follow the APG Window Splitter the record adopts, inline arrows following the reading direction; disabled keeps its tab stop and aria-disabled and ignores keys and drags; visible focus outline; axe clean on the handle. Open FIXes: the record's AR1 gaps (aria-controls only when passed, no aria-valuemax for an unbounded handle in an unobserved container, End on an unbounded handle) and A14 (under forced colors the divider and pill measure 1:1, so the affordance disappears)."
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "weight": 14,
+          "note": "resize-handle on the separator, resize-handle-pill on the pill, tokens throughout; direction now reflected on the target (FR4). Open FIX: overlay mode reads an undocumented --resize-handle-hit-area variable."
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "weight": 14,
+          "note": "BaseProps without style; ref on the separator; caller onKeyDown before own keys; caller onFocus, onBlur and onDoubleClick now compose with the handle's own, own work first (FR7); xstyle, className, ARIA and role reach the handle."
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "weight": 12,
+          "note": "Rest, keyboard focus, arrow/Home/End resizing, pointer drag, disabled, collapse and reopen by Enter and double-click, hover-only pill, both axes and directions, 320 px."
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "weight": 6,
+          "note": "Divider, pill and grab-zone sizes from tokens or the 1 px line; transitions on tokens."
+        },
+        "design_rendered": {
+          "score": 3,
+          "state": "scored",
+          "weight": 4,
+          "note": "Receipted frames in neutral light and dark, both directions, matcha, forced colors and 320 px; partial coverage (no mid-drag active, overlay position, start/center/end placements or no-divider frame) caps at 3. Pill contrast 1.19 light / 1.37 dark is an owner applicability question."
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Seven new unit cases close the record's FR1, FR3, FR4 and FR7 gaps (four red before the fix); 17-receipt audit spec, all six groups green in exact-head pr-a11y."
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "Effects sync only external systems; handlers compose through the shared composeEventHandlers."
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "weight": 8,
+          "note": "pillPlacement auto, the pill rest state and isAlwaysVisible now match the source in docs and docsDense; stray JSDoc opener removed."
+        },
+        "i18n_rtl": {
+          "score": 4,
+          "state": "scored",
+          "weight": 5,
+          "note": "Logical CSS; drag and inline arrows follow the reading direction; catalog strings; curated RTL D4 target. Open FIXes: collapsedLabel option not built (AR1); in RTL, auto places the pill on the content side because its offset is a physical translate."
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "weight": 5,
+          "note": "At 320 px the grab zone stays inside the viewport and the keyboard still resizes."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 7,
+      "fixes": 7,
+      "nits": 0,
+      "lastAudited": "2026-11-23",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "5ad8d3c44ee784a819de9368e0cb9d292b93f827",
+      "evidence": [
+        {
+          "label": "Audit scores, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/13662"
+        },
+        {
+          "label": "Before 80.6 C (2 BLOCKs) to after 92.8 A (0 BLOCKs); caller focus/blur/double-click compose, direction reflected, pill docs fixed, record FR4/FR7 gaps folded, seven unit cases, 17-receipt audit spec",
+          "note": "https://github.com/meta/astryx/pull/13662"
+        }
+      ]
+    },
+    {
       "component": "RichTextEditor",
       "package": "richtext",
       "status": "audited",
