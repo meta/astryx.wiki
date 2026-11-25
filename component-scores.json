@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-23",
+  "updated": "2026-11-25",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -14541,6 +14541,111 @@
         }
       ],
       "notes": "First ledger entry for richtext/RichTextEditor. Full grading pass (mode O) under rubric v1.4, every section measured including §5b from rendered pixels (28 shots: neutral light/dark, y2k, RTL, 320px). Score 62.3 = D; 8 open BLOCKs also cap the overall at C. SENSITIVITY: fix the 8 open BLOCKs and change nothing else → §1 ~4, §2 ~4, §3 ~4, §9 ~4 → projected ~78 (C). ROOT CAUSE worth acting on before any of the individual fixes: eslint.config.js scopes the entire astryxConfig (i18n, hardcoded styles, require-base-props, no-classname-clobber, boolean-prop-naming, physical properties) to packages/core/src/** only, and both theming guards are core-only — so lint:strict is green on a package carrying hardcoded strings, inline SVG glyphs, a props type that skips BaseProps and a className clobber. Extending the config to packages/{lab,richtext}/src/** auto-detects 6 of the 8 BLOCKs (same root cause recorded against lab/TransferList). The engineering underneath is good: the WCAG 2.1.2 Tab-escape plugin, Lexical-only Effects with clean teardown, 86 contract tests, clean 320px reflow. X6/X7 N/A (docsite skips private packages). Full findings, evidence and screenshots in issue #5160."
+    },
+    {
+      "component": "RichTextEditorToolbar",
+      "package": "richtext",
+      "status": "audited",
+      "score": 99.2,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "role=toolbar named Text formatting with one tab stop; arrow keys move along it, reversed in RTL; the Link button names its non-modal popover (AR1); 24px targets; every control disabled with a disabled editor; axe clean in light, dark, LTR and RTL and in the open popover."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Composes the core Toolbar, Selector, IconButton and ToggleButton targets; glyphs resolve from the theme's icons by richtext:* key; spacing and type tokens only."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps and ref placed as the core Toolbar places them (spec:AST-061 DEC-8); is/has booleans; size reuses sm/md/lg through the Toolbar size context; defaults agree in source, JSDoc and docs; displayName."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "FIX closed: the divider before endContent had no height (28, 28, 0px), against the docs' 'after a divider'; it now takes the siblings' stretch style. Formatting, block format, undo/redo, link popover and disabled state behave as the record describes."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "4px control gutter and group dividers follow the toolbar's own styles; the endContent divider now matches its siblings."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "19 receipted frames at the head: light and dark, both directions, 390px, motion on and off; endContent frames before and after."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: FR2 and FR5 (popover above/below, at most 320px on one row at 390px) and the endContent divider now have ongoing browser checks; FIX closed: unit cases apply Bold and Heading 1. Open FIX: no ongoing test for the tab stop, arrow keys, or undo and redo (md/lg sizes uncovered too)."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The Effect registers editor listeners and releases them through mergeRegister; NIT closed: headingLevels default is a module constant (no-unstable-default-props)."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "NIT closed: the file header named the wrong icon lookup; it now says theme icons, then registerIcons(), then the bundled SVGs."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Every label, built-in divider name and tooltip is translated; undo and redo glyphs mirror in RTL (measured transform); arrow keys follow the direction."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The action row scrolls at phone width; the link popover fits a 390px screen on one row."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-11-25",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "82b601816120d712b62c65393031eee8aa79616a",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/13786"
+        },
+        {
+          "label": "Before (base ac3e9a5): six endContent receipts fail on a 0px divider; after (8636cf5): 17/17 receipts, 19 frames, 13 byte-identical to base",
+          "note": "https://github.com/meta/astryx/pull/13786"
+        },
+        {
+          "label": "Exact-head CI 8636cf5: Component accessibility contracts 78 passed (audit spec included); Stable visual regression green",
+          "note": "https://github.com/meta/astryx/actions/runs/45626323252"
+        },
+        {
+          "label": "CodeBunny APPROVED at 8636cf5; review-required success by github-actions[bot] (GitHub Actions app 15368) after a Review signal workflow_dispatch; serial guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/13786"
+        }
+      ],
+      "notes": "Pre 92.6/A (0 BLOCK; 4 FIX: endContent divider 0px, FR2/FR5 untested, format/block apply untested, tab stop/arrow keys/undo untested; 2 NIT: default array prop, header icon lookup) -> landed 99.2/A (0 BLOCK; 1 open FIX: no ongoing test for tab stop, arrow keys, undo/redo, md/lg sizes). Follow-ups: RichTextEditorToolbar.spec.md verification map still lists FR2 and FR5 as evidence gaps (record change); the endContent divider has no accessible name while the built-in two do (owner question)."
     },
     {
       "component": "Schedule",
