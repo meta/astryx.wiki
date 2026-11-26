@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-25",
+  "updated": "2026-11-26",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -14785,6 +14785,111 @@
         }
       ],
       "notes": "First audit of Schedule (lab, v0.1.9 — shipped since #4406). Mode O (on-demand full-component grading), rubric v1.5. Read-only calendar shell (month/week/day/list views via createSchedule*View factories) with a plugin header system, Suspense-based async event loading, and timezone-aware date math across 20 files. §11 lifecycle rider is n/a — existing shipped lab component, not a promotion. Grade is D (69.7) capped at C-or-below anyway by 6 open BLOCKs. Calibrates against sibling lab components ListInput (77.2/C, BLOCKs A3+T4+I1) and TransferList (75.9/C, BLOCKs A11+I1+T4): Schedule shares their I1 (no i18n) and T4 (no theming block) BLOCKs but scores lower because it adds three more — D7 (past-opacity contrast), the scrollable-region a11y BLOCK, and genuinely broken RTL (I6 bidi scramble + I10 unmirrored chevrons) where both siblings had clean RTL that pulled their §9 up. Standout strength: §7 code health is a clean 5 (zero effects, pooled useSyncExternalStore clock) — rare for a calendar. SENSITIVITY: fix the 6 open BLOCKs (route strings through useTranslator + ICU + bidi isolation, mirror the chevrons, document the theme target + move it to the painting node, switch ListView past-dimming to bounded color-mix, make the scroll regions keyboard-focusable) and change nothing else -> projected ~82 (B). The lab-escapes-core-lint gap (i18n/ref/token/a11y rules are core-scoped) is the systemic reason these shipped unguarded — worth a program note. No issues auto-filed by this pass; BLOCK issues to be filed separately per the recording protocol."
+    },
+    {
+      "component": "ScrollableArea",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Named group or region viewport takes a tab stop only while a requested axis scrolls (AR1); losing overflow keeps focus (AR2); focus ring visible in light and dark; axe clean in conditional, phone-width and full-bleed stories in both directions, scrollbar and overscroll in LTR."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One scrollable-area target on the viewport carries axis; the thumb resolves from --color-neutral on a transparent track (FR3); full bleed changes margins only, which stay layout-owned."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps without aria-label, role and tabIndex, which the component owns; required label; ref on the viewport; defaults agree in source, JSDoc and docs; displayName."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Fitting viewports clip both axes and take no stop; overflowing ones scroll the requested axis; overscroll contain applies only to an axis that scrolls; full bleed reaches the container's inner inline edges."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "No spacing, radius or motion of its own beyond the shared padding ladder."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "17 receipted frames: light and dark, both directions, 390px, motion on and off, forced colors; byte-identical before and after."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: an ongoing browser spec presses trusted Tab, arrow, Page Up and Down, Home and End keys, checks the conditional tab stop, the full block range, inline scrolling in both directions and focus on overflow loss; pr-a11y runs it in Chromium, the weekly WebKit run reports it; proven by two mutations."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Shared, coalesced observation (PR1); strict lint clean."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Usage, anatomy, nine do's and two don'ts with accessibility guidance; hero and example blocks."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Logical axes map through writing mode and direction; RTL audit D3 measures inline scrolling; arrow keys scroll toward the inline end in both directions."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No sideways page scroll at 390px; coarse pointer and forced colors restore the platform scrollbar (FR3)."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-11-26",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "7a1339528fadc21dd7e26672bf1e93739a21cdc5",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/13830"
+        },
+        {
+          "label": "Before (base 286b4a1): 13/13 receipts; after (13ad44b): 13/13 receipts, 17 frames, every shared frame byte-identical",
+          "note": "https://github.com/meta/astryx/pull/13830"
+        },
+        {
+          "label": "Exact-head CI 13ad44b green including pr-a11y (artifact pr-a11y-evidence-13ad44b-1)",
+          "note": "https://github.com/meta/astryx/pull/13830"
+        },
+        {
+          "label": "CodeBunny APPROVED at 13ad44b; review-required success by github-actions[bot] (GitHub Actions app 15368) after a Review signal workflow_dispatch; serial guarded squash merge",
+          "note": "https://github.com/meta/astryx/pull/13830"
+        }
+      ],
+      "notes": "Pre 99.2/A (0 BLOCK; 1 FIX: no real-browser test pressed trusted keys on the viewport) -> landed 100/A (0 open). Follow-ups: the record's verification map can name ScrollableAreaKeyboard.a11y.browser.spec.ts (owner-approved record edit); the --color-neutral thumb measures rgba(0,0,0,0.06), about 1.1:1 on the light surface, as FR3 and AST-025 FR15 prescribe (reported for the owner, not scored)."
     },
     {
       "component": "SideNav",
