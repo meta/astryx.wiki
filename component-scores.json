@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-26",
+  "updated": "2026-11-27",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -14890,6 +14890,103 @@
         }
       ],
       "notes": "Pre 99.2/A (0 BLOCK; 1 FIX: no real-browser test pressed trusted keys on the viewport) -> landed 100/A (0 open). Follow-ups: the record's verification map can name ScrollableAreaKeyboard.a11y.browser.spec.ts (owner-approved record edit); the --color-neutral thumb measures rgba(0,0,0,0.06), about 1.1:1 on the light surface, as FR3 and AST-025 FR15 prescribe (reported for the owner, not scored)."
+    },
+    {
+      "component": "SegmentedControl",
+      "package": "core",
+      "status": "audited",
+      "score": 95.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "radiogroup named by label with one Tab stop on the selected segment; Tab entry keeps the value; arrows select and wrap, flipping in RTL; visible focus ring; a disabled control keeps its stop and its reason describes the control; axe clean in every receipted state, light and dark, both directions, 390px."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "segmented-control target with data-size; segmented-control-item carries size, selected and disabled; forced colors keep the selected segment distinct."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "FIX closed: a caller onFocus or onBlur could cancel built-in focus behavior (FR4; public-component-api INV7); handlers now chain through chainEventHandlers, caller first."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "FIX open: caller handlers on the radiogroup still run while disabled (FR7 gap; spec:AST-085 FR2); which handlers to suppress is an owner decision."
+        },
+        "design_objective": {
+          "score": 4,
+          "weight": 6,
+          "state": "scored",
+          "note": "FIX open: under a mouse or pen a drag's release slides on the theme duration instead of the spring from its velocity (FR10 gap)."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames: rest, keyboard entry with the hint, arrow selection, hover, sizes, disabled with reason, 390px, motion on, forced colors; byte-identical before and after."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: tests for target, data-size, size precedence and propagation, ref, caller onFocus order, and focus/blur cancellation on the control and a segment. FIX open: disabled half opacity has only the audit browser check; no PR1 listener-budget test."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "One roving-focus handler, one hint and the tooltip per control (PR1); slide on the radiogroup ::before (PR2); shared chainEventHandlers; strict lint clean on changed files."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Usage, anatomy, narrow-card example and theming; no drift found."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "RTL audit D2 measures segment order; ArrowLeft moves toward the inline end in RTL (receipted); a right-to-left label keeps its own direction."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 390px a labelled control stays inside its container and truncates (FR5); no sideways page scroll; touch presentation covered by the ongoing interaction spec."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 3,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-11-27",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "b0048ac16991f9e88b1e6146fb6ee2829d22ae51",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/13893"
+        },
+        {
+          "label": "Before 92.0 (base runtime): 15/15 receipts; after 95.6: 15/15 receipts at a399710 and 15/15 in exact-head CI 6a4fea4 (pr-a11y-evidence-6a4fea4-1)",
+          "note": "https://github.com/meta/astryx/pull/13893"
+        }
+      ],
+      "notes": "Open: FR7 caller handlers while disabled (owner decision on which handlers a disabled control suppresses); FR10 fine-pointer drag release spring; disabled opacity and PR1 listener-budget test gaps. Record follow-up: FR4 and FR8 gap notes are now closed in code."
     },
     {
       "component": "SideNav",
