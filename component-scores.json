@@ -12963,6 +12963,113 @@
       "notes": "Pre 96.3/A (0 BLOCK; 4 FIX: tautological ghost-default test, unit gaps for variant/size/controlled open/panel class, isMenuOpen missing from docs, size docs omit the surrounding size) -> landed 100/A (0 BLOCK, 0 FIX). Record follow-ups (not scored): the Current-state entry for the bottom-sheet ref looks stale (an existing test passes); the default trigger icon's Icon target is an open owner decision."
     },
     {
+      "component": "MultiSelector",
+      "package": "core",
+      "status": "audited",
+      "score": 89.6,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "Combobox trigger with listbox popup, keyboard open/toggle/close, read-only and disabled keep tab stops, reasons linked, axe clean. Open BLOCK A15: the keyboard-active option shows only the hover fill, 1.12:1 light and 1.15:1 dark (WCAG 2.2 SC 1.4.11). A2 (empty listbox in empty search) closed on main by #12087; section not re-scored."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Seven documented targets on their painting elements; variant, size, status, disabled and readonly reflected; token values only."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "FieldInputBaseProps, ref on the trigger, displayName, changeAction beside onChange, container*/control* in place of root styling (FR13)."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "Open FIXes (record implementation gaps): isLoading read as options not yet arrived (FR2); zero options opens a No options list (FR2); trigger height does not grow with set text size (FR13; AST-102 FR4)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing, radius, height, type and color from tokens; chevron and press motion on duration and easing tokens."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames light and dark: hover tint, focus ring, status borders with icons, busy spinner, sheet; trigger text at least 4.5:1."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: tests for skipped caller onKeyDown, onChange before changeAction, Field-free InputGroup, busy not disabled (mutation-proven). Open FIX: one panel tree for both presentations (FR5) and delegated target ownership (FR4) untested."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Open FIX (C2, pre-existing): an Effect closes an open surface when isReadOnly turns on."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIXes closed: labelTooltip and ref documented in every variant; Chinese and dense docs complete; APG Combobox pattern and keys named. Open: seven boolean false defaults (X5) moved to #13919."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Catalog strings; curated D4 target and RTL frames put the popup start edge at the control box start edge."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 390px the bottom sheet behaves; at 320px the field fits and the popup is no wider than the control box."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A15",
+            "summary": "Keyboard-active option shows only the hover fill, about 1.1:1 against the list (WCAG 2.2 SC 1.4.11); repair decided (Selector AR5 focus ring), lands separately.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 6,
+      "fixes": 5,
+      "nits": 0,
+      "lastAudited": "2026-11-27",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "e704e58532b41deccc9a77a8dd98ccf3fa6c9179",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/11868"
+        },
+        {
+          "label": "Before 87.2 C, after 89.6 C (1 open BLOCK caps at C; fix A15 projects 94.4 A); exact-head pr-a11y green at 04025d8",
+          "note": "https://github.com/meta/astryx/pull/11868"
+        },
+        {
+          "label": "Default-wording follow-up (X5)",
+          "note": "https://github.com/meta/astryx/pull/13919"
+        }
+      ],
+      "notes": "Audit started 2026-11-15 by Night Watch, completed by another lane, merged 2026-11-27. Open: BLOCK A15 active-option contrast; FR2 loading and zero-options gaps; FR13 text-size height; C2 read-only Effect; FR4/FR5 test gaps; X5 defaults in #13919."
+    },
+    {
       "component": "NavHeadingMenu",
       "package": "core",
       "status": "audited",
