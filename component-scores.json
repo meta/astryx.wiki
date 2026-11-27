@@ -14892,6 +14892,103 @@
       "notes": "Pre 99.2/A (0 BLOCK; 1 FIX: no real-browser test pressed trusted keys on the viewport) -> landed 100/A (0 open). Follow-ups: the record's verification map can name ScrollableAreaKeyboard.a11y.browser.spec.ts (owner-approved record edit); the --color-neutral thumb measures rgba(0,0,0,0.06), about 1.1:1 on the light surface, as FR3 and AST-025 FR15 prescribe (reported for the owner, not scored)."
     },
     {
+      "component": "Section",
+      "package": "core",
+      "status": "audited",
+      "score": 96,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Adds no role, accessible name, landmark or tab stop (AR1), now unit-tested; caller ARIA reaches the outer wrapper; axe clean in every receipted story, light and dark, both directions, 390px."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One section target on the painted container carries variant; paint and dividers use --color-background-surface, --color-background-muted and --color-border (FR2)."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps, ref on the outer wrapper, displayName; caller DOM, data, ARIA, event and sizing props reach the wrapper only (FR5), unit-tested."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "FIX open: under minHeight alone the painted container (paint, dividers, padding) stops at its content height (FR1 implementation gap); FR1 decides the outcome, the CSS approach is open (flex wrapper contains child margins and floats; minHeight inherit misses percentage minimums)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing ladder for padding; 1px dividers as FR2 states."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames: light and dark, both directions, 390px, forced colors; existing-story frames byte-identical to the base runtime."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIXes closed: ongoing browser spec checks variant paint, divider edges in both directions, nested escape alone and stacked (mutation-proven); unit tests check ref, DOM/data/ARIA/event and sizing routing, no own semantics (mutation-proven). FIX open: theme-added variant, FR3 start-edge, axis-over-uniform and theme-before-inherited precedence, and xstyle routing untested."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Static render, no hooks (PR1); strict lint clean."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The padding description (en, zh) and JSDoc now give FR3's order with the overlay and layout-root stop. FIX open: the padding default label still reads 4 (a documented-default change goes in its own PR)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "FIX closed: the verified-not-applicable entry is removed; an RTL D8 target measures the per-edge padding story; start/end dividers swap sides in RTL (receipted)."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No sideways page scroll at 390px; no interactive surface."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 3,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-11-27",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "1765472dc89fb182cef8985f078dc18072cfe761",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/13892"
+        },
+        {
+          "label": "Before 94.2, after 96.0; 13/13 audit receipts locally at 7eceb8b and in exact-head CI b1a75a7 (pr-a11y-evidence-b1a75a7-1); RTL D8 pass",
+          "note": "https://github.com/meta/astryx/pull/13892"
+        }
+      ],
+      "notes": "Open: FR1 minimum-height fill (records-decided defect repair; CSS approach open); padding default label still 4 (separate PR); FR3 precedence and xstyle test gaps. Record follow-up: verification map can name the new checks."
+    },
+    {
       "component": "SegmentedControl",
       "package": "core",
       "status": "audited",
