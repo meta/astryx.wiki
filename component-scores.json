@@ -15027,7 +15027,7 @@
           "score": 4,
           "weight": 12,
           "state": "scored",
-          "note": "FIX open: under minHeight alone the painted container (paint, dividers, padding) stops at its content height (FR1 implementation gap); FR1 decides the outcome, the CSS approach is open (flex wrapper contains child margins and floats; minHeight inherit misses percentage minimums)."
+          "note": "FIX open: under minHeight alone the painted container (paint, dividers, padding) stops at its content height (FR1 implementation gap); FR1 decides the outcome, the CSS approach is open (flex wrapper contains child margins and floats; minHeight inherit misses percentage minimums). After this audit, #13914 (fbf08ef) fixed the FR1 minimum-height fill and updated the record; the score stays the audit's until a re-audit verifies it."
         },
         "design_objective": {
           "score": 5,
@@ -15093,7 +15093,7 @@
           "note": "https://github.com/meta/astryx/pull/13892"
         }
       ],
-      "notes": "Open: FR1 minimum-height fill (records-decided defect repair; CSS approach open); padding default label still 4 (separate PR); FR3 precedence and xstyle test gaps. Record follow-up: verification map can name the new checks."
+      "notes": "Open: FR1 minimum-height fill (records-decided defect repair; CSS approach open); padding default label still 4 (separate PR); FR3 precedence and xstyle test gaps. Record follow-up: verification map can name the new checks. After this audit, #13914 (fbf08ef) fixed the FR1 minimum-height fill and updated the record; the score stays the audit's until a re-audit verifies it."
     },
     {
       "component": "SegmentedControl",
