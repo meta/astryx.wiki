@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -13892,6 +13892,103 @@
         }
       ],
       "notes": "Pre-fix score 87.3 (B, 0 BLOCK, 7 FIX), recorded in the PR. Owner follow-up: component:Pagination still lists the dot hit area and the page-count docs as gaps (FR9 gap sentence, at-a-glance row, Current-state impact, verification map); removing them is a record edit needing spec approval. Noted, not scored: axe target-size on the dots under a fine pointer (WCAG 2.5.8 equivalent exception via Previous/Next); inactive dot token contrast; fixed-size icon-only nav Buttons (Button owner, AST-102 FR4)."
+    },
+    {
+      "component": "Popover",
+      "package": "core",
+      "status": "audited",
+      "score": 98.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Open surface is a dialog with aria-modal and the caller's label; trigger carries aria-expanded, aria-haspopup=dialog and aria-controls; keyboard entry focuses the first switch with a visible ring on its track, pointer entry shows no ring; Tab stays inside; Escape returns focus to the trigger after keyboard and code opens (spec:AST-116 FR20; fixed on main by #11121); axe clean with the dialog open. Non-modal Tab containment is decided by component:Popover AR3."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Canonical popover target on the painted surface; token values only. FIX open: the surface paints its background but sets no text color (spec:AST-038 FR3); #11451 owns the repair."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Props in source match the docs in both languages; displayName; one canonical target."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Below and above placement, start alignment in both directions, explicit width, conditional scroll for tall content, outside press and Escape dismissal."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Surface paint, radius, shadow and padding from tokens."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames in light, dark, both directions, 320px and forced colors."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Unit, presentation, motion, forced-colors, keyboard, focus-return and second-document suites, plus the audit browser spec."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Observers and listeners exist only while open (PR1)."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Every prop, best practices, examples and theming targets."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Close label from the message catalog; curated RTL check and RTL frames align the surface to the trigger's inline start."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 320px the surface stays inside the viewport with no sideways scroll; tall content scrolls inside the surface."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-11-27",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "f52bb867241cdf946b095968c7a92ebe3436488d",
+      "evidence": [
+        {
+          "label": "Audit scores, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/12932"
+        },
+        {
+          "label": "Before 92.2 at 75649f57fd8 (1 BLOCK, later fixed on main by #11121); after 98.6: 13/13 receipts in exact-head Audits at head run 46019390093 at 7ddd549",
+          "note": "https://github.com/meta/astryx/actions/runs/46019390093"
+        }
+      ],
+      "notes": "Open: surface text color FIX (#11451). Owner question, not scored: where the fallback close renders when Tab reveals it. Ledger row written 2026-11-28 after landed-byte verification of f52bb86."
     },
     {
       "component": "PowerSearch",
