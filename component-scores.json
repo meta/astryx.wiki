@@ -15290,6 +15290,114 @@
       "notes": "Open: FR7 caller handlers while disabled (owner decision on which handlers a disabled control suppresses); FR10 fine-pointer drag release spring; disabled opacity and PR1 listener-budget test gaps. Record follow-up: FR4 and FR8 gap notes are now closed in code."
     },
     {
+      "component": "SegmentedControlItem",
+      "package": "core",
+      "status": "audited",
+      "score": 86,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "Named radio per segment with aria-checked; icon-only segments named by aria-label; one Tab stop on the selected segment with a 2px ring; a disabled segment sets aria-disabled and refuses selection; forced colors paint Highlight/HighlightText; axe clean in every receipt. BLOCK open: a labelled sm segment in a 60px container renders 16x20px and fails WCAG 2.5.8 and its spacing exception (AR2 gap; minimum width vs SegmentedControl FR5 is an owner decision)."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "segmented-control-item carries size, selected and disabled; token values only; Neutral's height and shadow overrides render as written."
+        },
+        "api": {
+          "score": 3,
+          "weight": 14,
+          "state": "scored",
+          "note": "BLOCK open: a caller className is replaced by the merged class instead of joined (FR7; public-component-api INV5, INV6; rubric P3). Open PR #13940 carries the fix."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Click selection and veto, selected-click no-op, no caller onClick while disabled, icon before label, truncation."
+        },
+        "design_objective": {
+          "score": 4,
+          "weight": 6,
+          "state": "scored",
+          "note": "FIX open: a caller Icon with no size renders at 20px inside the 14/16/18px icon box and overflows into the label gap (glyph size per segment size is a design decision)."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames: rest and keyboard focus, hover on unselected and selected, icons both directions, icon-only, sizes in base tokens and Neutral, disabled segment, narrow widths, forced colors."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: segment target and state attributes, ref, and owned attributes over caller values now tested; paint states covered by the audit browser spec. FIX open: no test asserts xstyle composes last."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No state, effect or listener of its own (PR1); shared press, touch-band and focus-outline helpers."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: Chinese and dense isDisabled text now state the Tab-stop rule; NIT closed: JSDoc article."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Cut label keeps its own direction; icon at the label's inline start in both directions; pr-rtl green at the exact head."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "320px truncated-labels and 390px narrow-card stories cut labels with no sideways page scroll; touch band grows the target without growing the box."
+        }
+      },
+      "blocks": {
+        "count": 2,
+        "open": [
+          {
+            "id": "A10",
+            "summary": "A labelled sm segment that truncates can shrink to 16px wide, under WCAG 2.5.8 (AR2 gap)",
+            "issue": null
+          },
+          {
+            "id": "P3",
+            "summary": "A caller className is replaced instead of merged (FR7 gap); fix in open PR #13940",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 4,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-11-28",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "f17ff34f6a79f318b6ca561d4b8f4b09ae54d70c",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/13961"
+        },
+        {
+          "label": "Before 83.6 (base f4df1d9): 23/23 receipts; after 86.0: 24/24 receipts at exact head cbc780e, 32 shared frames byte-identical; pr-a11y and pr-rtl green in exact-head CI",
+          "note": "https://github.com/meta/astryx/pull/13961"
+        }
+      ],
+      "notes": "Open: narrow sm target BLOCK (owner decision vs SegmentedControl FR5); className BLOCK (fix in #13940, then projected 91.6); icon glyph size in its box; xstyle order test. Record follow-up: AR2 '24px tall' holds for base tokens only (Neutral sm is 20px tall); verification map can name SegmentedControlItem.test.tsx and the audit spec."
+    },
+    {
       "component": "SideNav",
       "package": "core",
       "status": "audited",
