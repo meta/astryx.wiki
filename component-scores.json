@@ -15505,6 +15505,103 @@
       "notes": "Open: palette ring BLOCK (owner decision on FR3 token); forced-colors selection; nested press paint (#12231); example blocks teach single-select; PR1 bridge listener; long-text story; palette ring assertion; duplicate do entries."
     },
     {
+      "component": "Selector",
+      "package": "core",
+      "status": "audited",
+      "score": 97,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Combobox trigger with aria-haspopup listbox (dialog for the sheet), named by the label; listbox named by the label; active option via aria-activedescendant with a keyboard ring at 17.2:1 light and 15.3:1 dark; option text 21:1 and 17.2:1; 32px rows; disabled with a reason keeps its Tab stop and describes the reason; read-only keeps the combobox role with aria-readonly and submits; empty popup is a named group; loading busy; sheet moves and returns focus; forced colors keep the ring; axe clean. FIX closed: docs did not name the WAI-ARIA pattern (A2). Not scored: the shared input clear button is 20x20px, below 24px, a known input-family defect."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Every rendered target documented with its states; token values only; themingTargets passes."
+        },
+        "api": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "FIX open: placeholder and searchPlaceholder defaults documented as three dots while the catalog renders one ellipsis character (P31; correction split into #14040, held for an owner decision). FIX open: the record's public-concepts table gives adaptive as the released presentation default while source and docs default to popover; CLN-0020 says the change is pending a minor."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Keyboard and pointer select once and close; reopen highlights the selected option (FR8); Escape changes nothing; a disabled option takes no highlight, fill or selection; disabled blocks every open path; search filters and starts at the first match (FR9); keyboard clear returns focus."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Tokens for spacing, radius, type and color; translucent overlay hover; transitions collapse under reduced motion."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames light and dark: rest, hover, pressed, focus, open, selected, disabled option, disabled, disabled with a reason, read-only, status, empty, loading, search, clear, sheet, 320px, forced colors."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "392 Selector unit tests in 26 files, thirteen browser specs, plus the audit spec (33 receipts)."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "NIT closed: an unused option-checkmark style. FIX open (pre-existing): an Effect closes an open surface when isReadOnly turns on (C2); a mount Effect opens the surface for isDefaultOpen (C3, single fire); the shared sheet frame moves focus into the sheet from an Effect because BottomSheet has no initial-focus option."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: ref had no doc entry and its JSDoc claimed the combobox role in every mode; FIX closed: hasClear JSDoc said every clear returns focus. The docs name the APG select-only combobox example, its keys and the main differences."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Catalog keys for every string; logical properties; list, mark and text in both directions; RTL registry measures Selector (D4)."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 320px the open list stays inside the viewport with no sideways scroll in both directions; bottom sheet at 390px."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 5,
+      "fixes": 5,
+      "nits": 0,
+      "lastAudited": "2026-11-29",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "a816d1aacc30a4a3a3a8389289e1a418ccd703e5",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/14033"
+        },
+        {
+          "label": "Before 93.8 (base 4025f13): 33/33 receipts; after 97.0: 33/33 receipts at 8340902, 62 of 64 shared frames byte-identical (two differ by pointer residue in the before run); pr-a11y green at the exact head",
+          "note": "https://github.com/meta/astryx/pull/14033"
+        }
+      ],
+      "notes": "Open: placeholder default strings (#14040, held for owner); record presentation default wording vs CLN-0020; read-only close Effect; isDefaultOpen mount Effect; sheet initial-focus Effect (needs a BottomSheet option). Sibling: MultiSelector shares the three-dot placeholder defaults."
+    },
+    {
       "component": "SideNav",
       "package": "core",
       "status": "audited",
