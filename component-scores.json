@@ -15401,7 +15401,7 @@
       "component": "SelectableCard",
       "package": "core",
       "status": "audited",
-      "score": 91.3,
+      "score": 92.7,
       "grade": "C",
       "sections": {
         "a11y": {
@@ -15411,10 +15411,10 @@
           "note": "Hidden native checkbox carries role, name from label and checked state; root adds no role or tab stop; keyboard focus rings the card root and a focused nested button rings only itself; Space and Enter toggle; disabled cards keep their tab stop with aria-disabled and block every toggle; axe clean (disabled-card text excepted as an inactive control, WCAG 1.4.3). FIX open: under forced colors the inset ring is removed and the border repainted, so a selected card paints like an unselected one (rubric A14)."
         },
         "theming": {
-          "score": 4.5,
+          "score": 5,
           "weight": 14,
           "state": "scored",
-          "note": "Canonical target, token-only selection rings, --selectable-card-ring-color for theme-added variants. FIX open: the selectable-card target does not reflect the disabled state (FR5 gap; INV6); held PR #14017 adds it."
+          "note": "Canonical target reflecting variant, selection and disabled (data-disabled, FR5; INV6), token-only selection rings, --selectable-card-ring-color for theme-added variants. FIX closed by #14017."
         },
         "api": {
           "score": 5,
@@ -15444,7 +15444,7 @@
           "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "FIX closed: tests for target variant/selection reflection, toggle count and handler order, nested suppression, disabled handlers, ref and passthrough; real-browser audit spec (14 receipts). FIX open: palette ring colors are recorded, not asserted."
+          "note": "FIX closed: tests for target variant, selection and disabled reflection, toggle count and handler order, nested suppression, disabled handlers, ref and passthrough; real-browser audit spec (14 receipts). FIX open: palette ring colors are recorded, not asserted."
         },
         "code_health": {
           "score": 4.5,
@@ -15481,13 +15481,13 @@
           }
         ]
       },
-      "distinct_defects": 9,
-      "fixes": 7,
+      "distinct_defects": 8,
+      "fixes": 6,
       "nits": 1,
       "lastAudited": "2026-11-28",
       "rubricVersion": "1.16.6",
       "mode": "N",
-      "commit": "c8f02732aa9fbcfeb851cbdb7157f8edd5c99731",
+      "commit": "8927295ab457172c285f8623a83ee3750e74dce1",
       "evidence": [
         {
           "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
@@ -15498,11 +15498,11 @@
           "note": "https://github.com/meta/astryx/pull/13970"
         },
         {
-          "label": "Disabled reflection on the selectable-card target (FR5 gap), split out and held",
+          "label": "Disabled reflection on the selectable-card target (FR5 gap closed); exact-head receipts 14/14 at a6d1609, CI green incl. visual and pr-a11y",
           "note": "https://github.com/meta/astryx/pull/14017"
         }
       ],
-      "notes": "Open: palette ring BLOCK (owner decision on FR3 token); FR5 disabled reflection (in #14017, then §2 to 5); forced-colors selection; nested press paint (#12231); example blocks teach single-select; PR1 bridge listener; long-text story; duplicate do entries."
+      "notes": "Open: palette ring BLOCK (owner decision on FR3 token); forced-colors selection; nested press paint (#12231); example blocks teach single-select; PR1 bridge listener; long-text story; palette ring assertion; duplicate do entries."
     },
     {
       "component": "SideNav",
