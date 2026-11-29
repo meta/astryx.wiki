@@ -15602,6 +15602,103 @@
       "notes": "Open: placeholder default strings (#14040, held for owner); record presentation default wording vs CLN-0020; read-only close Effect; isDefaultOpen mount Effect; sheet initial-focus Effect (needs a BottomSheet option). Sibling: MultiSelector shares the three-dot placeholder defaults."
     },
     {
+      "component": "SelectorOption",
+      "package": "core",
+      "status": "audited",
+      "score": 97.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Row adds no role, name, state or tab stop (AR1); an icon component draws as a decorative icon; the Selector option row keeps role, name and selection; axe clean."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "selector-option target with zero padding, corner radius and minimum width (FR3); token values only."
+        },
+        "api": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "FIX open: no ref and no DOM props reach the row, which FR4 requires and records as a gap (public-component-api INV5, INV8); the ref half is a direct fix, the DOM-props subset an API choice, and either needs the FR4 record edit."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Icon, label, description and end content in order (FR1); caller layout holds outside an InputGroup and, as a trigger value, folds inline inside one (FR2); long labels ellipsize."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Resets Item padding and corner so the host row lays it out; small secondary icon."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames light and dark, both directions: icon with description, stacked with end content, inline, trigger values incl. InputGroup, narrow, forced colors."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: colocated SelectorOption.test.tsx covers icon forms (function, forwardRef, semantic name), caller icon content, end content, className and style, no role, tabindex or focusable content; browser spec covers layouts and the reset. FIX open: no test asserts caller xstyle applies after the base reset (ORD2)."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "Pure render, no state, effect, listener, observer or timer (PR1); fewer than a third of checks can fail, weight redistributed."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: description docs said always below the label; FIX closed: no story reached end content or the inline layout (Option Layouts story added); NIT closed: zh and dense layout fell back to English; NIT closed: grammar."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No strings of its own; icon at the label's inline start and end content after the text in both directions; RTL registry measures it (D2)."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Long label in a 12rem list ellipsizes with the minimum-width reset."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-11-29",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "d6154ba515f52cf81ecd2a5874c2ddb07ca21e89",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/14036"
+        },
+        {
+          "label": "Before 95.0 (base 76ab756 plus spec): 8/10 receipts (layouts story absent, narrow RTL dropped); after 97.6: 12/12 receipts at 2b6afa0, 8 shared frames byte-identical, 8 new",
+          "note": "https://github.com/meta/astryx/pull/14036"
+        }
+      ],
+      "notes": "Open: FR4 ref and DOM props with its record edit (owner); xstyle order test. Record follow-up: the verification map can name SelectorOption.test.tsx and the audit spec."
+    },
+    {
       "component": "SideNav",
       "package": "core",
       "status": "audited",
