@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -15814,6 +15814,114 @@
         }
       ],
       "notes": "POST-FIX row for PR #4880, recorded 2026-08-14 after the fixes landed on main as f4868b2466, per the standing rule that a post-fix row's commit must name a real main commit. Graded under rubric v1.2, mode O, on 2026-08-11. Read the delta against the PR's own before-score, not against this row's predecessor: the ledger held 48.0 / F under v1.1 with nine of eleven sections unpublished, so 48.0 cannot be reconstructed, and v1.2 changed the rules (graded BLOCK ceilings, the §5a/§5b split, limited re-keyed to vacuous passes). The PR freshly graded the unmodified code at the merge base under v1.2 at 52.6, so the honest chain is: 48.0 under v1.1, the same code 52.6 under v1.2, 73.8 after round one, 76.7 after round two, 77.1 after two rubric corrections (a change of ruler, no code), 79.1 after round three. SENSITIVITY: apply the D12 sanction the rubric now carries -- it names this component's collapsible group as its precedent and this PR added the reduced-motion condition it requires -- and §5a goes 3.0 to 4.0, the total to 80.3, and the grade to B with zero BLOCKs open. That is 79.1's single largest open question and it is a ruler call, not a code call, so it is left out of the headline and put here. Also unrecorded because they are decisions rather than corrections: D13 (hover 1.02:1 from selected in light, shared navItemStyles, wants a different selection treatment), A14 (no forced-colors fallbacks, same owner, the only thing holding §1 off 5), the collapsed variant not being addressable as a theming state, drawer-content dropping style props, data-testid on the split-action row wrapper, and whether the collapsed flyout should be a menu rather than a dialog of links. Two further half-steps are cheap and known: a curated rtl:audit targets.json entry takes §6 to 5.0, and TopNavHeading's UA ring is one line outside this diff's blast radius."
+    },
+    {
+      "component": "SideNavCollapseButton",
+      "package": "core",
+      "status": "audited",
+      "score": 87.8,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "One named ghost button; translated, state-dependent default name (FR3, AR1); decorative chevron; focus outline after Tab; Enter and click toggle; 28 px target; axe clean in every receipt. BLOCK open (A3): with a caller label the name no longer changes with the state and no ARIA state carries it, so collapsed or expanded is shown only by the chevron (WCAG 4.1.2)."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Composes Button's button target as a ghost Button; chevron transition on duration and easing tokens; the RTL mirror sits on its own node so the state rotation cannot overwrite it; no raw values."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; ref and other props reach the button; a caller onClick is composed before the toggle (FR4); handleRef carries @deprecated naming collapsible."
+        },
+        "behavior": {
+          "score": 4.5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Toggles inside SideNav and with its own collapsible; renders nothing when not collapsible or in the AppShell mobile layout (FR1, FR2); hover, focus, press and collapsed states render. Cross-reference, scored in code_health: the deprecated handleRef path goes stale."
+        },
+        "design_objective": {
+          "score": 4.5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Ghost Button heights and alpha overlays; the chevron rotates by transform only on the fast token and stops under reduced motion. FIX open: on a touch screen with reduced motion the chevron changes at once instead of cross-fading (FR5 recorded gap; design:reduced-motion DR2)."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames in light and dark, both directions: rest, hover (5 % overlay), focus-visible, pressed (10 % overlay), collapsed, outside placement, 320 px, forced colors. Chevron 21:1 light and 15.1:1 dark; focus outline 17.2:1."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: no colocated test; FIX closed: FR2, FR3 (ghost, ref), FR4 (order, preventDefault) and FR5 had no focused test. 14 unit tests, each failing under a matching mutation; real-browser audit spec with 12 receipts."
+        },
+        "code_health": {
+          "score": 3,
+          "weight": 8,
+          "state": "scored",
+          "note": "No effect or state of its own; composes Button, Icon and the merged-ref hook. BLOCK open (C11): with the deprecated handleRef the button reads handleRef.current during render, so after a toggle of an uncontrolled SideNav its name and chevron keep the old state."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: label and children docs and JSDoc described a text button; FIX closed: no story reached the outside placement (X12, R11). FIX open: no usage guidance (do and don't entries, accessibility advice)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Both default names are catalog keys; the chevron mirrors once in right-to-left (receipts; RTL registry route-only D1 entry on SideNav / Collapsible sidebar)."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 320 px the toggle stays in the viewport at full size; no hover-only path. The story's 260 px rail scrolls the page by 4 px at 320 px; that width is SideNav's, and below AppShell's mobile breakpoint the button renders nothing (FR2)."
+        }
+      },
+      "blocks": {
+        "count": 2,
+        "open": [
+          {
+            "id": "A3",
+            "summary": "With a caller label the collapsed or expanded state is shown only by the chevron; no state attribute (owner decision on the attribute; FR3)",
+            "issue": null
+          },
+          {
+            "id": "C11",
+            "summary": "Deprecated handleRef path reads the ref during render and goes stale after a toggle of an uncontrolled SideNav",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 4,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-11-30",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "61da79ce636aed33e7c5b27920a6b0099f135965",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/14064"
+        },
+        {
+          "label": "Before 84.6 / C (base 128656e); after 87.8 / C: 12/12 receipts, 32 frames, in the at-head audit run; exact-head CI green",
+          "note": "https://github.com/meta/astryx/actions/runs/46413672394"
+        }
+      ],
+      "notes": "Pre 84.6/C (2 BLOCK, 6 FIX) -> landed 87.8/C (2 BLOCK, 2 FIX). Open: state with a caller label (A3, owner decision on aria-expanded or aria-pressed); stale deprecated handleRef (C11); touch reduced-motion cross-fade (FR5 gap); usage guidance; verification-map follow-up. Closing the two BLOCKs projects 98.6/A."
     },
     {
       "component": "Stepper",
