@@ -15924,6 +15924,124 @@
       "notes": "Pre 84.6/C (2 BLOCK, 6 FIX) -> landed 87.8/C (2 BLOCK, 2 FIX). Open: state with a caller label (A3, owner decision on aria-expanded or aria-pressed); stale deprecated handleRef (C11); touch reduced-motion cross-fade (FR5 gap); usage guidance; verification-map follow-up. Closing the two BLOCKs projects 98.6/A."
     },
     {
+      "component": "SideNavHeading",
+      "package": "core",
+      "status": "audited",
+      "score": 78.9,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 2.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Collapsed icon link and button named by heading (AR1); chevron name contains the heading (FR11); popup is no dialog and role=menu holds only menu content (AR2); Enter opens with focus on the first item, Escape closes and returns focus; shared focus outline on every focusable part (FR9). BLOCK open (A10): superheading and subheading links are 14 px tall against the heading link (WCAG 2.5.8). BLOCK open (nested interactive): in the links-plus-trigger form the open menu's heading button repeats the identity row with its links inside the button (recorded gap; INV7)."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One side-nav-heading target on the painting element in every configuration and collapsed form; tokens throughout except the overlap offsets scored in design_objective."
+        },
+        "api": {
+          "score": 3,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; heading required; ref reaches the target element. BLOCK open (P2): other DOM props reach no element in the menu configurations and the collapsed link and menu forms (recorded gap; public-component-api INV5)."
+        },
+        "behavior": {
+          "score": 3,
+          "weight": 12,
+          "state": "scored",
+          "note": "Each configuration and collapsed form renders per FR1, FR2, FR8; a menu item closes the collapsed menu and not the expanded one (FR7). BLOCK open: in both menu configurations the block holding links and end content carries the menu trigger handlers, so a link or end-content control also opens the menu (recorded gaps). FIX open: no first hover-open delay (FR5 recorded gap)."
+        },
+        "design_objective": {
+          "score": 4.5,
+          "weight": 6,
+          "state": "scored",
+          "note": "On-scale spacing and radius, role type tokens, alpha hover overlay on the chevron. FIX open (D1): the expanded menu's overlap offsets are raw 8px and 16px."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames in light and dark, both directions: rest, hover and press on the heading link, focus-visible, open menu, collapsed link, collapsed trigger with tooltip, collapsed flyout; the menu's heading row sits on the block's (icons within 2 px)."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: no colocated test; FIX closed: FR1, FR3, FR6, FR7, FR8, FR9 parts untested. 25 unit tests over every configuration that renders each part, eight mutations each failing one; real-browser audit spec with 24 receipts."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No effect or state of its own; composes usePopoverInternal, useMenuHover, useMenuPress and the link hook. Cross-reference, scored in a11y: the open menu renders the identity row twice (component-style-authoring INV7)."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: headerEndContent docs placed end content before the chevron; FIX closed: as was missing; FIX closed: no story reached the collapsed menu form. FIX open: no usage guidance. FIX open: two SideNav stories and the SideNav WithHeaderMenu block put ListItems in the heading menu (axe aria-required-children)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Chevron and dialog names are catalog keys, the chevron name takes {heading}; RTL registry curated D2 and D8 on SideNav / Default; menu alignment and tooltip side hold in both directions."
+        },
+        "responsive": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The menu opens on tap and click as well as hover. FIX open: no long-heading narrow story or receipt for FR1's one-line truncation (R11)."
+        }
+      },
+      "blocks": {
+        "count": 4,
+        "open": [
+          {
+            "id": "A10",
+            "summary": "Supporting-line links are 14 px tall against the heading link (WCAG 2.5.8); layout decision",
+            "issue": null
+          },
+          {
+            "id": "A1",
+            "summary": "Open menu's heading button repeats the identity row with links nested inside the button (recorded gap; INV7)",
+            "issue": null
+          },
+          {
+            "id": "P2",
+            "summary": "Other DOM props reach no element in the menu configurations and collapsed link and menu forms (recorded gap; INV5)",
+            "issue": null
+          },
+          {
+            "id": "B15",
+            "summary": "Links and end content sit inside the menu trigger block, so activating them also opens the menu (recorded gaps; FR2)",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 9,
+      "fixes": 5,
+      "nits": 0,
+      "lastAudited": "2026-11-30",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "a62211fd876ab513f00fbe7a056c795c62b4f189",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/14066"
+        },
+        {
+          "label": "Before 75.7 / C (base 128656e); after 78.9 / C: 24/24 receipts, 52 frames at the exact head, 32 shared frames byte-identical; at-head CI audit run",
+          "note": "https://github.com/meta/astryx/actions/runs/46462840594"
+        }
+      ],
+      "notes": "Pre 75.7/C (4 BLOCK, 10 FIX) -> landed 78.9/C (4 BLOCK, 5 FIX). Open: supporting-line link target size (A10); repeated identity row with nested links (recorded gap); dropped DOM props (recorded gap); links and end content open the menu (recorded gaps); first hover-open delay (FR5 gap); raw overlap offsets; ListItems in SideNav menu examples; usage guidance; long-heading narrow evidence; verification-map follow-up. Closing the four BLOCKs projects 96.9/A."
+    },
+    {
       "component": "Stepper",
       "package": "core",
       "status": "audited",
