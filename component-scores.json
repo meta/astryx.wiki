@@ -15927,14 +15927,14 @@
       "component": "SideNavHeading",
       "package": "core",
       "status": "audited",
-      "score": 78.9,
+      "score": 89.7,
       "grade": "C",
       "sections": {
         "a11y": {
-          "score": 2.5,
+          "score": 3,
           "weight": 16,
           "state": "scored",
-          "note": "Collapsed icon link and button named by heading (AR1); chevron name contains the heading (FR11); popup is no dialog and role=menu holds only menu content (AR2); Enter opens with focus on the first item, Escape closes and returns focus; shared focus outline on every focusable part (FR9). BLOCK open (A10): superheading and subheading links are 14 px tall against the heading link (WCAG 2.5.8). BLOCK open (nested interactive): in the links-plus-trigger form the open menu's heading button repeats the identity row with its links inside the button (recorded gap; INV7)."
+          "note": "Collapsed icon link and button named by heading (AR1); chevron name contains the heading (FR11); popup is no dialog and role=menu holds only menu content (AR2); Enter opens with focus on the first item, Escape closes and returns focus; shared focus outline on every focusable part (FR9). BLOCK open (A10): superheading and subheading links are 14 px tall against the heading link (WCAG 2.5.8). BLOCK closed 2026-12-02 (nested interactive, #14076): the open menu's heading button repeats the lines as text with no link inside it; receipt: SideNavHeading.test.tsx 'repeats the links-plus-trigger lines as text, with no link inside the button' passes on main 4481060."
         },
         "theming": {
           "score": 5,
@@ -15943,16 +15943,16 @@
           "note": "One side-nav-heading target on the painting element in every configuration and collapsed form; tokens throughout except the overlap offsets scored in design_objective."
         },
         "api": {
-          "score": 3,
+          "score": 5,
           "weight": 14,
           "state": "scored",
-          "note": "BaseProps; heading required; ref reaches the target element. BLOCK open (P2): other DOM props reach no element in the menu configurations and the collapsed link and menu forms (recorded gap; public-component-api INV5)."
+          "note": "BaseProps; heading required; ref reaches the target element. BLOCK closed 2026-12-02 (P2, #14077): DOM props reach the root in the menu configurations and the collapsed link and menu forms, and the menu's own handlers run first; receipt: SideNavHeading.test.tsx 'DOM props' suite passes on main 4481060; the record no longer lists the gap."
         },
         "behavior": {
-          "score": 3,
+          "score": 4.5,
           "weight": 12,
           "state": "scored",
-          "note": "Each configuration and collapsed form renders per FR1, FR2, FR8; a menu item closes the collapsed menu and not the expanded one (FR7). BLOCK open: in both menu configurations the block holding links and end content carries the menu trigger handlers, so a link or end-content control also opens the menu (recorded gaps). FIX open: no first hover-open delay (FR5 recorded gap)."
+          "note": "Each configuration and collapsed form renders per FR1, FR2, FR8; a menu item closes the collapsed menu and not the expanded one (FR7). BLOCK closed 2026-12-02 (B15, #14078): links and end content stay outside the menu's trigger area; receipt: SideNavHeading.test.tsx 'menu trigger area' suite passes on main 4481060; the record no longer lists the gap. FIX open: no first hover-open delay (FR5 recorded gap; open fix #14133)."
         },
         "design_objective": {
           "score": 4.5,
@@ -15976,7 +15976,7 @@
           "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "No effect or state of its own; composes usePopoverInternal, useMenuHover, useMenuPress and the link hook. Cross-reference, scored in a11y: the open menu renders the identity row twice (component-style-authoring INV7)."
+          "note": "No effect or state of its own; composes usePopoverInternal, useMenuHover, useMenuPress and the link hook. FIX open (residual of the closed nested-interactive BLOCK, now owned here): the open menu's heading button still repeats the identity row's icon and lines as text while the block stays mounted, so that content renders twice (component-style-authoring INV7; recorded Current-state impact)."
         },
         "docs": {
           "score": 4.5,
@@ -15998,32 +15998,17 @@
         }
       },
       "blocks": {
-        "count": 4,
+        "count": 1,
         "open": [
           {
             "id": "A10",
             "summary": "Supporting-line links are 14 px tall against the heading link (WCAG 2.5.8); layout decision",
             "issue": null
-          },
-          {
-            "id": "A1",
-            "summary": "Open menu's heading button repeats the identity row with links nested inside the button (recorded gap; INV7)",
-            "issue": null
-          },
-          {
-            "id": "P2",
-            "summary": "Other DOM props reach no element in the menu configurations and collapsed link and menu forms (recorded gap; INV5)",
-            "issue": null
-          },
-          {
-            "id": "B15",
-            "summary": "Links and end content sit inside the menu trigger block, so activating them also opens the menu (recorded gaps; FR2)",
-            "issue": null
           }
         ]
       },
-      "distinct_defects": 9,
-      "fixes": 5,
+      "distinct_defects": 7,
+      "fixes": 6,
       "nits": 0,
       "lastAudited": "2026-11-30",
       "rubricVersion": "1.16.6",
@@ -16037,9 +16022,13 @@
         {
           "label": "Before 75.7 / C (base 128656e); after 78.9 / C: 24/24 receipts, 52 frames at the exact head, 32 shared frames byte-identical; at-head CI audit run",
           "note": "https://github.com/meta/astryx/actions/runs/46462840594"
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-02: A1 closed by #14076, P2 by #14077, B15 by #14078; SideNavHeading.test.tsx 52/52 on main 4481060; a11y, api, behavior and code_health re-scored only",
+          "note": "https://github.com/meta/astryx/pull/14076"
         }
       ],
-      "notes": "Pre 75.7/C (4 BLOCK, 10 FIX) -> landed 78.9/C (4 BLOCK, 5 FIX). Open: supporting-line link target size (A10); repeated identity row with nested links (recorded gap); dropped DOM props (recorded gap); links and end content open the menu (recorded gaps); first hover-open delay (FR5 gap); raw overlap offsets; ListItems in SideNav menu examples; usage guidance; long-heading narrow evidence; verification-map follow-up. Closing the four BLOCKs projects 96.9/A."
+      "notes": "Audit pre 75.7/C -> landed 78.9/C (4 BLOCK, 5 FIX); stale-BLOCK refresh 2026-12-02 -> 89.7/C (1 BLOCK, 6 FIX): A1 closed (#14076), P2 closed (#14077), B15 closed (#14078), receipts on main 4481060. Open: supporting-line link target size (A10, owner card); repeated identity row renders twice (INV7 FIX, residual of A1); first hover-open delay (FR5 gap, #14133 open); raw overlap offsets (#14131 open); ListItems in SideNav menu examples; usage guidance; long-heading narrow evidence (#14135 open); verification-map follow-up. Closing A10 projects 96.1/A."
     },
     {
       "component": "SideNavItem",
