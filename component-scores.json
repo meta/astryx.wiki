@@ -1039,14 +1039,14 @@
       "component": "BaseTypeahead",
       "package": "core",
       "status": "audited",
-      "score": 77.8,
+      "score": 79.4,
       "grade": "C",
       "sections": {
         "a11y": {
-          "score": 2,
+          "score": 2.5,
           "weight": 16,
           "state": "scored",
-          "note": "Three retained BLOCKs remain: direct BaseTypeahead can be unnamed (A1), a pending result can reopen after Escape (A4), and an already-open focusable-disabled combobox can still select its highlighted option with Enter (A11). Exact-head component axe found zero violations across all eight retained stories."
+          "note": "BLOCK closed 2026-12-02 (A11, #9036): a focusable-disabled field opens no list and picks nothing; receipt: the merged PR's tests pass on main 4481060 and the record no longer lists the gap. Two BLOCKs remain: direct BaseTypeahead can be unnamed (A1), and a pending result can reopen after Escape (A4). | Prior audit note: Three retained BLOCKs remain: direct BaseTypeahead can be unnamed (A1), a pending result can reopen after Escape (A4), and an already-open focusable-disabled combobox can still select its highlighted option with Enter (A11). Exact-head component axe found zero violations across all eight retained stories."
         },
         "theming": {
           "score": 4.5,
@@ -1110,7 +1110,7 @@
         }
       },
       "blocks": {
-        "count": 4,
+        "count": 3,
         "open": [
           {
             "id": "A1",
@@ -1127,13 +1127,6 @@
             "issue": null
           },
           {
-            "id": "A11",
-            "section": "§1 Accessibility & operable paths",
-            "summary": "An already-open combobox that becomes focusable-disabled can still select the highlighted option with Enter; PRs #5999 and #6000 already own the source fix.",
-            "evidence": "https://github.com/meta/astryx/blob/d39ed3262601f1292890841cf7158e25bc89133c/pr-6179/BaseTypeahead/after/BaseTypeahead.focusable-disabled-gap.test.txt",
-            "issue": null
-          },
-          {
             "id": "P-INV12",
             "section": "§3 Public API contract",
             "summary": "Released BaseTypeaheadProps exposes package-internal composition knobs; removal or admission requires compatibility ownership.",
@@ -1142,7 +1135,7 @@
           }
         ]
       },
-      "distinct_defects": 6,
+      "distinct_defects": 5,
       "fixes": 2,
       "nits": 0,
       "lastAudited": "2026-09-10",
@@ -1175,9 +1168,13 @@
         {
           "label": "Complete RTL report",
           "path": "https://github.com/meta/astryx/blob/d39ed3262601f1292890841cf7158e25bc89133c/pr-6179/BaseTypeahead/after/rtl-audit-report.json"
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-02: closed A11 (#9036); re-scored a11y only",
+          "note": "https://github.com/meta/astryx/pull/9036"
         }
       ],
-      "notes": "Final post-land Night Watch row for PR #6179. Original baseline was 63.4/D; final landed state is 77.8/C under rubric 1.16.2. Four inherited BLOCKs remain and cap the grade; two non-breaking FIXes remain for theming reachability and state-machine boundaries. The audit introduced no breaking change and neither introduced nor worsened a BLOCK. Exact-head CI and independent review passed; all 12 PR-owned landed files match the reviewed head. Sensitivity: closing all four BLOCKs without changing section scores leaves 77.8/C."
+      "notes": "Final post-land Night Watch row for PR #6179. Original baseline was 63.4/D; final landed state is 77.8/C under rubric 1.16.2. Four inherited BLOCKs remain and cap the grade; two non-breaking FIXes remain for theming reachability and state-machine boundaries. The audit introduced no breaking change and neither introduced nor worsened a BLOCK. Exact-head CI and independent review passed; all 12 PR-owned landed files match the reviewed head. Sensitivity: closing all four BLOCKs without changing section scores leaves 77.8/C. Stale-BLOCK refresh 2026-12-02: A11 closed by #9036; 77.8/C -> 79.4/C."
     },
     {
       "component": "Blockquote",
@@ -5063,7 +5060,7 @@
       "component": "CheckboxList",
       "package": "core",
       "status": "audited",
-      "score": 82,
+      "score": 87.6,
       "grade": "C",
       "sections": {
         "a11y": {
@@ -5073,9 +5070,9 @@
           "weight": 16
         },
         "theming": {
-          "score": 3,
+          "score": 5,
           "state": "scored",
-          "note": "Ceiling 3 from one retained BLOCK (T6): CheckboxListItem paints the checked-row fill without reflecting a selection state on the row's list-item/item targets (architecture:component-theming-surface/INV6), so a theme cannot restyle checked rows apart from unchecked rows. Semantic tokens, the checkbox-list target, and the delegated List, CheckboxInput, Field, FieldStatus, and Spinner targets pass; the draft contract's theming anatomy validates.",
+          "note": "BLOCK closed 2026-12-02 (T6, #10146): a checked CheckboxListItem row reflects selected on its row targets, so a theme can restyle checked rows; receipt: the merged PR's tests pass on main 4481060 and the record no longer lists the gap. | Prior audit note: Ceiling 3 from one retained BLOCK (T6): CheckboxListItem paints the checked-row fill without reflecting a selection state on the row's list-item/item targets (architecture:component-theming-surface/INV6), so a theme cannot restyle checked rows apart from unchecked rows. Semantic tokens, the checkbox-list target, and the delegated List, CheckboxInput, Field, FieldStatus, and Spinner targets pass; t",
           "weight": 14
         },
         "api": {
@@ -5134,21 +5131,16 @@
         }
       },
       "blocks": {
-        "count": 2,
+        "count": 1,
         "open": [
           {
             "id": "A3",
             "summary": "a11y: a standalone CheckboxListItem with isChecked and no onCheck is inert but exposed as an ordinary editable checkbox (spec:AST-021 known failure list-item-handlerless-read-only; WCAG 2.2 4.1.2). The owner must choose read-only, unavailable, or invalid usage, consistent with the CheckboxInput question in #6165.",
             "issue": null
-          },
-          {
-            "id": "T6",
-            "summary": "theming: CheckboxListItem paints the checked-row fill without reflecting a selection state on the row's list-item/item targets (architecture:component-theming-surface/INV6), so a theme cannot restyle checked rows apart from unchecked rows. Exposing it needs an owner target or state decision.",
-            "issue": null
           }
         ]
       },
-      "distinct_defects": 6,
+      "distinct_defects": 5,
       "fixes": 4,
       "nits": 1,
       "lastAudited": "2026-09-30",
@@ -5184,15 +5176,19 @@
         {
           "label": "Independent exact-head self-review",
           "note": "A separate private review found four issues; all were fixed at 76a603a003ebcb68290a3c0cdd75b9d1e12142e2 before merge, and PR-body authority citations were corrected without a head change."
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-02: closed T6 (#10146); re-scored theming only",
+          "note": "https://github.com/meta/astryx/pull/10146"
         }
       ],
-      "notes": "Post-fix score for the 2026-09-30 Night Watch audit under rubric 1.16.6, recorded after merge and landed-byte verification at 85bdae5352558063f961d6c7ad58bf0246d682f4. 82.0 = (3x16 + 3x14 + 4x14 + 4.5x12 + 5x6 + 4.5x4 + 5x8 + 4.5x8 + 4.5x8 + 5x5 + 5x5) / 5. The letter is C because two open BLOCKs cap the grade; the arithmetic grade is B. Before was 72.2 C with 3 BLOCKs, including the read-only onClick loop in behavior. Open FIXes: doubled focus ring (a11y), ARIA pass-through target (api), error-status invalid semantics (behavior), unconditional disabled-reason listeners (code_health); NIT: inline callback ref. Unscored authority gap: checked-row hover and pressed feedback (contract OQ5). Sensitivity: resolve the two owner-held BLOCKs and change nothing else -> 90.8 / A. Shared advisories, not scored: CheckboxIndicator unchecked-boundary contrast (#4652), Item string truncation at narrow widths, FieldLabel disabled dimming, the neutral dark checked-row fill matching the surface, and useClickableContainer treating an aria-readonly delegation target as non-interactive."
+      "notes": "Post-fix score for the 2026-09-30 Night Watch audit under rubric 1.16.6, recorded after merge and landed-byte verification at 85bdae5352558063f961d6c7ad58bf0246d682f4. 82.0 = (3x16 + 3x14 + 4x14 + 4.5x12 + 5x6 + 4.5x4 + 5x8 + 4.5x8 + 4.5x8 + 5x5 + 5x5) / 5. The letter is C because two open BLOCKs cap the grade; the arithmetic grade is B. Before was 72.2 C with 3 BLOCKs, including the read-only onClick loop in behavior. Open FIXes: doubled focus ring (a11y), ARIA pass-through target (api), error-status invalid semantics (behavior), unconditional disabled-reason listeners (code_health); NIT: inline callback ref. Unscored authority gap: checked-row hover and pressed feedback (contract OQ5). Sensitivity: resolve the two owner-held BLOCKs and change nothing else -> 90.8 / A. Shared advisories, not scored: CheckboxIndicator unchecked-boundary contrast (#4652), Item string truncation at narrow widths, FieldLabel disabled dimming, the neutral dark checked-row fill matching the surface, and useClickableContainer treating an aria-readonly delegation target as non-interactive. Stale-BLOCK refresh 2026-12-02: T6 closed by #10146; 82/C -> 87.6/C."
     },
     {
       "component": "CheckboxListItem",
       "package": "core",
       "status": "audited",
-      "score": 84,
+      "score": 89.6,
       "grade": "C",
       "sections": {
         "a11y": {
@@ -5202,9 +5198,9 @@
           "weight": 16
         },
         "theming": {
-          "score": 3,
+          "score": 5,
           "state": "scored",
-          "note": "Ceiling 3 from one retained BLOCK (T6): the item paints the checked-row fill without reflecting a selection state on its list-item/item targets (architecture:component-theming-surface/INV6), so a theme cannot restyle checked rows apart from unchecked rows. Semantic tokens and the composed List, CheckboxInput, and Spinner targets pass.",
+          "note": "BLOCK closed 2026-12-02 (T6, #10146): a checked row reflects selected on its row targets, so a theme can restyle checked rows; receipt: the merged PR's tests pass on main 4481060 and the record no longer lists the gap. | Prior audit note: Ceiling 3 from one retained BLOCK (T6): the item paints the checked-row fill without reflecting a selection state on its list-item/item targets (architecture:component-theming-surface/INV6), so a theme cannot restyle checked rows apart from unchecked rows. Semantic tokens and the composed List, CheckboxInput, and Spinner targets pass.",
           "weight": 14
         },
         "api": {
@@ -5263,21 +5259,16 @@
         }
       },
       "blocks": {
-        "count": 2,
+        "count": 1,
         "open": [
           {
             "id": "A3",
             "summary": "a11y: a standalone CheckboxListItem with isChecked and no onCheck is inert but exposed as an ordinary editable checkbox (spec:AST-021 known failure list-item-handlerless-read-only; WCAG 2.2 4.1.2); inside a CheckboxList without value its row also delegates clicks. The owner must choose read-only, unavailable, or invalid usage, consistent with the CheckboxInput question in #6165.",
             "issue": null
-          },
-          {
-            "id": "T6",
-            "summary": "theming: CheckboxListItem paints the checked-row fill without reflecting a selection state on its list-item/item targets (architecture:component-theming-surface/INV6), so a theme cannot restyle checked rows apart from unchecked rows. Exposing it needs an owner target or state decision.",
-            "issue": null
           }
         ]
       },
-      "distinct_defects": 4,
+      "distinct_defects": 3,
       "fixes": 2,
       "nits": 0,
       "lastAudited": "2026-09-30",
@@ -5313,9 +5304,13 @@
         {
           "label": "Independent exact-head self-review",
           "note": "A separate private review found three score and contract issues; all were fixed at d27cb26fc17c1bbbb169a41b3ed90736708c4002 before merge."
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-02: closed T6 (#10146); re-scored theming only",
+          "note": "https://github.com/meta/astryx/pull/10146"
         }
       ],
-      "notes": "Post-fix score for the 2026-09-30 Night Watch audit under rubric 1.16.6, recorded after merge and landed-byte verification at 0550afdf4b18fd6864ebd0f2f56e14adf56fe7d2. 84.0 = (3x16 + 3x14 + 4x14 + 5x12 + 5x6 + 4.5x4 + 5x8 + 5x8 + 4.5x8 + 5x5 + 5x5) / 5. The letter is C because two open BLOCKs cap the grade; the arithmetic grade is B. Before was 81.4 C with 2 BLOCKs, 5 FIXes (standalone and value docs, untested documented rules, RTL coverage gap, doubled focus ring, consumer DOM-input split), and 2 NITs (dense grammar, SYNC header). Open FIXes: doubled focus ring (a11y) and consumer DOM-input split (api). Unscored authority gaps: read-only click propagation to React ancestors (contract OQ4) and checked-row hover and pressed feedback (OQ5). Cross-referenced to the CheckboxList row: error-status invalid semantics and disabled-reason tooltip listeners. Sensitivity: resolve the two owner-held BLOCKs and change nothing else -> 92.8 / A. Shared advisories, not scored: CheckboxIndicator unchecked-boundary contrast (#4652), useClickableContainer re-delegating clicks from aria-readonly delegate targets, Item string truncation at narrow widths, the CheckboxInput read-only pointer cursor, and the neutral dark checked-row fill matching the surface."
+      "notes": "Post-fix score for the 2026-09-30 Night Watch audit under rubric 1.16.6, recorded after merge and landed-byte verification at 0550afdf4b18fd6864ebd0f2f56e14adf56fe7d2. 84.0 = (3x16 + 3x14 + 4x14 + 5x12 + 5x6 + 4.5x4 + 5x8 + 5x8 + 4.5x8 + 5x5 + 5x5) / 5. The letter is C because two open BLOCKs cap the grade; the arithmetic grade is B. Before was 81.4 C with 2 BLOCKs, 5 FIXes (standalone and value docs, untested documented rules, RTL coverage gap, doubled focus ring, consumer DOM-input split), and 2 NITs (dense grammar, SYNC header). Open FIXes: doubled focus ring (a11y) and consumer DOM-input split (api). Unscored authority gaps: read-only click propagation to React ancestors (contract OQ4) and checked-row hover and pressed feedback (OQ5). Cross-referenced to the CheckboxList row: error-status invalid semantics and disabled-reason tooltip listeners. Sensitivity: resolve the two owner-held BLOCKs and change nothing else -> 92.8 / A. Shared advisories, not scored: CheckboxIndicator unchecked-boundary contrast (#4652), useClickableContainer re-delegating clicks from aria-readonly delegate targets, Item string truncation at narrow widths, the CheckboxInput read-only pointer cursor, and the neutral dark checked-row fill matching the surface. Stale-BLOCK refresh 2026-12-02: T6 closed by #10146; 84/C -> 89.6/C."
     },
     {
       "component": "CheckIndicator",
@@ -9169,13 +9164,13 @@
       "component": "FieldLabel",
       "package": "core",
       "status": "audited",
-      "score": 87.6,
+      "score": 94,
       "grade": "C",
       "sections": {
         "a11y": {
-          "score": 3,
+          "score": 5,
           "state": "scored",
-          "note": "Open BLOCK: labelTooltip is anchored to an anonymous, nonfocusable icon, so keyboard and screen-reader users cannot reach its content. The audit records the gap against WCAG 2.2 SC 2.1.1 without duplicating the existing fix in PR #6414. Native-label, group-label, hidden-label, description, optionality, and disabled semantics pass exact-head browser evidence.",
+          "note": "BLOCK closed 2026-12-02 (WCAG-2.1.1, #6414): labelTooltip is an InfoTip button after the label, reachable by keyboard and screen readers; receipt: the merged PR's tests pass on main 4481060 and the record no longer lists the gap. | Prior audit note: Open BLOCK: labelTooltip is anchored to an anonymous, nonfocusable icon, so keyboard and screen-reader users cannot reach its content. The audit records the gap against WCAG 2.2 SC 2.1.1 without duplicating the existing fix in PR #6414. Native-label, group-label, hidden-label, description, optionality, and disabled semantics pass exact-head browser evidence.",
           "weight": 16
         },
         "theming": {
@@ -9240,13 +9235,8 @@
         }
       },
       "blocks": {
-        "count": 2,
+        "count": 1,
         "open": [
-          {
-            "id": "WCAG-2.1.1",
-            "summary": "labelTooltip content is unavailable by keyboard and is not announced with the field",
-            "issue": 6413
-          },
           {
             "id": "P15",
             "summary": "group mode renders a span while public BaseProps and ref promise HTMLLabelElement",
@@ -9254,7 +9244,7 @@
           }
         ]
       },
-      "distinct_defects": 4,
+      "distinct_defects": 3,
       "fixes": 2,
       "nits": 0,
       "lastAudited": "2026-10-20",
@@ -9272,9 +9262,13 @@
         },
         {
           "label": "Independent private exact-head self-review was CLEAN; review-required succeeded from GitHub Actions App 15368"
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-02: closed WCAG-2.1.1 (#6414); re-scored a11y only",
+          "note": "https://github.com/meta/astryx/pull/6414"
         }
       ],
-      "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 78.8 / C with 3 BLOCKs. The +8.8 delta closes the missing component-owned browser route and completes the public prop documentation; two pre-existing BLOCKs remain, so the overall grade stays C. Sensitivity: resolving both retained BLOCKs with no other score movement projects 99.6 / A. The tooltip gap is tracked by issue #6413 and existing PR #6414; this audit does not duplicate that runtime fix. The group-label span versus HTMLLabelElement BaseProps/ref mismatch remains one owner decision: use a discriminated span-element contract or one stable runtime label element. Landed commit 0da784d3cc59322a34c73af7b41e0aa0a64d4dfe."
+      "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 78.8 / C with 3 BLOCKs. The +8.8 delta closes the missing component-owned browser route and completes the public prop documentation; two pre-existing BLOCKs remain, so the overall grade stays C. Sensitivity: resolving both retained BLOCKs with no other score movement projects 99.6 / A. The tooltip gap is tracked by issue #6413 and existing PR #6414; this audit does not duplicate that runtime fix. The group-label span versus HTMLLabelElement BaseProps/ref mismatch remains one owner decision: use a discriminated span-element contract or one stable runtime label element. Landed commit 0da784d3cc59322a34c73af7b41e0aa0a64d4dfe. Stale-BLOCK refresh 2026-12-02: WCAG-2.1.1 closed by #6414; 87.6/C -> 94.0/C."
     },
     {
       "component": "FieldStatus",
@@ -11803,14 +11797,14 @@
       "component": "Link",
       "package": "core",
       "status": "audited",
-      "score": 86,
-      "grade": "C",
+      "score": 90.8,
+      "grade": "A",
       "sections": {
         "a11y": {
-          "score": 3,
+          "score": 4.5,
           "weight": 16,
           "state": "scored",
-          "note": "Link, disabled anchor and button forms with the right roles (AR1); a disabled Link keeps its Tab stop and aria-disabled (AR2); new-tab text hidden and the icon unnamed (AR3); focus outline on the Link in light and dark (AR5). Open BLOCK: a focused link that becomes disabled is replaced and focus falls to the page (FR5 gap; spec:AST-085 FR4, FR5; A5). Open FIX (system-level): in the Neutral theme an inline Link in running text measures 1.22:1 (light) and 1.13:1 (dark) against its sentence with no underline at rest (WCAG 2.2 1.4.1); Butter measures 3.27:1."
+          "note": "BLOCK closed 2026-12-02 (A5, #11392): a focused link that becomes disabled keeps focus; receipt: the merged PR's tests pass on main 4481060 and the record no longer lists the gap. Open FIX (system-level) unchanged: inline Link contrast against running text with no rest underline in Neutral. | Prior audit note: Link, disabled anchor and button forms with the right roles (AR1); a disabled Link keeps its Tab stop and aria-disabled (AR2); new-tab text hidden and the icon unnamed (AR3); focus outline on the Link in light and dark (AR5). Open BLOCK: a focused link that becomes disabled is replaced and focus falls to the page (FR5 gap; spec:AST-085 FR4, FR5; A5). Open FIX (system-level): in the Neutral theme a"
         },
         "theming": {
           "score": 4.5,
@@ -11874,16 +11868,10 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A5",
-            "summary": "A focused Link with href that becomes disabled is replaced by another element, so keyboard focus falls to the page (component:Link FR5 gap; spec:AST-085 FR4, FR5). The fix shape needs an owner decision (ORD2).",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 6,
+      "distinct_defects": 5,
       "fixes": 3,
       "nits": 2,
       "lastAudited": "2026-11-10",
@@ -11906,9 +11894,13 @@
         {
           "label": "CodeBunny APPROVED at 0901ce4; review-required success by github-actions[bot] (GitHub Actions app 15368) at the head after a Review signal workflow_dispatch; guarded squash merge",
           "note": "https://github.com/meta/astryx/pull/11030"
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-02: closed A5 (#11392); re-scored a11y only",
+          "note": "https://github.com/meta/astryx/pull/11392"
         }
       ],
-      "notes": "Pre 78.6/C (2 BLOCK: A5 focus transition, P3 caller aria-disabled/role/tabIndex override; 12 FIX; 2 NIT) -> landed 86.0/C (1 open BLOCK A5, caps at C; 3 FIX: WCAG 1.4.1 inline link in the Neutral theme, INV6 disabled reflection, remaining test gaps; 2 NIT). Fix the open BLOCK -> about 90.8/A. Owner questions: which of component:Link FR5/AR2 and spec:AST-085 FR1 governs a caller tabIndex on a disabled Link; whether an inline Link underlines at rest or the Neutral accent differs from body text. Record follow-up: Link.spec.md FR5 and FR11 gap text, Current-state impact and verification-map gaps are stale."
+      "notes": "Pre 78.6/C (2 BLOCK: A5 focus transition, P3 caller aria-disabled/role/tabIndex override; 12 FIX; 2 NIT) -> landed 86.0/C (1 open BLOCK A5, caps at C; 3 FIX: WCAG 1.4.1 inline link in the Neutral theme, INV6 disabled reflection, remaining test gaps; 2 NIT). Fix the open BLOCK -> about 90.8/A. Owner questions: which of component:Link FR5/AR2 and spec:AST-085 FR1 governs a caller tabIndex on a disabled Link; whether an inline Link underlines at rest or the Neutral accent differs from body text. Record follow-up: Link.spec.md FR5 and FR11 gap text, Current-state impact and verification-map gaps are stale. Stale-BLOCK refresh 2026-12-02: A5 closed by #11392; 86/C -> 90.8/A."
     },
     {
       "component": "LinkProvider",
@@ -13073,14 +13065,14 @@
       "component": "NavHeadingMenu",
       "package": "core",
       "status": "audited",
-      "score": 89,
-      "grade": "C",
+      "score": 95.4,
+      "grade": "A",
       "sections": {
         "a11y": {
-          "score": 2.5,
+          "score": 4.5,
           "weight": 16,
           "state": "scored",
-          "note": "One menu of menuitem rows, each focusable with tabindex=-1; ArrowDown/ArrowUp move and wrap, Home/End jump, typeahead reaches a disabled row; a disabled row carries aria-disabled, drops its href, keeps a default cursor and no hover paint, and does nothing; inside a TopNavHeading, Enter opens the menu, Escape closes it and returns focus, choosing a row closes it; axe clean in every case that runs it. Open BLOCK A15: a focused row shows only the hover fill (1.12:1 light, 1.16:1 dark) and no outline. Open BLOCK A2: inside a heading the menu sits in the heading's own role=menu and has no name of its own. Both are in the record's current-state impact."
+          "note": "BLOCKs closed 2026-12-02: A15 (#12261) the focused item draws the focus ring after keyboard input; A2 (#12025) inside a nav heading the items belong to that one named menu; receipt: the merged PR's tests pass on main 4481060 and the record no longer lists the gap. Held at 4.5: the record now lists that a standalone menu has no name of its own unless the caller passes one. | Prior audit note: One menu of menuitem rows, each focusable with tabindex=-1; ArrowDown/ArrowUp move and wrap, Home/End jump, typeahead reaches a disabled row; a disabled row carries aria-disabled, drops its href, keeps a default cursor and no hover paint, and does nothing; inside a TopNavHeading, Enter opens the menu, Escape closes it and returns focus, choosing a row closes it; axe clean in every case that runs i"
         },
         "theming": {
           "score": 4.5,
@@ -13144,21 +13136,10 @@
         }
       },
       "blocks": {
-        "count": 2,
-        "open": [
-          {
-            "id": "A15",
-            "summary": "A focused row is shown only by the hover fill (1.12:1 light, 1.16:1 dark) with no outline, under WCAG 2.2 SC 1.4.11. Maintainers decided the repair: the shared focus ring (component:Selector AR5); it changes rendering and lands separately.",
-            "issue": null
-          },
-          {
-            "id": "A2",
-            "summary": "Inside a SideNavHeading or TopNavHeading the menu sits within the heading's own role=menu and has no name of its own. Maintainers decided the repair: the rows render into the heading's named menu with no second role=menu; it lands separately.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 5,
+      "distinct_defects": 3,
       "fixes": 3,
       "nits": 0,
       "lastAudited": "2026-11-19",
@@ -13181,8 +13162,13 @@
         {
           "label": "CodeBunny APPROVED at a156232; review-required success by github-actions (App 15368); merged with merge-guard",
           "note": "https://github.com/meta/astryx/pull/11879"
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-02: closed A15 (#12261), A2 (#12025); re-scored a11y only",
+          "note": "https://github.com/meta/astryx/pull/12261"
         }
-      ]
+      ],
+      "notes": " Stale-BLOCK refresh 2026-12-02: A15 closed by #12261, A2 closed by #12025; 89/C -> 95.4/A."
     },
     {
       "component": "NavHeadingMenuItem",
@@ -13994,8 +13980,8 @@
       "component": "PowerSearch",
       "package": "core",
       "status": "audited",
-      "score": 92.2,
-      "grade": "C",
+      "score": 95.4,
+      "grade": "A",
       "sections": {
         "a11y": {
           "score": 5,
@@ -14040,10 +14026,10 @@
           "note": "The audit spec adds real-Chromium checks of the popover presentation's editor semantics, focus and dismissal (FR8, AR1-AR3, FR24). Open FIX: no evidence at the 399/400 and 720/721px width boundaries."
         },
         "code_health": {
-          "score": 3,
+          "score": 5,
           "state": "scored",
           "weight": 8,
-          "note": "Open BLOCK (C3): PowerSearchBottomSheet focuses the step's control and speaks queued announcements from Effects keyed on step and filters, against architecture:react-component-runtime INV3; guarded to run once per step and no defect observed, but moving focus into the step handlers is a sheet-flow refactor, not an audit fix."
+          "note": "BLOCK closed 2026-12-02 (C3, #13391): a sheet step change moves focus and speaks from its handler, not from Effects; receipt: the merged PR's tests pass on main 4481060 and the record no longer lists the gap. | Prior audit note: Open BLOCK (C3): PowerSearchBottomSheet focuses the step's control and speaks queued announcements from Effects keyed on step and filters, against architecture:react-component-runtime INV3; guarded to run once per step and no defect observed, but moving focus into the step handlers is a sheet-flow refactor, not an audit fix."
         },
         "docs": {
           "score": 5,
@@ -14065,16 +14051,10 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "C3",
-            "summary": "The sheet flow moves focus and announces from Effects keyed on step and filters (react-component-runtime INV3); needs the focus logic moved into the step handlers.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 4,
+      "distinct_defects": 3,
       "fixes": 3,
       "nits": 0,
       "lastAudited": "2026-11-20",
@@ -14089,9 +14069,13 @@
         {
           "label": "Audit browser spec",
           "path": "packages/core/src/PowerSearch/__tests__/PowerSearchAudit.a11y.chromium.spec.ts"
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-02: closed C3 (#13391); re-scored code_health only",
+          "note": "https://github.com/meta/astryx/pull/13391"
         }
       ],
-      "notes": "Pre-fix score 89.0 (capped at C, 1 BLOCK, 6 FIX), recorded in the PR. Sensitivity: fix the open BLOCK and change nothing else, projected 95.4 / A. Noted, not scored: Escape from a token editor leaves focus on the search input (no record decides); the add path's value editor has role none while a token's editor is a named dialog (FR24 names no role for the add path); the sheet trigger's height follows size with no theme target (DEC-3)."
+      "notes": "Pre-fix score 89.0 (capped at C, 1 BLOCK, 6 FIX), recorded in the PR. Sensitivity: fix the open BLOCK and change nothing else, projected 95.4 / A. Noted, not scored: Escape from a token editor leaves focus on the search input (no record decides); the add path's value editor has role none while a token's editor is a named dialog (FR24 names no role for the add path); the sheet trigger's height follows size with no theme target (DEC-3). Stale-BLOCK refresh 2026-12-02: C3 closed by #13391; 92.2/C -> 95.4/A."
     },
     {
       "component": "ProgressBar",
@@ -14295,13 +14279,13 @@
       "component": "RadioList",
       "package": "core",
       "status": "audited",
-      "score": 93.6,
-      "grade": "C",
+      "score": 100,
+      "grade": "A",
       "sections": {
         "a11y": {
-          "score": 3,
+          "score": 5,
           "state": "scored",
-          "note": "Field-labelled radiogroup named and described; native radios sharing one name; Tab entry and exit; aria-invalid and aria-required; a group disabled with a reason keeps radios focusable and aria-disabled, opens and describes the reason; axe clean. Open BLOCK A5: a group disabled without a reason uses native disabled (spec:AST-085 FR1, FR4, FR7).",
+          "note": "BLOCK closed 2026-12-02 (A5, #13670): a group disabled without a reason keeps its radios in the tab order with aria-disabled; receipt: the merged PR's tests pass on main 4481060 and the record no longer lists the gap. | Prior audit note: Field-labelled radiogroup named and described; native radios sharing one name; Tab entry and exit; aria-invalid and aria-required; a group disabled with a reason keeps radios focusable and aria-disabled, opens and describes the reason; axe clean. Open BLOCK A5: a group disabled without a reason uses native disabled (spec:AST-085 FR1, FR4, FR7).",
           "weight": 16
         },
         "theming": {
@@ -14366,16 +14350,10 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A5",
-            "summary": "A group disabled without a disabledMessage gives each radio native disabled, so keyboard users cannot reach it and a radio focused when the group becomes disabled loses focus (component:RadioList FR5 gap; spec:AST-085 FR1, FR4, FR7). Fix in flight in #8823 and #10955.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 2,
+      "distinct_defects": 1,
       "fixes": 0,
       "nits": 1,
       "lastAudited": "2026-11-22",
@@ -14390,8 +14368,13 @@
         {
           "label": "Before 90.4 C to after 93.6 C (1 open BLOCK); docs drift fixed, nine unit cases (seven mutation-proven), 19-receipt audit spec",
           "note": "https://github.com/meta/astryx/pull/13564"
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-02: closed A5 (#13670); re-scored a11y only",
+          "note": "https://github.com/meta/astryx/pull/13670"
         }
-      ]
+      ],
+      "notes": " Stale-BLOCK refresh 2026-12-02: A5 closed by #13670; 93.6/C -> 100.0/A."
     },
     {
       "component": "RadioListItem",
@@ -15819,14 +15802,14 @@
       "component": "SideNavCollapseButton",
       "package": "core",
       "status": "audited",
-      "score": 87.8,
-      "grade": "C",
+      "score": 96.6,
+      "grade": "A",
       "sections": {
         "a11y": {
-          "score": 3,
+          "score": 5,
           "weight": 16,
           "state": "scored",
-          "note": "One named ghost button; translated, state-dependent default name (FR3, AR1); decorative chevron; focus outline after Tab; Enter and click toggle; 28 px target; axe clean in every receipt. BLOCK open (A3): with a caller label the name no longer changes with the state and no ARIA state carries it, so collapsed or expanded is shown only by the chevron (WCAG 4.1.2)."
+          "note": "BLOCK closed 2026-12-02 (A3, #14079): the button carries aria-expanded in every state source, so the state no longer rests on the chevron alone; receipt: the merged PR's tests pass on main 4481060 and the record no longer lists the gap. | Prior audit note: One named ghost button; translated, state-dependent default name (FR3, AR1); decorative chevron; focus outline after Tab; Enter and click toggle; 28 px target; axe clean in every receipt. BLOCK open (A3): with a caller label the name no longer changes with the state and no ARIA state carries it, so collapsed or expanded is shown only by the chevron (WCAG 4.1.2)."
         },
         "theming": {
           "score": 5,
@@ -15865,10 +15848,10 @@
           "note": "FIX closed: no colocated test; FIX closed: FR2, FR3 (ghost, ref), FR4 (order, preventDefault) and FR5 had no focused test. 14 unit tests, each failing under a matching mutation; real-browser audit spec with 12 receipts."
         },
         "code_health": {
-          "score": 3,
+          "score": 4.5,
           "weight": 8,
           "state": "scored",
-          "note": "No effect or state of its own; composes Button, Icon and the merged-ref hook. BLOCK open (C11): with the deprecated handleRef the button reads handleRef.current during render, so after a toggle of an uncontrolled SideNav its name and chevron keep the old state."
+          "note": "BLOCK closed 2026-12-02 (C11, #14079): the handleRef path no longer reads the ref during render; SideNav publishes its committed state on a channel the button subscribes to from a layout effect; receipt: the merged PR's tests pass on main 4481060 and the record no longer lists the gap. Held at 4.5 for that new subscription Effect. | Prior audit note: No effect or state of its own; composes Button, Icon and the merged-ref hook. BLOCK open (C11): with the deprecated handleRef the button reads handleRef.current during render, so after a toggle of an uncontrolled SideNav its name and chevron keep the old state."
         },
         "docs": {
           "score": 4.5,
@@ -15890,21 +15873,10 @@
         }
       },
       "blocks": {
-        "count": 2,
-        "open": [
-          {
-            "id": "A3",
-            "summary": "With a caller label the collapsed or expanded state is shown only by the chevron; no state attribute (owner decision on the attribute; FR3)",
-            "issue": null
-          },
-          {
-            "id": "C11",
-            "summary": "Deprecated handleRef path reads the ref during render and goes stale after a toggle of an uncontrolled SideNav",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 4,
+      "distinct_defects": 2,
       "fixes": 2,
       "nits": 0,
       "lastAudited": "2026-11-30",
@@ -15919,9 +15891,13 @@
         {
           "label": "Before 84.6 / C (base 128656e); after 87.8 / C: 12/12 receipts, 32 frames, in the at-head audit run; exact-head CI green",
           "note": "https://github.com/meta/astryx/actions/runs/46413672394"
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-02: closed A3 (#14079), C11 (#14079); re-scored a11y, code_health only",
+          "note": "https://github.com/meta/astryx/pull/14079"
         }
       ],
-      "notes": "Pre 84.6/C (2 BLOCK, 6 FIX) -> landed 87.8/C (2 BLOCK, 2 FIX). Open: state with a caller label (A3, owner decision on aria-expanded or aria-pressed); stale deprecated handleRef (C11); touch reduced-motion cross-fade (FR5 gap); usage guidance; verification-map follow-up. Closing the two BLOCKs projects 98.6/A."
+      "notes": "Pre 84.6/C (2 BLOCK, 6 FIX) -> landed 87.8/C (2 BLOCK, 2 FIX). Open: state with a caller label (A3, owner decision on aria-expanded or aria-pressed); stale deprecated handleRef (C11); touch reduced-motion cross-fade (FR5 gap); usage guidance; verification-map follow-up. Closing the two BLOCKs projects 98.6/A. Stale-BLOCK refresh 2026-12-02: A3 closed by #14079, C11 closed by #14079; 87.8/C -> 96.6/A."
     },
     {
       "component": "SideNavHeading",
