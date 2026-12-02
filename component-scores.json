@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-11-30",
+  "updated": "2026-12-02",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -16040,6 +16040,105 @@
         }
       ],
       "notes": "Pre 75.7/C (4 BLOCK, 10 FIX) -> landed 78.9/C (4 BLOCK, 5 FIX). Open: supporting-line link target size (A10); repeated identity row with nested links (recorded gap); dropped DOM props (recorded gap); links and end content open the menu (recorded gaps); first hover-open delay (FR5 gap); raw overlap offsets; ListItems in SideNav menu examples; usage guidance; long-heading narrow evidence; verification-map follow-up. Closing the four BLOCKs projects 96.9/A."
+    },
+    {
+      "component": "SideNavItem",
+      "package": "core",
+      "status": "audited",
+      "score": 89.1,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "aria-current on the selected link in the expanded rail and on a collapsed leaf, not on a collapsed parent (FR2); one element owns aria-expanded and aria-controls (AR2); a collapsed group is aria-hidden and inert; actions after the toggle and before nested rows in focus order (AR3); a disabled row keeps its tab stop with aria-disabled; Enter opens the flyout with focus inside, Escape returns focus; axe clean. BLOCK open (A3/A11): a disabled item's disclosure controls neither expose nor follow its disabled state (recorded gaps; OQ1)."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One side-nav-item target on the painting element in every row shape, carrying size, selected and disabled; colors, type, radius, spacing and heights from tokens; flyout minWidth 180 is a layout constraint (T2b)."
+        },
+        "api": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; label required; ref, className and style reach the primary element and xstyle the outer box in all five row shapes. BLOCK closed (P3): the collapsed parent replaced the app's onMouseEnter and onMouseLeave (FR5; INV5, INV7). FIX open (P31): the docs give collapsible a default of false, while an item with children is collapsible unless it is false (split to #14145)."
+        },
+        "behavior": {
+          "score": 4.5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Every row shape renders as FR1, FR4 and FR7 say; collapsed leaf and parent per FR8, FR9; long labels truncate beside end content. Cross-reference, scored in a11y: the disabled item's disclosure controls."
+        },
+        "design_objective": {
+          "score": 4.5,
+          "weight": 6,
+          "state": "scored",
+          "note": "On-scale spacing, radius and heights from size tokens; role type tokens; chevron transform and grid-template-rows disclosure are 0 s under reduced motion. FIX open (D12): on a touch screen under reduced motion they change at once, where design:reduced-motion DR2 has them cross-fade (FR12 recorded gap)."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames, light and dark, both directions: rest, hover, press, focus-visible, selected, disabled, whole-row and split rows open and collapsed, actions with an open menu, collapsed leaf tooltip, collapsed parent flyout, all three sizes."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: no colocated test; FIX closed: FR1, FR4, FR5, FR7, FR9 parts and theme states untested. 17 new unit tests; inline-end tooltip and flyout placement checked in the browser audit spec."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No effect of its own; composes usePopover, useMenuHover, useTooltip, the link hook and the press hook."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: collapsible docs said a click on the item toggles; FIX closed: Chinese children entry; FIX closed: no story rendered sm or lg (X10). FIX open: collapsible enables-collapsing sentence (#14145); FIX open: no usage guidance (X2)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Toggle and flyout names are catalog keys taking {label}; logical styles; RTL registry curated D2 on SideNav / Default; tooltip and flyout open at the inline end in both directions."
+        },
+        "responsive": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No hover-only path; a long label truncates. FIX open: no receipt of the rows at a 320 px width (R11)."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A3/A11",
+            "summary": "A disabled item's disclosure controls neither expose nor follow its disabled state (collapsed flyout trigger, split-row toggle on Enter); recorded gaps, OQ1",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 5,
+      "fixes": 4,
+      "nits": 0,
+      "lastAudited": "2026-12-01",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "8f969c09aab9f7a0ad1cf50edda40671b7224c03",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/14141"
+        }
+      ],
+      "notes": "Pre 80.1/C (2 BLOCK, 9 FIX) -> landed 89.1/C (1 BLOCK, 4 FIX). Open: disabled item's disclosure controls (A3/A11, OQ1); documented collapsible default (#14145); reduced-motion touch cross-fade (D12); usage guidance; 320 px receipt; chevron column and collapsed-parent href/onClick recorded, not scored. Closing the BLOCK projects 96.7/A."
     },
     {
       "component": "Stepper",
