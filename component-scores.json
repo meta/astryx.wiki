@@ -16199,6 +16199,99 @@
       "notes": "Audit pre 85.1/C (1 BLOCK, 6 FIX) -> landed 90.3/C (1 BLOCK, 2 FIX); stale-BLOCK refresh 2026-12-03 -> 98.6/A (0 BLOCK, 2 FIX): hidden-header focusable end content closed (#14178), receipt on main 5bc4368. Open: usage guidance (X2); 320 px receipt (R11); verification-map follow-up for the spec owner; header vs sm row alignment recorded, not scored."
     },
     {
+      "component": "Stack",
+      "package": "core",
+      "status": "audited",
+      "score": 99,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Stack adds no role, name or tab stop of its own (AR1): role and tab stop checked in Chromium in both directions, the name in a unit test; axe clean in every captured state. A scrolling Stack with no caller role is unnamed by design (AR1/AR2 name only a scrolling StackItem); expected, not a finding."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One stack target on the flex container reflecting direction, gap and wrap (FR1); gap and padding from spacing tokens; logical padding; alignment and padding are layout, not themed state (INV6)."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; ref in props; displayName; derived alignment, direction, wrap and spacing types; alias and per-edge padding precedence (ORD1, ORD2)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Column and row flow, inline-start start, cross-axis alignment mirrored in RTL, per-edge padding, wrapping and scrolling render as stated in Chromium."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Gap and padding from the spacing scale; no radius, color, type or motion of its own."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames, light and dark, both directions, of six stories (24 receipts); Stack paints nothing of its own."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (6): verification-map gaps for axis mapping and reflection, alias precedence both directions, off-axis values, gap, wrap, padding precedence incl. block, FR4 container-padding vars (unconditional rules and inline), sizing over style, exact ref, xstyle over component styles, AR1. 23 new unit tests; four source mutations each fail one. FIX open: serverSafeComponents.test.ts passes a client API added with a client directive (PR1)."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "No hooks, state or effect; one createElement; fewer than a third of checks can fail."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Usage, anatomy, examples and stories. FIX closed: best practices had one don't (X3); a Grid don't added in all three doc sets."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Logical padding; RTL registry curated targets; browser frames show row, alignment and inline-end padding mirrored."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "wrap breaks a row in a narrow container."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-12-03",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "a86efe626a1406ffd7a1c4353f6a0751f447f448",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/14256"
+        }
+      ],
+      "notes": "Pre 95.1/A (0 BLOCK, 7 FIX) -> landed 99.0/A (0 BLOCK, 1 FIX). Open: server-safe check passes a client API added with a client directive (PR1, shared test); record verification-map follow-up for the spec owner."
+    },
+    {
       "component": "Stepper",
       "package": "core",
       "status": "audited",
