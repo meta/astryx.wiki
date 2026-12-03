@@ -16199,6 +16199,99 @@
       "notes": "Audit pre 85.1/C (1 BLOCK, 6 FIX) -> landed 90.3/C (1 BLOCK, 2 FIX); stale-BLOCK refresh 2026-12-03 -> 98.6/A (0 BLOCK, 2 FIX): hidden-header focusable end content closed (#14178), receipt on main 5bc4368. Open: usage guidance (X2); 320 px receipt (R11); verification-map follow-up for the spec owner; header vs sm row alignment recorded, not scored."
     },
     {
+      "component": "Skeleton",
+      "package": "core",
+      "status": "audited",
+      "score": 97.1,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "limited",
+          "note": "aria-hidden by default and ignored by Chromium's accessibility tree; a caller aria-hidden={false} reaches the block (AR1, FR5); no pulse under reduced motion (AR3); GrayText at full opacity under forced colors, winning over increased contrast (AR2, ORD1); axe clean. 3 of 21 checks non-vacuous."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One skeleton target on the painting div; color, radius and duration from tokens; increased-contrast mix uses tokens only; radius is callsite geometry, not reflected (FR2, INV6); Butter reaches the block. Not 5: no MediaTheme frame."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; ref on props; DOM props after the default aria-hidden; xstyle, className and style merge after component styles (FR5); SkeletonRadius derived; defaults agree in source, docs and JSDoc."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "limited",
+          "note": "Default, staggered, reduced motion, forced colors and caller-exposed render as the record states."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "limited",
+          "note": "Radius role tokens; the pulse animates opacity only over --duration-medium-max, linear between held steps (FR4), and stops under reduced motion."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "44 receipted frames, light and dark, both directions: rest, radius, shapes, stagger, reduced motion, forced colors with and without increased contrast, increased contrast, Butter. Fill is a decorative skeleton fill (contrast exception)."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (V3): ref, default size, styling inputs, duration, start delay, stagger and reduced-motion removal were untested; 17 new unit tests; seven source mutations each fail at least one."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "No hook, effect, state, observer or listener. NIT closed (C21): comments citing a non-record id."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: shimmer for a pulse (FR4, also Thumbnail docs and the library template); index docs used internal constant names; radius JSDoc named nonexistent tokens; no accessibility guidance (X16)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "No strings; logical styles. FIX closed (I17): verified-N/A reason for core/Skeleton added."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Size from props, 100% by default; no responsive structure, overlay or touch path."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-12-02",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "f9e98fe74bb2c228e6d4ea8d8da57bb89cf043d0",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/14200"
+        }
+      ],
+      "notes": "Pre 88.8/B (0 BLOCK, 6 FIX, 1 NIT) -> landed 97.1/A (0 BLOCK, 0 FIX, 0 NIT). Open: no MediaTheme frame (theming 4.5); record follow-up (verification map, verified_by) for the spec owner; increased-contrast fill checked only in the browser spec; CardSkeleton story wider than 320 px recorded, not scored. Sibling fixed in the same PR: Thumbnail docs and the library template no longer call the skeleton a shimmer."
+    },
+    {
       "component": "Slider",
       "package": "core",
       "status": "audited",
