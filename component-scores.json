@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -16104,6 +16104,105 @@
         }
       ],
       "notes": "Pre 80.1/C (2 BLOCK, 9 FIX) -> landed 89.1/C (1 BLOCK, 4 FIX). Open: disabled item's disclosure controls (A3/A11, OQ1); documented collapsible default (#14145); reduced-motion touch cross-fade (D12); usage guidance; 320 px receipt; chevron column and collapsed-parent href/onClick recorded, not scored. Closing the BLOCK projects 96.7/A."
+    },
+    {
+      "component": "SideNavSection",
+      "package": "core",
+      "status": "audited",
+      "score": 90.3,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "Root is a group named by its title through aria-labelledby; caller props cannot replace the role or the name (FR1); a hidden header stays in the accessibility tree, so the group keeps its name with isHeaderHidden and in the collapsed rail (FR3, AR1); axe clean in every state. BLOCK open (A-hidden-endcontent): with the header hidden, a control in endContent stays in the tab order while clipped out of sight (WCAG 2.4.7; recorded gap; OQ1)."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One side-nav-section target on the root; type, color and spacing from tokens. Header vs top-level sm row inline padding recorded, not scored (no current record decides)."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; title and children required; ref, data-testid and DOM props reach the group; className, style and xstyle merge after component styles (FR4)."
+        },
+        "behavior": {
+          "score": 4.5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Header shows title, optional subtitle and end content, then the items (FR2); hides with isHeaderHidden and in the collapsed rail (FR3). Cross-reference, scored in a11y: the hidden header's focusable end content."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "On-scale spacing; title and subtitle use the supporting type role; no motion."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames, light and dark, both directions: visible headers, end content, hidden header, collapsed rail, subtitle."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: no colocated test; FIX closed: FR1-FR4 parts untested. Five new unit tests; each fails under a matching mutation."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "No effect, state, observer or handler of its own; fewer than a third of checks can fail, weight redistributed."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: endContent docs said right-side content; FIX closed: no story rendered subtitle (X10). FIX open: no usage guidance (X2)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Renders no string of its own; logical styles; RTL registry curated D2 on SideNav / Section / End content; end content at the inline end in both directions."
+        },
+        "responsive": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "A long title or subtitle truncates on one line. FIX open: no receipt at a 320 px width (R11)."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A-hidden-endcontent",
+            "summary": "With isHeaderHidden or a collapsed rail, a control in endContent stays focusable while clipped out of sight (WCAG 2.4.7); recorded gap, OQ1",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 3,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-12-01",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "e8cd0bfadf3384b7a9d67f3bab70d8c847d79d06",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/14144"
+        }
+      ],
+      "notes": "Pre 85.1/C (1 BLOCK, 6 FIX) -> landed 90.3/C (1 BLOCK, 2 FIX). Open: focusable end content in a hidden header (OQ1); usage guidance; 320 px receipt; verification-map follow-up for the spec owner; header vs sm row alignment recorded, not scored. Closing the BLOCK projects 98.6/A. Row backfilled 2026-12-03 from the landed PR scorecard."
     },
     {
       "component": "Stepper",
