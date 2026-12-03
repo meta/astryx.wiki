@@ -16109,14 +16109,14 @@
       "component": "SideNavSection",
       "package": "core",
       "status": "audited",
-      "score": 90.3,
-      "grade": "C",
+      "score": 98.6,
+      "grade": "A",
       "sections": {
         "a11y": {
-          "score": 3,
+          "score": 5,
           "weight": 16,
           "state": "scored",
-          "note": "Root is a group named by its title through aria-labelledby; caller props cannot replace the role or the name (FR1); a hidden header stays in the accessibility tree, so the group keeps its name with isHeaderHidden and in the collapsed rail (FR3, AR1); axe clean in every state. BLOCK open (A-hidden-endcontent): with the header hidden, a control in endContent stays in the tab order while clipped out of sight (WCAG 2.4.7; recorded gap; OQ1)."
+          "note": "Root is a group named by its title through aria-labelledby; caller props cannot replace the role or the name (FR1); a hidden header stays in the accessibility tree, so the group keeps its name with isHeaderHidden and in the collapsed rail (FR3, AR1); axe clean in every state. BLOCK closed 2026-12-03 (focusable end content in a hidden header, #14178): the endContent wrapper is inert while the header is hidden; receipt: SideNav.test.tsx inert cases pass on main 5bc4368 (283 tests), Chromium Tab-order spec SideNavSectionHiddenEndContent.a11y.chromium.spec.ts in #14178 CI."
         },
         "theming": {
           "score": 5,
@@ -16131,10 +16131,10 @@
           "note": "BaseProps; title and children required; ref, data-testid and DOM props reach the group; className, style and xstyle merge after component styles (FR4)."
         },
         "behavior": {
-          "score": 4.5,
+          "score": 5,
           "weight": 12,
           "state": "scored",
-          "note": "Header shows title, optional subtitle and end content, then the items (FR2); hides with isHeaderHidden and in the collapsed rail (FR3). Cross-reference, scored in a11y: the hidden header's focusable end content."
+          "note": "Header shows title, optional subtitle and end content, then the items (FR2); hides with isHeaderHidden and in the collapsed rail (FR3); a hidden header keeps its end content rendered but inert (#14178)."
         },
         "design_objective": {
           "score": 5,
@@ -16180,16 +16180,10 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A-hidden-endcontent",
-            "summary": "With isHeaderHidden or a collapsed rail, a control in endContent stays focusable while clipped out of sight (WCAG 2.4.7); recorded gap, OQ1",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 3,
+      "distinct_defects": 2,
       "fixes": 2,
       "nits": 0,
       "lastAudited": "2026-12-01",
@@ -16202,7 +16196,7 @@
           "note": "https://github.com/meta/astryx/pull/14144"
         }
       ],
-      "notes": "Pre 85.1/C (1 BLOCK, 6 FIX) -> landed 90.3/C (1 BLOCK, 2 FIX). Open: focusable end content in a hidden header (OQ1); usage guidance; 320 px receipt; verification-map follow-up for the spec owner; header vs sm row alignment recorded, not scored. Closing the BLOCK projects 98.6/A. Row backfilled 2026-12-03 from the landed PR scorecard."
+      "notes": "Audit pre 85.1/C (1 BLOCK, 6 FIX) -> landed 90.3/C (1 BLOCK, 2 FIX); stale-BLOCK refresh 2026-12-03 -> 98.6/A (0 BLOCK, 2 FIX): hidden-header focusable end content closed (#14178), receipt on main 5bc4368. Open: usage guidance (X2); 320 px receipt (R11); verification-map follow-up for the spec owner; header vs sm row alignment recorded, not scored."
     },
     {
       "component": "Stepper",
