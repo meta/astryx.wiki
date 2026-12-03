@@ -16199,6 +16199,105 @@
       "notes": "Audit pre 85.1/C (1 BLOCK, 6 FIX) -> landed 90.3/C (1 BLOCK, 2 FIX); stale-BLOCK refresh 2026-12-03 -> 98.6/A (0 BLOCK, 2 FIX): hidden-header focusable end content closed (#14178), receipt on main 5bc4368. Open: usage guidance (X2); 320 px receipt (R11); verification-map follow-up for the spec owner; header vs sm row alignment recorded, not scored."
     },
     {
+      "component": "Slider",
+      "package": "core",
+      "status": "audited",
+      "score": 90.3,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Each thumb is an APG slider (AR1): named, aria-valuemin/now/max, aria-valuetext with a formatter, aria-orientation; arrows follow the painted track under RTL; Page/Home/End; a disabled thumb keeps its Tab stop with aria-disabled; reason tooltip on keyboard focus describes the thumb; error slider aria-invalid with status described; thumb contrast 3.5-11.4:1 vs track, 5.2-17.2:1 vs surface; axe clean; 20 px control passes 2.5.8 by spacing."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Targets slider, slider-control, slider-thumb (orientation, disabled), slider-track (orientation); tokens throughout; Butter reaches every part. Not 5: no MediaTheme frame. Range fill, ticks, labels and value display untargeted by the record's OQ1, not scored."
+        },
+        "api": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Single: ref, base props and keyboard handlers on the thumb, pointer handlers on the control; range: on the group. FIX open: inside an InputGroup the Field box renders but container* is dropped (family:input-fields gap)."
+        },
+        "behavior": {
+          "score": 3,
+          "weight": 12,
+          "state": "scored",
+          "note": "BLOCK open (FR5, DEC-3): a keyboard step's onChangeEnd reports a value the owner did not render (owner keeps 50: arrow reports 51); pointer release already reports the rendered value; the record ships the change as [breaking] in a declared minor. FIX open: mouse or pen release does not coast (FR7 gap)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Radius and color tokens; thumb transitions on --duration-fast and --ease-standard, 0 s under reduced motion; travel by translate only. Hover color-mix toward --color-tint-hover recorded, not scored (no record decides)."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames, light and dark, both directions: rest, hover, focus with value tooltip, pressed, range, marks, vertical, disabled, disabled with reason, status, formatted text value, Butter (44 receipts)."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (V3): the value tooltip's formatted text on keyboard focus and the pointer release's rendered value under a clamping owner; three new tests. FR5 keyboard owner cases wait for the minor's fix (downstream of the BLOCK)."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "One Effect cleaning up a lost pointer capture; touch tracking in its own controller and hook; flushSync where the owner must render before onChangeEnd reads. NIT open: some comments cite PR and record ids."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: onChange/onChangeEnd docs said drag only; disabledMessage docs implied a disabled thumb leaves the tab order; Chinese docs missed width and left disabledMessage in English; dense docs missed both."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Catalog strings; logical styles; horizontal arrows follow the painted track and mark labels the reading direction, measured in both directions."
+        },
+        "responsive": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "48 px touch target and tap paths under a finger (FR7); the control fills its container. FIX open: no receipt at 320 px (R11)."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "B-FR5-keyboard-change-end",
+            "summary": "A keyboard step's onChangeEnd reports the emitted value, not the value the owner renders (FR5, DEC-3); fix declared [breaking] for a minor, owner decision",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 5,
+      "fixes": 3,
+      "nits": 1,
+      "lastAudited": "2026-12-02",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "4368cfe4676a5846c3e55e15a4dca1cd16e8c059",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/14207"
+        }
+      ],
+      "notes": "Pre 87.1/C (1 BLOCK, 7 FIX, 1 NIT) -> landed 90.3/C (1 BLOCK, 3 FIX, 1 NIT). Open: keyboard onChangeEnd rendered value (BLOCK, owner decision, minor); mouse/pen coast (FR7 gap); InputGroup container* (family gap); 320 px receipt; MediaTheme frame; thumb hover representation recorded; record follow-ups (verification map, FR5 silent onChangeEnd cases) for the spec owner. Closing the BLOCK projects 93.9/A."
+    },
+    {
       "component": "Stack",
       "package": "core",
       "status": "audited",
