@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -16389,6 +16389,105 @@
         }
       ],
       "notes": "Pre 87.1/C (1 BLOCK, 7 FIX, 1 NIT) -> landed 90.3/C (1 BLOCK, 3 FIX, 1 NIT). Open: keyboard onChangeEnd rendered value (BLOCK, owner decision, minor); mouse/pen coast (FR7 gap); InputGroup container* (family gap); 320 px receipt; MediaTheme frame; thumb hover representation recorded; record follow-ups (verification map, FR5 silent onChangeEnd cases) for the spec owner. Closing the BLOCK projects 93.9/A."
+    },
+    {
+      "component": "Spinner",
+      "package": "core",
+      "status": "audited",
+      "score": 91.2,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "role=progressbar with no aria-valuenow, named by ORD1; a string label names it through aria-labelledby and is not repeated; the ring is aria-hidden; the translated default name; a standalone Spinner announces, a composed one is silent; reduced motion slows the ring (AR4); axe clean. BLOCK closed: an empty or blank aria-label or string label left the indicator with an empty name (A1, WCAG 4.1.2). BLOCK open: with a label, a caller aria-labelledby (and other ARIA props) lands on the role-less wrapper and names nothing (record gap)."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One spinner target on the painting element (indicator, or wrapper with a label) reflecting size and shade; five public vars declared only there (FR6); arc and track from tokens; shade is closed and no current record makes it extensible (T19 authority gap, not scored)."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; ref in props; displayName; derived SpinnerSize; JSDoc defaults agree with the docs; passthrough placement per FR1."
+        },
+        "behavior": {
+          "score": 4.5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Every size draws the documented box; every shade paints its documented arc and track; string and rich labels render below the ring (FR7); a narrow flex host does not compress the box (FR2). Cross-reference scored in a11y: the wrapper ARIA gap."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "--spacing-2 label gap; transform-only rotor motion at --duration-slow-min, linear; reduced motion slows to 3 s and does not stop (AR4, expected)."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "20 receipted frames, light and dark, both directions: default, sizes, all four shades, both label forms, narrow hosts. Arc contrast default 17.2/13.4:1, subtle 9.3/5.7:1, inherit 11.3/8.9:1, onMedia 17.1:1."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (5): ref, target, className and xstyle placement in both forms (FR1, FR8), labelled-form var declarations (FR6), default arc/track colors and track opacities (FR5), hidden ring (AR2), start rotation (FR3); plus empty-name and announcement tests. FIX open: themed arc fraction and server render (PR1) have no automated check."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect of its own; rotor syncs through a callback ref; module-scope registration; composes useAnnounceRenderedText and useThemeIndicator. NIT closed: comments narrated history and cited pull requests (C21; INV29)."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Usage, do's and don'ts, hero block and examples. FIX closed: the Shades story rendered no subtle or inherit ring (X10); no guidance on hiding a composed Spinner (X16, AR1). Name order documented in full."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Default name from @astryx.spinner.loading; logical styles; RTL verified N/A (the ring turns the same way in every locale); label stacks under the ring in both directions."
+        },
+        "responsive": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "limited",
+          "note": "NarrowFlexHost story and receipts. FIX open: no long-label receipt (R11)."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A1-wrapper-aria",
+            "summary": "With a label, a caller aria-labelledby (and other ARIA passthrough) lands on the role-less wrapper and names nothing; precedence vs a visible string label is not settled by ORD1 (record gap, owner decision)",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 3,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-12-03",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "1aed8e6003436aec9a1184ee102cae302d171048",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/14247"
+        }
+      ],
+      "notes": "Pre 82.7/C (2 BLOCK, 9 FIX, 1 NIT) -> landed 91.2/C (1 BLOCK, 2 FIX). Open: caller ARIA beside a label lands on the wrapper (BLOCK, owner decision); themed arc fraction and server-render tests; long-label receipt; record follow-up (Current-state impact, AR1, verification map) for the spec owner; empty visible label still renders an empty Text (no record decides). Closing the BLOCK projects 99.2/A."
     },
     {
       "component": "Stack",
