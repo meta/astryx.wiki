@@ -16780,6 +16780,105 @@
       "notes": "Pre 96.1/A (0 BLOCK, 3 FIX, 2 NIT) -> landed 100.0/A (0 BLOCK, 0 FIX, 0 NIT). Needs Review: a default item (no size) carries no data-size, so a [data-size=static] theme rule misses it (record owner call); record verification map still lists the FR6/FR7/AR1 gaps now tested (spec owner); sibling zh/dense HStack and VStack entries omit the padding props, maxWidth, minHeight and isScrollable."
     },
     {
+      "component": "StatusDot",
+      "package": "core",
+      "status": "audited",
+      "score": 87.8,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "Every tone is an image named by label with no tab stop (AR1, AR2), icon hidden (AR3), pulse stops under reduced motion (AR5), axe clean, Chromium AX tree shows each named image. BLOCK open (A4; FR5, WCAG 2.2 2.1.1): a dot with a tooltip has no tab stop, so keyboard users cannot reveal the tooltip. Not scored: accent/neutral dots draw no forced-colors outline (owner question OQ1)."
+        },
+        "theming": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "One status-dot target reflecting variant; plates and inks from tokens; extensible StatusDotVariantMap. FIX open (FR2, INV14): a theme-added variant the active theme does not paint renders a transparent dot; baseline paint is a design choice."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; ref in props; displayName; variant derived from the map; required label and variant; ORD1 attribute order."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Every tone, the pulse and its reduced-motion stop, icons and the hover tooltip render as the record states in Chromium."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Plate/ink tokens by role (theme-tokens INV11); 8px size and 2s pulse are the record's own values (FR1, FR3)."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames: tones light/dark both directions, forced colors, running pulse, reduced motion, icons, hovered tooltip (12 receipts, byte-identical before and after, rendered theme sensed)."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (6): verification-map gaps for FR1 size, FR2 accent/neutral paint, FR3/AR5 pulse and reduced motion, FR5 Tooltip wrap, AR1/FR6 caller role/name and styling order, and AX-tree evidence (AST-009 FR3). 9 new unit tests; eight mutations each fail one. FIX open: no test fails if StatusDot adds its own listener, observer or timer (PR1)."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "No state, effect, listener or timer of its own (PR1)."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "NIT closed: zh docs had no tooltip entry. NIT open: usage description and one best practice say always pair with a visible text label, while other best practices and AR4 allow a per-status icon."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Caller strings only; RTL verified N-A (symmetric dot); tones receipts run in both directions."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "No breakpoint; the coarse-pointer hit area belongs to the FR5 change."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A4-FR5",
+            "summary": "A StatusDot with a tooltip has no tab stop, so sighted keyboard users cannot reveal the tooltip text (WCAG 2.2 2.1.1); record FR5 requires a standalone button that pins via useTooltip show()/hide() (shipped), with AR2's coarse hit area; #13979 covers only the in-control name half",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 4,
+      "fixes": 2,
+      "nits": 1,
+      "lastAudited": "2026-12-04",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "8823dba061876b53300f89dbc6f67679af39696c",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/14315"
+        }
+      ],
+      "notes": "Pre 84.9/C (1 BLOCK, 8 FIX, 2 NIT) -> landed 87.8/C (1 BLOCK, 2 FIX, 1 NIT). Sensitivity: fix the FR5 BLOCK -> 95.6/A; plus the FR2 FIX -> 99.0/A. Open: FR5 keyboard reach (BLOCK, needs its own PR); FR2 unthemed-variant baseline (design choice); PR1 has no automated check; usage wording contradiction (docs owner); record verification-map follow-up (spec owner)."
+    },
+    {
       "component": "Stepper",
       "package": "core",
       "status": "audited",
