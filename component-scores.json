@@ -14835,6 +14835,111 @@
       "notes": "Pre 92.6/A (0 BLOCK; 4 FIX: endContent divider 0px, FR2/FR5 untested, format/block apply untested, tab stop/arrow keys/undo untested; 2 NIT: default array prop, header icon lookup) -> landed 99.2/A (0 BLOCK; 1 open FIX: no ongoing test for tab stop, arrow keys, undo/redo, md/lg sizes). Follow-ups: RichTextEditorToolbar.spec.md verification map still lists FR2 and FR5 as evidence gaps (record change); the endContent divider has no accessible name while the built-in two do (owner question)."
     },
     {
+      "component": "RichTextView",
+      "package": "richtext",
+      "status": "audited",
+      "score": 97.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "No textbox role or widget-only ARIA; the link, the wide-table group named Table (a tab stop only while it overflows) and the Copy code button (at least 24 px) are in tab order; task checkboxes are read-only, named by their item and take no tab stop; axe clean in light, dark, LTR and RTL."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "The root sets body type and text color from tokens; blocks take the shared editor theme."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps with className, style and xstyle merged on the root in both states; defaults agree in source, JSDoc and docs. NIT closed: public JSDoc and source comments cited spec ids. FIX closed after the audit by #13882: ref reaches the view root (receipt: RichTextView.ref.test.tsx passes on main 4eaa157)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Renders the value read-only, follows a changed value, renders the fallback for malformed or foreign values and recovers."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Block spacing, measure and the code frame come from the shared editor theme (spec:AST-061 FR3, FR4, FR8)."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames: light and dark, both directions, 390 px, motion on and off, focus on the copy button."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed twice: a stored value naming an unregistered node is now tested on first render and after a change (onParseError docs)."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "SyncValuePlugin's Effect applies value to the Lexical editor (external system). NIT closed: ref naming. FIX open: a first value with an unregistered node updates the view's state while Lexical's composer renders. NIT open: lastValueRef read during render (no reachable failure found)."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: second don't (labelled read-only field uses RichTextEditor isReadOnly); a11y guidance in docs; xstyle wording; NIT closed: table group wording. FIX open: no usage.anatomy."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "FIX closed: task checkboxes follow the page direction for neutral text and are now measured (RTL overlay side, D4) instead of verified N-A. Every string is translated."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 390 px the page does not scroll sideways and the wide table scrolls in its group."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 1,
+      "lastAudited": "2026-11-26",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "0244bc1bf0963d4a4a9ddd3ce35f7f7541c94f4f",
+      "evidence": [
+        {
+          "label": "Audit scores, findings and evidence (original audit PR, closed in favor of the split)",
+          "note": "https://github.com/meta/astryx/pull/13829"
+        },
+        {
+          "label": "Landed audit half (docs, tests, story, RTL target, audit browser spec)",
+          "note": "https://github.com/meta/astryx/pull/14204"
+        },
+        {
+          "label": "Draft component record half, still open",
+          "note": "https://github.com/meta/astryx/pull/14205"
+        },
+        {
+          "label": "Ref added after the audit; closes the api FIX",
+          "note": "https://github.com/meta/astryx/pull/13882"
+        }
+      ],
+      "notes": "Pre 91.2/A (0 BLOCK, 9 FIX, 4 NIT) -> audit post-fix 96.2/A (0 BLOCK, 3 FIX, 1 NIT), landed through split PR #14204 at 0244bc1; ledger row written 2026-12-04 (the landed row had not been recorded). #13882 then added the ref (api FIX closed, receipt on main 4eaa157): 97.6/A. Open: FIX state update during Lexical's composer render on a first foreign value; FIX no usage.anatomy; NIT lastValueRef read in render. Draft record #14205 awaits the spec owner."
+    },
+    {
       "component": "Schedule",
       "package": "lab",
       "status": "audited",
@@ -15276,7 +15381,7 @@
       "component": "SegmentedControlItem",
       "package": "core",
       "status": "audited",
-      "score": 86,
+      "score": 91.6,
       "grade": "C",
       "sections": {
         "a11y": {
@@ -15292,10 +15397,10 @@
           "note": "segmented-control-item carries size, selected and disabled; token values only; Neutral's height and shadow overrides render as written."
         },
         "api": {
-          "score": 3,
+          "score": 5,
           "weight": 14,
           "state": "scored",
-          "note": "BLOCK open: a caller className is replaced by the merged class instead of joined (FR7; public-component-api INV5, INV6; rubric P3). Open PR #13940 carries the fix."
+          "note": "BLOCK closed 2026-12-04 (P3, #13940): a caller className now joins the segment's classes instead of replacing them (FR7); receipt: SegmentedControl.test.tsx 'keeps a caller className and style on a segment' passes on main 4eaa157 and the record no longer lists the gap. | Prior audit note: BLOCK open: a caller className is replaced by the merged class instead of joined (FR7; public-component-api INV5, INV6; rubric P3). Open PR #13940 carries the fix."
         },
         "behavior": {
           "score": 5,
@@ -15347,21 +15452,16 @@
         }
       },
       "blocks": {
-        "count": 2,
+        "count": 1,
         "open": [
           {
             "id": "A10",
             "summary": "A labelled sm segment that truncates can shrink to 16px wide, under WCAG 2.5.8 (AR2 gap)",
             "issue": null
-          },
-          {
-            "id": "P3",
-            "summary": "A caller className is replaced instead of merged (FR7 gap); fix in open PR #13940",
-            "issue": null
           }
         ]
       },
-      "distinct_defects": 4,
+      "distinct_defects": 3,
       "fixes": 2,
       "nits": 0,
       "lastAudited": "2026-11-28",
@@ -15376,9 +15476,13 @@
         {
           "label": "Before 83.6 (base f4df1d9): 23/23 receipts; after 86.0: 24/24 receipts at exact head cbc780e, 32 shared frames byte-identical; pr-a11y and pr-rtl green in exact-head CI",
           "note": "https://github.com/meta/astryx/pull/13961"
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-04: closed P3 (#13940); re-scored api only",
+          "note": "https://github.com/meta/astryx/pull/13940"
         }
       ],
-      "notes": "Open: narrow sm target BLOCK (owner decision vs SegmentedControl FR5); className BLOCK (fix in #13940, then projected 91.6); icon glyph size in its box; xstyle order test. Record follow-up: AR2 '24px tall' holds for base tokens only (Neutral sm is 20px tall); verification map can name SegmentedControlItem.test.tsx and the audit spec."
+      "notes": "Open: narrow sm target BLOCK (owner decision vs SegmentedControl FR5); className BLOCK (fix in #13940, then projected 91.6); icon glyph size in its box; xstyle order test. Record follow-up: AR2 '24px tall' holds for base tokens only (Neutral sm is 20px tall); verification map can name SegmentedControlItem.test.tsx and the audit spec. Stale-BLOCK refresh 2026-12-04: P3 closed by #13940; 86/C -> 91.6/C (A10 still caps the grade)."
     },
     {
       "component": "SelectableCard",
