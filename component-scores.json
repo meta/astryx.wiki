@@ -16687,6 +16687,99 @@
       "notes": "Pre 95.1/A (0 BLOCK, 7 FIX) -> landed 99.0/A (0 BLOCK, 1 FIX). Open: server-safe check passes a client API added with a client directive (PR1, shared test); record verification-map follow-up for the spec owner."
     },
     {
+      "component": "StackItem",
+      "package": "core",
+      "status": "audited",
+      "score": 100,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "StackItem adds no role, name or tab stop (AR1): role and tab stop checked in Chromium in both directions, all three in a unit test; axe clean in every captured state. A scrolling div/span item with no role is a named group; a caller role keeps only the caller's aria-label (AR2; covered by the AR2 hook and Chromium tests)."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One stack-item target on the item reflecting size (FR6); no color, radius, type or motion of its own; crossAlignSelf is layout, not state (INV6)."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps; ref in props; displayName; derived size and crossAlignSelf types; rest, className, style and xstyle reach the rendered element (FR7)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Static and fill sizing, equal fill, inline-start row order in both directions and each crossAlignSelf value render as stated in Chromium."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "No spacing, radius, color, type or motion of its own."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames, light and dark, both directions, of three stories (12 receipts, byte-identical before and after); StackItem paints nothing of its own."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (3): verification-map gaps for FR6 (min-size reset, static, fill, crossAlignSelf, stack-item target), FR7 (exact ref on three paths, xstyle over component styles) and AR1. 15 new unit tests; seven source mutations each fail one. serverSafeComponents.test.ts already guards PR1."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "limited",
+          "note": "No hooks, state or effect in StackItem; one createElement per path."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "NIT closed: zh and dense StackItem entries had no isScrollable entry (CLI fell back to English). NIT closed: no doc set stated AR2's caller-role rule; added to en/zh/dense and the JSDoc."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Logical layout only; RTL audit D2 target on Stack / StackItem fill size passes; frames show the row mirrored."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "No breakpoint, overlay or hit target."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-12-04",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "8f7c5581303fc4933f83b4173d2ed6c7b67d8165",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/14313"
+        }
+      ],
+      "notes": "Pre 96.1/A (0 BLOCK, 3 FIX, 2 NIT) -> landed 100.0/A (0 BLOCK, 0 FIX, 0 NIT). Needs Review: a default item (no size) carries no data-size, so a [data-size=static] theme rule misses it (record owner call); record verification map still lists the FR6/FR7/AR1 gaps now tested (spec owner); sibling zh/dense HStack and VStack entries omit the padding props, maxWidth, minHeight and isScrollable."
+    },
+    {
       "component": "Stepper",
       "package": "core",
       "status": "audited",
