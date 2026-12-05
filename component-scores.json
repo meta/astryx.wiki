@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-12-04",
+  "updated": "2026-12-05",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -6946,8 +6946,8 @@
       "component": "ContextMenu",
       "package": "core",
       "status": "audited",
-      "score": 82.5,
-      "grade": "C",
+      "score": 85.9,
+      "grade": "B",
       "sections": {
         "a11y": {
           "score": 4,
@@ -6968,10 +6968,10 @@
           "note": "The released subpath, props, refs, passthrough, and discriminated data/compound content modes remain intact; no public API changed."
         },
         "behavior": {
-          "score": 3,
+          "score": 4,
           "weight": 12,
           "state": "scored",
-          "note": "One BLOCK remains: a long press can open and then close on finger lift (#7308). Pointer-open focus starts on the first row before movement (#7303) and remains a separate objective fix."
+          "note": "BLOCK closed 2026-12-05 (architecture:interaction-modality/INV4, #7308): the long press that opened the menu no longer closes it as the finger lifts; receipt: the three long-press lift cases in ContextMenu.test.tsx pass on main e3e4db0, and component:ContextMenu FR5 states the rule with no lift gap. Pointer-open focus on the first row stays a FIX (#7303 closed without merge). | Prior audit note: One BLOCK remains: a long press can open and then close on finger lift (#7308). Pointer-open focus starts on the first row before movement (#7303) and remains a separate objective fix."
         },
         "design_objective": {
           "score": 4.5,
@@ -7010,23 +7010,17 @@
           "note": "Catalog-backed labels remain intact. Exact-head RTL CI passes, and real pointer frames prove the menu aligns its left edge in LTR and right edge in RTL."
         },
         "responsive": {
-          "score": 3,
+          "score": 4,
           "weight": 5,
           "state": "scored",
-          "note": "320x720 pointer and BottomSheet frames pass without horizontal overflow. The retained long-press close failure keeps the touch path below the complete bar."
+          "note": "Re-scored 2026-12-05 with the closed behavior BLOCK (#7308): a long press keeps the menu open, so the touch path exists; FR5's recorded touch gaps (pan outside, finger handoff, pen outside) keep it below 5. | Prior audit note: 320x720 pointer and BottomSheet frames pass without horizontal overflow. The retained long-press close failure keeps the touch path below the complete bar."
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "architecture:interaction-modality/INV4",
-            "summary": "A long press can open ContextMenu and then close it as the finger lifts, removing the touch path; the separate objective fix remains PR #7308.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 4,
+      "distinct_defects": 3,
       "fixes": 3,
       "nits": 3,
       "lastAudited": "2026-10-19",
@@ -7050,7 +7044,7 @@
           "note": "review-required succeeded on the exact PR head from GitHub Actions App 15368 after an independent private self-review returned clean."
         }
       ],
-      "notes": "Guarded squash merge 9b8b7232fa1178b9320b5e85937b42454d2758aa. The audit corrected mutually exclusive content-mode docs and the Storybook pointer fixture, then bound 18 real-right-click screenshot receipts to the exact head. Retained objective work stays separate: #7303 fixes pointer-open focus and #7308 fixes the long-press close. Fixing the retained BLOCK with no other score movement removes the grade cap and projects 82.5/B."
+      "notes": "Guarded squash merge 9b8b7232fa1178b9320b5e85937b42454d2758aa. The audit corrected mutually exclusive content-mode docs and the Storybook pointer fixture, then bound 18 real-right-click screenshot receipts to the exact head. Retained objective work stays separate: #7303 fixes pointer-open focus and #7308 fixes the long-press close. Fixing the retained BLOCK with no other score movement removes the grade cap and projects 82.5/B. Stale-BLOCK refresh 2026-12-05: the long-press close BLOCK closed with #7308 (receipt on main e3e4db0); behavior and responsive re-scored 3 -> 4; 85.9/B, 0 BLOCK."
     },
     {
       "component": "ContextMenuItem",
@@ -14730,6 +14724,107 @@
       "notes": "First ledger entry for richtext/RichTextEditor. Full grading pass (mode O) under rubric v1.4, every section measured including §5b from rendered pixels (28 shots: neutral light/dark, y2k, RTL, 320px). Score 62.3 = D; 8 open BLOCKs also cap the overall at C. SENSITIVITY: fix the 8 open BLOCKs and change nothing else → §1 ~4, §2 ~4, §3 ~4, §9 ~4 → projected ~78 (C). ROOT CAUSE worth acting on before any of the individual fixes: eslint.config.js scopes the entire astryxConfig (i18n, hardcoded styles, require-base-props, no-classname-clobber, boolean-prop-naming, physical properties) to packages/core/src/** only, and both theming guards are core-only — so lint:strict is green on a package carrying hardcoded strings, inline SVG glyphs, a props type that skips BaseProps and a className clobber. Extending the config to packages/{lab,richtext}/src/** auto-detects 6 of the 8 BLOCKs (same root cause recorded against lab/TransferList). The engineering underneath is good: the WCAG 2.1.2 Tab-escape plugin, Lexical-only Effects with clean teardown, 86 contract tests, clean 320px reflow. X6/X7 N/A (docsite skips private packages). Full findings, evidence and screenshots in issue #5160."
     },
     {
+      "component": "RichTextEditorAutoLinkPlugin",
+      "package": "richtext",
+      "status": "audited",
+      "score": 95.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "limited",
+          "note": "The plugin renders no element. A created link is a native anchor named by its text; keyboard focus inside the text stays the editor's (Escape then Tab leaves it); axe reports no violation in light, dark, LTR and RTL after three links are typed."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "limited",
+          "note": "No element, target or style; links paint with the editor theme."
+        },
+        "api": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "matchers and onChange take Lexical types; no BaseProps or ref, as spec:AST-061 DEC-8 sets for a plugin that renders no element (the props type is on the lint exemption list on main); displayName; exports match publicSurface.test.ts. The matchers JSDoc says an array replaces the defaults and how to keep them. NIT open (P34): matchers states its default in prose but has no @default tag; the landed split left the tag out."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "A typed URL, a www. host and an email, a paste, a code block, an edit that breaks a match, and a long URL at 320 px all behave as the draft record describes."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "na",
+          "note": "No visual output."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "na",
+          "note": "No visual output; frames show the editor's link paint, byte-identical before and after."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: caller matchers replace and spread, onChange on create and remove, the www. scheme and the rendered new-tab anchor are tested (proven by mutation). NIT open: no ongoing browser check reads a typed link's role and name; the audit spec covers it for audit pull requests."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect, state or listener of its own; the code-block exclusion list is a module constant, so a render does not register the plugin again."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: matchers was documented as adding extra matchers; the JSDoc, the docs entry, a best practice and the RichTextEditor auto-linking line now say an array replaces the URL and email defaults and show the spread. NIT closed: the file header's SYNC list names the plugin's own docs and tests."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "No strings; links take the editor's direction in the RTL frames; the verified-N/A entry still holds."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "A 120-character URL wraps inside the editor at 320 px with no sideways scroll."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 0,
+      "nits": 2,
+      "lastAudited": "2026-11-25",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "468f1bc52bf83bf8fe7a64eb9fd633652f84d374",
+      "evidence": [
+        {
+          "label": "Audit scores, findings and evidence (original audit PR, closed in favor of the split)",
+          "note": "https://github.com/meta/astryx/pull/13784"
+        },
+        {
+          "label": "Landed audit half (JSDoc, docs, tests, audit browser spec, changeset)",
+          "note": "https://github.com/meta/astryx/pull/14201"
+        },
+        {
+          "label": "Draft component record half, still open",
+          "note": "https://github.com/meta/astryx/pull/14202"
+        }
+      ],
+      "notes": "Pre 90.8/A (0 BLOCK, 2 FIX, 3 NIT) -> audit post-fix 98.4/A at 99f97f1; landed through split PR #14201 at 468f1bc without the @default tag (P34 NIT stays open): 95.6/A, 0 BLOCK. Measured weight 50 (a11y, theming, i18n_rtl, responsive limited; design N/A). Ledger row written 2026-12-05 (the landed row had not been recorded). Open: NIT P34 no @default on matchers; NIT no ongoing browser check of a typed link's role and name; owner question OQ1 (Lexical registers the plugin again when onChange or matchers changes identity), not scored. Draft record #14202 awaits the spec owner."
+    },
+    {
       "component": "RichTextEditorToolbar",
       "package": "richtext",
       "status": "audited",
@@ -16114,14 +16209,14 @@
       "component": "SideNavItem",
       "package": "core",
       "status": "audited",
-      "score": 89.1,
-      "grade": "C",
+      "score": 95.5,
+      "grade": "A",
       "sections": {
         "a11y": {
-          "score": 3,
+          "score": 5,
           "weight": 16,
           "state": "scored",
-          "note": "aria-current on the selected link in the expanded rail and on a collapsed leaf, not on a collapsed parent (FR2); one element owns aria-expanded and aria-controls (AR2); a collapsed group is aria-hidden and inert; actions after the toggle and before nested rows in focus order (AR3); a disabled row keeps its tab stop with aria-disabled; Enter opens the flyout with focus inside, Escape returns focus; axe clean. BLOCK open (A3/A11): a disabled item's disclosure controls neither expose nor follow its disabled state (recorded gaps; OQ1)."
+          "note": "BLOCK closed 2026-12-05 (A3/A11, #14338): the owner decided that a disabled item's children stay reachable (component:SideNavItem DEC-1, FR3); a disabled parent's expand control (split-row toggle, whole-row parent, collapsed-rail flyout trigger) is operable by pointer and keyboard and is not exposed as disabled, and only the item's own link or action stays disabled; receipt: the three 'SideNavItem disabled parent' cases in SideNav.test.tsx pass on main e3e4db0, and the record's Current-state impact rows for these cases are gone. No other a11y finding is open. | Prior audit note: aria-current on the selected link in the expanded rail and on a collapsed leaf, not on a collapsed parent (FR2); one element owns aria-expanded and aria-controls (AR2); a collapsed group is aria-hidden and inert; actions after the toggle and before nested rows in focus order (AR3); a disabled row keeps its tab stop with aria-disabled; Enter opens the flyout with focus inside, Escape returns focus; axe clean. BLOCK open (A3/A11): a disabled item's disclosure controls neither expose nor follow its disabled state (recorded gaps; OQ1)."
         },
         "theming": {
           "score": 5,
@@ -16185,16 +16280,10 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A3/A11",
-            "summary": "A disabled item's disclosure controls neither expose nor follow its disabled state (collapsed flyout trigger, split-row toggle on Enter); recorded gaps, OQ1",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 5,
+      "distinct_defects": 4,
       "fixes": 4,
       "nits": 0,
       "lastAudited": "2026-12-01",
@@ -16207,7 +16296,7 @@
           "note": "https://github.com/meta/astryx/pull/14141"
         }
       ],
-      "notes": "Pre 80.1/C (2 BLOCK, 9 FIX) -> landed 89.1/C (1 BLOCK, 4 FIX). Open: disabled item's disclosure controls (A3/A11, OQ1); documented collapsible default (#14145); reduced-motion touch cross-fade (D12); usage guidance; 320 px receipt; chevron column and collapsed-parent href/onClick recorded, not scored. Closing the BLOCK projects 96.7/A."
+      "notes": "Pre 80.1/C (2 BLOCK, 9 FIX) -> landed 89.1/C (1 BLOCK, 4 FIX). Open: disabled item's disclosure controls (A3/A11, OQ1); documented collapsible default (#14145); reduced-motion touch cross-fade (D12); usage guidance; 320 px receipt; chevron column and collapsed-parent href/onClick recorded, not scored. Closing the BLOCK projects 96.7/A. Stale-BLOCK refresh 2026-12-05: A3/A11 closed with #14338 (owner DEC-1; receipt on main e3e4db0); a11y re-scored 3 -> 5; 95.5/A, 0 BLOCK (the earlier 96.7 projection did not match the section arithmetic)."
     },
     {
       "component": "SideNavSection",
