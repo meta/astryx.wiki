@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -1298,8 +1298,8 @@
       "component": "BottomSheet",
       "package": "core",
       "status": "audited",
-      "score": 89.1,
-      "grade": "C",
+      "score": 91.1,
+      "grade": "A",
       "sections": {
         "a11y": {
           "score": 4.5,
@@ -1356,10 +1356,10 @@
           "note": "Rich .doc.mjs: description, playground with defaults, 10 examples, hero showcase block + 5 example blocks (all pairing-clean, valid metadata), stories for every documented state, ~100% prop->doc coverage, typecheck:docs passes, docsDense present. Two FIXes: X3 — usage.bestPractices has 3 do's but only 1 don't (rubric wants >=2 each); X4 — no usage.anatomy enumerating the parts (grab handle, scrim, scrollable body). One NIT: A2/X16 — the APG dialog/alertdialog pattern is implemented and role=alertdialog is documented, but the pattern is not named/linked by name."
         },
         "i18n_rtl": {
-          "score": 3,
+          "score": 5,
           "weight": 5,
           "state": "scored",
-          "note": "Logical properties/values throughout (I8/I9 lint error-clean), no hardcoded user-facing strings (aria-label is the consumer-supplied required `label`; dev warnings are dev-only), no directional icons to mirror. BUT one open BLOCK owned here (I19): the standalone BottomSheet Escape path — both handleKeyDown and the native onCancel handleCancel — dismisses on Escape with NO IME composition guard. The base Dialog (isImeKeyEvent at Dialog.tsx:492) and the sibling BottomSheetSwitcher (isImeKeyEvent at BottomSheetSwitcher.tsx:574, with a dedicated test) both guard it; utils/ime.ts names closing a dialog mid-composition as the exact bug. Reachable: a CJK user pressing Escape to cancel an IME composition inside a standalone info/form sheet (the documented mobile-keyboard + purpose=form use cases) dismisses the sheet instead. The @astryx/no-unguarded-ime-keydown lint rule does not fire because a <dialog> is not an 'editable surface' in its heuristic, so this is a manual finding. 1 BLOCK caps the section at 3.0."
+          "note": "I19 closed 2026-12-06 (#5322): standalone BottomSheet Escape and the native cancel no longer dismiss during an IME composition (the stack's close-request rules); receipt: BottomSheet.test.tsx 'ignores Escape while an IME composition is active' and the three composition cases pass on main 74e274b. Re-scored 3 -> 5; only this section is re-scored, and the row stays under rubric 1.6. | Prior audit note: Logical properties/values throughout (I8/I9 lint error-clean), no hardcoded user-facing strings (aria-label is the consumer-supplied required `label`; dev warnings are dev-only), no directional icons to mirror. BUT one open BLOCK owned here (I19): the standalone BottomSheet Escape path — both handleKeyDown and the native onCancel handleCancel — dismisses on Escape with NO IME composition guard. The base Dialog (isImeKeyEvent at Dialog.tsx:492) and the sibling BottomSheetSwitcher (isImeKeyEvent at BottomSheetSwitcher.tsx:574, with a dedicated test) both guard it; utils/ime.ts names closing a dialog mid-composition as the exact bug. Reachable: a CJK user pressing Escape to cancel an IME composition inside a standalone info/form sheet (the documented mobile-keyboard + purpose=form use cases) dismisses the sheet instead. The @astryx/no-unguarded-ime-keydown lint rule does not fire because a <dialog> is not an 'editable surface' in its heuristic, so this is a manual finding. 1 BLOCK caps the section at 3.0."
         },
         "responsive": {
           "score": 4.5,
@@ -1369,16 +1369,10 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "I19",
-            "summary": "Standalone BottomSheet Escape (handleKeyDown + native onCancel) dismisses with no IME composition guard; Dialog and BottomSheetSwitcher both guard via isImeKeyEvent. A CJK user's Escape-to-cancel-composition dismisses a standalone info/form sheet. Fix: early-return on isImeKeyEvent(event.nativeEvent) in both handlers, mirroring Dialog.tsx:492.",
-            "issue": 5302
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 5,
+      "distinct_defects": 4,
       "fixes": 4,
       "nits": 1,
       "lastAudited": "2026-08-21",
@@ -1396,7 +1390,8 @@
         {
           "label": "Tooling actually run: pnpm lint:strict scoped to src/BottomSheet (0 errors), 203 BottomSheet tests pass, core build, themingTargets + derivedVarRegistry Vitest guards pass unmodified, check:sync, check-use-client, typecheck:docs, verify-exports (@astryxdesign/core ✓). Screenshots + axe driven from a CLI node because the sandbox cannot download Chromium."
         }
-      ]
+      ],
+      "notes": " Stale-BLOCK refresh 2026-12-06: I19 closed with #5322 (receipt on main 74e274b); i18n_rtl 3 -> 5; 91.1/A, 0 BLOCK; the other sections stay as graded under rubric 1.6."
     },
     {
       "component": "BottomSheetSwitcher",
@@ -6728,13 +6723,13 @@
       "component": "CommandPaletteList",
       "package": "core",
       "status": "audited",
-      "score": 79.2,
+      "score": 91.7,
       "grade": "C",
       "sections": {
         "a11y": {
-          "score": 2.5,
+          "score": 3,
           "state": "scored",
-          "note": "The named listbox (label or the translated default) and the query-field aria-controls relationship are asserted in focused tests; exact-head pr-a11y audited both owned stories with 0 violations. Two BLOCKs remain: a standalone list exposes options with no keyboard model (WCAG 2.2 SC 2.1.1; owner decision OQ1), and an empty palette keeps role=listbox around a non-option message (WAI-ARIA 1.2 required owned elements; axe aria-required-children; owned by open PR #6950).",
+          "note": "A2 closed 2026-12-06 (#6950): inside CommandPalette the list is a listbox only while it holds selectable results; receipt: CommandPaletteList.test.tsx 'inside a palette, is a listbox only while it holds selectable results' passes on main 74e274b. One BLOCK remains: a standalone list has no keyboard model (OQ1). Re-scored 2.5 -> 3. | Prior audit note: The named listbox (label or the translated default) and the query-field aria-controls relationship are asserted in focused tests; exact-head pr-a11y audited both owned stories with 0 violations. Two BLOCKs remain: a standalone list exposes options with no keyboard model (WCAG 2.2 SC 2.1.1; owner decision OQ1), and an empty palette keeps role=listbox around a non-option message (WAI-ARIA 1.2 required owned elements; axe aria-required-children; owned by open PR #6950).",
           "weight": 16
         },
         "theming": {
@@ -6744,15 +6739,15 @@
           "weight": 14
         },
         "api": {
-          "score": 3,
+          "score": 5,
           "state": "scored",
-          "note": "BaseProps surface, ref, rest spread, and owned role and name after rest are sound. One BLOCK: a standalone caller id is replaced by the absent context id (architecture:public-component-api/INV5), fixed by open contributor PR #6988.",
+          "note": "P2/INV5 closed 2026-12-06 (#6988): a standalone list keeps the caller id (id = context id ?? caller id); receipt: 'preserves the consumer id when used standalone' passes on main 74e274b. Re-scored 3 -> 5. | Prior audit note: BaseProps surface, ref, rest spread, and owned role and name after rest are sound. One BLOCK: a standalone caller id is replaced by the absent context id (architecture:public-component-api/INV5), fixed by open contributor PR #6988.",
           "weight": 14
         },
         "behavior": {
-          "score": 4,
+          "score": 5,
           "state": "scored",
-          "note": "Children, naming, context id, and the overflow container behave as documented; held below 5 by the standalone id drop cross-referenced from api (B15) and the empty-state semantics cross-referenced from a11y (B9).",
+          "note": "Both cross-referenced defects (standalone id, empty-state semantics) closed 2026-12-06 with #6988 and #6950; re-scored 4 -> 5. | Prior audit note: Children, naming, context id, and the overflow container behave as documented; held below 5 by the standalone id drop cross-referenced from api (B15) and the empty-state semantics cross-referenced from a11y (B9).",
           "weight": 12
         },
         "design_objective": {
@@ -6799,26 +6794,16 @@
         }
       },
       "blocks": {
-        "count": 3,
+        "count": 1,
         "open": [
           {
             "id": "A4/WCAG-2.1.1",
             "summary": "A standalone CommandPaletteList exposes options with no keyboard model, so choosing an option is pointer-only; owner decision OQ1.",
             "issue": null
-          },
-          {
-            "id": "A2/ARIA-listbox",
-            "summary": "In CommandPalette empty states the list keeps role=listbox around a non-option message (axe aria-required-children); owned by open PR #6950.",
-            "issue": null
-          },
-          {
-            "id": "P2/INV5",
-            "summary": "A standalone caller id is replaced by the absent context id; owned by open PR #6988.",
-            "issue": null
           }
         ]
       },
-      "distinct_defects": 6,
+      "distinct_defects": 4,
       "fixes": 0,
       "nits": 0,
       "lastAudited": "2026-10-12",
@@ -6842,7 +6827,7 @@
           "note": "workflow_dispatch emitted review-required=success from github-actions[bot] (GitHub Actions app 15368) on the exact head."
         }
       ],
-      "notes": "Night Watch mode N first audit under rubric 1.16.6, recorded after merge and landed-byte verification at 1e883f86e7aa5c2be376671f746d79e5cfae769b. Pre-fix 69.6/D with 4 BLOCKs: no owned Storybook route, so component-scoped axe, RTL, and rendered evidence could not run, plus the three BLOCKs still open. Fixed: owned stories and a verified-N/A RTL record, focused relationship, ref, and styling tests, the composition-hint doc drift, and a draft observational contract. Open BLOCKs are outside audit scope: the standalone keyboard model (owner decision OQ1), empty-palette listbox semantics (PR #6950), and the standalone id passthrough (PR #6988). 79.2 = (2.5x16 + 5x14 + 3x14 + 4x12 + 5x8 + 5x8 + 5x5) / 385 with design_objective, code_health, and responsive limited and design_rendered not measured; scoring the limited sections as ordinary gives 83.3. Sensitivity: resolve the 3 open BLOCKs and change nothing else -> 100/A."
+      "notes": "Night Watch mode N first audit under rubric 1.16.6, recorded after merge and landed-byte verification at 1e883f86e7aa5c2be376671f746d79e5cfae769b. Pre-fix 69.6/D with 4 BLOCKs: no owned Storybook route, so component-scoped axe, RTL, and rendered evidence could not run, plus the three BLOCKs still open. Fixed: owned stories and a verified-N/A RTL record, focused relationship, ref, and styling tests, the composition-hint doc drift, and a draft observational contract. Open BLOCKs are outside audit scope: the standalone keyboard model (owner decision OQ1), empty-palette listbox semantics (PR #6950), and the standalone id passthrough (PR #6988). 79.2 = (2.5x16 + 5x14 + 3x14 + 4x12 + 5x8 + 5x8 + 5x5) / 385 with design_objective, code_health, and responsive limited and design_rendered not measured; scoring the limited sections as ordinary gives 83.3. Sensitivity: resolve the 3 open BLOCKs and change nothing else -> 100/A. Stale-BLOCK refresh 2026-12-06: A2 closed with #6950 and P2/INV5 with #6988 (receipts on main 74e274b); a11y 2.5 -> 3, api 3 -> 5, behavior 4 -> 5; 91.7 = (3x16 + 5x14 + 5x14 + 5x12 + 5x8 + 5x8 + 5x5) / 385, capped at C by the open A4 BLOCK."
     },
     {
       "component": "ComplexSelector",
@@ -7474,14 +7459,14 @@
       "component": "Dialog",
       "package": "core",
       "status": "audited",
-      "score": 87.6,
-      "grade": "C",
+      "score": 94,
+      "grade": "A",
       "sections": {
         "a11y": {
-          "score": 3,
+          "score": 5,
           "state": "scored",
           "weight": 16,
-          "note": "Dialog keeps native modal semantics, names through DialogHeader or caller ARIA, required-purpose alertdialog behavior, and exact-head axe coverage. One BLOCK root remains: when focus-moving content mounts only while opening, focus may enter before the browser establishes the native modal boundary and may restore to the document body on close. Both exact known-failure contracts remain public and are already owned by #6607 and #5642 rather than duplicated here."
+          "note": "BLOCK closed 2026-12-06 (#6607, #5642): focus-moving content that mounts while Dialog opens no longer enters before native modality, and closing restores focus to the still-connected invoker; receipt: Dialog.a11y.known-failures.ts lists no known failure on main 74e274b, and Dialog.a11y.test.tsx (5) passes there. | Prior audit note: Dialog keeps native modal semantics, names through DialogHeader or caller ARIA, required-purpose alertdialog behavior, and exact-head axe coverage. One BLOCK root remains: when focus-moving content mounts only while opening, focus may enter before the browser establishes the native modal boundary and may restore to the document body on close. Both exact known-failure contracts remain public and are already owned by #6607 and #5642 rather than duplicated here."
         },
         "theming": {
           "score": 5,
@@ -7545,18 +7530,10 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A-focus-ordering",
-            "section": "§1 Accessibility & operable paths",
-            "summary": "When focus-moving content mounts only while Dialog opens, focus can enter before native modality is established and closing can restore focus to the document body instead of the still-connected invoker. The two exact known-failure contracts share the trigger-capture ordering path already owned by #6607 and #5642.",
-            "evidence": "packages/core/src/Dialog/__tests__/Dialog.a11y.known-failures.ts",
-            "issue": 6607
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 2,
+      "distinct_defects": 1,
       "fixes": 1,
       "nits": 0,
       "lastAudited": "2026-10-13",
@@ -7584,20 +7561,20 @@
           "note": "The official workflow_dispatch completed successfully. review-required succeeded on the exact PR head, and the workflow check suite was created by GitHub Actions App 15368."
         }
       ],
-      "notes": "Night Watch mode N audit under rubric 1.16.6. The base silently replaced accepted consumer onClick handlers with Dialog's built-in backdrop handler. The landed repair composes Dialog-owned dismissal first and then the consumer observer, with a red-before/green-after test that proves order and non-cancellability. Pre-fix 80.4/C with two BLOCK roots to post-fix 87.6/C with one retained focus-entry/restoration BLOCK root. The retained root is already owned by #6607 and #5642; the objective purpose=form docs drift remains one non-blocking FIX. No ordinary issues were filed."
+      "notes": "Night Watch mode N audit under rubric 1.16.6. The base silently replaced accepted consumer onClick handlers with Dialog's built-in backdrop handler. The landed repair composes Dialog-owned dismissal first and then the consumer observer, with a red-before/green-after test that proves order and non-cancellability. Pre-fix 80.4/C with two BLOCK roots to post-fix 87.6/C with one retained focus-entry/restoration BLOCK root. The retained root is already owned by #6607 and #5642; the objective purpose=form docs drift remains one non-blocking FIX. No ordinary issues were filed. Stale-BLOCK refresh 2026-12-06: the focus-entry/restoration BLOCK closed with #6607 and #5642 (receipt on main 74e274b); a11y re-scored 3 -> 5; 94.0/A, 0 BLOCK."
     },
     {
       "component": "DialogHeader",
       "package": "core",
       "status": "audited",
-      "score": 88.4,
-      "grade": "C",
+      "score": 94.8,
+      "grade": "A",
       "sections": {
         "a11y": {
-          "score": 3,
+          "score": 5,
           "state": "scored",
           "weight": 16,
-          "note": "DialogHeader provides a named h2, Dialog labelling, a localized close action, preserved heading semantics, and focused accessibility coverage. One BLOCK root remains in the parent focus lifecycle: conditional focus-moving content can enter before native modality is established and can displace focus restoration on close. The exact known-failure contracts remain owned by #6607 and #5642 rather than duplicated here."
+          "note": "BLOCK closed 2026-12-06 (#6607, #5642): focus-moving content that mounts while Dialog opens no longer enters before native modality, and closing restores focus to the still-connected invoker; receipt: Dialog.a11y.known-failures.ts lists no known failure on main 74e274b, and Dialog.a11y.test.tsx (5) passes there. | Prior audit note: DialogHeader provides a named h2, Dialog labelling, a localized close action, preserved heading semantics, and focused accessibility coverage. One BLOCK root remains in the parent focus lifecycle: conditional focus-moving content can enter before native modality is established and can displace focus restoration on close. The exact known-failure contracts remain owned by #6607 and #5642 rather than duplicated here."
         },
         "theming": {
           "score": 5,
@@ -7661,18 +7638,10 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A-focus-ordering",
-            "section": "§1 Accessibility & operable paths",
-            "summary": "When focus-moving content mounts only while Dialog opens, focus can enter before native modality is established and closing can restore focus to the document body instead of the still-connected invoker. DialogHeader's title-focus path overlaps the two exact known-failure contracts already owned by #6607 and #5642.",
-            "evidence": "packages/core/src/Dialog/__tests__/Dialog.a11y.known-failures.ts",
-            "issue": 6607
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 2,
+      "distinct_defects": 1,
       "fixes": 1,
       "nits": 0,
       "lastAudited": "2026-10-13",
@@ -7700,7 +7669,7 @@
           "note": "The official workflow_dispatch completed successfully. review-required succeeded on the exact PR head, and the workflow check suite was created by GitHub Actions App 15368."
         }
       ],
-      "notes": "Night Watch mode N audit under rubric 1.16.6. The base used truthiness for both public content slots: startContent=0 escaped as a bare anonymous flex item outside its wrapper and target, while endContent=0 disappeared without a close action. The landed repair uses the shared React-slot predicate, keeps zero inside both approved wrappers, and adds red-before/green-after zero and empty-scalar coverage. Pre-fix 80.4/C with two BLOCK roots to post-fix 88.4/C with one retained focus-entry/restoration BLOCK root. The retained root is already owned by #6607 and #5642; the inaccurate standalone hasDivider default remains one non-blocking docs FIX. No ordinary issues were filed."
+      "notes": "Night Watch mode N audit under rubric 1.16.6. The base used truthiness for both public content slots: startContent=0 escaped as a bare anonymous flex item outside its wrapper and target, while endContent=0 disappeared without a close action. The landed repair uses the shared React-slot predicate, keeps zero inside both approved wrappers, and adds red-before/green-after zero and empty-scalar coverage. Pre-fix 80.4/C with two BLOCK roots to post-fix 88.4/C with one retained focus-entry/restoration BLOCK root. The retained root is already owned by #6607 and #5642; the inaccurate standalone hasDivider default remains one non-blocking docs FIX. No ordinary issues were filed. Stale-BLOCK refresh 2026-12-06: the focus-entry/restoration BLOCK closed with #6607 and #5642 (receipt on main 74e274b); a11y re-scored 3 -> 5; 94.8/A, 0 BLOCK."
     },
     {
       "component": "Divider",
@@ -12952,14 +12921,14 @@
       "component": "MultiSelector",
       "package": "core",
       "status": "audited",
-      "score": 89.6,
-      "grade": "C",
+      "score": 96,
+      "grade": "A",
       "sections": {
         "a11y": {
-          "score": 3,
+          "score": 5,
           "weight": 16,
           "state": "scored",
-          "note": "Combobox trigger with listbox popup, keyboard open/toggle/close, read-only and disabled keep tab stops, reasons linked, axe clean. Open BLOCK A15: the keyboard-active option shows only the hover fill, 1.12:1 light and 1.15:1 dark (WCAG 2.2 SC 1.4.11). A2 (empty listbox in empty search) closed on main by #12087; section not re-scored."
+          "note": "A15 closed 2026-12-06 (#12258): after keyboard input the active option draws the shared focus ring inside its edge; the mouse-entered option keeps the fill alone; receipt: MultiSelector.activeOption.test.tsx passes on main 74e274b. Re-scored 3 -> 5. | Prior audit note: Combobox trigger with listbox popup, keyboard open/toggle/close, read-only and disabled keep tab stops, reasons linked, axe clean. Open BLOCK A15: the keyboard-active option shows only the hover fill, 1.12:1 light and 1.15:1 dark (WCAG 2.2 SC 1.4.11). A2 (empty listbox in empty search) closed on main by #12087; section not re-scored."
         },
         "theming": {
           "score": 5,
@@ -13023,16 +12992,10 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A15",
-            "summary": "Keyboard-active option shows only the hover fill, about 1.1:1 against the list (WCAG 2.2 SC 1.4.11); repair decided (Selector AR5 focus ring), lands separately.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 6,
+      "distinct_defects": 5,
       "fixes": 5,
       "nits": 0,
       "lastAudited": "2026-11-27",
@@ -13053,7 +13016,7 @@
           "note": "https://github.com/meta/astryx/pull/13919"
         }
       ],
-      "notes": "Audit started 2026-11-15 by Night Watch, completed by another lane, merged 2026-11-27. Open: BLOCK A15 active-option contrast; FR2 loading and zero-options gaps; FR13 text-size height; C2 read-only Effect; FR4/FR5 test gaps; X5 defaults in #13919."
+      "notes": "Audit started 2026-11-15 by Night Watch, completed by another lane, merged 2026-11-27. Open: BLOCK A15 active-option contrast; FR2 loading and zero-options gaps; FR13 text-size height; C2 read-only Effect; FR4/FR5 test gaps; X5 defaults in #13919. Stale-BLOCK refresh 2026-12-06: A15 closed with #12258 (receipt on main 74e274b); a11y 3 -> 5; 96.0/A, 0 BLOCK."
     },
     {
       "component": "NavHeadingMenu",
