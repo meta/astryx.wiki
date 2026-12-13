@@ -17410,6 +17410,100 @@
       "notes": "Pre 91.6/A (0 BLOCK, 9 FIX) -> landed 94.4/A (0 BLOCK, 6 FIX). Open: edge-cell action inset (FR3/FR4, needs row-expansion change), trigger block extent (FR4), PR1 import, doc props (#14539), two test gaps. NIT count not stated in the PR."
     },
     {
+      "component": "TableHeaderCell",
+      "package": "core",
+      "status": "audited",
+      "score": 97.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Native th, column header and row header under scope=row (AR1); sortable header named by its heading; axe clean on 16 frames; heading text 9.3:1 light, 5.7:1 dark, 6.4:1 dark in a Card; cut heading shows in full on keyboard focus."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One table-header-cell target on the painting th reflecting density; type, color, spacing and borders from tokens."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps, rest on the th, ref merged, xstyle after context styling, focus/blur/pointer-down handlers composed."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Densities, dividers, wrap and truncate, start alignment and container edges render as stated in both directions."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "On-scale density padding, semibold label type, secondary text color."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames: 11 stories light and dark, six in RTL, 390px keyboard focus on cut headings, 320px."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: edge alignment had no check (FR2 verification gap); new browser spec checks heading start, outer inset, inner padding, bottom and column rules."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "One state, the measured cut heading, set only on keyboard focus. FIX open: PR1 gap, cut-text module loads after first paint."
+        },
+        "docs": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "Usage lives in Table.doc.mjs (hidden sub-component). FIX open: TableHeaderCell.doc.mjs lists only children (#14539 open)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No strings of its own; logical padding, alignment and dividers; truncating heading keeps its text direction."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 320px compact headers keep density padding on one line; touch band is FR5's own spec."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": null,
+      "lastAudited": "2026-12-12",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "1731bfa2f167d9dc45bd64f407c62fdccd9192ce",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/meta/astryx/pull/14622",
+          "note": "Before 96.8/A (0 BLOCK, 3 FIX) -> after 97.6/A (0 BLOCK, 2 FIX); landed as 1731bfa, landed bytes match PR head b1a3b97."
+        }
+      ],
+      "notes": "Pre 96.8/A (0 BLOCK, 3 FIX) -> landed 97.6/A (0 BLOCK, 2 FIX: PR1 cut-text module, doc props #14539). Authority gap: column alignment for header cells has no record. NIT count not stated in the PR."
+    },
+    {
       "component": "TextInput",
       "package": "core",
       "status": "audited",
