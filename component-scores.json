@@ -17316,6 +17316,100 @@
       "notes": "Pre 96.6/A (0 BLOCK, 2 FIX) -> landed 97.4/A (0 BLOCK, 1 FIX: FR2 truncation module after first paint, #14254). Advisory: TableRow hover transition under reduced motion. NIT count not stated in the PR."
     },
     {
+      "component": "TableCell",
+      "package": "core",
+      "status": "audited",
+      "score": 94.4,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Native td, no added role, caller scope/headers/spans (AR1); axe clean on 19 frames; body text 21:1 light, 15.1:1 dark, 18.6:1 striped."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One table-cell target on the painting td reflecting density; spacing, type, border and color from tokens."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps, rest on the td, ref, displayName, mergeProps for className/style, xstyle after the Table treatment."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "Densities, dividers, wrap/truncate, vertical alignment and edges render as stated in both directions. FIX closed: cell with actions kept the 1px browser padding (FR2, FR4). FIX open: edge cells with actions keep the inset outside the trigger. FIX open: trigger does not fill a taller row (FR4)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "On-scale density padding and tokens; the 1px default padding is scored once, in §4."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames: 15 stories light and dark, five in RTL, 320px, rows with and without actions."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (3): no colocated test; density padding, dividers and truncation unchecked; empty action list, getter, caller events and className/style/xstyle untested. FIX open: no test of the edge padding value or that caller styles win over the Table treatment."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect, state or ref reads. FIX open: PR1 gap, Table's import reaches the context-menu module for cells with no actions."
+        },
+        "docs": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "Usage lives in Table.doc.mjs (hidden sub-component). FIX open: TableCell.doc.mjs lists only children (#14539 open)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No strings; logical padding and dividers; edges and text mirror in RTL."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 320px the compact children-mode table keeps density padding; scroll region is the Table's."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 6,
+      "fixes": 6,
+      "nits": null,
+      "lastAudited": "2026-12-12",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "80e0b2f337c0aab55fd3946fbef078f89b9e6ebe",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/meta/astryx/pull/14621",
+          "note": "Before 91.6/A (0 BLOCK, 9 FIX) -> after 94.4/A (0 BLOCK, 6 FIX); landed as 80e0b2f, landed bytes match PR head 8c42fa1."
+        }
+      ],
+      "notes": "Pre 91.6/A (0 BLOCK, 9 FIX) -> landed 94.4/A (0 BLOCK, 6 FIX). Open: edge-cell action inset (FR3/FR4, needs row-expansion change), trigger block extent (FR4), PR1 import, doc props (#14539), two test gaps. NIT count not stated in the PR."
+    },
+    {
       "component": "TextInput",
       "package": "core",
       "status": "audited",
