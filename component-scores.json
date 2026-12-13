@@ -17018,6 +17018,111 @@
       "notes": "Pre 84.9/C (1 BLOCK, 8 FIX, 2 NIT) -> landed 87.8/C (1 BLOCK, 2 FIX, 1 NIT). Sensitivity: fix the FR5 BLOCK -> 95.6/A; plus the FR2 FIX -> 99.0/A. Open: FR5 keyboard reach (BLOCK, needs its own PR); FR2 unthemed-variant baseline (design choice); PR1 has no automated check; usage wording contradiction (docs owner); record verification-map follow-up (spec owner)."
     },
     {
+      "component": "Step",
+      "package": "core",
+      "status": "audited",
+      "score": 89,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 2.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "List item, aria-current only on the current step (AR1), indicators hidden, clickable steps are buttons named with status (AR3), disabled step focusable with aria-disabled (FR2, AST-085), Tab and Enter/Space (AR4), axe clean. Two open BLOCKs (AR2, AR3) at the 2-BLOCK ceiling. FIX closed (A14): completed check vanished in crossed forced colors."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Step, indicator, label and description targets with progress, status, disabled and selected reflected; paint from tokens; progress glyphs are the documented local exception."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps with ref and displayName, is-prefixed booleans, endContent, rest on the list item, closed status and density unions, documented string fallback for indicator."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Every progress, status, indicator, density, disabled and optional state renders as stated. FIX closed (B4; press-feedback INV2): horizontal separated step button now joins the press engine, so a touch press paints."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing, radius and heights from tokens; one indicator box size; shared hover and press overlays; reduced motion collapses connector fill and transition."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames: indicator modes light/dark both directions, statuses, hover, keyboard focus, disabled, optional, density, long labels at 320px, forced colors in four combinations, touch presses on four layouts."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (5): FR3, FR6, FR7, FR8 one-line label and FR9 were source-read only; no test covered the press marker on every layout. FR7 on-track padding stays source-read."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "One commented layout effect registers the step with its Stepper before paint; press through the shared hook; no state of its own."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (3): indicator, density and isDisabled docs drifted from FR3, FR7, FR2; no best practices; no accessibility guidance. Held at 4.5: anatomy lives in component:Stepper."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Every string is an @astryx.step.* key; RTL measured (curated D2 target passes; indicator receipts check inline-start in both directions)."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No horizontal scroll at 320px; compact collapse belongs to component:Stepper."
+        }
+      },
+      "blocks": {
+        "count": 2,
+        "open": [
+          {
+            "id": "AR2",
+            "summary": "Status shows by color alone (or only in the hidden word) with indicator number, a custom node or none, and on the current step under auto (WCAG 2.2 1.4.1); record-listed gap; the visual fix is the record owner's decision",
+            "issue": null
+          },
+          {
+            "id": "AR3",
+            "summary": "A clickable step's aria-label replaces its visible text, so the Optional cue and endContent do not reach assistive technology (WCAG 2.2 1.3.1); record owner decides name vs description",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 2,
+      "fixes": 0,
+      "nits": null,
+      "lastAudited": "2026-12-11",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "c2359209b59e48729e1d81f54a1c091d1736b7f1",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/meta/astryx/pull/14526",
+          "note": "Before 83.0/C (2 BLOCK, 10 FIX) -> after 89.0/C (2 BLOCK, 0 FIX); landed as c235920, landed bytes match PR head 89fba9b (scored at 337a27c; later PR commits are docs and one dropped unit case)."
+        }
+      ],
+      "notes": "Pre 83.0/C (2 BLOCK, 10 FIX) -> landed 89.0/C (2 BLOCK, 0 FIX); resolving AR2 and AR3 (owner decisions) projects 95.4/A. NIT count not stated in the PR."
+    },
+    {
       "component": "Stepper",
       "package": "core",
       "status": "audited",
