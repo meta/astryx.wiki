@@ -17222,6 +17222,100 @@
       "notes": "lab->core promotion re-grade under rubric v1.5, replacing the 88.3 (B, v1.2.1, lab) row conceptually (this is the core entry). 0 open BLOCKs; clears the promotion gate (>=B, 0 BLOCKs, all a11y items verified in PR #5201). Delta vs the v1.2.1 lab score is not directly comparable (rubric minor bump: v1.5 added I19/I20/I21, all N/A here). Section movement from the fixes in this PR: code_health 4.5->5 (isRenderable removes the last nullish-guard smell), docs 4.5->5 (docsite render gap closed now that blocks resolve against core). Remaining: FIX R1 (default horizontal separated overflows 320px without hasCollapsibleLabels), FIX P8/P38 (icon vs indicator one axis), nit P5 (activeStep controlled, no paired callback). Acknowledged-not-changed: sanctioned bespoke progress glyphs (T17), and two pre-existing color-contrast a11y-baseline entries (disabled-step WCAG-1.4.3-exempt; endContent shared-Badge-token) not introduced by this PR. §5b measured (28 screenshots). §11 lifecycle: L1/L2/L13/L14/L15 pass; L4 pending CI+review."
     },
     {
+      "component": "Table",
+      "package": "core",
+      "status": "audited",
+      "score": 97.4,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "One native table, data-mode headers scope=col, Scroll region a group named by the table (else translated \"Table\") with a tab stop only while it overflows, 2px focus ring at 17:1, axe clean on 17 stories both modes, forced colors keep dividers and text. Row hover motion scored in §5a."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Eight canonical targets on their painting elements; paint and spacing from tokens; no raw values."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps, data-driven and children modes, proportional()/pixel() widths and floors as documented, plugin record with documented ordering."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Both modes, densities, dividers, striping and hover, alignment, custom cells, card host and long content render as stated, light and dark, both directions."
+        },
+        "design_objective": {
+          "score": 4.5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Tokens throughout. Held at 4.5: advisory row-hover transition under reduced motion (design:reduced-motion DR3), owned by TableRow."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames: 15 stories light and dark, striped hover, 3 in RTL, 3 at 320px with keyboard focus, forced colors in four combinations. Held at 4.5: plugin states are their modules' evidence."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: table-header, table-body and table-footer placements had no test; a renamed footer target now fails the new test."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect or state in the root; identity-stable column and plugin resolution. FIX open: FR2 gap, truncation tooltip module loads after first paint for default cells (#14254 open)."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Usage, 11 do / 4 don't, full anatomy, eight theming targets, examples and hook blocks. Held at 4.5: no usage.accessibility contrast entries for header and body text."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Scroll region fallback name translated; logical alignment mirrors in RTL; edge fade follows inline direction."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 320px the Scroll region scrolls the table with no document overflow from the Table."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": null,
+      "lastAudited": "2026-12-12",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "9a569bceebd8fcb62a21ef5a81e20e83c785394f",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/meta/astryx/pull/14567",
+          "note": "Before 96.6/A (0 BLOCK, 2 FIX) -> after 97.4/A (0 BLOCK, 1 FIX); landed as 9a569bc, landed bytes match PR head 13d3ac8 (scored at 7f6b462; later head is a main merge). Scope: root Table and its own anatomy, not module:Table/* plugins."
+        }
+      ],
+      "notes": "Pre 96.6/A (0 BLOCK, 2 FIX) -> landed 97.4/A (0 BLOCK, 1 FIX: FR2 truncation module after first paint, #14254). Advisory: TableRow hover transition under reduced motion. NIT count not stated in the PR."
+    },
+    {
       "component": "TextInput",
       "package": "core",
       "status": "audited",
