@@ -10679,6 +10679,106 @@
       "notes": "Pre 88.8 capped at C (1 BLOCK X6/X7 no block templates; FIXes X4 anatomy, X16 pattern, V3 size test, I17 RTL coverage, theming participation) -> landed 97.1/A (0 BLOCK; 1 open FIX). Measured weight 91 before (5b not measured; 10 limited), 95 after. Open: theming target or recorded none (component-theming-surface INV1/INV3, owner decision); fine-pointer 24 px guarantee (owner decision); record drift in component:InfoTip (says not yet released in Core; verification map lacks the new size test and browser spec); NIT InfoTip.tsx file header is 13 lines after the new SYNC line."
     },
     {
+      "component": "InputClearButton",
+      "package": "core",
+      "status": "audited",
+      "score": 89.2,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Native button named by the caller's contextual label; decorative glyph; hover and keyboard focus show \"Clear\"; 2px outline 17.2:1 light, 13.4:1 dark; Enter clears and focus stays in the field; 24px mouse target, touch 34x37 (TextInput) and 24x37 (Selector); forced colors pass; axe clean. Held at 4.5: no screen-reader pass."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "input-clear-button and input-clear-icon targets documented and reachable; paint from Button and Icon tokens. 20px box literal noted, not scored."
+        },
+        "api": {
+          "score": 3,
+          "weight": 14,
+          "state": "scored",
+          "note": "One open BLOCK and two FIXes, one owner decision: xstyle without className/style, glyph iconClassName alone (AST-071 FR1, FR2); no public ref (public-component-api INV8); InputClearButtonProps not exported (INV1)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Rest, hover, keyboard focus, Enter, mouse press keeping field focus, and touch tap behave as stated, light and dark."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Sizes and paint from shared tokens; 24px target is the WCAG minimum."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames: three members at rest, hover, keyboard focus and after clear, light and dark, RTL, forced colors in four combinations, touch at 390px. Held at 4.5: judgment rows agent-graded."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (2): tooltip on keyboard focus (input-fields FR11) unchecked; Enter checked only through members and Space nowhere."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect or state; sibling boxes read only when Button's touch band measures growth."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (2): no JSDoc on component, onClick, xstyle; label/onClick/xstyle entries lacked tooltip word, activation keys, stylex.create() value. Held at 4.5: documented as an entry in Field's docs."
+        },
+        "i18n_rtl": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "FIX open: in nine locale catalogs some clear labels do not contain the translated tooltip text (64 of 279). FIX closed (I17): curated D2 RTL target on the clearable TextInput story; target grows toward inline end both directions."
+        },
+        "responsive": {
+          "score": null,
+          "weight": 5,
+          "state": "limited",
+          "note": "Limited, not scored in the PR: fewer than a third of its checks can fail for a 20px button inside a field; touch reach is scored in §1."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "FR7",
+            "summary": "Styling inputs and ref (FR7, OQ1): button takes xstyle but no className/style and glyph takes iconClassName but no iconXstyle/iconStyle (AST-071 FR1, FR2); no public ref (INV8); InputClearButtonProps not exported (INV1). Which element ref and root styles name is an owner decision",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 4,
+      "fixes": 3,
+      "nits": null,
+      "lastAudited": "2026-12-12",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "77d8da78e4e6b728db3aa3d53bd1cb41f40258b1",
+      "evidence": [
+        {
+          "label": "Night Watch audit PR",
+          "path": "https://github.com/meta/astryx/pull/14860",
+          "note": "Before 86.1/C (1 BLOCK, 8 FIX) -> after 89.2/C (1 BLOCK, 3 FIX); landed as 77d8da7, landed bytes match PR head 6902f11. Adds draft component:InputClearButton record."
+        }
+      ],
+      "notes": "Pre 86.1/C (1 BLOCK, 8 FIX) -> landed 89.2/C (1 BLOCK, 3 FIX); resolving the FR7 owner decision projects 95.1/A. Open: locale clear labels (separate translation PR). NIT count not stated in the PR."
+    },
+    {
       "component": "InputGroup",
       "package": "core",
       "status": "audited",
