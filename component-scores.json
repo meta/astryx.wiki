@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -14220,6 +14220,100 @@
         }
       ],
       "notes": "Pre-fix score 89.0 (capped at C, 1 BLOCK, 6 FIX), recorded in the PR. Sensitivity: fix the open BLOCK and change nothing else, projected 95.4 / A. Noted, not scored: Escape from a token editor leaves focus on the search input (no record decides); the add path's value editor has role none while a token's editor is a named dialog (FR24 names no role for the add path); the sheet trigger's height follows size with no theme target (DEC-3). Stale-BLOCK refresh 2026-12-02: C3 closed by #13391; 92.2/C -> 95.4/A."
+    },
+    {
+      "component": "PowerSearchToken",
+      "package": "core",
+      "status": "audited",
+      "score": 90.9,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "BLOCK closed (A-name, WCAG 2.2 2.5.3): action and remove buttons now named by the token's full text, value included. Tab reaches action then remove; 2px+ outline at 3:1+; Enter opens the editor with focus inside; value text 4.5:1+ light and dark; axe clean. Unnamed editor popover scored once, in §3. Held at 4.5: no screen-reader pass."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Token's token target and themed parts; value weight from the bold font-weight token. Value element has no theme target of its own (noted, not scored)."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "Two FIXes open, owner decisions: differs from PowerSearch's own token in value words, single-person photo, size and popup state, and PowerSearchTokenProps carries neither size nor editor open state (FR9, OQ1; component:PowerSearch FR11, FR12, FR24); no ref, className, style or xstyle (FR10, OQ2; public-component-api INV8)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Editable, static, disabled, no-value and reordering-locale states (unit tests); keyboard, pointer press and removal in light, dark and RTL (receipts)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Token sizing and spacing; bold value from a token."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames: rest, keyboard focus, editor open, after removal, light, dark and RTL, beside PowerSearch's own tokens. Held at 4.5: agent-graded from frames."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (V-names): no test checked the names and five tests asserted the label-only names."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX open: own value formatter and styles beside PowerSearch's own token's, root of the word differences (FR9/OQ1, owner decision). No Effect or state."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX x3 closed (X14, X5, X5a): component JSDoc claimed it is PowerSearch's own token and had no example; 8 of 9 props lacked JSDoc; doc entries misdescribed maxLength and called it the default. Held at 4.5: documented as an entry in PowerSearch's docs."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "FIX closed (I6): pill text now through the labelValue message. FIX closed (I17): rtl:audit 1 gap on base; curated D2 target on the token-override story measures value after label in both directions."
+        },
+        "responsive": {
+          "score": null,
+          "weight": 5,
+          "state": "limited",
+          "note": "Limited, not scored: fewer than a third of its checks can fail for a token whose size, wrapping and targets are the Token's and the field's."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 3,
+      "fixes": 3,
+      "nits": null,
+      "lastAudited": "2026-12-13",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "6c2291e9363088d7e43949e05447e88806e26bc7",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/14884",
+          "note": "Before 81.5/C (1 BLOCK, 9 FIX) -> after 90.9/A (0 BLOCK, 3 FIX); landed as 6c2291e, landed bytes match PR head a4761bc. Adds draft component:PowerSearchToken record."
+        }
+      ],
+      "notes": "Pre 81.5/C (1 BLOCK, 9 FIX) -> landed 90.9/A (0 BLOCK, 3 FIX); resolving the two owner decisions (OQ1 two tokens, OQ2 ref and styling inputs) projects 95.6/A. NIT count not stated in the PR."
     },
     {
       "component": "ProgressBar",
