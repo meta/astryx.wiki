@@ -12272,6 +12272,100 @@
     },
     {
       "component": "ListInput",
+      "package": "core",
+      "status": "audited",
+      "score": 96.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Named group and ordered list, field and Remove names, keyboard add focuses the new record's first field and announces it, a middle or last removal focuses the right Remove and announces it, Remove shown on focus, focus rings at 3:1+, disabled and busy actions stay focusable (AST-085), column labels 4.5:1+, axe clean in light, dark, RTL and at 320 px coarse. Held at 4.5: no screen-reader pass."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "FIX closed (component-theming-surface INV2, INV3): the record had no theming anatomy map and the doc anatomy did not name the Group that carries list-input; both added. Held at 4.5: no custom-theme or MediaTheme frames; column labels have no target (recorded unsettled)."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Follows family:input-fields FR10 (ListInput.fr10.test.tsx); unreleased in Core, so no migration rule applies."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Add, update, remove, maximum, refused and late changes, reorder, disabled, busy and statuses (unit tests); keyboard add and removals in a browser (receipts)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Tokens for spacing, size, type and colour; 640 px stacking query and 140 px default column floor documented (AV2, AV3)."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames: rest, after add, Remove focused, after last and middle removals, reorderable, disabled, busy, statuses, empty, stacked at 320 px, light and dark and RTL. Held at 4.5: agent-graded from frames."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (component-test-sufficiency): no browser check held group and list semantics, keyboard add and removal focus, focus rings, unavailable states or the stacked touch layout; ListInputAudit.a11y.chromium.spec.ts (15 cases) now does."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect (ref callbacks and a microtask, PR3), no observer (PR1). Authority gap, not scored: showRemoveColumn is always true, so two style branches never apply."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (knowledge-contracts doc accuracy): the reorder handle anatomy entry omitted the start placement and the always-shown reveal. Authority gap, not scored: Core/ListInput stories scroll sideways at 390 px (680 px canvas in a centred layout)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Every string is a catalog message (FR9). FIX closed (rtl-audit-evidence OQ1, INV8; bidirectionality DR3): stale verified N/A removed; curated D2 target measures fields then Remove in both directions (1 measured). Authority gap, not scored: a busy list's Remove tooltip reuses the disabled message."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Stacks at 640 px or less with labels repeated; under a coarse pointer Remove shows with a target of at least 24x24 (measured 32x32); no sideways scrolling at 320 px."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": null,
+      "lastAudited": "2026-12-14",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "663ef4d3f81918bd52f74357d469d04344c6799f",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/14914",
+          "note": "Before 91.0/A (0 BLOCK, 4 FIX) -> after 96.6/A (0 BLOCK, 0 FIX); landed as 663ef4d, landed bytes match PR head 10cac4f. Adds the theming anatomy map and verification rows to draft component:ListInput."
+        }
+      ],
+      "notes": "Pre 91.0/A (0 BLOCK, 4 FIX) -> landed 96.6/A (0 BLOCK, 0 FIX). Open for owners: column label target (unsettled); FR5 does not state the last-record removal's focus (observational gap); authority gaps: unreachable showRemoveColumn branches, story canvas at phone width, busy Remove message."
+    },
+    {
+      "component": "ListInput",
       "package": "lab",
       "status": "audited",
       "score": 77.2,
