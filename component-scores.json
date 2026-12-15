@@ -17792,6 +17792,100 @@
       "notes": "Pre 91.6/A (0 BLOCK, 9 FIX) -> landed 94.4/A (0 BLOCK, 6 FIX). Open: edge-cell action inset (FR3/FR4, needs row-expansion change), trigger block extent (FR4), PR1 import, doc props (#14539), two test gaps. NIT count not stated in the PR."
     },
     {
+      "component": "TableFooter",
+      "package": "core",
+      "status": "audited",
+      "score": 96.9,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "note": "Native tfoot, no role of its own (AR1); Chromium's accessibility tree exposes it as a row group (not ignored) with the footer rows under it; axe clean in light, dark, right to left, on a phone and in forced colors, where the footer text stays readable.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "The table-footer target on the section, mapped by component:Table (themingTargets.test.ts); in the probe theme the tfoot computes the theme's table-footer background. Held at 4.5: no MediaTheme frame.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "note": "BaseProps, ref and children (FR2, architecture:public-component-api INV5-INV8).",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "One tfoot with its rows, after the body (FR1); footer-row striping and hover as component:TableRow FR2/FR6 decide; no divider under the body's last row, as component:TableCell FR2 decides.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": null,
+          "state": "limited",
+          "note": "Limited: adds no style of its own.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": null,
+          "state": "limited",
+          "note": "Limited: paints nothing of its own; frames of an audit-only footer story are in the PR evidence.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "FIX closed (architecture:component-test-sufficiency): the record listed gaps for ref, event props, className, style, xstyle and the plain section; TableFooter.test.tsx (4 tests, 7/7 source mutations each fail a test) now holds them. FIX open: the record's PR1 gap, no check fails if TableFooter adds state or a listener.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": null,
+          "state": "limited",
+          "note": "Limited: no state, Effect, listener or observer (PR1).",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "The doc says what the footer holds, why a row needs a section, and that data-driven mode renders no footer. Authority gaps, not scored: TableFooter.tsx has no @file header; no checked-in story renders a footer.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": null,
+          "state": "limited",
+          "note": "Limited: no text. rtl:audit -- --filter TableFooter: 1 verified N-A (no inline-axis behavior); its drifted receipt refreshed.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": null,
+          "state": "limited",
+          "note": "Limited: no size or target of its own; at 390 px under a coarse pointer the table fits without page overflow.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": null,
+      "lastAudited": "2026-12-15",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "1b4ca8ea65891e8a0b5668804117ea82ce226343",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/14957",
+          "note": "Before 95.8/A (0 BLOCK, 2 FIX) -> after 96.9/A (0 BLOCK, 1 FIX); landed as 1b4ca8e, landed bytes match PR head 05dfa69. Adds TableFooter.test.tsx to component:TableFooter verified_by and rewrites two verification-map rows."
+        }
+      ],
+      "notes": "Pre 95.8/A (0 BLOCK, 2 FIX) -> landed 96.9/A (0 BLOCK, 1 FIX). Open: PR1 verification gap (no check fails if TableFooter adds state or a listener; closing it projects 98.1). Authority gaps, not scored: TableFooter.tsx has no @file header; no checked-in story renders a footer."
+    },
+    {
       "component": "TableHeaderCell",
       "package": "core",
       "status": "audited",
