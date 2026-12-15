@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -17602,6 +17602,100 @@
         }
       ],
       "notes": "Pre 96.6/A (0 BLOCK, 2 FIX) -> landed 97.4/A (0 BLOCK, 1 FIX: FR2 truncation module after first paint, #14254). Advisory: TableRow hover transition under reduced motion. NIT count not stated in the PR."
+    },
+    {
+      "component": "TableBody",
+      "package": "core",
+      "status": "audited",
+      "score": 94.7,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Native tbody, no role of its own (AR1); axe clean in light, dark, right to left and on a phone; Chromium's accessibility tree marks the tbody node ignored (role none). Held at 4.5: forced colours were not checked."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "The table-body target on the section, mapped by component:Table (themingTargets.test.ts). Held at 4.5: the 5/5 anchor needs custom-theme and MediaTheme frames."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps, ref and children (FR2, architecture:public-component-api INV5-INV8)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "One tbody with its rows (FR1); rows inside it are body rows (component:TableRow)."
+        },
+        "design_objective": {
+          "score": null,
+          "weight": 6,
+          "state": "limited",
+          "note": "Limited: adds no style of its own."
+        },
+        "design_rendered": {
+          "score": null,
+          "weight": 4,
+          "state": "limited",
+          "note": "Limited: paints nothing of its own; frames of the children-mode tables are in the PR evidence."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (architecture:component-test-sufficiency): the record listed gaps for ref, event props, className, style, xstyle and the plain section; TableBody.test.tsx (4 tests, 7/7 source mutations each fail a test) now holds them. FIX open: the record's PR1 gap, no check fails if TableBody adds state or a listener."
+        },
+        "code_health": {
+          "score": null,
+          "weight": 8,
+          "state": "limited",
+          "note": "Limited: only three of its 22 checks can fail for a component with no state, Effect, listener or observer (PR1)."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "The doc says when a caller supplies the section and why a row needs one. Authority gap, not scored: TableBody.tsx has no @file header."
+        },
+        "i18n_rtl": {
+          "score": null,
+          "weight": 5,
+          "state": "limited",
+          "note": "Limited: no text. rtl:audit -- --filter TableBody: 1 verified N-A (no inline-axis behavior); its drifted receipt and reason refreshed."
+        },
+        "responsive": {
+          "score": null,
+          "weight": 5,
+          "state": "limited",
+          "note": "Limited: no size or target of its own; on a phone the table scrolls in its own container."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": null,
+      "lastAudited": "2026-12-14",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "b98e0b7ec2220fb6c4c6da95e13dde9b0f4a4e12",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/14915",
+          "note": "Before 93.6/A (0 BLOCK, 2 FIX) -> after 94.7/A (0 BLOCK, 1 FIX); landed as b98e0b7, landed bytes match PR head 223d333. Adds TableBody.test.tsx to component:TableBody verified_by and rewrites two verification-map rows."
+        }
+      ],
+      "notes": "Pre 93.6/A (0 BLOCK, 2 FIX) -> landed 94.7/A (0 BLOCK, 1 FIX). Open: PR1 verification gap (no check fails if TableBody adds state or a listener; closing it projects 95.8). Authority gap, not scored: TableBody.tsx has no @file header."
     },
     {
       "component": "TableCell",
