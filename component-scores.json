@@ -17886,6 +17886,100 @@
       "notes": "Pre 95.8/A (0 BLOCK, 2 FIX) -> landed 96.9/A (0 BLOCK, 1 FIX). Open: PR1 verification gap (no check fails if TableFooter adds state or a listener; closing it projects 98.1). Authority gaps, not scored: TableFooter.tsx has no @file header; no checked-in story renders a footer."
     },
     {
+      "component": "TableHeader",
+      "package": "core",
+      "status": "audited",
+      "score": 96.9,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "note": "Native thead, no role of its own (AR1); Chromium's accessibility tree exposes it as a row group (not ignored) with the header row and its column headers, in children and data-driven mode; axe clean in light, dark, right to left, on a phone and in forced colors.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "The table-header target on the section, mapped by component:Table (themingTargets.test.ts); in the probe theme the thead computes the theme's table-header background. Held at 4.5: no MediaTheme frame.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "note": "BaseProps, ref and children (FR2, architecture:public-component-api INV5-INV8).",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "One thead with its rows, first in the table (FR1); data-driven mode renders its header row through TableHeader marked isHeaderRow.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": null,
+          "state": "limited",
+          "note": "Limited: adds no style of its own.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": null,
+          "state": "limited",
+          "note": "Limited: paints nothing of its own; frames are in the PR evidence.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "FIX closed (architecture:component-test-sufficiency): the record listed gaps for ref, event props, className, style, xstyle and the plain section; TableHeader.test.tsx (4 tests, 7/7 source mutations each fail a test) now holds them. FIX open: the record's PR1 gap, no check fails if TableHeader adds state or a listener.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": null,
+          "state": "limited",
+          "note": "Limited: no state, Effect, listener or observer (PR1).",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "FIX closed (component:TableRow FR2, FR6): the doc did not say to mark the header row isHeaderRow; an unmarked header row in a hover, striped table carried data-striped and lit up under the pointer. Authority gap, not scored: TableHeader.tsx has no @file header.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": null,
+          "state": "limited",
+          "note": "Limited: no text. rtl:audit -- --filter TableHeader: 1 verified N-A (no inline-axis behavior); its drifted receipt refreshed.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": null,
+          "state": "limited",
+          "note": "Limited: no size or target of its own; at 390 px under a coarse pointer the narrow table scrolls in its own container.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": null,
+      "lastAudited": "2026-12-15",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "35c0fc22d2b4758da4d9b8fd96c1e3e5bab6dcac",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/14959",
+          "note": "Before 94.7/A (0 BLOCK, 3 FIX) -> after 96.9/A (0 BLOCK, 1 FIX); landed as 35c0fc2, landed bytes match PR head ecc80ea. Adds TableHeader.test.tsx to component:TableHeader verified_by, rewrites two verification-map rows, and tells callers to mark the header row isHeaderRow."
+        }
+      ],
+      "notes": "Pre 94.7/A (0 BLOCK, 3 FIX) -> landed 96.9/A (0 BLOCK, 1 FIX). Open: PR1 verification gap (closing it projects 98.1). Owner question (not scored): should TableHeader mark its rows as header rows itself. Sibling instances left: Children Mode story, sticky-columns story, Markdown tables, docsite tile, CLI example block and table expander, sandbox pages compose unmarked header rows. Authority gap, not scored: TableHeader.tsx has no @file header."
+    },
+    {
       "component": "TableHeaderCell",
       "package": "core",
       "status": "audited",
