@@ -18168,6 +18168,100 @@
       "notes": "Pre 96.8/A (0 BLOCK, 3 FIX) -> landed 97.6/A (0 BLOCK, 2 FIX: PR1 cut-text module, doc props #14539). Authority gap: column alignment for header cells has no record. NIT count not stated in the PR."
     },
     {
+      "component": "TableRow",
+      "package": "core",
+      "status": "audited",
+      "score": 96.3,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Native tr (AR1): Chromium's accessibility tree has one row per tr; axe clean in light, dark and forced colors; hover guarded against disabled rows and gated on a hover-capable pointer, its fade 0 s under reduced motion."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "The table-row target with selected and striped states and the parity visual prop, mapped by component:Table (themingTargets.test.ts); stripe, hover and fade values are tokens. Held at 4.5: no custom-theme or MediaTheme frame."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps, ref, children, isHeaderRow and xstyle as a list, as the record's public contract says (FR4, architecture:public-component-api INV5-INV8)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "One tr with the target (FR1); stripe and hover fills as FR2 decides in children and data-driven mode (real-browser spec); striped and parity states as FR6 decides (TableRowParity.test.tsx)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "--color-background-muted stripe, --color-overlay-hover hover, --duration-fast and --ease-standard fade, reduced-motion and hover-capability guards."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "34 receipted frames: rest, odd, even and header row under the pointer, light and dark, and a 390 px touch pointer. Observation, not scored (no current authority; design:color-emphasis is a draft): in light mode the hover fill on a striped row is almost the stripe's color, so a striped row shows almost no change under the pointer."
+        },
+        "testing": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (FR1): a standalone row losing its target failed no check. FIX narrowed (FR2): TableRowAudit.a11y.chromium.spec.ts holds stripe and hover fills (3/3 source mutations fail it). FIX narrowed (FR4): TableRow.test.tsx holds ref, DOM props and xstyle (6/6 credited mutations fail it). Open FIX: FR2 stripe beside an open expansion panel and a disabled row under the pointer; FR3 header row during a glide; FR4 a caller style on the same property as the row styles; FR6 pinned cell under a theme stripe in a browser; PR1 no check fails if TableRow adds state or a listener."
+        },
+        "code_health": {
+          "score": null,
+          "weight": 8,
+          "state": "limited",
+          "note": "Limited: no state, Effect, listener or observer (PR1)."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (prop and doc parity): TableRow.doc.mjs did not list xstyle."
+        },
+        "i18n_rtl": {
+          "score": null,
+          "weight": 5,
+          "state": "limited",
+          "note": "Limited: no text. rtl:audit -- --filter TableRow: 0 measured, 1 verified N-A (whole-row fills only), 0 stale."
+        },
+        "responsive": {
+          "score": null,
+          "weight": 5,
+          "state": "limited",
+          "note": "Limited: no size or target of its own; at 390 px under a touch pointer a tap paints no hover fill."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 5,
+      "fixes": 5,
+      "nits": 0,
+      "lastAudited": "2026-12-16",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "647659cf152027a28d158d29090e9d8e2bd33dad",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/14999",
+          "note": "Before 93.4/A (0 BLOCK, 7 FIX) -> after 96.3/A (0 BLOCK, 5 FIX); landed as 647659c, landed bytes match PR head 8720d8b. Adds TableRow.test.tsx and TableRowAudit.a11y.chromium.spec.ts to component:TableRow verified_by, rewrites three verification-map rows, lists xstyle in TableRow.doc.mjs."
+        }
+      ],
+      "notes": "Pre 93.4/A (0 BLOCK, 7 FIX) -> landed 96.3/A (0 BLOCK, 5 FIX). Open: five verification gaps (FR2 panel/disabled row, FR3 header glide, FR4 same-property precedence, FR6 pinned cell in a browser, PR1); closing them projects 98.3. Not scored (no current authority): light-mode hover on a striped row is almost invisible. Sibling left: the Children Mode story's header row is not marked isHeaderRow (TableHeader docs finding)."
+    },
+    {
       "component": "TableSelectionToolbar",
       "package": "core",
       "status": "audited",
