@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -14314,6 +14314,100 @@
         }
       ],
       "notes": "Pre-fix score 89.0 (capped at C, 1 BLOCK, 6 FIX), recorded in the PR. Sensitivity: fix the open BLOCK and change nothing else, projected 95.4 / A. Noted, not scored: Escape from a token editor leaves focus on the search input (no record decides); the add path's value editor has role none while a token's editor is a named dialog (FR24 names no role for the add path); the sheet trigger's height follows size with no theme target (DEC-3). Stale-BLOCK refresh 2026-12-02: C3 closed by #13391; 92.2/C -> 95.4/A."
+    },
+    {
+      "component": "PowerSearchFilterEditor",
+      "package": "core",
+      "status": "audited",
+      "score": 92.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Opens as a dialog named by the token's text (component:PowerSearch FR24); Field, Operator and Value controls named; for built-in value types focus lands on the value control (the calendar button for a date or date-range value; a nested filter or an empty operator moves no focus); Enter saves, Escape and Cancel close with no change, Delete removes the filter; footer text 4.5:1+ light and dark; axe clean. Held at 4.5: no screen-reader pass."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Paints nothing of its own (the popover surface is PowerSearch's); its controls are Selector and Button with their own targets; spacing from tokens."
+        },
+        "api": {
+          "score": 4,
+          "weight": 14,
+          "state": "scored",
+          "note": "Two FIXes open, owner decisions: no ref, className, style or xstyle (FR11, OQ1; public-component-api INV8; PowerSearchEditorProps is the props type every custom editor shares); the wrapper cannot pass PowerSearch's maxOperatorMenuItems (its menus keep their own cap of 10) or a typed opening query to the content it wraps (FR12, OQ2)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Edit, create, read-only, empty-operator and nested states (unit tests); edit flow of the wrapped content in light, dark and RTL (receipts). Missing menu cap and opening query scored once, in §3."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing tokens; a container query wraps the control row below 400px."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "Receipted frames of the open editor and after Delete, light, dark and RTL. Held at 4.5: agent-graded from frames."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (V7): no test checked that the value control takes focus when the editor opens or when a field change replaces it; two unit tests now do and fail with the focus call removed."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (react-component-runtime INV3a): the value cell moved focus from a useEffect; a stable module-level ref callback now does the same one-frame focus with cleanup, using Core's shared focusable selector."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (X5, X5b) and NIT closed (P34): PowerSearchEditorProps had no prop JSDoc; doc entries lacked the saveButtonLabel and isReadOnly defaults, the null save on Delete and edit-only Delete, and claimed the wrapper keeps the default editor. Held at 4.5: documented as an entry in PowerSearch's docs, no anatomy of its own."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Every string is an @astryx.powersearch.editor.* key. FIX closed (I17): rtl:audit 1 gap on base (no story renders it alone); curated D2 target on the preset-filters story measures the operator after the field in both directions, with a paired PowerSearch entry."
+        },
+        "responsive": {
+          "score": null,
+          "weight": 5,
+          "state": "limited",
+          "note": "Limited, not scored: the editor's width and narrow-screen reach are PowerSearch's (component:PowerSearch FR1-FR7)."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-12-12",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "983fec7c908aaf12a34b1d24b27ef4942bdfeb17",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/14861",
+          "note": "Before 89.1/B (0 BLOCK, 6 FIX, 1 NIT) -> after 92.6/A (0 BLOCK, 2 FIX); landed as 983fec7, landed bytes match PR head 4acf033 (targets.json differs only by an entry main added). Adds draft component:PowerSearchFilterEditor record."
+        }
+      ],
+      "notes": "Pre 89.1/B (0 BLOCK, 6 FIX, 1 NIT) -> landed 92.6/A (0 BLOCK, 2 FIX); resolving the two owner decisions (OQ1 ref and styling inputs, OQ2 menu cap and opening query) projects 95.6/A. Noted, not scored: a read-only editor still offers an enabled save."
     },
     {
       "component": "PowerSearchToken",
