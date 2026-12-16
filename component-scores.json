@@ -18168,6 +18168,106 @@
       "notes": "Pre 96.8/A (0 BLOCK, 3 FIX) -> landed 97.6/A (0 BLOCK, 2 FIX: PR1 cut-text module, doc props #14539). Authority gap: column alignment for header cells has no record. NIT count not stated in the PR."
     },
     {
+      "component": "TableSelectionToolbar",
+      "package": "core",
+      "status": "audited",
+      "score": 90.4,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "Named toolbar (AR1), keyboard-operable; axe clean in light, dark, right to left, at 390 and 320 px under a touch pointer and in forced colors; count announced through a hasReplace announcer (FR4); buttons 28 px tall. BLOCK open (A5; spec:AST-085 FR4): Unselect All removes the toolbar while its button holds focus and focus falls to the document body (8/8 browser cases); the destination is the owner's open question (OQ1)."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "No target of its own: the Toolbar and Button carry theirs and no wrapper node is added. Held at 4.5: no custom-theme or MediaTheme frame."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Omit<ToolbarProps, 'endContent' | 'label'> with optional label, renderSelectionLabel and clearLabel (FR1, FR3)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Nothing renders without a selection; named toolbar, actions, count and clear command with one (FR1); clear empties the shared selection (FR2); defaults and pass-through (FR3); one announcement per count change (FR4). The focus loss is scored once, in a11y."
+        },
+        "design_objective": {
+          "score": null,
+          "weight": 6,
+          "state": "limited",
+          "note": "Limited: writes no style of its own."
+        },
+        "design_rendered": {
+          "score": null,
+          "weight": 4,
+          "state": "limited",
+          "note": "Limited: paints nothing of its own; frames of the bulk-actions table are in the PR evidence."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (FR3): an explicit size or variant overriding the defaults, and ref, className, xstyle and centerContent reaching the Toolbar, were untested; TableSelectionToolbar.test.tsx now holds them (3/3 mutations fail it). FIX open: PR1, no check fails if TableSelectionToolbar adds state or a listener."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect of its own; composes useAnnounce and useAnnounceRenderedText; one ref for the count; a development error names a missing selection."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (FR1, architecture:internationalization INV1a): renderSelectionLabel's default was documented as an English template and the prop as the way to localize; the doc now gives the localized catalog default."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Default label, count and clear text come from the catalog (INV1a); rtl:audit -- --filter TableSelectionToolbar: 1 measured (curated D2 target), 0 gaps."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 390 and 320 px under a touch pointer the toolbar fits with no page overflow; every button 28 px tall."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A5",
+            "summary": "Unselect All removes the toolbar with its focused button and focus falls to the body (FR2; spec:AST-085 FR4); destination is owner question OQ1",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 2,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-12-16",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "7099cbf2917e0bbf202e171a80f2281b2cb009db",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/15001",
+          "note": "Before 88.7/C (1 BLOCK, 3 FIX) -> after 90.4/C (1 BLOCK, 1 FIX); landed as 7099cbf, landed bytes match PR head 0edf854. Adds a Toolbar-props test (FR3 verification row) and corrects renderSelectionLabel's documented default."
+        }
+      ],
+      "notes": "Pre 88.7/C (1 BLOCK, 3 FIX) -> landed 90.4/C (1 BLOCK, 1 FIX). Open: A5 focus after Unselect All (owner question OQ1; closing it projects 97.6/A); PR1 verification gap. Observation, not scored: in the Bulk Actions story with direction rtl the English count reads 'selected 1' (bidi of a leading digit; RTL D2 passes)."
+    },
+    {
       "component": "TextInput",
       "package": "core",
       "status": "audited",
