@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -18360,6 +18360,100 @@
         }
       ],
       "notes": "Pre 88.7/C (1 BLOCK, 3 FIX) -> landed 90.4/C (1 BLOCK, 1 FIX). Open: A5 focus after Unselect All (owner question OQ1; closing it projects 97.6/A); PR1 verification gap. Observation, not scored: in the Bulk Actions story with direction rtl the English count reads 'selected 1' (bidi of a leading digit; RTL D2 passes)."
+    },
+    {
+      "component": "TabMenu",
+      "package": "core",
+      "status": "audited",
+      "score": 95.4,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "APG menu button: aria-haspopup=\"menu\", aria-expanded, aria-controls; a menu named by label with menuitemradio options and aria-checked; focus on the first option on open; one tab stop inside the menu; Escape and Tab close it; options 36 px tall, 40 px under a touch pointer. FIX closed (component:TabMenu FR5, with the when-lost condition family:overlay-dismissal FR9 states): a press on another tab while the menu was open lost focus to the trigger."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "tab-menu, tab-menu-dropdown, tab-menu-item and tab-indicator targets; tokens throughout. FIX open (architecture:component-theming-surface INV6, recorded): tab-menu and tab-menu-item reflect no state. No MediaTheme frame."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "label and options; the props type omits role, tabIndex and the popup attributes; DOM props and ref reach the trigger."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "The trigger shows the selected option's label, else label; choosing an option selects it and closes the menu; a press that slides across options picks the one it lifts on (FR7)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Element-size and type tokens; the label, hover fill and option fill do not fade under reduced motion (TabMenuReducedMotion.a11y.chromium.spec.ts)."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "44 frames: rest, open by keyboard and by pointer, and after a selection; light and dark; LTR and RTL; 390 px touch; forced colors; each with a sensor receipt."
+        },
+        "testing": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: FR1 (the trigger target and ref), FR4 (the targets, icons and check mark), FR5 (Space, closing on selection, focus return). Narrowed: FR2 (the tab stop), FR3 (the toggle order, a second click, focus on open). Open (FIX): FR2 reserved width and selected styling, FR3 placement, FR6 the options' focus outline (the trigger's has a test). NIT: FR1 owned attributes (the type already rejects them)."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect. Open (FIX, architecture:component-style-authoring INV7, recorded): a hidden label twin, a hover-fill element, the label repeated in the open menu, and a check mark mounted only while checked. NIT: an unused itemCheckmark style."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "label and options documented with an example."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Caller text only; rtl:audit -- --filter TabMenu: 1 measured (D2 pass), 0 gaps; the menu aligns to the trigger's start edge in both directions."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "A touch press picks an option (FR7); options 40 px tall under a touch pointer; no page overflow at 390 px."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 8,
+      "fixes": 8,
+      "nits": 2,
+      "lastAudited": "2026-12-17",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "5e9350e27396a9fe922cf1f58dca8947250a50fa",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/15067",
+          "note": "Before 92.2/A (0 BLOCK, 12 FIX) -> after 95.4/A (0 BLOCK, 8 FIX); landed as 5e9350e, landed bytes match PR head b60b549 (audit head 94ce5de; the three later commits change only comment and record wording). Changes component:TabMenu FR5 to TabMenu's own focus-return rule, adds TabMenu.test.tsx and TabMenuFocusReturn.interaction.browser.spec.ts to verified_by."
+        }
+      ],
+      "notes": "Pre 92.2/A (0 BLOCK, 12 FIX) -> landed 95.4/A (0 BLOCK, 8 FIX). Open: three verification gaps (FR2 reserved width and selected styling, FR3 placement, FR6 options focus outline); closing them projects 97.0, and closing the four recorded INV7 code-health gaps as well projects 98.6. INV6 theming gap recorded; theming stays 4.5 without a MediaTheme frame."
     },
     {
       "component": "TextInput",
