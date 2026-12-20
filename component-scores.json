@@ -5853,6 +5853,106 @@
       "notes": "Night Watch mode N first audit under rubric 1.16.6. Pre-fix, empty or whitespace-only collapsible titles could produce an unnamed disclosure, a collapsed block could remain inert after its controlling header disappeared, numeric maxHeight zero was discarded, and keyboard/ref/anatomy evidence was incomplete. The landed repair names empty disclosures, restores access when the collapse control disappears, preserves zero height, documents the released root ref and title anatomy, strengthens focused evidence, and adds a draft observational contract. Pre-fix 83.2 C with three BLOCKs and four FIXes to post-fix 93.2 C with one retained AST-025/FR12 BLOCK. Resolving only that retained BLOCK with section 1 at 5 and no other movement projects 99.6 A. No ordinary issues were filed."
     },
     {
+      "component": "CodeDiff",
+      "package": "core",
+      "status": "audited",
+      "score": 92.3,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "Named tables and side groups, screen-reader column headers, a hidden Added/Removed label on every changed line, the disclosure button with aria-expanded and aria-controls, translated line-number button names; focus rings 13.4-17.2:1; axe 0. BLOCK open (A10, WCAG 2.2 2.5.8): by default line-number buttons take presses across 24 x 20 px in rows 20 px apart (22 failing neighbouring pairs among 31 buttons in the review-comments viewport); rows are 24 px only under the theme's mobile type profile (<1024 px with a coarse pointer). Remedy (taller rows or a minimum block size) is a layout decision."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "code-diff (reflects viewMode), code-diff-header, code-diff-path; code and diff colours from the syntax-theme slots, borders and annotation rows from page tokens; light, dark, Gothic and Y2K frames. Gothic header line counts 1.63:1 and 1.40:1 are a theme-token pair (record AR5 gap), not scored against the component."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One source of two shapes, named value types, collapsible takes the shared CollapsibleConfig, ref and DOM props reach the root, defaults agree across source, JSDoc and docs."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Unified, split, wrapped, collapsed, folded and opened large change, binary, added, renamed and right-to-left render as the record observes. BLOCK closed (B2, architecture:interaction-modality INV4): a tapped line number kept its hover underline on a phone or tablet; the underline now sits under @media (hover: hover), as in Link (browser tap case red before, green after)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing, radius, type-scale and border tokens; the chevron rotation uses duration and easing tokens and stops under reduced motion."
+        },
+        "design_rendered": {
+          "score": 5,
+          "weight": 4,
+          "state": "scored",
+          "note": "30 frames at the PR head (36 at ca7f342) with sensor receipts: rest, keyboard focus, hover, collapsed, folded and opened large change, unified, split, wrapped, multi-file, two texts, compact, 390 px touch at rest and after a tap; light and dark, Gothic and Y2K, RTL, 320 px."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "655 unit tests and four browser specs (CodeDiffAudit.a11y.chromium.spec.ts new). FIX closed (V6, spec:AST-020 FR15): Enter and Space on the disclosure. FIX closed (V7, WCAG 2.2 2.4.3): focus stays on the header button and the Tab order through the header. Four source mutations each fail a new test."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect beyond the insertion effect for CodeBlock's shared token stylesheet; lockstep pane scroll in a handler with an echo guard; no DOM state."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Description, anatomy, examples, hero and second example block. FIX open (X3): one don't best practice where two are required. FIX open (X16): no accessibility guidance and no mention of the APG disclosure pattern."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Every visible and AT string is a catalog key; rtl:audit -- --filter CodeDiff: 1 measured (D2 pass), 0 gaps; the header follows the page and the hunk area stays left to right."
+        },
+        "responsive": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No sideways page scroll at 320 px in unified or split view; split panes scroll on their own; a tap leaves no hover underline. FIX open (spec:AST-094 FR42): under a coarse pointer line-number buttons keep a 24.5 x 24 hit area and do not grow toward 44 x 44 px."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A10",
+            "summary": "Line-number buttons take presses across 24 x 20 px in rows 20 px apart under the default type profile (mouse, trackpad, and touch screens 1024 px or wider), so neither a 24 x 24 target nor the WCAG 2.2 2.5.8 spacing exception holds (22 failing neighbouring pairs among 31 buttons, CodeDiffAudit.a11y.chromium.spec.ts). Remedy is a layout decision: taller rows or a minimum block size for the button.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 4,
+      "fixes": 3,
+      "nits": 0,
+      "lastAudited": "2026-12-19",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "7022aa970b8b90fb918a138091970f5473792433",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/15207",
+          "note": "Before 86.7/C (2 BLOCK, 5 FIX) -> after 92.3/C (1 BLOCK, 3 FIX); landed as 7022aa9, landed bytes match PR head 0aac9cf (4 files, identical patch-id). Fixes the sticky touch hover underline on line-number buttons and adds disclosure keyboard/focus tests and the CodeDiffAudit browser check."
+        }
+      ],
+      "notes": "Pre 86.7/C (2 BLOCK, 5 FIX) -> landed 92.3/C (1 BLOCK, 3 FIX). Open: A10 line-number press areas (layout decision); FIXes X3 and X16 (docs best practices and accessibility guidance) and AST-094 FR42 (coarse-pointer hit area). Closing A10 alone projects 98.7/A; closing the three FIXes as well projects 100.0. Gothic header count contrast is the record's AR5 theme-token gap, not scored."
+    },
+    {
       "component": "Collapsible",
       "package": "core",
       "status": "audited",
