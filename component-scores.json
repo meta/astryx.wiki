@@ -18748,6 +18748,106 @@
       "notes": "Effect-free, fully ARIA-wired, i18n-clean, 79 tests, complete docs surface — and it scored F under v1.0. That result is what recalibrated the rubric. Status handling is exemplary: each status renders a distinct icon alongside the colour."
     },
     {
+      "component": "Thumbnail",
+      "package": "core",
+      "status": "audited",
+      "score": 88.1,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "A named group with Open and Remove buttons; an image without alt is decorative; disabled actions stay focusable with aria-disabled; one busy announcement; axe 0 new. BLOCK closed (A10, WCAG 2.2 2.5.8): the remove target was 20.5 x 20.5 with a mouse on top of Open; now 24.5 x 24.5 in every frame and theme, 36 x 36.5 under touch. BLOCK open (A4, component:Thumbnail FR3, WCAG 2.2 2.1.1): the label tooltip does not open from the keyboard. FIX open (FR4, architecture:interaction-modality INV3): focus on Remove draws Remove's ring and the container's ring."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One thumbnail target on the painting root; tokens throughout; light, dark, Gothic and Y2K frames. FIX closed (T26, FR6, INV6): the target reflects data-disabled. Held at 4.5: no MediaTheme frame."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "src, alt, label, onClick, onRemove, isLoading, isDisabled, showRemoveOn, ref and BaseProps. BLOCK closed (P3, FR7, architecture:public-component-api INV5): a caller role replaced the group role; the role is now set after the caller's props."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Skeleton, image, upload scrim, placeholder and failed-image retry; hover reveal on a fine pointer, always shown under touch; a remove click never opens the image."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Radius, spacing, color, duration and easing tokens; the 64 px width and the 20 px remove button are the record's own values (FR1, AR4)."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "33 frames, byte-identical base vs head: rest, label, remove (always, on hover, under touch), Open and Remove under keyboard focus, loading, uploading, placeholder, disabled, with-caption; light and dark, Gothic and Y2K, RTL, 390 px touch; placeholder glyph 4.14-5.51:1. Held at 4.5: no MediaTheme frame."
+        },
+        "testing": {
+          "score": 3,
+          "weight": 8,
+          "state": "scored",
+          "note": "Eleven record rows had verification gaps at the base. Closed: AR4. Narrowed: FR3 (names), FR4 (Open and Remove rings), FR5 (corner, reveal, no-open), FR6 (reflection). Ten rows keep a gap (FR1 paint, FR2 paint, FR3 tooltip, FR4 hover overlay, FR5 paint, FR6 opacity, FR7 passthrough, AR1/AR2 accessibility tree, AR3 double announcement, PR1), so the six-FIX ceiling holds. ThumbnailAudit.a11y.chromium.spec.ts new; five new unit tests."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect of its own; image failure tracked per src; shared reveal, press and busy-announcement hooks. NIT: four source comments in Thumbnail.tsx cite spec ids (architecture:knowledge-contracts INV29)."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Description, anatomy, 9 do's and 6 don'ts, hero and four examples. FIXes closed: 'top-right corner' in the anatomy and the onRemove JSDoc (now top inline-end); an orphan JSDoc block describing a caption the component does not render."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Names from catalog messages, one message for the joined name; rtl:audit -- --filter Thumbnail: 1 measured (D4 pass), 0 gaps; Remove sits at the inline end in both directions."
+        },
+        "responsive": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The remove button is shown under touch and takes presses across 36 x 36.5 there; no sideways scroll at 390 px. Held at 4.5: no 320 px frame."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A4",
+            "summary": "The label tooltip (the file name) wraps the non-focusable root, so keyboard focus on Open or Remove does not show it (ThumbnailAudit records tooltipShown: false with Open focused); component:Thumbnail FR3, WCAG 2.2 2.1.1. The record settles the outcome but not which control shows it, so the mechanism is left for the owner.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 12,
+      "fixes": 11,
+      "nits": 1,
+      "lastAudited": "2026-12-19",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "05c5f7d4b398baf894fb1521cf3fb1ea20935461",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/15212",
+          "note": "Before 77.9/C (3 BLOCK, 15 FIX) -> after 88.1/C (1 BLOCK, 11 FIX); landed as 05c5f7d, landed bytes match PR head 05448f2 (8 files, identical patch-id; probeTheme.ts also changed on main after the PR base). Fixes the 24 px remove target, the caller-role override and the disabled reflection; corrects the remove-corner docs; adds ThumbnailAudit.a11y.chromium.spec.ts."
+        }
+      ],
+      "notes": "Pre 77.9/C (3 BLOCK, 15 FIX) -> landed 88.1/C (1 BLOCK, 11 FIX). Open: A4 label tooltip from the keyboard (owner decides the mechanism); FIX FR4 two focus rings on Remove (a ring that reads on any image is a visual decision); ten verification-gap rows; NIT four spec-id source comments. Closing A4 alone projects 92.9/A."
+    },
+    {
       "component": "Tooltip",
       "package": "core",
       "status": "audited",
