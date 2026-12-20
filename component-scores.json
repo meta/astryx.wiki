@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -16117,6 +16117,100 @@
         }
       ],
       "notes": "Open: palette ring BLOCK (owner decision on FR3 token); forced-colors selection; nested press paint (#12231); example blocks teach single-select; PR1 bridge listener; long-text story; palette ring assertion; duplicate do entries."
+    },
+    {
+      "component": "SelectableCardGroup",
+      "package": "core",
+      "status": "audited",
+      "score": 98,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "A named, described radiogroup of native radios for one choice (one Tab stop on the checked card, or the first when none is checked; arrow keys move and select with wrapping); a named group of checkboxes for several; the clearable choice clears on a click, a tap or Space and never on Enter; a disabled group keeps every card focusable with aria-disabled; axe clean. Held at 4.5: no screen-reader pass."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "FIX closed (architecture:component-theming-surface INV6): the selectable-card-group target reflected orientation and type but not the disabled state; it now carries data-disabled, declared as the target's disabled state in the docs; the probe theme gains the state's probe colours."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "type fixes the value and onChange shapes; ref, DOM and ARIA props reach the group element; container* and control* follow family:input-fields FR10; no root styling props."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Single, clearable, multiple, disabled, two forms with one htmlName, and a card in a layer behave as the record states (unit tests and browser cases)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "--spacing-3 gap; wrapping rows, one column when vertical."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "16 receipted frames: single at rest and after the keyboard step in light, dark and both directions, multiple, vertical, disabled, and the 320 px wrap; byte-identical base vs fix. Held at 4.5: graded by an agent from the frames."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Unit tests cover every FR (27 in SelectableCardGroup.test.tsx; the new disabled-target test fails on the base); SelectableCardGroupAudit, SelectableCardGroupRadio and SelectableCardGroupClear browser specs cover the keyboard model, the clear, the layout and the semantics."
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect or state; the single choice's Tab handling writes the radios' tabindex for one key press and restores it one task later or on blur (a Chromium Tab-order workaround shared with RadioList); the clear's tab-stop repair runs from a ref callback."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "JSDoc with an example; every prop and default documented in English, Chinese and dense; anatomy and practices."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "FIX closed (I17): rtl:audit -- --filter SelectableCardGroup reported 0 measured, 1 gap; a curated D2 target on the single-choice story now measures that the second card follows the first in both directions (1 measured, 0 gaps). No strings of its own."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The 320 px reflow wraps into rows with the gap above each row (receipt); each card is its own full-size target."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 0,
+      "fixes": 0,
+      "nits": 0,
+      "lastAudited": "2026-12-13",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "63471b979d2ab83ee7029fe70f65481bee04389f",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/14891",
+          "note": "Before 96.1/A (0 BLOCK, 2 FIX) -> after 98.0/A (0 BLOCK, 0 FIX); landed as 63471b9, landed bytes match PR head 415032b (audit head 284e681; 415032b only merges main into the branch: 8 files, identical patch-id). Closes the INV6 disabled-target gap in component:SelectableCardGroup FR1 and adds a curated RTL D2 target."
+        }
+      ],
+      "notes": "Pre 96.1/A (0 BLOCK, 2 FIX) -> landed 98.0/A (0 BLOCK, 0 FIX). Nothing open in SelectableCardGroup; §1 and §5b held at 4.5 (no screen-reader pass; rendered rows graded by an agent). Observation owned elsewhere: RadioList's radio-list and CheckboxList's checkbox-list targets do not reflect a disabled list (INV6)."
     },
     {
       "component": "Selector",
