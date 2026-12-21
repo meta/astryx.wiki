@@ -15111,7 +15111,7 @@
           "score": 2,
           "weight": 16,
           "state": "scored",
-          "note": "3 BLOCKs cap at 2. (1) A1 RichTextView renders a bare ContentEditable, so its role=textbox has no accessible name — axe aria-input-field-name (serious), masked today by .github/a11y-baseline.json. (2) A3/A5 isReadOnly and isDisabled produce byte-identical DOM (contenteditable=false, aria-readonly=true, tabIndex=-1, opacity .5, cursor not-allowed): disabled is never announced as disabled, and a read-only editor is unreachable by keyboard so its content cannot be read or copied. (3) A10 the block-format Selector measures 68x20 fine / 77x23 coarse, under the 24px floor; icon buttons are 28x28 at BOTH pointer types, so nothing expands for touch. Otherwise strong: the WCAG 2.1.2 Tab-escape plugin (Escape then Tab, with re-arm rules) is the best implementation of that pattern in the repo and is tested; label/description/status/counter/hint all wired through aria-describedby; aria-required and aria-invalid correct; VisuallyHidden composed; axe green with 0 new violations across 18 stories. A6b hand-wired aria-live counter and A18 (10 stale baseline entries) are FIXes. A16 untranslated AT strings cross-ref to §9."
+          "note": "2 open BLOCKs cap at 2. (1) A1 RichTextView renders a bare ContentEditable, so its role=textbox has no accessible name — axe aria-input-field-name (serious), masked today by .github/a11y-baseline.json. (2) BLOCK closed 2026-12-21 (A3/A5, #14462): a disabled editor is a tab stop announced disabled (aria-disabled, no aria-readonly) with a visible focus ring, and a read-only editor is a tab stop announced read-only; receipt: RichTextEditor.tsx content-editable props on main da9cba8, and the full unit run there is green. (3) A10 the block-format Selector measures 68x20 fine / 77x23 coarse, under the 24px floor; icon buttons are 28x28 at BOTH pointer types, so nothing expands for touch. Otherwise strong: the WCAG 2.1.2 Tab-escape plugin (Escape then Tab, with re-arm rules) is the best implementation of that pattern in the repo and is tested; label/description/status/counter/hint all wired through aria-describedby; aria-required and aria-invalid correct; VisuallyHidden composed; axe green with 0 new violations across 18 stories. A6b hand-wired aria-live counter and A18 (10 stale baseline entries) are FIXes. A16 untranslated AT strings cross-ref to §9."
         },
         "theming": {
           "score": 2.5,
@@ -15175,7 +15175,7 @@
         }
       },
       "blocks": {
-        "count": 8,
+        "count": 7,
         "open": [
           {
             "id": "I1",
@@ -15185,11 +15185,6 @@
           {
             "id": "A1",
             "summary": "RichTextView renders a bare <ContentEditable/>, so the read-only view ships role=textbox with no accessible name; axe aria-input-field-name (serious) is masked by .github/a11y-baseline.json.",
-            "issue": 5160
-          },
-          {
-            "id": "A3",
-            "summary": "isReadOnly and isDisabled produce identical DOM (contenteditable=false, aria-readonly=true, tabIndex=-1, opacity .5): disabled is never exposed as disabled, and read-only content is unreachable by keyboard.",
             "issue": 5160
           },
           {
@@ -15219,12 +15214,12 @@
           }
         ]
       },
-      "distinct_defects": 26,
+      "distinct_defects": 25,
       "fixes": 15,
       "nits": 3,
       "lastAudited": "2026-08-17",
       "rubricVersion": "1.4",
-      "mode": "grading",
+      "mode": "O",
       "commit": "6e7f89c16f5",
       "evidence": [
         {
@@ -15251,9 +15246,14 @@
         {
           "label": "Audit issue",
           "path": "https://github.com/meta/astryx/issues/5160"
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-21: A3 closed by #14462; full unit run on main da9cba8 green; a11y stays at the 2-BLOCK cap of 2, score unchanged",
+          "path": "https://github.com/meta/astryx/pull/14462",
+          "note": "https://github.com/meta/astryx/actions/runs/50781955225"
         }
       ],
-      "notes": "First ledger entry for richtext/RichTextEditor. Full grading pass (mode O) under rubric v1.4, every section measured including §5b from rendered pixels (28 shots: neutral light/dark, y2k, RTL, 320px). Score 62.3 = D; 8 open BLOCKs also cap the overall at C. SENSITIVITY: fix the 8 open BLOCKs and change nothing else → §1 ~4, §2 ~4, §3 ~4, §9 ~4 → projected ~78 (C). ROOT CAUSE worth acting on before any of the individual fixes: eslint.config.js scopes the entire astryxConfig (i18n, hardcoded styles, require-base-props, no-classname-clobber, boolean-prop-naming, physical properties) to packages/core/src/** only, and both theming guards are core-only — so lint:strict is green on a package carrying hardcoded strings, inline SVG glyphs, a props type that skips BaseProps and a className clobber. Extending the config to packages/{lab,richtext}/src/** auto-detects 6 of the 8 BLOCKs (same root cause recorded against lab/TransferList). The engineering underneath is good: the WCAG 2.1.2 Tab-escape plugin, Lexical-only Effects with clean teardown, 86 contract tests, clean 320px reflow. X6/X7 N/A (docsite skips private packages). Full findings, evidence and screenshots in issue #5160."
+      "notes": "First ledger entry for richtext/RichTextEditor. Full grading pass (mode O) under rubric v1.4, every section measured including §5b from rendered pixels (28 shots: neutral light/dark, y2k, RTL, 320px). Score 62.3 = D; 8 open BLOCKs also cap the overall at C. SENSITIVITY: fix the 8 open BLOCKs and change nothing else → §1 ~4, §2 ~4, §3 ~4, §9 ~4 → projected ~78 (C). ROOT CAUSE worth acting on before any of the individual fixes: eslint.config.js scopes the entire astryxConfig (i18n, hardcoded styles, require-base-props, no-classname-clobber, boolean-prop-naming, physical properties) to packages/core/src/** only, and both theming guards are core-only — so lint:strict is green on a package carrying hardcoded strings, inline SVG glyphs, a props type that skips BaseProps and a className clobber. Extending the config to packages/{lab,richtext}/src/** auto-detects 6 of the 8 BLOCKs (same root cause recorded against lab/TransferList). The engineering underneath is good: the WCAG 2.1.2 Tab-escape plugin, Lexical-only Effects with clean teardown, 86 contract tests, clean 320px reflow. X6/X7 N/A (docsite skips private packages). Full findings, evidence and screenshots in issue #5160. Stale-BLOCK refresh 2026-12-21: A3 closed (#14462), receipt on main da9cba8; a11y stays capped at 2 by A1 and A10, score unchanged."
     },
     {
       "component": "RichTextEditorAutoLinkPlugin",
