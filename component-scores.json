@@ -18751,14 +18751,14 @@
       "component": "Thumbnail",
       "package": "core",
       "status": "audited",
-      "score": 88.1,
-      "grade": "C",
+      "score": 92.9,
+      "grade": "A",
       "sections": {
         "a11y": {
-          "score": 3,
+          "score": 4.5,
           "weight": 16,
           "state": "scored",
-          "note": "A named group with Open and Remove buttons; an image without alt is decorative; disabled actions stay focusable with aria-disabled; one busy announcement; axe 0 new. BLOCK closed (A10, WCAG 2.2 2.5.8): the remove target was 20.5 x 20.5 with a mouse on top of Open; now 24.5 x 24.5 in every frame and theme, 36 x 36.5 under touch. BLOCK open (A4, component:Thumbnail FR3, WCAG 2.2 2.1.1): the label tooltip does not open from the keyboard. FIX open (FR4, architecture:interaction-modality INV3): focus on Remove draws Remove's ring and the container's ring."
+          "note": "A named group with Open and Remove buttons; an image without alt is decorative; disabled actions stay focusable with aria-disabled; one busy announcement; axe 0 new. BLOCK closed (A10, WCAG 2.2 2.5.8): the remove target was 20.5 x 20.5 with a mouse on top of Open; now 24.5 x 24.5 in every frame and theme, 36 x 36.5 under touch. BLOCK closed 2026-12-21 (A4, #15244): keyboard focus on Open or Remove opens the label tooltip and the button keeps focus; receipt: Thumbnail.tsx label Tooltip has focusTrigger=\"always\", Thumbnail.test.tsx 'label tooltip' suite passes in the full unit run on main da9cba8; the record keeps two gaps (a tap on Remove without an Open that can act opens the label; a Thumbnail with neither onClick nor onRemove has no focusable element). FIX open (FR4, architecture:interaction-modality INV3): focus on Remove draws Remove's ring and the container's ring."
         },
         "theming": {
           "score": 4.5,
@@ -18822,16 +18822,10 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A4",
-            "summary": "The label tooltip (the file name) wraps the non-focusable root, so keyboard focus on Open or Remove does not show it (ThumbnailAudit records tooltipShown: false with Open focused); component:Thumbnail FR3, WCAG 2.2 2.1.1. The record settles the outcome but not which control shows it, so the mechanism is left for the owner.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 12,
+      "distinct_defects": 11,
       "fixes": 11,
       "nits": 1,
       "lastAudited": "2026-12-19",
@@ -18843,9 +18837,14 @@
           "label": "Component audit PR",
           "path": "https://github.com/meta/astryx/pull/15212",
           "note": "Before 77.9/C (3 BLOCK, 15 FIX) -> after 88.1/C (1 BLOCK, 11 FIX); landed as 05c5f7d, landed bytes match PR head 05448f2 (8 files, identical patch-id; probeTheme.ts also changed on main after the PR base). Fixes the 24 px remove target, the caller-role override and the disabled reflection; corrects the remove-corner docs; adds ThumbnailAudit.a11y.chromium.spec.ts."
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-21: A4 closed by #15244; full unit run on main da9cba8 green; a11y re-scored only",
+          "path": "https://github.com/meta/astryx/pull/15244",
+          "note": "https://github.com/meta/astryx/actions/runs/50781955225"
         }
       ],
-      "notes": "Pre 77.9/C (3 BLOCK, 15 FIX) -> landed 88.1/C (1 BLOCK, 11 FIX). Open: A4 label tooltip from the keyboard (owner decides the mechanism); FIX FR4 two focus rings on Remove (a ring that reads on any image is a visual decision); ten verification-gap rows; NIT four spec-id source comments. Closing A4 alone projects 92.9/A."
+      "notes": "Pre 77.9/C (3 BLOCK, 15 FIX) -> landed 88.1/C (1 BLOCK, 11 FIX); stale-BLOCK refresh 2026-12-21 -> 92.9/A (0 BLOCK, 11 FIX): A4 closed (#15244), receipt on main da9cba8. Open: FIX FR4 two focus rings on Remove (a ring that reads on any image is a visual decision); ten verification-gap rows; NIT four spec-id source comments."
     },
     {
       "component": "TimeInput",
