@@ -18961,8 +18961,8 @@
       "component": "Timer",
       "package": "core",
       "status": "audited",
-      "score": 95.4,
-      "grade": "C",
+      "score": 96.9,
+      "grade": "A",
       "sections": {
         "a11y": {
           "score": 5,
@@ -19019,10 +19019,10 @@
           "note": "Description, anatomy, three do's and two don'ts, a hero block, three example blocks and five code examples."
         },
         "i18n_rtl": {
-          "score": 3,
+          "score": 4.5,
           "weight": 5,
           "state": "scored",
-          "note": "elapsed writes the provider locale's unit names and joining; clock notation does not change with the locale (spec:AST-037). FIX closed (I21; architecture:internationalization INV8): a new test rewrites the same node from de-DE to ja-JP. BLOCK open (design:bidirectionality DR2): the <time> takes no direction of its own, so on a right-to-left page a left-to-right locale's reading reorders. FIX open (I17; architecture:rtl-audit-evidence INV4): rtl:audit -- --filter Timer reports 0 measured, 0 verified N-A, 1 gap."
+          "note": "elapsed writes the provider locale's unit names and joining; clock notation does not change with the locale (spec:AST-037). FIX closed (I21; architecture:internationalization INV8): a new test rewrites the same node from de-DE to ja-JP. BLOCK closed 2026-12-21 (DR2, #15284): an elapsed reading's <time> takes its formatting locale's direction and a clock reading follows the page; receipt: Timer.tsx sets dir from getLocaleDirection(locale) for elapsed, Timer.spec.md FR1 states it with no gap, and Timer.test.tsx 'leaves a clock reading on the page direction' and 'lets a caller dir replace the locale direction' with the direction cases pass in the full unit run on main da9cba8. FIX open (I17; architecture:rtl-audit-evidence INV4): rtl:audit -- --filter Timer reports 0 measured, 0 verified N-A, 1 gap."
         },
         "responsive": {
           "score": 5,
@@ -19032,16 +19032,10 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "DR2",
-            "summary": "The <time> element takes no direction of its own, so on a right-to-left page a reading in a left-to-right locale reorders its unit suffix (de-DE \"34 Sek.\" reads \".Sek 34\") (design:bidirectionality DR2; component:Timer FR1 implementation gap). The fix gives the element its locale's direction, as DateInput does: a behavior change with a changeset.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 3,
+      "distinct_defects": 2,
       "fixes": 2,
       "nits": 0,
       "lastAudited": "2026-12-20",
@@ -19053,9 +19047,14 @@
           "label": "Component audit PR",
           "path": "https://github.com/meta/astryx/pull/15242",
           "note": "Before 95.4/C (1 BLOCK, 3 FIX) -> after 95.4/C (1 BLOCK, 2 FIX); landed as 594fcde, landed bytes match PR head d3dbc6d (3 files, identical patch-id and blobs). Adds the TimerAudit browser check and a locale-change unit test, and records the DR2 direction gap in component:Timer FR1; no source change."
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-21: DR2 closed by #15284; full unit run on main da9cba8 green; i18n_rtl re-scored only",
+          "path": "https://github.com/meta/astryx/pull/15284",
+          "note": "https://github.com/meta/astryx/actions/runs/50781955225"
         }
       ],
-      "notes": "Pre 95.4/C (1 BLOCK, 3 FIX) -> landed 95.4/C (1 BLOCK, 2 FIX). Open BLOCK: locale reading direction (DR2). Open FIXes: tick Effect in the component file (INV3a), rtl:audit gap (I17). Closing the BLOCK projects 96.9/A."
+      "notes": "Pre 95.4/C (1 BLOCK, 3 FIX) -> landed 95.4/C (1 BLOCK, 2 FIX); stale-BLOCK refresh 2026-12-21 -> 96.9/A (0 BLOCK, 2 FIX): DR2 closed (#15284), receipt on main da9cba8. Open FIXes: tick Effect in the component file (INV3a), rtl:audit gap (I17)."
     },
     {
       "component": "Tooltip",
