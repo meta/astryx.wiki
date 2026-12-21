@@ -18958,6 +18958,106 @@
       "notes": "Pre 79.0/C (3 BLOCK, 15 FIX) -> landed 82.5/C (3 BLOCK, 9 FIX). Open BLOCKs: sheet keyboard access, focus after clear/disable, prefix commits. Open FIXes: grouped sheet field, busy rejections, wheel digits, grouped status Effect, five verification gaps. Closing the three BLOCKs projects 92.5/A."
     },
     {
+      "component": "Timer",
+      "package": "core",
+      "status": "audited",
+      "score": 95.4,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Real text in a <time> with a matching ISO duration; no role or aria-live on it or an ancestor (component:Timer AR2); not interactive, so keyboard, focus and target items are N/A with that reason; axe 0 new."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One timer target on the Text wrapper; Text typography tokens; light, dark, Gothic and Y2K frames. Held at 4.5: no MediaTheme frame."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "startTime, closed format, Timestamp typography props, ref to <time>, BaseProps<HTMLTimeElement> without dateTime."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Mount origin, finite and future caller origins, the second-to-hour ladder, minute cadence for elapsed from one hour, second cadence for clock, no tick renders, one timeout with cleanup (Timer.test.tsx); the TimerAudit browser check holds the readings at mount and after the page time moves."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Text type tokens; no motion."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "12 frames with receipts (TimerAudit.a11y.chromium.spec.ts) at the base and the head, byte-identical: default (light, dark, Gothic, Y2K, 34 seconds on), formats (light, dark, right to left, one second on), earlier start, and a Timer in a sentence (also at 320 px). Text 5.65-21:1. Held at 4.5: no MediaTheme frame."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Every record row has a named test, including commit-count, resource and StrictMode tests; the browser check adds the rendered layer; one new locale-change test; a source mutation (locale dropped from the tick inputs) fails the suite."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Clock-derived ticks, bounded writes, one timeout with cleanup. FIX open (architecture:react-component-runtime INV3a): the tick runs from an Effect in the component file; a ref callback remedy changes first paint and caller ref attachment, so it needs its own behavior change."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Description, anatomy, three do's and two don'ts, a hero block, three example blocks and five code examples."
+        },
+        "i18n_rtl": {
+          "score": 3,
+          "weight": 5,
+          "state": "scored",
+          "note": "elapsed writes the provider locale's unit names and joining; clock notation does not change with the locale (spec:AST-037). FIX closed (I21; architecture:internationalization INV8): a new test rewrites the same node from de-DE to ja-JP. BLOCK open (design:bidirectionality DR2): the <time> takes no direction of its own, so on a right-to-left page a left-to-right locale's reading reorders. FIX open (I17; architecture:rtl-audit-evidence INV4): rtl:audit -- --filter Timer reports 0 measured, 0 verified N-A, 1 gap."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Inline text that wraps with its sentence; no sideways scroll at 320 px."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "DR2",
+            "summary": "The <time> element takes no direction of its own, so on a right-to-left page a reading in a left-to-right locale reorders its unit suffix (de-DE \"34 Sek.\" reads \".Sek 34\") (design:bidirectionality DR2; component:Timer FR1 implementation gap). The fix gives the element its locale's direction, as DateInput does: a behavior change with a changeset.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 3,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-12-20",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "594fcde101eda4a3b627628fb0c5df79d0194a9d",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/15242",
+          "note": "Before 95.4/C (1 BLOCK, 3 FIX) -> after 95.4/C (1 BLOCK, 2 FIX); landed as 594fcde, landed bytes match PR head d3dbc6d (3 files, identical patch-id and blobs). Adds the TimerAudit browser check and a locale-change unit test, and records the DR2 direction gap in component:Timer FR1; no source change."
+        }
+      ],
+      "notes": "Pre 95.4/C (1 BLOCK, 3 FIX) -> landed 95.4/C (1 BLOCK, 2 FIX). Open BLOCK: locale reading direction (DR2). Open FIXes: tick Effect in the component file (INV3a), rtl:audit gap (I17). Closing the BLOCK projects 96.9/A."
+    },
+    {
       "component": "Tooltip",
       "package": "core",
       "status": "audited",
