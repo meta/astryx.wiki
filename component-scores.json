@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -18846,6 +18846,116 @@
         }
       ],
       "notes": "Pre 77.9/C (3 BLOCK, 15 FIX) -> landed 88.1/C (1 BLOCK, 11 FIX). Open: A4 label tooltip from the keyboard (owner decides the mechanism); FIX FR4 two focus rings on Remove (a ring that reads on any image is a visual decision); ten verification-gap rows; NIT four spec-id source comments. Closing A4 alone projects 92.9/A."
+    },
+    {
+      "component": "TimeInput",
+      "package": "core",
+      "status": "audited",
+      "score": 82.5,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 2.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Every control named by its label; a disabled field keeps aria-disabled and its tab stop and opens its reason tooltip on keyboard focus; a rejected entry sets aria-invalid and puts the invalid-time message in the description; clear button presses 24.75 x 24 (mouse) and 34 x 37 (touch); axe 0. FIX closed (component:TimeInput FR10, family:input-fields FR3): inside an InputGroup with statusVariant=\"tooltip\" the hidden status message now describes the typed and native field. BLOCK open (A4; FR7, AR4; architecture:interaction-modality INV4): the bottom-sheet surface opens only by pointer. BLOCK open (A5; FR8, FR9; spec:AST-085 FR4): focus falls to the page after clear on the native and sheet surfaces and when a focused clear button unmounts on disable. FIX open (FR10): the grouped sheet field renders no hidden label, description or status."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One time-input target on the painting control box with data-size, data-status and data-disabled; tokens throughout; light, dark, Gothic and Y2K frames; height equals the element-size token. Held at 4.5: no MediaTheme frame."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "ISO value, onChange, changeAction, presentation, range, format, Field and part props, ref and BaseProps. FIX closed (P31/P34): the size JSDoc now names the element-size token and the SizeProvider default."
+        },
+        "behavior": {
+          "score": 3,
+          "weight": 12,
+          "state": "scored",
+          "note": "Typed, native and sheet surfaces commit in range through onChange then changeAction; stepping, kept rejected draft, clear. FIX closed (FR5): the placeholder now follows a change of isDisabled while the field has focus. BLOCK open (FR3, AV2; architecture:internationalization INV8): the typed field commits as soon as a prefix parses. FIX open (spec:AST-117 FR6): a busy field reveals no rejection until idle."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Element-size, spacing, radius and type tokens; no motion of its own."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "32 frames with sensor receipts (TimeInputAudit.a11y.chromium.spec.ts): rest, keyboard focus, hover ring, rejected entry, disabled while focused, clear, description, small, disabled, disabled reason, error/warning/success, sheet field and open sheet; light and dark, Gothic, Y2K, RTL, 390 px touch, 320 px. Text 5.65-21:1; status text 4.68-8.67:1; focus border 17.22/13.4:1. The resting neutral field border (1.48/1.94:1) is a shared theme token, not scored. Held at 4.5: no MediaTheme frame."
+        },
+        "testing": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "Nine new unit tests (four regression tests red first), one source mutation, and the TimeInputAudit browser check. Closed gaps: FR2, FR3-FR5, FR12; narrowed FR1. Five record rows keep a verification gap."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Shared field, status, busy, tooltip and container hooks. FIX open (C3; architecture:react-component-runtime INV3a, INV3): the grouped status message is announced from an Effect in the component file."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Description, anatomy, do's and don'ts, hero block and five examples. NIT: TimeInput.doc.mjs is not Prettier-formatted."
+        },
+        "i18n_rtl": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Locale time text, day periods and hour cycle; catalog strings; rtl:audit -- --filter TimeInput verified N-A, 0 gaps. FIX open (FR5, INV1a): the sheet's hour, minute and second wheels use ASCII digits."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Native picker under touch; no sideways scroll at 390 px or 320 px."
+        }
+      },
+      "blocks": {
+        "count": 3,
+        "open": [
+          {
+            "id": "A4",
+            "summary": "The bottom-sheet surface opens only by pointer and its clock button is out of the tab order, so keyboard users cannot set a time there (component:TimeInput FR7, AR4; architecture:interaction-modality INV4).",
+            "issue": null
+          },
+          {
+            "id": "A5",
+            "summary": "Focus falls to the page after clear on the native and sheet surfaces, and when a focused clear button unmounts because the field becomes disabled (component:TimeInput FR8, FR9; spec:AST-085 FR4); the destination is an owner decision.",
+            "issue": null
+          },
+          {
+            "id": "B-FR3",
+            "summary": "The typed field commits as soon as a prefix parses: \"2.30pm\" under en commits 02:00 (component:TimeInput FR3, AV2; architecture:internationalization INV8).",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 12,
+      "fixes": 9,
+      "nits": 1,
+      "lastAudited": "2026-12-20",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "6df9ef8d30ac6e6caa5fb03830bb4148ac883eea",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/15234",
+          "note": "Before 79.0/C (3 BLOCK, 15 FIX) -> after 82.5/C (3 BLOCK, 9 FIX); landed as 6df9ef8, landed bytes match PR head 60c7c62 (7 files, identical patch-id and blobs). Fixes the grouped tooltip status description and the format hint on a change of isDisabled; adds nine unit tests and the TimeInputAudit browser check."
+        }
+      ],
+      "notes": "Pre 79.0/C (3 BLOCK, 15 FIX) -> landed 82.5/C (3 BLOCK, 9 FIX). Open BLOCKs: sheet keyboard access, focus after clear/disable, prefix commits. Open FIXes: grouped sheet field, busy rejections, wheel digits, grouped status Effect, five verification gaps. Closing the three BLOCKs projects 92.5/A."
     },
     {
       "component": "Tooltip",
