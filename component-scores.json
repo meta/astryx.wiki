@@ -7862,8 +7862,8 @@
       "component": "Divider",
       "package": "core",
       "status": "audited",
-      "score": 91.6,
-      "grade": "C",
+      "score": 95.8,
+      "grade": "A",
       "sections": {
         "a11y": {
           "score": 4.5,
@@ -7872,9 +7872,9 @@
           "weight": 16
         },
         "theming": {
-          "score": 3,
+          "score": 4.5,
           "state": "scored",
-          "note": "Built-in subtle and strong paint, target reflection, tokens, and exact-head visual checks pass. One retained BLOCK remains: the open custom variant path has no deterministic visible inner-rule fallback, while a naive fallback can hide existing aggregate-target theme paint.",
+          "note": "Built-in subtle and strong paint, target reflection, tokens, and exact-head visual checks pass. BLOCK closed 2026-12-23 (T19, #14384; records #14383): a theme-added variant the theme does not paint renders exactly as subtle and keeps its data-variant reflection, and a variant the theme paints keeps the theme's root paint with no rule over it (record FR3, DEC-1; architecture:component-theming-surface INV14); receipt: Divider.tsx subtle color-mix fallback keyed on --_divider-root-paint, and Divider.test.tsx 'draws a theme-added variant the theme does not paint as the subtle line, still reflecting it' and 'leaves a theme-added variant the theme paints with the theme's root paint' pass in the full unit run on main 61fd4a7. Held at 4.5: FR3 records a CSS-only limit (other root paint on a theme-added variant sits under the line; a translucent color draws darker where the line covers it).",
           "weight": 14
         },
         "api": {
@@ -7933,19 +7933,10 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "T19",
-            "section": "§2 Theming & token integrity",
-            "summary": "Theme-added Divider variants have no deterministic visible inner-rule fallback without a settled painting owner.",
-            "evidence": "Divider reflects the requested custom variant on its aggregate target, but lineStyles[variant] has no base paint for an unmatched value; adding subtle inner paint can cover existing aggregate-target background paint.",
-            "fix": "Choose whether the open variant axis closes or which painting part owns custom paint and its deterministic fallback, then implement that owner without removing existing theme reachability.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 2,
+      "distinct_defects": 1,
       "fixes": 0,
       "nits": 0,
       "lastAudited": "2026-10-15",
@@ -7967,9 +7958,14 @@
           "label": "Actions-owned owner exemption",
           "path": "https://github.com/meta/astryx/actions/runs/38723445170",
           "note": "The official Review signal workflow completed successfully for exact head eac8e2516cd4747a08405a368fc66affb8908a46 and emitted review-required success through GitHub Actions App 15368."
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-23: T19 closed by #14384; full unit run on main 61fd4a7 green; theming re-scored only",
+          "path": "https://github.com/meta/astryx/pull/14384",
+          "note": "https://github.com/meta/astryx/actions/runs/51306600554"
         }
       ],
-      "notes": "Night Watch mode N first audit under rubric 1.16.6. The landed repair keeps numeric-zero labels visible and named, removes empty spacing for skipped scalar labels, aligns the downstream ChatSystemMessage contract, and adds mutation-sensitive component/downstream proof plus owned browser evidence. Pre-fix 79.2/C with two BLOCK roots to post-fix 91.6/C with one retained BLOCK. OQ1 asks whether Rule or Label should gain stable public targets; OQ2 asks whether the open variant axis closes or which painting part owns its safe fallback. No ordinary issues were filed."
+      "notes": "Night Watch mode N first audit under rubric 1.16.6. The landed repair keeps numeric-zero labels visible and named, removes empty spacing for skipped scalar labels, aligns the downstream ChatSystemMessage contract, and adds mutation-sensitive component/downstream proof plus owned browser evidence. Pre-fix 79.2/C with two BLOCK roots to post-fix 91.6/C with one retained BLOCK. OQ1 asks whether Rule or Label should gain stable public targets; OQ2 asks whether the open variant axis closes or which painting part owns its safe fallback. No ordinary issues were filed. Stale-BLOCK refresh 2026-12-23 -> 95.8/A (0 BLOCK): T19 closed (#14384: theme-added variants had no visible fallback), receipt on main 61fd4a7; theming 3 -> 4.5."
     },
     {
       "component": "Drawer",
