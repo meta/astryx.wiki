@@ -17209,14 +17209,14 @@
       "component": "Spinner",
       "package": "core",
       "status": "audited",
-      "score": 91.2,
-      "grade": "C",
+      "score": 96.2,
+      "grade": "A",
       "sections": {
         "a11y": {
-          "score": 3,
+          "score": 4.5,
           "weight": 16,
           "state": "scored",
-          "note": "role=progressbar with no aria-valuenow, named by ORD1; a string label names it through aria-labelledby and is not repeated; the ring is aria-hidden; the translated default name; a standalone Spinner announces, a composed one is silent; reduced motion slows the ring (AR4); axe clean. BLOCK closed: an empty or blank aria-label or string label left the indicator with an empty name (A1, WCAG 4.1.2). BLOCK open: with a label, a caller aria-labelledby (and other ARIA props) lands on the role-less wrapper and names nothing (record gap)."
+          "note": "role=progressbar with no aria-valuenow, named by ORD1; the ring is aria-hidden; the translated default name; a standalone Spinner announces, a composed one is silent; reduced motion slows the ring (AR4); axe clean. BLOCK closed: an empty or blank aria-label or string label left the indicator with an empty name (A1, WCAG 4.1.2). BLOCK closed 2026-12-23 (A1-wrapper-aria, #14576): with a label the outer element is now the one progressbar, so a caller aria-labelledby and aria-describedby name and describe it and aria-hidden hides the whole Spinner (record FR1, ORD1, AR1; architecture:public-component-api DEC-14); receipt: Spinner.tsx root role 'progressbar' with caller props last, and Spinner.test.tsx \"names and describes a labelled Spinner from the caller's aria-labelledby and aria-describedby\" and 'hides a labelled Spinner, its label included, with aria-hidden' pass in the full unit run on main 61fd4a7. Held at 4.5: rich labels, empty names and the hidden ring have no accessibility-tree check (record AR1/AR2 gaps)."
         },
         "theming": {
           "score": 5,
@@ -17280,16 +17280,10 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A1-wrapper-aria",
-            "summary": "With a label, a caller aria-labelledby (and other ARIA passthrough) lands on the role-less wrapper and names nothing; precedence vs a visible string label is not settled by ORD1 (record gap, owner decision)",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 3,
+      "distinct_defects": 2,
       "fixes": 2,
       "nits": 0,
       "lastAudited": "2026-12-03",
@@ -17300,9 +17294,14 @@
         {
           "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
           "note": "https://github.com/meta/astryx/pull/14247"
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-23: A1-wrapper-aria closed by #14576; full unit run on main 61fd4a7 green; a11y re-scored only",
+          "path": "https://github.com/meta/astryx/pull/14576",
+          "note": "https://github.com/meta/astryx/actions/runs/51306600554"
         }
       ],
-      "notes": "Pre 82.7/C (2 BLOCK, 9 FIX, 1 NIT) -> landed 91.2/C (1 BLOCK, 2 FIX). Open: caller ARIA beside a label lands on the wrapper (BLOCK, owner decision); themed arc fraction and server-render tests; long-label receipt; record follow-up (Current-state impact, AR1, verification map) for the spec owner; empty visible label still renders an empty Text (no record decides). Closing the BLOCK projects 99.2/A."
+      "notes": "Pre 82.7/C (2 BLOCK, 9 FIX, 1 NIT) -> landed 91.2/C (1 BLOCK, 2 FIX). Open: caller ARIA beside a label lands on the wrapper (BLOCK, owner decision); themed arc fraction and server-render tests; long-label receipt; record follow-up (Current-state impact, AR1, verification map) for the spec owner; empty visible label still renders an empty Text (no record decides). Closing the BLOCK projects 99.2/A. Stale-BLOCK refresh 2026-12-23 -> 96.2/A (0 BLOCK): A1-wrapper-aria closed (#14576: caller ARIA beside a label landed on the role-less wrapper), receipt on main 61fd4a7; a11y 3 -> 4.5."
     },
     {
       "component": "Stack",
