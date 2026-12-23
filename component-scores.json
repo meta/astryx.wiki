@@ -3849,14 +3849,14 @@
       "component": "ChatLayoutScrollButton",
       "package": "core",
       "status": "audited",
-      "score": 74.2,
+      "score": 76,
       "grade": "C",
       "sections": {
         "a11y": {
-          "score": 2.5,
+          "score": 3,
           "state": "scored",
           "weight": 16,
-          "note": "Two open BLOCKs cap this at 2.5 and neither was fixed: label='' renders a control with no accessible name (WCAG 2.2 SC 4.1.2), and the focus ring is clipped away by the pill's overflow so focused frames are byte-identical to rest (SC 2.4.7; spec:AST-020/FR1). Keyboard reachability, hidden-state focus removal, and the 24px target minimum are measured and pass."
+          "note": "BLOCK closed 2026-12-23 (A1, #14449): an empty label now falls back to the translated default name \"Scroll to bottom\" and renders icon-only (label || default, family:buttons FR1 DEC-2; record FR1a); receipt: ChatLayoutScrollButton.tsx passes accessibleName = label || t(...) as the Button's label and aria-label, and ChatLayoutScrollButton.test.tsx 'keeps the default accessible name and renders icon-only when the label is empty' passes in the full unit run on main 61fd4a7. One BLOCK remains, capping this at 3: the focus ring is clipped away by the pill's overflow so focused frames are byte-identical to rest (SC 2.4.7; spec:AST-020/FR1). Keyboard reachability, hidden-state focus removal, and the 24px target minimum are measured and pass."
         },
         "theming": {
           "score": 3,
@@ -3918,16 +3918,11 @@
         }
       },
       "blocks": {
-        "count": 3,
+        "count": 2,
         "open": [
           {
             "id": "T6/INV6",
             "summary": "The public theming target reflects no state capability: isVisible and label select painted styles on the target, themeProps() is called with no state argument, and the doc declares no visualProps/states — so a theme can restyle the pill but cannot address either state (architecture:component-theming-surface INV6). Naming the axes is new public theming surface; recorded as FR6a/OQ1.",
-            "issue": null
-          },
-          {
-            "id": "A1",
-            "summary": "label='' renders a focusable control with no accessible name: the empty string passes through ??, Button sets its own aria-label only when label !== '', and the chevron Icon is decorative (WCAG 2.2 SC 4.1.2). A fallback, a type-level rejection, or treating it as caller error are all public API decisions on a released prop; recorded as FR1a/OQ7.",
             "issue": null
           },
           {
@@ -3937,7 +3932,7 @@
           }
         ]
       },
-      "distinct_defects": 6,
+      "distinct_defects": 5,
       "fixes": 1,
       "nits": 2,
       "lastAudited": "2026-09-24",
@@ -3973,9 +3968,14 @@
           "label": "Observational contract",
           "path": "packages/core/src/Chat/ChatLayoutScrollButton.spec.md",
           "note": "authority: draft, backfilled by this audit. Records FR1a, FR3a, and FR6a as open violations rather than acceptances, and carries OQ1-OQ8. Durable in-repo; not current authority and not owner-approved."
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-23: A1 closed by #14449; full unit run on main 61fd4a7 green; a11y re-scored only",
+          "path": "https://github.com/meta/astryx/pull/14449",
+          "note": "https://github.com/meta/astryx/actions/runs/51306600554"
         }
       ],
-      "notes": "Audited under rubric 1.16.6, mode N. Before 71.0 (C, 4 BLOCKs, 8 distinct defects) -> after 74.2 (C, 3 BLOCKs, 6 distinct defects). Only one BLOCK was closed: the INV4 theming-target placement. Grade stays C because open BLOCKs cap it there regardless of arithmetic. SENSITIVITY: fix the 3 open BLOCKs, change nothing else -> projected 84.0 / B. All three retained BLOCKs are inherited and none is introduced or worsened by this PR; each needs an owner decision (public theming surface, released-prop compatibility, rendered geometry) rather than a settled correction, so spec:AST-029/FR7 objective remediation did not apply. code_health is limited and its weight is redistributed; X3/X4 and the isVisible naming convention are authority gaps and are not scored. Two shared-CI gaps are disclosed in the PR and are not scored against this component: analyze-pr.js cannot scope a component inside a multi-component directory, so every Chat/* change plans the full visual surface; and published evidence expires on a 30-day window while the ledger row citing it does not."
+      "notes": "Audited under rubric 1.16.6, mode N. Before 71.0 (C, 4 BLOCKs, 8 distinct defects) -> after 74.2 (C, 3 BLOCKs, 6 distinct defects). Only one BLOCK was closed: the INV4 theming-target placement. Grade stays C because open BLOCKs cap it there regardless of arithmetic. SENSITIVITY: fix the 3 open BLOCKs, change nothing else -> projected 84.0 / B. All three retained BLOCKs are inherited and none is introduced or worsened by this PR; each needs an owner decision (public theming surface, released-prop compatibility, rendered geometry) rather than a settled correction, so spec:AST-029/FR7 objective remediation did not apply. code_health is limited and its weight is redistributed; X3/X4 and the isVisible naming convention are authority gaps and are not scored. Two shared-CI gaps are disclosed in the PR and are not scored against this component: analyze-pr.js cannot scope a component inside a multi-component directory, so every Chat/* change plans the full visual surface; and published evidence expires on a 30-day window while the ledger row citing it does not. Stale-BLOCK refresh 2026-12-23 -> 76.0/C (2 BLOCK): A1 closed (#14449: label='' fell back to no accessible name), receipt on main 61fd4a7; a11y 2.5 -> 3."
     },
     {
       "component": "ChatMessage",
