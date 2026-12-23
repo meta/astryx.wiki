@@ -18844,6 +18844,100 @@
       "notes": "Pre 84.4/C (1 BLOCK, 11 FIX, 1 NIT) -> landed 88.8/C (1 BLOCK, 2 FIX, 1 NIT). Open BLOCK: keyboard access to the truncation tooltip (A4). Open FIXes: lang prop (public API), tooltip load timing (import boundaries). NIT: xstyle order untested. Closing A4 projects 93.6/A."
     },
     {
+      "component": "TextArea",
+      "package": "core",
+      "status": "audited",
+      "score": 89.9,
+      "grade": "B",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "Field labels the textarea and ORD3 orders its descriptions; a disabled field keeps its tab stop with aria-disabled, read-only, no name, and a keyboard focus ring (browser spec); the counter announces once per zone (AR2) and its over-limit state has a warning icon (AR3). FIX open (component:TextArea FR8 gap; WCAG 2.2 3.3.1): an error status without a message shows no visible error text."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "text-area, text-area-control and text-area-counter targets; size, status, disabled and readonly reflected (tests now hold data-size and data-status); every value a token. Held at 4.5: no custom-theme or MediaTheme frame."
+        },
+        "api": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "Controlled value with onChange(value, event), changeAction, isLoading, Field props, container* and control* and no root styling (FR12). FIX open (FR12 gap): inside InputGroup the Field box renders but container* is dropped with a warning that no Field box renders."
+        },
+        "behavior": {
+          "score": 4,
+          "weight": 12,
+          "state": "scored",
+          "note": "Change, Action, counter, disabled, read-only and click-to-focus behave as FR4-FR11 decide. FIX open (P9; family:input-fields FR8, AV6): TextArea defaults to attached status placement on a tall, growing surface (compatibility decision). FIX open (FR7 gap): with a value longer than rows, the last visible line paints under the counter unless the field is scrolled to the end."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing, type-scale and color tokens; logical inline insets."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "23 frames (TextAreaAudit.a11y.chromium.spec.ts): rest, sizes, start icon, busy with status, counter under and over the limit, disabled under keyboard focus, read-only and error, light and dark, right to left, 390px touch. Text 21:1 / 15.13:1; counter 9.29:1 / 5.65:1. Held at 4.5: no custom-theme frame."
+        },
+        "testing": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "Seven record rows had verification gaps; FR2, FR4, FR5/FR6 and FR11 closed in full (11 new unit tests, eight source mutations each failing a new test; the browser spec with a negative control). FIX open (3 narrowed rows): no test renders TextArea inside InputGroup (FR1/FR3); none measures text under the counter in a scrolled field or renders a detached status without a message (FR7/FR8); none checks the counter zone before onChange (ORD2). Exact-head pr-a11y green."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "One busy announcement and a ref-tracked counter zone, no Effect of its own; counting only with maxLength (PR1). Spec-id source citations removed (architecture:knowledge-contracts INV29); unused type import removed."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIXes closed: the counter corner and announcement wording and changeAction after a prevented change, in English, Chinese and the dense docs."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "Counter text from one catalog message with locale number formatting (FR5); rtl:audit -- --filter TextArea: 1 measured, 0 gaps; the browser spec measures icon and counter clearance right to left."
+        },
+        "responsive": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No sideways scroll at 900px or at 390px under a touch pointer. Held at 4.5: no 320px frame."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 7,
+      "fixes": 7,
+      "nits": 1,
+      "lastAudited": "2026-12-18",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "7de6068970a8a0ef23989b3d66ec979cf820be8d",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/15123",
+          "note": "Before 86.7/B (0 BLOCK, 13 FIX, 1 NIT) -> after 89.9/B (0 BLOCK, 7 FIX, 1 NIT); landed as 7de6068, landed bytes match PR head cfeb11e (8 files, identical patch-id and blobs); exact-head pr-a11y green (https://github.com/meta/astryx/actions/runs/50844805972). Adds TextArea.counter.test.tsx, seven TextArea.test.tsx tests and TextAreaAudit.a11y.chromium.spec.ts for the record's verification gaps; corrects the counter and changeAction docs; no behavior change."
+        }
+      ],
+      "notes": "Pre 86.7/B (0 BLOCK, 13 FIX, 1 NIT) -> landed 89.9/B (0 BLOCK, 7 FIX, 1 NIT). Open FIXes: error without visible text (FR8), InputGroup container props (FR12), attached status default on a tall surface (P9), text under the counter (FR7), three narrowed verification rows. NIT count 1 as the PR states (the PR names no open NIT; C21 closed on main)."
+    },
+    {
       "component": "TextInput",
       "package": "core",
       "status": "audited",
