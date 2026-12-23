@@ -19438,6 +19438,106 @@
       "notes": "Pre 89.7/B (0 BLOCK, 8 FIX) -> landed 93.0/A (0 BLOCK, 4 FIX). Open FIXes: server-zone dependence of absolute formats (FR3), Effects in component files (INV3a), no theme target on a hover card row, stale FR10 record wording. Closing all four projects 97.2/A."
     },
     {
+      "component": "Toast",
+      "package": "core",
+      "status": "audited",
+      "score": 81.5,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "A region landmark named \"Notifications\" without aria-modal while a toast shows, none when empty; F6 moves focus to the newest toast's first control with a visible ring; dismissing the last toast returns focus to the raising button; the card holds no live region with its words; the dismiss button is named \"Dismiss notification\", 28 x 28 (32 x 32 in Y2K). BLOCK open (component:Toast FR10, FR11; WCAG 2.2 2.4.7): a toast still collapsing when its viewport moves into or out of a modal outlet stays as an invisible, focusable row. FIX open (record gaps): an overwrite of a toast hidden by the cap is announced unseen; a plain-text body is announced at dispatch, not when shown; nested viewports can expose two landmarks; custom content with no control leaves only a swipe to dismiss an error toast."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "toast with type, toast-close drawing in the card's text color; semantic inverted surfaces; light, dark, Gothic and Y2K frames. FIX open: no anatomy part owns the toast target (the record names this)."
+        },
+        "api": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "useToast returns the show function, options as the record states, ToastViewport props with their defaults. FIX open (P15): Toast takes no ref."
+        },
+        "behavior": {
+          "score": 3,
+          "weight": 12,
+          "state": "scored",
+          "note": "Info and error, auto-hide and its holds, overwrite and ignore, the cap, a dismissal before showing, modal rehosting (unit suites). FIX open (record gaps): the swipe decides on net travel and ignores a mouse (spec:AST-094 FR36-FR37, FR43); a nonzero inset edge opposite the position moves the stack; a modal Lightbox or MobileNav supplies no outlet; the viewport sets z-index: 500 (spec:AST-027 FR1); three loading-path gaps; the action row does not track a held pointer (family:action-groups)."
+        },
+        "design_objective": {
+          "score": 4,
+          "weight": 6,
+          "state": "scored",
+          "note": "Spacing, radius, shadow and type tokens; the stack sits 16px above the bottom with 8px between cards in the neutral theme. FIX open: a swipe settles at theme timing, not the release velocity (spec:AST-094 FR38); under reduced motion every transition is instant, with no opacity fade (design:reduced-motion DR2)."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "12 receipted frames at the head (ToastAudit.a11y.chromium.spec.ts; 15 at the run commit): info and error in light, dark, Gothic, Y2K, motion on, under a finger at 390px; F6 entry; a toast with an Undo action; the 320px wrap; logical placement right to left. Text 4.8-18.9:1 and the close glyph the same; no sideways scroll. Held at 4.5: graded by an agent from the frames."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX narrowed: new tests hold the toast target and its type, the one-second resume floor, the default cap of five and maxVisible={0} (each floor and cap mutation fails only its new test). Still from source only (FIX open): a touch gesture's hold, and delivery through an open modal's containers. Exact-head pr-a11y green."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "Timers and window listeners released on unmount (PR1). FIX open: the auto-hide timer and the window hold run from Effects in Toast.tsx (architecture:react-component-runtime INV3a); the viewport builds its own top layer and exit (architecture:layer-runtime INV14)."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: the onHide JSDoc now says it runs once, on dismissal, and nothing for a toast an overwrite replaces (FR3)."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "The dismiss name and landmark name come from the translator; rtl:audit -- --filter Toast measures D4 (pass); a bottomEnd toast sits at the left in a right-to-left region."
+        },
+        "responsive": {
+          "score": 4.5,
+          "weight": 5,
+          "state": "scored",
+          "note": "At 390px the card spans the viewport less its 16px gutters; the dismiss button stays a non-gesture alternative to the swipe. FIX open (record gap): a swiped toast's exit can tint iOS Safari's toolbar."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A-FR10",
+            "summary": "A toast still collapsing when its viewport moves into or out of a modal outlet comes back as a zero-height row that never unmounts; F6 then focuses its hidden dismiss button and the Notifications landmark stays exposed (component:Toast FR10, FR11; WCAG 2.2 2.4.7).",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 22,
+      "fixes": 21,
+      "nits": 0,
+      "lastAudited": "2026-12-21",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "5cbc24bee0b1d2818d243fb7d53209df7bdcb8b8",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/15318",
+          "note": "Before 79.9/C (1 BLOCK, 22 FIX) -> after 81.5/C (1 BLOCK, 21 FIX); landed as 5cbc24b, landed bytes match PR head b4c65a6 (5 files, identical patch-id and blobs); exact-head pr-a11y green (https://github.com/meta/astryx/actions/runs/50852237610). Adds tests for the toast target, the one-second resume floor and the five-toast default cap, and ToastAudit.a11y.chromium.spec.ts; corrects the onHide JSDoc; no runtime change."
+        }
+      ],
+      "notes": "Pre 79.9/C (1 BLOCK, 22 FIX) -> landed 81.5/C (1 BLOCK, 21 FIX). Open BLOCK: invisible collapsing row after an outlet move (FR10, FR11). Open FIXes: 21, the record's Current-state impact gaps (swipe model, reduced-motion fade, announcement timing, nested landmarks, missing outlets, z-index, loading paths, Effects in Toast.tsx, no ref, and others). Closing the BLOCK projects 84.7/B."
+    },
+    {
       "component": "Tooltip",
       "package": "core",
       "status": "audited",
