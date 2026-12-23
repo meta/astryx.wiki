@@ -18744,6 +18744,106 @@
       "notes": "Pre 92.2/A (0 BLOCK, 12 FIX) -> landed 95.4/A (0 BLOCK, 8 FIX). Open: three verification gaps (FR2 reserved width and selected styling, FR3 placement, FR6 options focus outline); closing them projects 97.0, and closing the four recorded INV7 code-health gaps as well projects 98.6. INV6 theming gap recorded; theming stays 4.5 without a MediaTheme frame."
     },
     {
+      "component": "Text",
+      "package": "core",
+      "status": "audited",
+      "score": 88.8,
+      "grade": "C",
+      "sections": {
+        "a11y": {
+          "score": 3,
+          "weight": 16,
+          "state": "scored",
+          "note": "Text adds no role, so its semantics are the as element's (AR1; Text.test.tsx); the truncation tooltip shows the full text, adds no description (AR2), and opens on hover and on a tap. BLOCK open (A4; component:Text FR4; WCAG 2.2 2.1.1): a clipped Text is not focusable, so a keyboard user cannot open its tooltip. Capped at 3 by that BLOCK."
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One text target reflecting type, size and the resolved color (FR1, AV1; themingTargets.test.ts); every value a token; light and dark measured. Held at 4.5: no custom-theme or MediaTheme frame."
+        },
+        "api": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps, ref prop, rest on the element, has* booleans, handlers composed (FR5). FIX open: lang cannot be passed, because BaseProps omits it (public API decision)."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Each of the eight scaled types, the overrides, display, alignment, treatments, clamp and tooltip render as FR2-FR4 decide (TextAudit browser spec, light, with the color-dependent states also in dark); the inherit type has no browser case."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Type-scale, font-weight and text-color tokens; logical text-align."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "49 frames (TextAudit.a11y.chromium.spec.ts), light and dark, left to right and right to left, 320px and 390px touch, including the display types and the below and off tooltip states the stories could not reach before. Primary 21:1 light, 15.13:1 dark; secondary 9.29:1 / 5.65:1. Held at 4.5: no custom-theme frame."
+        },
+        "testing": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIXes closed: type paint, overrides, a custom type's body baseline, display order, alignment, text treatments, the clamp, tooltip placement, the role and DOM passthrough (5 new unit tests, each failing under a source mutation; the TextAudit browser spec). Open: NIT xstyle order has no test; the accessibility-tree role check and the inherit type stay recorded gaps. Exact-head pr-a11y and test green."
+        },
+        "code_health": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Text adds no Effect; truncation is measured only with the tooltip on (PR1). FIX open (architecture:component-import-boundaries INV1, INV11, DEC-6): the truncation tooltip loads its module on demand where the record says it loads with the page."
+        },
+        "docs": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIXes closed: the tooltip trigger (hover or tap) and clamp display drift, a missing ref entry, and story controls that could not reach the display types, h1-h3, justify or a tooltip placement."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No strings of its own; rtl:audit -- --filter Text: 0 measured, 1 verified N-A, 0 gaps; the browser spec measures end alignment right to left."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "No sideways scroll at 320px (TextReflow.a11y.chromium.spec.ts); a tap on clipped text at 390px opens the tooltip."
+        }
+      },
+      "blocks": {
+        "count": 1,
+        "open": [
+          {
+            "id": "A4",
+            "summary": "A clipped Text is not focusable, so a keyboard user cannot reach it or open its truncation tooltip (component:Text FR4 implementation gap; WCAG 2.2 2.1.1); draft #9097 proposes a route and the owner decides it.",
+            "issue": null
+          }
+        ]
+      },
+      "distinct_defects": 3,
+      "fixes": 2,
+      "nits": 1,
+      "lastAudited": "2026-12-18",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "eda66264b0fb026c1c83dd1d00543a43bacb6fc4",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/15118",
+          "note": "Before 84.4/C (1 BLOCK, 11 FIX, 1 NIT) -> after 88.8/C (1 BLOCK, 2 FIX, 1 NIT); landed as eda6626, landed bytes match PR head 9546ab9 (7 files, identical patch-id and blobs); exact-head pr-a11y green (https://github.com/meta/astryx/actions/runs/51229019071). Adds TextAudit.a11y.chromium.spec.ts and five unit tests for the record's verification gaps; corrects the tooltip-trigger, clamp-display and ref docs and the story controls; no behavior change."
+        }
+      ],
+      "notes": "Pre 84.4/C (1 BLOCK, 11 FIX, 1 NIT) -> landed 88.8/C (1 BLOCK, 2 FIX, 1 NIT). Open BLOCK: keyboard access to the truncation tooltip (A4). Open FIXes: lang prop (public API), tooltip load timing (import boundaries). NIT: xstyle order untested. Closing A4 projects 93.6/A."
+    },
+    {
       "component": "TextInput",
       "package": "core",
       "status": "audited",
