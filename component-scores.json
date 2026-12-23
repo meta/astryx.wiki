@@ -17498,14 +17498,14 @@
       "component": "StatusDot",
       "package": "core",
       "status": "audited",
-      "score": 87.8,
-      "grade": "C",
+      "score": 93.7,
+      "grade": "A",
       "sections": {
         "a11y": {
-          "score": 3,
+          "score": 4.5,
           "weight": 16,
           "state": "scored",
-          "note": "Every tone is an image named by label with no tab stop (AR1, AR2), icon hidden (AR3), pulse stops under reduced motion (AR5), axe clean, Chromium AX tree shows each named image. BLOCK open (A4; FR5, WCAG 2.2 2.1.1): a dot with a tooltip has no tab stop, so keyboard users cannot reveal the tooltip. Not scored: accent/neutral dots draw no forced-colors outline (owner question OQ1)."
+          "note": "Every tone is an image named by label (AR1), icon hidden (AR3), pulse stops under reduced motion (AR5), axe clean. BLOCK closed 2026-12-23 (A4-FR5, #14396): a standalone dot with a tooltip is now its own focus stop (role=\"img\", tabIndex 0, focus ring) and keyboard focus shows the tooltip; inside a control it adds no stop and the host named by its content carries the tooltip text (record FR5, DEC-1); receipt: StatusDot.tsx tabIndex={isFocusStop ? 0 : undefined}, StatusDot.test.tsx 'makes a standalone dot with a tooltip its own focus stop, still an image' and 'shows a standalone dot tooltip when keyboard focus reaches the dot' pass in the full unit run on main 61fd4a7. Held at 4.5: a standalone dot with a tooltip has no coarse-pointer hit area (AR2, recorded gap). Not scored: accent/neutral dots draw no forced-colors outline (owner question OQ1)."
         },
         "theming": {
           "score": 4,
@@ -17569,16 +17569,10 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A4-FR5",
-            "summary": "A StatusDot with a tooltip has no tab stop, so sighted keyboard users cannot reveal the tooltip text (WCAG 2.2 2.1.1); record FR5 requires a standalone button that pins via useTooltip show()/hide() (shipped), with AR2's coarse hit area; #13979 covers only the in-control name half",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
-      "distinct_defects": 4,
+      "distinct_defects": 3,
       "fixes": 2,
       "nits": 1,
       "lastAudited": "2026-12-04",
@@ -17589,9 +17583,14 @@
         {
           "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
           "note": "https://github.com/meta/astryx/pull/14315"
+        },
+        {
+          "label": "Stale-BLOCK refresh 2026-12-23: A4-FR5 closed by #14396; full unit run on main 61fd4a7 green; a11y re-scored only",
+          "path": "https://github.com/meta/astryx/pull/14396",
+          "note": "https://github.com/meta/astryx/actions/runs/51306600554"
         }
       ],
-      "notes": "Pre 84.9/C (1 BLOCK, 8 FIX, 2 NIT) -> landed 87.8/C (1 BLOCK, 2 FIX, 1 NIT). Sensitivity: fix the FR5 BLOCK -> 95.6/A; plus the FR2 FIX -> 99.0/A. Open: FR5 keyboard reach (BLOCK, needs its own PR); FR2 unthemed-variant baseline (design choice); PR1 has no automated check; usage wording contradiction (docs owner); record verification-map follow-up (spec owner)."
+      "notes": "Pre 84.9/C (1 BLOCK, 8 FIX, 2 NIT) -> landed 87.8/C (1 BLOCK, 2 FIX, 1 NIT). Sensitivity: fix the FR5 BLOCK -> 95.6/A; plus the FR2 FIX -> 99.0/A. Open: FR5 keyboard reach (BLOCK, needs its own PR); FR2 unthemed-variant baseline (design choice); PR1 has no automated check; usage wording contradiction (docs owner); record verification-map follow-up (spec owner). Stale-BLOCK refresh 2026-12-23 -> 93.7/A (0 BLOCK): A4-FR5 closed (#14396: a dot with a tooltip had no tab stop), receipt on main 61fd4a7; a11y 3 -> 4.5."
     },
     {
       "component": "Step",
