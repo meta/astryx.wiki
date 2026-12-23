@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-12-21",
+  "updated": "2026-12-23",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -17796,6 +17796,100 @@
         }
       ],
       "notes": "lab->core promotion re-grade under rubric v1.5, replacing the 88.3 (B, v1.2.1, lab) row conceptually (this is the core entry). 0 open BLOCKs; clears the promotion gate (>=B, 0 BLOCKs, all a11y items verified in PR #5201). Delta vs the v1.2.1 lab score is not directly comparable (rubric minor bump: v1.5 added I19/I20/I21, all N/A here). Section movement from the fixes in this PR: code_health 4.5->5 (isRenderable removes the last nullish-guard smell), docs 4.5->5 (docsite render gap closed now that blocks resolve against core). Remaining: FIX R1 (default horizontal separated overflows 320px without hasCollapsibleLabels), FIX P8/P38 (icon vs indicator one axis), nit P5 (activeStep controlled, no paired callback). Acknowledged-not-changed: sanctioned bespoke progress glyphs (T17), and two pre-existing color-contrast a11y-baseline entries (disabled-step WCAG-1.4.3-exempt; endContent shared-Badge-token) not introduced by this PR. §5b measured (28 screenshots). §11 lifecycle: L1/L2/L13/L14/L15 pass; L4 pending CI+review."
+    },
+    {
+      "component": "Tab",
+      "package": "core",
+      "status": "audited",
+      "score": 95.1,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "A button or link per FR1; role=\"tab\" with aria-selected and an existing aria-controls panel (FR2); one tab stop that the arrow keys move without selecting (FR3); names from label or aria-label (AR3); a solid 2px focus outline at 3:1 or more in light and dark; 32px targets; axe clean on ten TabList stories in light and dark; a disabled tab answers the pointer with the default cursor and paints no hover or press. Held at 4.5: forced colors drop the selected indicator (no current record states a treatment; owner decision)."
+        },
+        "theming": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "One tab and one tab-indicator target on the painting elements; paint from tokens. BLOCK closed (T6; architecture:component-theming-surface INV6): the tab target now reflects disabled (data-disabled), and TabList.doc.mjs lists the state."
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "BaseProps, ref in props, displayName, is-prefixed boolean, required label and value, rest on the element with owned role and ARIA state after it, href and as through the link hook."
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "Rest, hover, press, keyboard focus, selected, disabled, link, tabs pattern, icon only, sizes, fill layout and a wrapped label render as the record states, in light and dark and both directions. A disabled tab looks like a resting one; no current record requires otherwise (visual decision for the record owner)."
+        },
+        "design_objective": {
+          "score": 5,
+          "weight": 6,
+          "state": "scored",
+          "note": "Element-size heights, spacing, radius and type from tokens; alpha overlays. BLOCK closed (D12; design:reduced-motion DR2, DR3): under reduced motion the label color, hover fill and press onset change at once with every pointer; the selection line keeps its cross-fade, capped at 200 ms."
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "TabAudit.a11y.chromium.spec.ts receipts: rest, keyboard focus, hover, press and a new selection (light in both directions, dark left to right), the disabled tab hovered and pressed, and the reduced-motion transitions; probe frames for dark, right to left, link, tabs pattern, icon only, a 390px wrapped label, 320px and forced colors. Held at 4.5: the disabled look and the forced-colors indicator are open judgement items."
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed (3): Tab.test.tsx adds 6 tests for FR1, FR3 movement, FR4 order and cancel, FR7 and FR8, each failing under a source mutation; the 9-receipt browser audit holds FR5, FR6, the reduced-motion transitions and the disabled target (6/9 on the base build). Exact-head pr-a11y green."
+        },
+        "code_health": {
+          "score": 4,
+          "weight": 8,
+          "state": "scored",
+          "note": "No Effect or state of its own; shared press feedback, link hook and focus outline. FIX open (2; architecture:component-style-authoring INV7): the label renders a hidden twin to reserve its selected width, and the hover fill is an element rather than a pseudo-element."
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "Tab props and two worked examples; TabList carries usage, do's and don'ts, accessibility guidance and the theming targets, now with disabled on tab. Held at 4.5: the Chinese doc leaves the panelId description in English."
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Limited (Tab renders no string of its own; TabList owns direction), weight spread over the other sections: caller strings only; logical properties; the curated RTL D2 target measures icon and label order; receipts run in both directions."
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "limited",
+          "note": "Limited (TabList owns overflow and layout), weight spread over the other sections: 32px tab height at the default size; at 320px the strip scrolls and no tab clips."
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 2,
+      "fixes": 2,
+      "nits": 0,
+      "lastAudited": "2026-12-08",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "47caec150e3fd959ac06d678913333dd9ddda5df",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/14566",
+          "note": "Before 84.4/C (2 BLOCK, 5 FIX) -> after 95.1/A (0 BLOCK, 2 FIX); landed as 47caec1, landed bytes match PR head fe51a9a (7 files, identical patch-id and blobs); exact-head pr-a11y green (https://github.com/meta/astryx/actions/runs/48869374480). Under reduced motion the label color, hover fill and press onset change at once and the selection line keeps a cross-fade capped at 200 ms (D12); the tab target reflects disabled (T6); adds Tab.test.tsx and TabAudit.a11y.chromium.spec.ts."
+        }
+      ],
+      "notes": "Pre 84.4/C (2 BLOCK, 5 FIX) -> landed 95.1/A (0 BLOCK, 2 FIX). Open FIXes: hidden label twin and hover-fill element (INV7). Needs review, not scored: disabled-tab look, forced-colors indicator."
     },
     {
       "component": "Table",
