@@ -1,7 +1,7 @@
 {
   "ledgerVersion": 1,
   "rubricVersion": "1.2.1",
-  "updated": "2026-12-23",
+  "updated": "2026-12-25",
   "about": "Audit scores for Astryx components, one entry per AUDITED component. A component with no entry here has not been audited — the roster of components is read from packages/core/src and packages/lab/src, never from a list. This file is the ONLY stored form of the ledger: there is no generated table, because a second copy goes stale the moment this one changes. A rendered view in the sandbox app is planned but not built, so this file is also the only way to read it today. Hand-edit it: add or replace the component's entry, pull, commit, push. A score-ledger tool that would apply the ratchet automatically is planned but is not on main, so the ratchet is a rule the auditor applies, not a program.",
   "caveats": [
     "All five rows come from the same calibration exercise on commit `dccdabea0b`, run by five independent graders. They are the only audits that exist so far, and they are honest about their limits rather than tidy.",
@@ -17790,6 +17790,100 @@
         }
       ],
       "notes": "lab->core promotion re-grade under rubric v1.5, replacing the 88.3 (B, v1.2.1, lab) row conceptually (this is the core entry). 0 open BLOCKs; clears the promotion gate (>=B, 0 BLOCKs, all a11y items verified in PR #5201). Delta vs the v1.2.1 lab score is not directly comparable (rubric minor bump: v1.5 added I19/I20/I21, all N/A here). Section movement from the fixes in this PR: code_health 4.5->5 (isRenderable removes the last nullish-guard smell), docs 4.5->5 (docsite render gap closed now that blocks resolve against core). Remaining: FIX R1 (default horizontal separated overflows 320px without hasCollapsibleLabels), FIX P8/P38 (icon vs indicator one axis), nit P5 (activeStep controlled, no paired callback). Acknowledged-not-changed: sanctioned bespoke progress glyphs (T17), and two pre-existing color-contrast a11y-baseline entries (disabled-step WCAG-1.4.3-exempt; endContent shared-Badge-token) not introduced by this PR. §5b measured (28 screenshots). §11 lifecycle: L1/L2/L13/L14/L15 pass; L4 pending CI+review."
+    },
+    {
+      "component": "Switch",
+      "package": "core",
+      "status": "audited",
+      "score": 94.6,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "A native checkbox with role=\"switch\" named by its label (FR1, FR4, spec:AST-021); focusable aria-disabled with its reason as description and no toggle (FR7, spec:AST-085); aria-busy keeps focus and refuses changes (FR6); aria-invalid from an error status (FR8); the shared focus outline on the track at 17.2:1 light and 13.4:1 dark (FR9); forced colors keep on and off distinct with the thumb at 8.7:1 or more (FR11); axe clean. FIX closed (FR7, spec:AST-085 FR2): a disabled switch still ran a caller's pointer and mouse handlers. Held at 4.5: no screen-reader pass. Not scored (known systemic): the off track's contrast, 1.48:1 light and 1.94:1 dark, waits for a form-control edge role at the token layer (#4652).",
+          "weight": 16
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Field, track, thumb and label targets reflect size, checked, disabled, label position and spacing (FR2); paint from tokens and token mixes; theme padding on switch is best effort (architecture:component-theming-surface INV9).",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "note": "BaseProps, ref on the input, displayName, is-prefixed booleans, onChange(checked, event) with changeAction, closed size, labelPosition and labelSpacing unions. BLOCK closed (P2; FR12, architecture:public-component-api INV5): caller ARIA other than aria-labelledby and aria-describedby landed on the field root; every caller aria-* now reaches the input before the switch's own state attributes, and a caller aria-checked is dropped.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "Off, on, disabled, disabled with reason, busy, each status, both sizes, both label positions and spread render as the record states, in light and dark and both directions.",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "Sizes from the size tokens (32x20, 40x24); the thumb at an equal gap from the end and from the top and bottom (FR14); a 50% thumb radius (FR16); reduced motion honored.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "note": "27 receipted frames (SwitchAudit.a11y.chromium.spec.ts): states in light and dark and both directions, both sizes on and off, the squared-radius theme case, forced colors in four page and palette combinations, focus, hover, the disabled reason tooltip, busy, statuses, label placement and spread, 320px. Frames byte-identical before and after.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 4,
+          "state": "scored",
+          "note": "FIX closed (2): FR16 thumb shape (both sizes, on, off, disabled, and under a squared --radius-full) and the ORD2 description order now have checks; new unit tests for caller ARIA and disabled handlers fail on the base. FIX open (4), verification-map evidence gaps with the behavior read as right: FR2 data-label-position; FR3, FR5 and FR6 changeAction after a prevented onChange, the optimistic state and pointer input while busy; FR9 instant transitions under reduced motion; FR12 focus handlers and root styling inputs. Exact-head pr-a11y green.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "The busy announcement runs from an Effect guarded once per busy period (spec:AST-086 FR6, FR8); the hit area syncs through the shared observers; press and touch through the shared engine and hook; disabled handlers withheld through the shared withholdCallerHandlers helper.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "FIX closed (2): the docs now say a disabled switch does not block a required form and that disabledMessage joins the switch description (FR7); the ref JSDoc says it reaches the input (FR12). English, Chinese and dense docs match the record.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "The busy announcement and every visible string are keys; rtl:audit -- --filter Switch measures D4 and D7 (pass); the thumb sits at the inline end when on in both directions.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "No horizontal scroll at 320px; the coarse-pointer hit area grows toward 44px (FR10).",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 4,
+      "fixes": 4,
+      "nits": 0,
+      "lastAudited": "2026-12-23",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "a08d1d8138078b3e32e78cf99f39099f404e6533",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/14528",
+          "note": "Before 84.2/C (1 BLOCK, 9 FIX) -> after 94.6/A (0 BLOCK, 4 FIX); landed as a08d1d8, landed bytes match PR head 2be7853 (7 files, empty diff); exact-head pr-a11y green (https://github.com/meta/astryx/actions/runs/51461261855). A caller's aria-label names the switch and other caller ARIA reaches the input (FR12); a disabled switch runs only focus and blur caller handlers (spec:AST-085 FR2); adds SwitchAudit.a11y.chromium.spec.ts and the ORD2 test; docs fixes."
+        }
+      ],
+      "notes": "Pre 84.2/C (1 BLOCK, 9 FIX) -> landed 94.6/A (0 BLOCK, 4 FIX). Open FIXes: four verification-map evidence gaps (FR2 data-label-position; FR3/FR5/FR6 changeAction, optimistic state and busy pointer input; FR9 reduced-motion transitions; FR12 focus handlers and root styling inputs). Not scored: the off track's contrast waits on a token-layer form-control edge role (#4652)."
     },
     {
       "component": "Tab",
