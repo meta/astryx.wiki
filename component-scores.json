@@ -399,7 +399,7 @@
         }
       },
       "blocks": {
-        "count": 3,
+        "count": 2,
         "open": [
           {
             "id": "A1",
@@ -409,11 +409,6 @@
           {
             "id": "A10",
             "summary": "Interactive hit target measured at 20x20 (size=\"xsm\") and 16x16 (size={16}), under WCAG 2.5.8's 24x24, with no coarse-pointer expansion. Both candidate fixes change released behaviour: a min-size changes layout, an invisible expanded area steals clicks between the overlapping avatars of a facepile. Recommended shape (gate the minimum on !avatarGroup) raised in PR #5030 Needs Review.",
-            "issue": null
-          },
-          {
-            "id": "P14",
-            "summary": "getStatusLabel reads status.props.label (Avatar.tsx:366-372); a consumer's own wrapper that renders AvatarStatusDot internally silently loses its status from the accessible name. The alternatives are a statusLabel prop or context, both public API changes. Raised in PR #5030 Needs Review.",
             "issue": null
           }
         ]
@@ -454,7 +449,7 @@
           "note": "Injecting the rule defineTheme emits for the documented size axis, .astryx-avatar[data-size=\"lg\"]{width:80px;height:80px}: before, root 80x80 with content 48x48; after, 80x80 and 80x80."
         }
       ],
-      "notes": "POST-FIX scorecard, PREPARED AND HELD, deliberately not pushed. Per Cindy's standing amendment the post-fix row goes into the ledger only once the fixes are on main, so the commit field above is a placeholder and must be replaced with the real main sha for PR #5030 before this is recorded. The pre-fix row (70.8 / C, 4 open BLOCKs) was pushed the same night as wiki commit cb71c14bf7 and is what the ledger currently holds. Delta 70.8 to 78.4, +7.6, from six closed findings: docs 3 to 4.5 (X21 was a BLOCK, so closing it lifted the ceiling as well as the anchor, which is the single biggest move at +1.5 on weight 8), responsive 3 to 4, and half-steps on theming, behavior, testing and code_health. a11y, api, design_objective, design_rendered and i18n_rtl are unchanged, and shown unchanged rather than assumed: a11y and api are pinned at their BLOCK ceilings, and every geometry and colour measurement is byte-identical before and after across 31 of the 33 screenshot pairs. The grade stays C because three BLOCKs remain open, all three needing a decision rather than a correction. SENSITIVITY: fix the 3 open BLOCKs and change nothing else -> a11y 2.5 to 4.5 (+6.4) and api 3 to 4.5 (+4.2) -> projected 89.0 / B. Still not scored, systemic: the fallback plate pairs --color-neutral with --color-text-secondary and, decoded from real pixels, fails AA in 2 of the 8 shipped theme x mode combinations (neutral/dark 4.37:1, stone/light 3.36:1); seven core components ship the same pair, so it is known systemic, tracked in #4652, and changing Avatar's ink alone would diverge it from six siblings. Still advisory, belongs to AvatarGroup's row: a group's size always wins over a child's explicit size prop; the documentation half was fixed here."
+      "notes": "POST-FIX scorecard, PREPARED AND HELD, deliberately not pushed. Per Cindy's standing amendment the post-fix row goes into the ledger only once the fixes are on main, so the commit field above is a placeholder and must be replaced with the real main sha for PR #5030 before this is recorded. The pre-fix row (70.8 / C, 4 open BLOCKs) was pushed the same night as wiki commit cb71c14bf7 and is what the ledger currently holds. Delta 70.8 to 78.4, +7.6, from six closed findings: docs 3 to 4.5 (X21 was a BLOCK, so closing it lifted the ceiling as well as the anchor, which is the single biggest move at +1.5 on weight 8), responsive 3 to 4, and half-steps on theming, behavior, testing and code_health. a11y, api, design_objective, design_rendered and i18n_rtl are unchanged, and shown unchanged rather than assumed: a11y and api are pinned at their BLOCK ceilings, and every geometry and colour measurement is byte-identical before and after across 31 of the 33 screenshot pairs. The grade stays C because three BLOCKs remain open, all three needing a decision rather than a correction. SENSITIVITY: fix the 3 open BLOCKs and change nothing else -> a11y 2.5 to 4.5 (+6.4) and api 3 to 4.5 (+4.2) -> projected 89.0 / B. Still not scored, systemic: the fallback plate pairs --color-neutral with --color-text-secondary and, decoded from real pixels, fails AA in 2 of the 8 shipped theme x mode combinations (neutral/dark 4.37:1, stone/light 3.36:1); seven core components ship the same pair, so it is known systemic, tracked in #4652, and changing Avatar's ink alone would diverge it from six siblings. Still advisory, belongs to AvatarGroup's row: a group's size always wins over a child's explicit size prop; the documentation half was fixed here. Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): P14 fixed by #5034 (83661ae)."
     },
     {
       "component": "AvatarGroup",
@@ -886,22 +881,8 @@
         }
       },
       "blocks": {
-        "count": 3,
+        "count": 1,
         "open": [
-          {
-            "id": "A18",
-            "section": "§1 Accessibility & operable paths",
-            "summary": "axe is green because two entries in .github/a11y-baseline.json silence it, not because the component is clean",
-            "evidence": ".github/a11y-baseline.json",
-            "issue": null
-          },
-          {
-            "id": "D7",
-            "section": "§5b Design conventions — rendered",
-            "summary": "variant=\"error\" renders #ffffff on rgb(227,63,74) = 4.14:1 at 12px/500 in light — below the 4.5:1 AA bar",
-            "evidence": "Badge__error__rest__light.png (rendered-pixel pass)",
-            "issue": 4414
-          },
           {
             "id": "D10",
             "section": "§5b Design conventions — rendered",
@@ -924,14 +905,14 @@
           "note": "local capture set with a §5 report; not published to a durable location yet"
         }
       ],
-      "notes": "Non-interactive <span>: hover/focus/active/disabled/loading/selected are N/A with reason. Two prominence tiers inside one variant set, and four variant pairs render identical fills under a custom theme."
+      "notes": "Non-interactive <span>: hover/focus/active/disabled/loading/selected are N/A with reason. Two prominence tiers inside one variant set, and four variant pairs render identical fills under a custom theme. Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): D7 fixed by #4446 (1abeec7); A18 fixed by #10004 (7cda408), after #4446."
     },
     {
       "component": "Banner",
       "package": "core",
       "status": "audited",
       "score": 82.6,
-      "grade": "C",
+      "grade": "B",
       "sections": {
         "a11y": {
           "score": 3,
@@ -990,14 +971,8 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A6a",
-            "summary": "Banner never announces. It renders role=alert/status born with its content and nothing routes through useAnnounce; ToastViewport.tsx:188-193 records in-repo that this shape is not announced. Left open deliberately: a banner present on first paint must not announce and one mounted in response to an event should, and the component cannot tell them apart, so it needs an API decision first. Carried in the PR's Needs Review section.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
       "distinct_defects": 8,
       "fixes": 5,
@@ -1033,7 +1008,7 @@
           "note": "astryx-banner, astryx-banner-icon and astryx-banner-content all resolve and reach what they claim, including the glyph on the default and custom-icon paths."
         }
       ],
-      "notes": "Post-fix score for PR #5096. HELD, not to be recorded until the PR is on main, so `commit` names a real main sha. Replace the commit placeholder before recording. One BLOCK remains open (A6a, an announcement API decision), which caps the letter at C regardless of the 82.6 arithmetic. Sensitivity: resolve A6a and change nothing else -> projected 85.8 / B. Fixed this pass: A5 dismiss focus handoff, T19 status fall-through under module augmentation, T23/X17 the --_banner-radius that nothing read, B9 falsy children and description slots, R1 320px reflow, I8/T13 one physical border property, A18 a baseline entry deleted, X4/X16 doc anatomy corrected and a11y guidance added, plus three new stories. Advisory and now fixed in theme-neutral: the info banner painted no background, measured contrast 1.00 against the page in light and dark. The general cause is system-level and filed once as #5095: a defineTheme component override that sets a plain CSS property lands in @layer astryx-theme while StyleX registers @layer priority1..priority10 after it, so the theme declaration always loses. Left open as decisions rather than corrections: A6a announcement, status invisible to assistive technology, D6 title/description type steps at a ratio of 1.167 with identical 20px line-heights, docsZh usage prose untranslated, P3 role set before the rest spread. §5b judgment rows were assessed numerically only, since the auditor captures real pixels but cannot view them; that caps §5b at 4."
+      "notes": "Post-fix score for PR #5096. HELD, not to be recorded until the PR is on main, so `commit` names a real main sha. Replace the commit placeholder before recording. One BLOCK remains open (A6a, an announcement API decision), which caps the letter at C regardless of the 82.6 arithmetic. Sensitivity: resolve A6a and change nothing else -> projected 85.8 / B. Fixed this pass: A5 dismiss focus handoff, T19 status fall-through under module augmentation, T23/X17 the --_banner-radius that nothing read, B9 falsy children and description slots, R1 320px reflow, I8/T13 one physical border property, A18 a baseline entry deleted, X4/X16 doc anatomy corrected and a11y guidance added, plus three new stories. Advisory and now fixed in theme-neutral: the info banner painted no background, measured contrast 1.00 against the page in light and dark. The general cause is system-level and filed once as #5095: a defineTheme component override that sets a plain CSS property lands in @layer astryx-theme while StyleX registers @layer priority1..priority10 after it, so the theme declaration always loses. Left open as decisions rather than corrections: A6a announcement, status invisible to assistive technology, D6 title/description type steps at a ratio of 1.167 with identical 20px line-heights, docsZh usage prose untranslated, P3 role set before the rest spread. §5b judgment rows were assessed numerically only, since the auditor captures real pixels but cannot view them; that caps §5b at 4. Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): A6a fixed by #6630 (57e63a6); caller announces via useAnnounce per component:Banner FR8/DEP-0007."
     },
     {
       "component": "BaseTypeahead",
@@ -1110,20 +1085,13 @@
         }
       },
       "blocks": {
-        "count": 3,
+        "count": 2,
         "open": [
           {
             "id": "A1",
             "section": "§1 Accessibility & operable paths",
             "summary": "Direct BaseTypeahead remains constructible without aria-label or aria-labelledby; requiring a naming prop or adding a default changes public API or default behavior.",
             "evidence": "PR #6179 final evidence and component contract",
-            "issue": null
-          },
-          {
-            "id": "A4",
-            "section": "§1 Accessibility & operable paths",
-            "summary": "A pending search result can reopen the popup after Escape; changing dismissal and async completion semantics needs owned remediation.",
-            "evidence": "https://github.com/meta/astryx/blob/d39ed3262601f1292890841cf7158e25bc89133c/pr-6179/BaseTypeahead/after/BaseTypeahead.escape-gap.test.txt",
             "issue": null
           },
           {
@@ -1174,7 +1142,7 @@
           "note": "https://github.com/meta/astryx/pull/9036"
         }
       ],
-      "notes": "Final post-land Night Watch row for PR #6179. Original baseline was 63.4/D; final landed state is 77.8/C under rubric 1.16.2. Four inherited BLOCKs remain and cap the grade; two non-breaking FIXes remain for theming reachability and state-machine boundaries. The audit introduced no breaking change and neither introduced nor worsened a BLOCK. Exact-head CI and independent review passed; all 12 PR-owned landed files match the reviewed head. Sensitivity: closing all four BLOCKs without changing section scores leaves 77.8/C. Stale-BLOCK refresh 2026-12-02: A11 closed by #9036; 77.8/C -> 79.4/C."
+      "notes": "Final post-land Night Watch row for PR #6179. Original baseline was 63.4/D; final landed state is 77.8/C under rubric 1.16.2. Four inherited BLOCKs remain and cap the grade; two non-breaking FIXes remain for theming reachability and state-machine boundaries. The audit introduced no breaking change and neither introduced nor worsened a BLOCK. Exact-head CI and independent review passed; all 12 PR-owned landed files match the reviewed head. Sensitivity: closing all four BLOCKs without changing section scores leaves 77.8/C. Stale-BLOCK refresh 2026-12-02: A11 closed by #9036; 77.8/C -> 79.4/C. Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): A4 fixed by #8778 (410f9b6)."
     },
     {
       "component": "Blockquote",
@@ -2539,13 +2507,8 @@
         }
       },
       "blocks": {
-        "count": 4,
+        "count": 3,
         "open": [
-          {
-            "id": "A1",
-            "summary": "Datasets above the 100-cell hidden-table cutoff have no guaranteed equivalent nonvisual summary or data path because title and subtitle remain optional.",
-            "issue": null
-          },
           {
             "id": "A8",
             "summary": "On a coarse pointer, tapping the plot leaves the tooltip hidden, so sighted touch users have no discoverable path to precise values.",
@@ -2608,7 +2571,7 @@
           "path": "https://github.com/meta/astryx/pull/6252#pullrequestreview-5185752996"
         }
       ],
-      "notes": "Final post-merge Night Watch row. Baseline 58.1/F with eleven BLOCKs; final 78.0/C with four inherited BLOCKs (A1, A8, P7, AST-002/FR18). Sensitivity: resolving the four BLOCKs without changing any other section projects 90.0/A. Seven FIXes remain (C7, I17/V11, A14 advisory, D11/B14 advisory, V3, D13 hover/tooltip, D13 empty) and one X19 NIT. Audited under rubric 1.16.2; later rubric patches change only compatible procedure, so the score remains comparable and the row records 1.16.4. Audit PR #6247 landed at reviewed head 29efe4a12e97; all 13 PR-owned blobs match landed commit 2247368d3a63. Shared routing forward-fix PR #6252 landed at reviewed head 110b15d84142; all 32 PR-owned blobs match landed commit 47ba5526fa93. #6252 had a guarded public CodeBunny APPROVED review and green CI/spec/visual contexts, but its review-required success lacked trusted GitHub Actions App identity; it therefore merged with an acknowledged sequencing violation rather than proven active Review Loop clearance. Rubric 1.16.6 now requires readback of Actions App 15368 before future merges. Unattended audit auto-merge remains disabled."
+      "notes": "Final post-merge Night Watch row. Baseline 58.1/F with eleven BLOCKs; final 78.0/C with four inherited BLOCKs (A1, A8, P7, AST-002/FR18). Sensitivity: resolving the four BLOCKs without changing any other section projects 90.0/A. Seven FIXes remain (C7, I17/V11, A14 advisory, D11/B14 advisory, V3, D13 hover/tooltip, D13 empty) and one X19 NIT. Audited under rubric 1.16.2; later rubric patches change only compatible procedure, so the score remains comparable and the row records 1.16.4. Audit PR #6247 landed at reviewed head 29efe4a12e97; all 13 PR-owned blobs match landed commit 2247368d3a63. Shared routing forward-fix PR #6252 landed at reviewed head 110b15d84142; all 32 PR-owned blobs match landed commit 47ba5526fa93. #6252 had a guarded public CodeBunny APPROVED review and green CI/spec/visual contexts, but its review-required success lacked trusted GitHub Actions App identity; it therefore merged with an acknowledged sequencing violation rather than proven active Review Loop clearance. Rubric 1.16.6 now requires readback of Actions App 15368 before future merges. Unattended audit auto-merge remains disabled. Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): A1 fixed by #15535 (f276351)."
     },
     {
       "component": "ChartAxis",
@@ -5743,7 +5706,7 @@
       "package": "core",
       "status": "audited",
       "score": 93.2,
-      "grade": "C",
+      "grade": "A",
       "sections": {
         "a11y": {
           "score": 3,
@@ -5813,14 +5776,8 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "AST-025/FR12",
-            "summary": "The code viewport remains in sequential keyboard navigation when neither axis effectively overflows; CodeBlock must integrate the shared effective-scroll focus mechanism rather than add a component-local detector.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
       "distinct_defects": 7,
       "fixes": 4,
@@ -5850,7 +5807,7 @@
           "note": "The official workflow_dispatch completed successfully; review-required succeeded on the exact PR head, and the workflow check was created by GitHub Actions App 15368."
         }
       ],
-      "notes": "Night Watch mode N first audit under rubric 1.16.6. Pre-fix, empty or whitespace-only collapsible titles could produce an unnamed disclosure, a collapsed block could remain inert after its controlling header disappeared, numeric maxHeight zero was discarded, and keyboard/ref/anatomy evidence was incomplete. The landed repair names empty disclosures, restores access when the collapse control disappears, preserves zero height, documents the released root ref and title anatomy, strengthens focused evidence, and adds a draft observational contract. Pre-fix 83.2 C with three BLOCKs and four FIXes to post-fix 93.2 C with one retained AST-025/FR12 BLOCK. Resolving only that retained BLOCK with section 1 at 5 and no other movement projects 99.6 A. No ordinary issues were filed."
+      "notes": "Night Watch mode N first audit under rubric 1.16.6. Pre-fix, empty or whitespace-only collapsible titles could produce an unnamed disclosure, a collapsed block could remain inert after its controlling header disappeared, numeric maxHeight zero was discarded, and keyboard/ref/anatomy evidence was incomplete. The landed repair names empty disclosures, restores access when the collapse control disappears, preserves zero height, documents the released root ref and title anatomy, strengthens focused evidence, and adds a draft observational contract. Pre-fix 83.2 C with three BLOCKs and four FIXes to post-fix 93.2 C with one retained AST-025/FR12 BLOCK. Resolving only that retained BLOCK with section 1 at 5 and no other movement projects 99.6 A. No ordinary issues were filed. Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): AST-025/FR12 fixed by #7424 (a4ed399)."
     },
     {
       "component": "CodeDiff",
@@ -8293,7 +8250,7 @@
       "package": "core",
       "status": "audited",
       "score": 88.8,
-      "grade": "C",
+      "grade": "B",
       "sections": {
         "a11y": {
           "score": 3,
@@ -8363,14 +8320,8 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A4",
-            "summary": "Disabled menu rows are skipped by shared arrow-key navigation instead of remaining keyboard-discoverable and inert; the shared owner must choose a menu-specific path without changing non-menu useListFocus consumers.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
       "distinct_defects": 4,
       "fixes": 3,
@@ -8400,7 +8351,7 @@
           "note": "A separate private review found documentation, handler-order, keyboard, RTL, and evidence-citation gaps. All were resolved; final review of f9cc818e1eb0f4a3dcf60aea8a985a8a41ef53eb was clean."
         }
       ],
-      "notes": "Night Watch mode N under rubric 1.16.6. Pre-fix 72.0 C: Public API 3, Behavior 4, Testing 3, Docs 1, i18n/RTL 3, with the dropped-handler and disabled-row BLOCKs. Post-fix 88.8 = (3x16 + 5x14 + 4x14 + 5x12 + 5x6 + 5x4 + 5x8 + 5x8 + 5x8 + 5x5 + 3x5) / 5. Public API 4, Behavior 5, Testing 5, Docs 5, and i18n/RTL 5. The letter remains C because one open BLOCK caps the grade. Sensitivity: resolve the retained A4 BLOCK and change nothing else -> 95.2 A."
+      "notes": "Night Watch mode N under rubric 1.16.6. Pre-fix 72.0 C: Public API 3, Behavior 4, Testing 3, Docs 1, i18n/RTL 3, with the dropped-handler and disabled-row BLOCKs. Post-fix 88.8 = (3x16 + 5x14 + 4x14 + 5x12 + 5x6 + 5x4 + 5x8 + 5x8 + 5x8 + 5x5 + 3x5) / 5. Public API 4, Behavior 5, Testing 5, Docs 5, and i18n/RTL 5. The letter remains C because one open BLOCK caps the grade. Sensitivity: resolve the retained A4 BLOCK and change nothing else -> 95.2 A. Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): A4 fixed by #10160 (dd09d67)."
     },
     {
       "component": "DropdownMenuDivider",
@@ -8618,7 +8569,7 @@
       "package": "core",
       "status": "audited",
       "score": 91.2,
-      "grade": "C",
+      "grade": "A",
       "sections": {
         "a11y": {
           "score": 2.5,
@@ -8688,19 +8639,8 @@
         }
       },
       "blocks": {
-        "count": 2,
-        "open": [
-          {
-            "id": "A4/A12/P8",
-            "summary": "Disabled menu items remain inert but outside the shared keyboard traversal path, so keyboard users cannot discover unavailable commands. Owner decision: choose the shared keyboard owner before changing the stable row or menu contract.",
-            "issue": null
-          },
-          {
-            "id": "A15/FR8",
-            "summary": "Focus uses background paint only and is not reliably perceivable in forced-colors mode. Owner decision: confirm the shared visual boundary for a modality-preserving treatment.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
       "distinct_defects": 2,
       "fixes": 4,
@@ -8727,7 +8667,7 @@
           "note": "https://github.com/meta/astryx/actions/runs/39766446906"
         }
       ],
-      "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 82.9 / C with 3 observations rooted in 2 distinct BLOCK defects. The +8.3 delta closes the missing component-owned browser route, completes consumer guidance, adds exact-head visual/RTL/responsive evidence, and removes resolved CLI drift entries. Two pre-existing accessibility BLOCKs remain, so the grade stays C. Sensitivity: resolving both retained BLOCKs with no other score movement projects 99.2 / A. The audit deliberately makes no runtime or public API change: disabled-item keyboard discoverability requires a shared owner decision, and forced-colors focus requires confirmation of the shared visual boundary. Exact audit head f7442939d926d3b405b8f9952df1430e84998fb9; landed bytes verified at squash commit 948e75d3626b80b69deb0188a94bbe81f70d2398."
+      "notes": "Post-fix score for the Night Watch audit, replacing the frozen pre-fix result of 82.9 / C with 3 observations rooted in 2 distinct BLOCK defects. The +8.3 delta closes the missing component-owned browser route, completes consumer guidance, adds exact-head visual/RTL/responsive evidence, and removes resolved CLI drift entries. Two pre-existing accessibility BLOCKs remain, so the grade stays C. Sensitivity: resolving both retained BLOCKs with no other score movement projects 99.2 / A. The audit deliberately makes no runtime or public API change: disabled-item keyboard discoverability requires a shared owner decision, and forced-colors focus requires confirmation of the shared visual boundary. Exact audit head f7442939d926d3b405b8f9952df1430e84998fb9; landed bytes verified at squash commit 948e75d3626b80b69deb0188a94bbe81f70d2398. Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): A4/A12/P8 fixed by #10160 (dd09d67); A15/FR8 fixed by #7517 (48f6a06)."
     },
     {
       "component": "DropdownMenuRadioGroup",
@@ -8843,7 +8783,7 @@
       "package": "core",
       "status": "audited",
       "score": 84.1,
-      "grade": "C",
+      "grade": "B",
       "sections": {
         "a11y": {
           "score": 3,
@@ -8913,14 +8853,8 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A15/A14",
-            "summary": "Keyboard focus on a radio row is a 5% overlay tint only (1.11-1.15:1 against the menu surface, Neutral and Butter) and paints nothing under forced colors: WCAG 2.2 SC 2.4.7/1.4.11. Component-owned paint; remediation is a shared row-visual decision with DropdownMenuItem (OQ2).",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
       "distinct_defects": 1,
       "fixes": 2,
@@ -8951,14 +8885,15 @@
           "label": "Advisory INV6",
           "note": "The shared dropdown-menu-item target does not reflect the disabled state its rows paint; the target is owned by DropdownMenu (draft spec OQ1)."
         }
-      ]
+      ],
+      "notes": "Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): A15/A14 fixed by #7517 (48f6a06)."
     },
     {
       "component": "DropdownMenuSubMenu",
       "package": "core",
       "status": "audited",
       "score": 86.2,
-      "grade": "C",
+      "grade": "B",
       "sections": {
         "a11y": {
           "score": 3,
@@ -9028,14 +8963,8 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A15/A14",
-            "summary": "Keyboard focus on the sub-menu row is a 5% overlay tint only (1.11-1.15:1 against the menu surface in Neutral and Butter) and paints nothing under forced colors: WCAG 2.2 SC 2.4.7/1.4.11. Component-owned paint; the remediation is a shared row-visual decision with DropdownMenuItem (OQ2).",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
       "distinct_defects": 1,
       "fixes": 2,
@@ -9063,7 +8992,7 @@
           "note": "workflow_dispatch on main for this PR; exact-head review-required success from GitHub Actions App 15368 verified."
         }
       ],
-      "notes": "Advisories (shared owners, not scored against this component): A4 disabled rows are skipped by shared DropdownMenu navigation (component:DropdownMenu OQ1); the drill-in stack resets on root close without the row reporting onOpenChange(false) (react-component-runtime INV2; owner DropdownMenu; draft spec OQ1); the shared dropdown-menu-item target does not reflect the open or disabled state the row paints (theming-surface INV6). Sensitivity: resolving A15/A14 alone projects 92.6 / A."
+      "notes": "Advisories (shared owners, not scored against this component): A4 disabled rows are skipped by shared DropdownMenu navigation (component:DropdownMenu OQ1); the drill-in stack resets on root close without the row reporting onOpenChange(false) (react-component-runtime INV2; owner DropdownMenu; draft spec OQ1); the shared dropdown-menu-item target does not reflect the open or disabled state the row paints (theming-surface INV6). Sensitivity: resolving A15/A14 alone projects 92.6 / A. Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): A15/A14 fixed by #7517 (48f6a06)."
     },
     {
       "component": "EmptyState",
@@ -10168,36 +10097,11 @@
         }
       },
       "blocks": {
-        "count": 6,
+        "count": 1,
         "open": [
           {
             "id": "A5",
             "summary": "AR2 / WCAG 1.4.13: the hold follows only the pointer; a focus-opened card closes once the pointer crosses the trigger and leaves, and a hover-opened card the user tabbed into closes when the pointer leaves the trigger, dropping focus to the page. Needs a rule for which opening input the hold follows.",
-            "issue": null
-          },
-          {
-            "id": "A4",
-            "summary": "FR2 / interaction-modality INV4: text children that reach React as several strings (`Edited {when}`) get no focusable span or popup attributes; hover and focus never open the card.",
-            "issue": null
-          },
-          {
-            "id": "A4",
-            "summary": "FR4 / INV4: under focusTrigger=auto the tab order is read only when listeners attach, so a roving trigger rendered with tabindex=-1 does not open on focus after joining the tab order until a re-render; summary and SVG links never open on focus.",
-            "issue": null
-          },
-          {
-            "id": "A5",
-            "summary": "FR6 / WCAG 1.4.13: Escape cannot close a card rendered into another document (iframe, Picture-in-Picture) with no layer beneath it.",
-            "issue": null
-          },
-          {
-            "id": "B15",
-            "summary": "FR7 / ORD1: isOpen={false} does not hold the card closed against trigger focus; Escape then only reports onOpenChange(false). One guard in the focus path, but the current record text must change with it (owner).",
-            "issue": null
-          },
-          {
-            "id": "B15",
-            "summary": "FR2, FR3 / react-component-runtime INV6: a trigger element replaced after mount gets no popup attributes, description, or hover and focus opening until the card opens or closes, label changes, or listeners re-attach.",
             "issue": null
           }
         ]
@@ -10231,7 +10135,7 @@
           "note": "Artifact 13140677893 sha256:24acb25abc5325fff9cd6fd0e824a0e7b3bb7aa9060791dd28541fda4cdb1830; observed build b7b0808565482e8a24b0411c168d2e27b33cd916"
         }
       ],
-      "notes": "Pre 69.5/D (7 BLOCK: 4 a11y, 2 behavior, V10; FIXes V3, X5b/P21 docs, C12) -> landed 78.1/C (6 pre-existing BLOCKs, all recorded by the current HoverCard contract; C12 FIX; 1 NIT). Scored weight 91 before (5b not measured, i18n_rtl limited), 95 after. Sensitivity: fix the 6 BLOCKs -> 96.2/A. Fixed: V10 open-states story plus audit axe entry and browser receipts; V3 nine contract tests (delay, hideDelay, trigger-to-card hold, isOpen true/false, controlled-close focus return, xstyle/className/style, own attribute restore); X5b/P21 docs and JSDoc; P36 SYNC header. Owned elsewhere (not scored): press toggle FR9/FR10/AR3 (#9291); text trigger focus ring (#8876). Record drift: HoverCard verification map still lists the newly tested claims as read from source. Landed squash f89fa3a; all 8 paths byte-identical to reviewed b7b0808."
+      "notes": "Pre 69.5/D (7 BLOCK: 4 a11y, 2 behavior, V10; FIXes V3, X5b/P21 docs, C12) -> landed 78.1/C (6 pre-existing BLOCKs, all recorded by the current HoverCard contract; C12 FIX; 1 NIT). Scored weight 91 before (5b not measured, i18n_rtl limited), 95 after. Sensitivity: fix the 6 BLOCKs -> 96.2/A. Fixed: V10 open-states story plus audit axe entry and browser receipts; V3 nine contract tests (delay, hideDelay, trigger-to-card hold, isOpen true/false, controlled-close focus return, xstyle/className/style, own attribute restore); X5b/P21 docs and JSDoc; P36 SYNC header. Owned elsewhere (not scored): press toggle FR9/FR10/AR3 (#9291); text trigger focus ring (#8876). Record drift: HoverCard verification map still lists the newly tested claims as read from source. Landed squash f89fa3a; all 8 paths byte-identical to reviewed b7b0808. Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): A4 fixed by #9603 (ba64010); A4 fixed by #9597 (f88f5dc); A5 fixed by #9592 (b01b7ee); B15 fixed by #10181 (57809da); B15 fixed by #9593 (ae97fa8)."
     },
     {
       "component": "HStack",
@@ -11933,7 +11837,7 @@
       "package": "core",
       "status": "audited",
       "score": 90.4,
-      "grade": "C",
+      "grade": "A",
       "sections": {
         "a11y": {
           "score": 4.5,
@@ -12003,14 +11907,8 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "D7",
-            "summary": "Caption text on the light-mode backdrop is under 4.5:1 (4.00:1 Neutral, 3.33:1 Butter over a white page); remedy is an owner visual decision",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
       "distinct_defects": 10,
       "fixes": 9,
@@ -12037,7 +11935,7 @@
           "note": "https://github.com/meta/astryx/pull/10775"
         }
       ],
-      "notes": "Pre 83.2 capped C (3 BLOCK: AR4 messages outside the open viewer, AR3 0 key, D7 caption contrast; 10 FIX) -> landed 90.4 capped C (1 BLOCK: D7; 9 FIX: zoom level in AR4, six touch-presentation gaps FR5/FR8/FR9/FR10/FR12/FR16, two FR14 listeners). Sensitivity: fix D7 -> 92.0/A. 5b scored before from fixture-commit frames. Follow-ups: Lightbox.spec.md Current-state impact still lists the 0 key, in-viewer delivery and Tab containment as gaps (record change); Ctrl/Cmd with +/- zoom the photo instead of the page while a zoomable photo is open (no record decides it); - or 0 during an active drag pan can be undone by the drag."
+      "notes": "Pre 83.2 capped C (3 BLOCK: AR4 messages outside the open viewer, AR3 0 key, D7 caption contrast; 10 FIX) -> landed 90.4 capped C (1 BLOCK: D7; 9 FIX: zoom level in AR4, six touch-presentation gaps FR5/FR8/FR9/FR10/FR12/FR16, two FR14 listeners). Sensitivity: fix D7 -> 92.0/A. 5b scored before from fixture-commit frames. Follow-ups: Lightbox.spec.md Current-state impact still lists the 0 key, in-viewer delivery and Tab containment as gaps (record change); Ctrl/Cmd with +/- zoom the photo instead of the page while a zoomable photo is open (no record decides it); - or 0 during an active drag pan can be undone by the drag. Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): D7 fixed by #9810 (b300313) and #10284 (d6caddef)."
     },
     {
       "component": "Link",
@@ -14903,7 +14801,7 @@
       "package": "core",
       "status": "audited",
       "score": 93.2,
-      "grade": "C",
+      "grade": "A",
       "sections": {
         "a11y": {
           "score": 3,
@@ -14973,14 +14871,8 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A5",
-            "summary": "An item-disabled option, and one in a group disabled without a reason, gets native disabled, so keyboard users cannot reach it (component:RadioListItem FR6 gap; spec:AST-085 FR1). Fix in flight in #8823 and #10955.",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
       "distinct_defects": 5,
       "fixes": 2,
@@ -14998,7 +14890,8 @@
           "label": "Before 89.2 C to after 93.2 C (1 open BLOCK); startContent and ref docs fixed, end-content story contrast fixed, four mutation-proven unit cases, 16-receipt audit spec",
           "note": "https://github.com/meta/astryx/pull/13661"
         }
-      ]
+      ],
+      "notes": "Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): A5 fixed by #15420 (72ccb6a), group case #13670 (f2a31d2)."
     },
     {
       "component": "ResizeHandle",
@@ -15171,41 +15064,11 @@
         }
       },
       "blocks": {
-        "count": 7,
+        "count": 1,
         "open": [
-          {
-            "id": "I1",
-            "summary": "No i18n anywhere in the package: every visible and AT-facing string is an English literal (toolbar labels/tooltips, HEADING_LABELS, link dialog title/URL/buttons/validation message, default toolbar label, group labels, DEFAULT_TAB_ESCAPE_HINT, counter announcements) with no useTranslator() and no en.json keys.",
-            "issue": 5160
-          },
-          {
-            "id": "A1",
-            "summary": "RichTextView renders a bare <ContentEditable/>, so the read-only view ships role=textbox with no accessible name; axe aria-input-field-name (serious) is masked by .github/a11y-baseline.json.",
-            "issue": 5160
-          },
           {
             "id": "A10",
             "summary": "Block-format Selector hit target measures 68x20 (fine) / 77x23 (coarse), under the WCAG 2.5.8 24px floor; no toolbar control expands on coarse pointers (28x28 at both).",
-            "issue": 5160
-          },
-          {
-            "id": "T17",
-            "summary": "15 inline <svg> glyphs hand-authored as a Record<string, ReactNode> shadowing the icon registry, plus TextGlyph painting heading glyphs through an inline style object with raw font values.",
-            "issue": 5160
-          },
-          {
-            "id": "T5",
-            "summary": "themeProps('rich-text-editor', {size, status}) while doc.mjs declares visualProps: [] — the theme target exposes neither style-driving prop.",
-            "issue": 5160
-          },
-          {
-            "id": "P1",
-            "summary": "RichTextViewProps does not extend BaseProps (pnpm typecheck fails with TS2339 on className/style) and className is set beside stylex.props() rather than merged, clobbering the component's own class.",
-            "issue": 5160
-          },
-          {
-            "id": "I10",
-            "summary": "Undo/redo glyphs do not mirror under RTL — the inline SVGs carry no rtlStyles.mirror and no glyph swap; rtl:audit has no curated target for the component.",
             "issue": 5160
           }
         ]
@@ -15249,7 +15112,7 @@
           "note": "https://github.com/meta/astryx/actions/runs/50781955225"
         }
       ],
-      "notes": "First ledger entry for richtext/RichTextEditor. Full grading pass (mode O) under rubric v1.4, every section measured including §5b from rendered pixels (28 shots: neutral light/dark, y2k, RTL, 320px). Score 62.3 = D; 8 open BLOCKs also cap the overall at C. SENSITIVITY: fix the 8 open BLOCKs and change nothing else → §1 ~4, §2 ~4, §3 ~4, §9 ~4 → projected ~78 (C). ROOT CAUSE worth acting on before any of the individual fixes: eslint.config.js scopes the entire astryxConfig (i18n, hardcoded styles, require-base-props, no-classname-clobber, boolean-prop-naming, physical properties) to packages/core/src/** only, and both theming guards are core-only — so lint:strict is green on a package carrying hardcoded strings, inline SVG glyphs, a props type that skips BaseProps and a className clobber. Extending the config to packages/{lab,richtext}/src/** auto-detects 6 of the 8 BLOCKs (same root cause recorded against lab/TransferList). The engineering underneath is good: the WCAG 2.1.2 Tab-escape plugin, Lexical-only Effects with clean teardown, 86 contract tests, clean 320px reflow. X6/X7 N/A (docsite skips private packages). Full findings, evidence and screenshots in issue #5160. Stale-BLOCK refresh 2026-12-21: A3 closed (#14462), receipt on main da9cba8; a11y stays capped at 2 by A1 and A10, score unchanged."
+      "notes": "First ledger entry for richtext/RichTextEditor. Full grading pass (mode O) under rubric v1.4, every section measured including §5b from rendered pixels (28 shots: neutral light/dark, y2k, RTL, 320px). Score 62.3 = D; 8 open BLOCKs also cap the overall at C. SENSITIVITY: fix the 8 open BLOCKs and change nothing else → §1 ~4, §2 ~4, §3 ~4, §9 ~4 → projected ~78 (C). ROOT CAUSE worth acting on before any of the individual fixes: eslint.config.js scopes the entire astryxConfig (i18n, hardcoded styles, require-base-props, no-classname-clobber, boolean-prop-naming, physical properties) to packages/core/src/** only, and both theming guards are core-only — so lint:strict is green on a package carrying hardcoded strings, inline SVG glyphs, a props type that skips BaseProps and a className clobber. Extending the config to packages/{lab,richtext}/src/** auto-detects 6 of the 8 BLOCKs (same root cause recorded against lab/TransferList). The engineering underneath is good: the WCAG 2.1.2 Tab-escape plugin, Lexical-only Effects with clean teardown, 86 contract tests, clean 320px reflow. X6/X7 N/A (docsite skips private packages). Full findings, evidence and screenshots in issue #5160. Stale-BLOCK refresh 2026-12-21: A3 closed (#14462), receipt on main da9cba8; a11y stays capped at 2 by A1 and A10, score unchanged. Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): I1 fixed by #7215 (11a80dd); A1 fixed by #6977 (fcd44d1); T17 fixed by #7216 (ae5e6f9); T5 fixed by #6976 (bc18d61); P1 fixed by #6978 (b2214a4); I10 fixed by #7216 (ae5e6f9)."
     },
     {
       "component": "RichTextEditorAutoLinkPlugin",
@@ -19184,15 +19047,8 @@
         }
       },
       "blocks": {
-        "count": 4,
+        "count": 3,
         "open": [
-          {
-            "id": "A10",
-            "section": "§1 Accessibility & operable paths",
-            "summary": "the clear button is 16×16, under the 24×24 WCAG 2.5.8 floor, and is hand-rolled rather than composed from the shared primitive",
-            "evidence": "packages/core/src/TextInput/TextInput.tsx",
-            "issue": null
-          },
           {
             "id": "D13",
             "section": "§5b Design conventions — rendered",
@@ -19215,7 +19071,7 @@
           "note": "local capture set with a §5 report; not published to a durable location yet"
         }
       ],
-      "notes": "Effect-free, fully ARIA-wired, i18n-clean, 79 tests, complete docs surface — and it scored F under v1.0. That result is what recalibrated the rubric. Status handling is exemplary: each status renders a distinct icon alongside the colour."
+      "notes": "Effect-free, fully ARIA-wired, i18n-clean, 79 tests, complete docs surface — and it scored F under v1.0. That result is what recalibrated the rubric. Status handling is exemplary: each status renders a distinct icon alongside the colour. Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): A10 fixed by #4876 (5f71f07) and #12125 (0385dd4)."
     },
     {
       "component": "Thumbnail",
@@ -19624,7 +19480,7 @@
       "package": "core",
       "status": "audited",
       "score": 81.5,
-      "grade": "C",
+      "grade": "B",
       "sections": {
         "a11y": {
           "score": 3,
@@ -19694,14 +19550,8 @@
         }
       },
       "blocks": {
-        "count": 1,
-        "open": [
-          {
-            "id": "A-FR10",
-            "summary": "A toast still collapsing when its viewport moves into or out of a modal outlet comes back as a zero-height row that never unmounts; F6 then focuses its hidden dismiss button and the Notifications landmark stays exposed (component:Toast FR10, FR11; WCAG 2.2 2.4.7).",
-            "issue": null
-          }
-        ]
+        "count": 0,
+        "open": []
       },
       "distinct_defects": 22,
       "fixes": 21,
@@ -19717,7 +19567,7 @@
           "note": "Before 79.9/C (1 BLOCK, 22 FIX) -> after 81.5/C (1 BLOCK, 21 FIX); landed as 5cbc24b, landed bytes match PR head b4c65a6 (5 files, identical patch-id and blobs); exact-head pr-a11y green (https://github.com/meta/astryx/actions/runs/50852237610). Adds tests for the toast target, the one-second resume floor and the five-toast default cap, and ToastAudit.a11y.chromium.spec.ts; corrects the onHide JSDoc; no runtime change."
         }
       ],
-      "notes": "Pre 79.9/C (1 BLOCK, 22 FIX) -> landed 81.5/C (1 BLOCK, 21 FIX). Open BLOCK: invisible collapsing row after an outlet move (FR10, FR11). Open FIXes: 21, the record's Current-state impact gaps (swipe model, reduced-motion fade, announcement timing, nested landmarks, missing outlets, z-index, loading paths, Effects in Toast.tsx, no ref, and others). Closing the BLOCK projects 84.7/B."
+      "notes": "Pre 79.9/C (1 BLOCK, 22 FIX) -> landed 81.5/C (1 BLOCK, 21 FIX). Open BLOCK: invisible collapsing row after an outlet move (FR10, FR11). Open FIXes: 21, the record's Current-state impact gaps (swipe model, reduced-motion fade, announcement timing, nested landmarks, missing outlets, z-index, loading paths, Effects in Toast.tsx, no ref, and others). Closing the BLOCK projects 84.7/B. Closed stale BLOCKs 2026-12-25, ledger-only (fix verified on main 56d9a45; score not re-measured): A-FR10 fixed by #15456 (f052f46)."
     },
     {
       "component": "ToggleButton",
