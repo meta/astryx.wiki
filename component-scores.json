@@ -18738,6 +18738,100 @@
       "notes": "Pre 88.7/C (1 BLOCK, 3 FIX) -> landed 90.4/C (1 BLOCK, 1 FIX). Open: A5 focus after Unselect All (owner question OQ1; closing it projects 97.6/A); PR1 verification gap. Observation, not scored: in the Bulk Actions story with direction rtl the English count reads 'selected 1' (bidi of a leading digit; RTL D2 passes)."
     },
     {
+      "component": "TabList",
+      "package": "core",
+      "status": "audited",
+      "score": 97.2,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 5,
+          "state": "scored",
+          "note": "A nav landmark, or the tabs pattern on the strip under role=\"tablist\"; one tab stop per strip; arrows move in reading order, wrap and skip disabled stops; scroll arrows aria-hidden, out of the tab order and never focused; every focus ring inside its tab; axe 0 in 38 cases (light, dark, RTL, 390px touch, 320px, forced colors, a nested theme). FIX closed (architecture:public-component-api INV5, FR10): under role=\"tablist\" the caller's aria-* attributes other than the name sat on the wrapper; they now reach the tablist.",
+          "weight": 16
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "tab-list (with size), tab-strip and tab-scroll-button targets; tokens throughout; theme tab padding follows FR8 (EdgeOutsetGeometry play); frames under a nested theme. Held at 4.5: no MediaTheme frame.",
+          "weight": 14
+        },
+        "api": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Typed edge, overflow, size and layout; isFullBleed deprecated with its astryx upgrade codemod (DEP-0019); aria-orientation is not passed to the nav. FIX open until the spec owner decides (architecture:component-size-cascade INV2): with size unset, TabList takes an enclosing size provider's value, as its docs say, but no current record adopts the cascade.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 5,
+          "state": "scored",
+          "note": "Selection, reveal (DEC-9), overflow arrows paging 80% of the strip in reading order, overflow=\"visible\", edge treatments (both story play guards).",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 5,
+          "state": "scored",
+          "note": "Element-size tokens, --color-border rail with a --spacing-1 gap, scroll arrows on every device, smooth scrolling and the fade transition off under reduced motion.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 5,
+          "state": "scored",
+          "note": "Receipted frames at rest, focused, hovered, arrow hovered and after an arrow press, light and dark, LTR and RTL, 390px touch, 320px, forced colors and a nested theme (Tabs.a11y.chromium.spec.ts).",
+          "weight": 4
+        },
+        "testing": {
+          "score": 5,
+          "state": "scored",
+          "note": "FIX closed (INV5, INV6, INV8): no test held the root's ref, DOM props, landmark description or styling inputs; each new test fails under a source mutation. Tests also hold the default \"Tabs\" name and a size from a size provider. Exact-head pr-a11y green.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 5,
+          "state": "scored",
+          "note": "Each Effect syncs an external system and says which (scroll position, resize observation); the development-only strip check reads the DOM after render.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 5,
+          "state": "scored",
+          "note": "Every prop documented, with anatomy and usage.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "Localized default name; rtl:audit -- --filter TabList: 1 measured (D3 pass), 0 gaps; arrows mirror and page toward the reading end.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "Under a touch pointer the strip scrolls and its arrows show; no page overflow at 390 or 320px; sm stops are 28px tall.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 1,
+      "fixes": 1,
+      "nits": 0,
+      "lastAudited": "2026-12-23",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "0c35de58232c19a1fd679bd7cca3ad22b88902ca",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/15061",
+          "note": "Before 94.8/A (0 BLOCK, 3 FIX) -> after 97.2/A (0 BLOCK, 1 FIX); landed as 0c35de5, landed bytes match PR head 264371b (5 files, empty diff; commits after the scored head a1d67e2 change only the record and merge main); exact-head pr-a11y green (https://github.com/meta/astryx/actions/runs/51483576635). A tablist's description and other caller ARIA reach the tablist (INV5, FR10); root ref, DOM prop, description and styling tests; record FR10-FR12 and FR14."
+        }
+      ],
+      "notes": "Pre 94.8/A (0 BLOCK, 3 FIX) -> landed 97.2/A (0 BLOCK, 1 FIX). Open FIX: size-cascade adoption awaits the spec owner (architecture:component-size-cascade INV2); approving it projects 98.6/A."
+    },
+    {
       "component": "TabMenu",
       "package": "core",
       "status": "audited",
