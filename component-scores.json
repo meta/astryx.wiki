@@ -19720,6 +19720,100 @@
       "notes": "Pre 79.9/C (1 BLOCK, 22 FIX) -> landed 81.5/C (1 BLOCK, 21 FIX). Open BLOCK: invisible collapsing row after an outlet move (FR10, FR11). Open FIXes: 21, the record's Current-state impact gaps (swipe model, reduced-motion fade, announcement timing, nested landmarks, missing outlets, z-index, loading paths, Effects in Toast.tsx, no ref, and others). Closing the BLOCK projects 84.7/B."
     },
     {
+      "component": "ToggleButton",
+      "package": "core",
+      "status": "audited",
+      "score": 90.8,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "aria-pressed and data-is-pressed agree in every frame; named by label; Space and Enter toggle it with focus and name kept; keyboard focus paints a 2px outline; targets 28, 32 and 36px square; disabled stays focusable with aria-disabled; loading sets aria-busy; forced colors paint a pressed toggle Highlight. Held at 4.5 by an advisory finding owned by component:Button: the press scale still applies under reduced motion (FR14; design:reduced-motion DR1).",
+          "weight": 16
+        },
+        "theming": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "toggle-button target with isPressed, grouped and elevation on Button's painting root; pressed overlay token; light, dark, Gothic and Y2K frames. Held at 4.5: no MediaTheme frame.",
+          "weight": 14
+        },
+        "api": {
+          "score": 5,
+          "state": "scored",
+          "note": "label, isPressed, onPressedChange, pressedChangeAction as family:buttons FR5 and FR6 name them; caller aria-pressed and data-is-pressed cannot replace the toggle's own (INV5). The outer size provider is not read, as FR10 states; OQ1 holds that question.",
+          "weight": 14
+        },
+        "behavior": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Rest, hover, held press, pressed, keyboard focus, disabled and loading, sizes, group and cut label in a browser. Held at 4.5 by an advisory finding owned by component:Button: a click already prevented before the toggle's handler runs onPressedChange but not pressedChangeAction (FR3 gap).",
+          "weight": 12
+        },
+        "design_objective": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Element-size heights, spacing and radius tokens, the semibold token for the pressed label; motion is Button's. Held at 4.5 by the same advisory reduced-motion press scale.",
+          "weight": 6
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "Receipted frames (ToggleButtonAudit.a11y.chromium.spec.ts; 16 at the scored head, 29 at b849133): rest in light, dark, Gothic and Y2K; hover; held press; pressed; keyboard focus; disabled; loading; sizes; a group, also right to left; a 320px group with a cut label and its tooltip; forced colors; a tap at 390px. Held at 4.5: graded by an agent from the frames, and no MediaTheme frame.",
+          "weight": 4
+        },
+        "testing": {
+          "score": 4,
+          "state": "scored",
+          "note": "FIX narrowed: new tests and the audit check close six of eleven record evidence gaps (FR10 size order, FR13 label name, FR8 outer size and label weight, FR15 ellipsis and tooltip, AR4 no tooltip, AR5 focus outline and target size); each new unit test fails under a source mutation. FIX open: FR3 Action on a pre-prevented click and FR14 (both gaps live in Button), the pressed overlay paint, the painted elevation shadow, and PR1's cost. Exact-head pr-a11y green.",
+          "weight": 8
+        },
+        "code_health": {
+          "score": 4,
+          "state": "scored",
+          "note": "No Effects; Button's tooltip, pending and press handling reused. FIX open (FR8 gap; architecture:component-style-authoring INV7): a labelled toggle renders its label twice, the second copy hidden to reserve the bold width, so children mount twice.",
+          "weight": 8
+        },
+        "docs": {
+          "score": 4.5,
+          "state": "scored",
+          "note": "FIX closed: the NotificationToggle story changed the toggle's label on press; it now keeps one name. FIX open: ToggleButton.doc.mjs and the isIconOnly JSDoc promise an automatic tooltip and say an icon without children makes the toggle icon-only (#14696). NIT: family:buttons still lists ToggleButton elevation as an adoption gap.",
+          "weight": 8
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "state": "scored",
+          "note": "The label is the caller's string; logical layout; rtl:audit -- --filter ToggleButton: 0 measured, 1 verified N-A, 0 gap; the group and the cut label read right to left. NIT: the verified N-A reason says the stories have no overlays, but a cut label now shows Button's tooltip on keyboard focus.",
+          "weight": 5
+        },
+        "responsive": {
+          "score": 5,
+          "state": "scored",
+          "note": "A tap toggles at 390px with no tooltip; at 320px the group stays inside the page and the long member shortens its label.",
+          "weight": 5
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 7,
+      "fixes": 7,
+      "nits": 2,
+      "lastAudited": "2026-12-23",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "19537eeb7a41573d6fa8dadd4c0cd1231cfaae81",
+      "evidence": [
+        {
+          "label": "Component audit PR",
+          "path": "https://github.com/meta/astryx/pull/15449",
+          "note": "Before 88.4/B (0 BLOCK, 14 FIX, 2 NIT) -> after 90.8/A (0 BLOCK, 7 FIX, 2 NIT); landed as 19537ee, landed bytes match PR head c9dddd8 (5 files, empty diff); c9dddd8 differs from the scored head b0e1895 only in the audit spec's receipt directory (toggle-button-audit-evidence, where pr-a11y reads it); exact-head pr-a11y green (https://github.com/meta/astryx/actions/runs/51394804632). The notification story keeps one name across a press; tests hold size order, the label name and the cut-label tooltip; adds ToggleButtonAudit.a11y.chromium.spec.ts; no runtime change."
+        }
+      ],
+      "notes": "Pre 88.4/B (0 BLOCK, 14 FIX, 2 NIT) -> landed 90.8/A (0 BLOCK, 7 FIX, 2 NIT). Open FIXes: five §6 evidence gaps (FR3 pre-prevented Action and FR14 live in Button; pressed overlay paint; elevation shadow; PR1 cost), the doubled label mount (FR8, INV7), consumer-docs drift on icon-only and tooltip (#14696). Closing the docs drift projects 91.6/A."
+    },
+    {
       "component": "Tooltip",
       "package": "core",
       "status": "audited",
