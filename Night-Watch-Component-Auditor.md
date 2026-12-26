@@ -134,6 +134,13 @@ owner approval. Any unresolved public API, compatibility, ownership, or subjecti
 design decision remains recorded and keeps unattended audit eligibility false; it does
 not require another human after trusted Review Loop clears a non-breaking audit PR.
 
+When a component's contract exists but has no `Props`, `Structure`, or `Platforms`
+section, add them in the same audit PR from the current template. Add `Platforms`
+only for a component offered or proposed on more than one platform. Record the
+shipped shape as it is: give every prop a basis, write each broken rule as `Gap:`,
+and list every rule neither claim cites under `Unsorted:`. Do not change the API to
+fit. Do the same for `Inputs` and `Returns` in the component's module records.
+
 ### 3. Audit it—the full rubric
 
 Work [[Component Audit Rubric]] end to end, as a [full component grading](https://github.com/meta/astryx/wiki/Component-Audit-Rubric#grading-a-whole-component) rather than a mechanical sweep. That means the automated checks **and** the judgement ones, **and the screenshots**: build Storybook, drive real Chromium, and capture every state the component has in light and dark. The rendered-design half is graded from pixels or it is reported `not measured` — never guessed, never scored zero.
