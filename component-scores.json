@@ -15216,6 +15216,111 @@
       "notes": "Pre 90.8/A (0 BLOCK, 2 FIX, 3 NIT) -> audit post-fix 98.4/A at 99f97f1; landed through split PR #14201 at 468f1bc without the @default tag (P34 NIT stays open): 95.6/A, 0 BLOCK. Measured weight 50 (a11y, theming, i18n_rtl, responsive limited; design N/A). Ledger row written 2026-12-05 (the landed row had not been recorded). Open: NIT P34 no @default on matchers; NIT no ongoing browser check of a typed link's role and name; owner question OQ1 (Lexical registers the plugin again when onChange or matchers changes identity), not scored. Draft record #14202 awaits the spec owner."
     },
     {
+      "component": "RichTextEditorLinkPopoverPlugin",
+      "package": "richtext",
+      "status": "audited",
+      "score": 95.2,
+      "grade": "A",
+      "sections": {
+        "a11y": {
+          "score": 4.5,
+          "weight": 16,
+          "state": "scored",
+          "note": "BLOCK closed (A5, `spec:AST-106` FR7): Enter or Space on Edit closed the popover and dropped focus to the body. Named group \"Link\"; every control named, with a tooltip; Alt+F10 enters at the address; keyboard focus paints a 2 px outline; Tab past Remove reaches the next control on the page and closes the popover; Escape returns focus to the text. Controls are 28 × 28 px; the address is 20 px tall but shares Open in new tab's action (WCAG 2.5.8 equivalent exception). Held at 4.5: no real assistive-technology pass (`spec:AST-009` FR17 says one never gates)"
+        },
+        "theming": {
+          "score": 4.5,
+          "weight": 14,
+          "state": "scored",
+          "note": "popover background, container radius, medium shadow and spacing tokens; light and dark frames. FIX open: the Edit glyph is inline SVG artwork (T17; no registry icon means \"edit\"). Whether a Rich Text plugin surface takes a public theme target is not decided by a current record (`architecture:component-theming-surface` INV1 enrolls Core), so it is not scored"
+        },
+        "api": {
+          "score": 5,
+          "weight": 14,
+          "state": "scored",
+          "note": "`hasNewTabLinks` (default `true`), `BaseProps` and `ref` on the popover surface; `className`, `style` and `xstyle` merged; role and name set after the spread; the caller's `onMouseDown` runs first"
+        },
+        "behavior": {
+          "score": 5,
+          "weight": 12,
+          "state": "scored",
+          "note": "details, editing, Escape-dismissed, read-only and disabled (unit), wide table (existing browser spec), both directions, light and dark, 320 px touch. The keyboard-edit defect is scored once in §1 and cross-referenced here"
+        },
+        "design_objective": {
+          "score": 4.5,
+          "weight": 6,
+          "state": "scored",
+          "note": "token padding, radius and shadow; `max-content` width with a `min(100%, 25rem)` cap (a layout constraint). FIX open: the 4 px gap between the link's line and the popover is a raw value, not a spacing token (D1)"
+        },
+        "design_rendered": {
+          "score": 4.5,
+          "weight": 4,
+          "state": "scored",
+          "note": "scored from receipted frames at the base and the reviewed head: details in light and dark, both directions; the form after Enter and after Space; Escape; Tab out; tap on a link and on Edit at 320 px. Surface with the medium shadow over the editor, ghost icon buttons, focus with the outline style. Held at 4.5: graded by an agent, no custom-theme frame"
+        },
+        "testing": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "FIX closed: no test pressed Enter or Space on a popover control, so the defect shipped green; FIX closed: no browser evidence for right to left, touch or 320 px. 23 unit cases and 4 browser cases already covered FR1–FR8 and AR1"
+        },
+        "code_health": {
+          "score": 5,
+          "weight": 8,
+          "state": "scored",
+          "note": "one Effect, which syncs Lexical's root element and key commands (named in the code); editor and focus state read through `useSyncExternalStore`; the anchor moves only after an update or a resize"
+        },
+        "docs": {
+          "score": 4.5,
+          "weight": 8,
+          "state": "scored",
+          "note": "`usage.description`, props with defaults, bare-fence `@example`, the RichTextEditor link docs name the plugin. NIT open: one do and one don't in `bestPractices`"
+        },
+        "i18n_rtl": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "every string through the translator; logical styles; the popover starts at the link's start edge in both directions. FIX closed: `rtl:audit -- --filter RichTextEditorLinkPopoverPlugin` was 0 measured, 1 gap; now 1 measured (D4: LTR 1.48, RTL −0.48, flipped)"
+        },
+        "responsive": {
+          "score": 5,
+          "weight": 5,
+          "state": "scored",
+          "note": "at 320 px with a touch screen the popover stays inside the page, a tap on Edit opens the form with focus in the field, and nothing scrolls sideways"
+        }
+      },
+      "blocks": {
+        "count": 0,
+        "open": []
+      },
+      "distinct_defects": 3,
+      "fixes": 2,
+      "nits": 1,
+      "lastAudited": "2026-12-25",
+      "rubricVersion": "1.16.6",
+      "mode": "N",
+      "commit": "63da08b4769c0df5f585e7351ee74f16b7ac98b6",
+      "evidence": [
+        {
+          "label": "Audit scores, authority, findings, Needs Review and closed evidence inventory",
+          "note": "https://github.com/meta/astryx/pull/15624"
+        },
+        {
+          "label": "Before (base 56d9a45) and after (9a7dc46): keyboard-edit-enter and keyboard-edit-space red at the base, green at the head; independent Chromium check with and without the one-line fix",
+          "note": "https://github.com/meta/astryx/pull/15624"
+        },
+        {
+          "label": "Exact-head CI at a993ff46 green, including pr-a11y (both browser-spec legs and the audit) and the touched-components visual, accessibility and RTL check",
+          "note": "https://github.com/meta/astryx/actions/runs/51790385923"
+        },
+        {
+          "label": "CodeBunny APPROVED at a993ff46; merged by the Merge Shepherd after the v0.7.36 release check, merge commit 63da08b",
+          "note": "https://github.com/meta/astryx/pull/15624"
+        }
+      ],
+      "notes": "Pre 85.4/C (1 BLOCK: Enter or Space on Edit closed the popover and dropped focus to the body; 5 FIX; 1 NIT) -> landed 95.2/A (0 BLOCK; 2 FIX open: the inline Edit glyph has no registry icon (T17), the 4 px gap under the link is a raw value (D1); 1 NIT: one do and one don't in bestPractices). Not scored: whether a Rich Text plugin surface takes a public theme target has no current authority. The audit check's two dark-mode details rows were dropped before merge as repeats of the light rows, and its details rows run at 1280 px."
+    },
+    {
       "component": "RichTextEditorToolbar",
       "package": "richtext",
       "status": "audited",
